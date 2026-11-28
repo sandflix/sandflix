@@ -14725,9 +14725,234 @@ video {
 }
 
 .sandify-watch-player-shell:hover .sandify-yt-controls-overlay,
+.sandify-watch-player-shell.controls-visible .sandify-yt-controls-overlay,
 .sandify-watch-player-shell.is-paused .sandify-yt-controls-overlay,
 .sandify-watch-player-shell:focus-within .sandify-yt-controls-overlay {
   opacity: 1;
+}
+
+/* Desktop 2-Column Watch Layout + Theater Mode */
+.sandify-watch-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 24px;
+  align-items: start;
+}
+
+.sandify-podcast-watch-view.is-theater .sandify-watch-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.sandify-podcast-watch-view.is-theater .sandify-upnext-list {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.sandify-upnext-list {
+  grid-template-columns: 1fr;
+  max-height: 76vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.sandify-watch-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.sandify-watch-actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sandify-watch-action-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.sandify-watch-action-pill:hover,
+.sandify-watch-action-pill.is-active {
+  background: rgba(29, 185, 84, 0.22);
+  border-color: #1db954;
+  color: #1db954;
+}
+
+/* Hover Timestamp Tooltip */
+.sandify-yt-progress-row {
+  position: relative;
+}
+
+.sandify-yt-hover-time {
+  position: absolute;
+  bottom: 16px;
+  transform: translateX(-50%);
+  background: rgba(15, 17, 24, 0.92);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* Double-Tap Seek Ripples */
+.sandify-yt-seek-ripple {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%) scale(0.85);
+  z-index: 7;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.72);
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.sandify-yt-seek-ripple.left { left: 10%; }
+.sandify-yt-seek-ripple.right { right: 10%; }
+
+.sandify-yt-seek-ripple.show {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+}
+
+/* Touch Lock & Toast */
+.sandify-watch-player-shell.is-touch-locked .sandify-yt-controls-overlay,
+.sandify-watch-player-shell.is-touch-locked .sandify-yt-center-play {
+  display: none !important;
+}
+
+.sandify-yt-unlock-pill {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(15, 17, 24, 0.88);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sandify-yt-toast {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 8;
+  background: rgba(15, 17, 24, 0.9);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+/* Audio-Only Cover Mode */
+.sandify-yt-audio-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 24px;
+  background: radial-gradient(circle at center, #1b2234 0%, #090b10 100%);
+}
+
+.sandify-watch-player-shell.is-audio-mode .sandify-yt-audio-cover {
+  display: flex;
+}
+
+.sandify-yt-audio-cover img {
+  width: min(240px, 38%);
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+}
+
+.sandify-yt-audio-cover-meta {
+  max-width: 420px;
+}
+
+.sandify-yt-audio-cover-meta h3 {
+  margin: 6px 0 4px;
+  font-size: 1.05rem;
+  color: #ffffff;
+}
+
+.sandify-yt-audio-cover-meta p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.sandify-yt-speed-btn.is-active {
+  background: rgba(29, 185, 84, 0.26);
+  border-color: #1db954;
+  color: #1db954;
+}
+
+@media (max-width: 1024px) {
+  .sandify-watch-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sandify-upnext-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: none;
+  }
+
+  .sandify-yt-theater-btn {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .sandify-yt-audio-cover {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+
+  .sandify-yt-audio-cover img {
+    width: 62%;
+  }
+
+  .sandify-yt-vol-group {
+    display: none;
+  }
 }
 
 .sandify-yt-progress-row {
