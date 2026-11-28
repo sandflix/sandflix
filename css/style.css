@@ -14757,6 +14757,86 @@ video {
   margin-top: 12px;
 }
 
+.sandify-yt-mini-bar {
+  display: none;
+}
+
+/* Persistent Minimized Mini-Player Dock (keeps YouTube iframe alive for background playback) */
+.sandify-podcast-watch-view.is-minimized {
+  position: fixed;
+  right: 18px;
+  bottom: 84px;
+  z-index: 9500;
+  width: min(460px, calc(100vw - 24px));
+  padding: 10px 12px;
+  background: rgba(15, 18, 26, 0.96);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.72);
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+}
+
+.sandify-podcast-watch-view.is-minimized .sandify-watch-topbar,
+.sandify-podcast-watch-view.is-minimized .sandify-watch-info,
+.sandify-podcast-watch-view.is-minimized .sandify-watch-upnext-block,
+.sandify-podcast-watch-view.is-minimized .sandify-yt-controls-overlay,
+.sandify-podcast-watch-view.is-minimized .sandify-yt-center-play,
+.sandify-podcast-watch-view.is-minimized .sandify-watch-corner-logo {
+  display: none !important;
+}
+
+.sandify-podcast-watch-view.is-minimized .sandify-watch-player-shell {
+  width: 84px;
+  min-width: 84px;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.sandify-podcast-watch-view.is-minimized .sandify-watch-video-stage iframe,
+.sandify-podcast-watch-view.is-minimized #sandifyYtPlayerMount {
+  top: 0;
+  height: 100%;
+}
+
+.sandify-podcast-watch-view.is-minimized .sandify-yt-mini-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.sandify-yt-mini-meta {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.sandify-yt-mini-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sandify-yt-mini-sub {
+  font-size: 0.74rem;
+  color: #1db954;
+  margin-top: 2px;
+}
+
+.sandify-yt-mini-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
 @media (max-width: 768px) {
   .sandify-watch-controls {
     gap: 6px;

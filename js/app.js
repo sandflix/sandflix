@@ -5780,6 +5780,67 @@ let sandifyYtPlayer = null;
 let sandifyYtApiPromise = null;
 let sandifyYtTimer = null;
 let sandifyYtPendingVideoId = null;
+let sandifyYtShouldPlay = false;
+let sandifyBgKeepAliveAudio = null;
+
+function startSandifyBgKeepAlive() {
+  try {
+    if (!sandifyBgKeepAliveAudio) {
+      // Tiny silent WAV loop keeps mobile browser audio focus active in background
+      sandifyBgKeepAliveAudio = new Audio('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA');
+      sandifyBgKeepAliveAudio.loop = true;
+      sandifyBgKeepAliveAudio.volume = 0.001;
+    }
+    sandifyBgKeepAliveAudio.play().catch(() => {});
+  } catch (_) {}
+}
+
+function stopSandifyBgKeepAlive() {
+  try {
+    if (sandifyBgKeepAliveAudio && !sandifyBgKeepAliveAudio.paused) {
+      sandifyBgKeepAliveAudio.pause();
+    }
+  } catch (_) {}
+}
+
+function updateSandifyYtMediaSession(ep) {
+  if (!('mediaSession' in navigator) || !ep) return;
+  try {
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: ep.title || 'Raj Shamani Podcast',
+      artist: ep.artist || 'Raj Shamani',
+      album: 'Sandify Podcasts',
+      artwork: [
+        { src: ep.banner || `https://i.ytimg.com/vi/${ep.videoId}/hqdefault.jpg`, sizes: '1280x720', type: 'image/jpeg' }
+      ]
+    });
+    navigator.mediaSession.setActionHandler('play', () => {
+      sandifyYtShouldPlay = true;
+      sandifyYtPlayer?.playVideo?.();
+      startSandifyBgKeepAlive();
+    });
+    navigator.mediaSession.setActionHandler('pause', () => {
+      sandifyYtShouldPlay = false;
+      sandifyYtPlayer?.pauseVideo?.();
+      stopSandifyBgKeepAlive();
+    });
+    navigator.mediaSession.setActionHandler('seekbackward', () => seekSandifyYtBy(-15));
+    navigator.mediaSession.setActionHandler('seekforward', () => seekSandifyYtBy(15));
+    navigator.mediaSession.setActionHandler('nexttrack', () => playNextSandifyYtEpisode());
+  } catch (_) {}
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && sandifyYtShouldPlay && sandifyYtPlayer && typeof sandifyYtPlayer.getPlayerState === 'function') {
+    setTimeout(() => {
+      try {
+        if (sandifyYtShouldPlay && sandifyYtPlayer.getPlayerState() !== window.YT.PlayerState.PLAYING) {
+          sandifyYtPlayer.playVideo();
+        }
+      } catch (_) {}
+    }, 350);
+  }
+});
 
 function formatYtSec(sec) {
   sec = Math.max(0, Math.floor(sec || 0));
@@ -5792,12 +5853,19 @@ function formatYtSec(sec) {
 
 function updateSandifyYtPlayIcon(isPlaying) {
   const icon = document.getElementById('sandifyYtPlayIcon');
+  const miniIcon = document.getElementById('sandifyYtMiniPlayIcon');
   const shell = document.getElementById('sandifyWatchPlayerShell');
   if (shell) shell.classList.toggle('is-paused', !isPlaying);
-  if (!icon) return;
-  icon.innerHTML = isPlaying
+  const svgMarkup = isPlaying
     ? '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>'
     : '<polygon points="6 4 20 12 6 20 6 4"></polygon>';
+  if (icon) icon.innerHTML = svgMarkup;
+  if (miniIcon) miniIcon.innerHTML = svgMarkup;
+  if ('mediaSession' in navigator) {
+    try {
+      navigator.mediaSession.playbackState = isPlaying ? 'playing' : 'paused';
+    } catch (_) {}
+  }
 }
 
 function startSandifyYtProgressLoop() {
@@ -5855,10 +5923,19 @@ async function playYouTubePodcast(videoId, encodedTitle, encodedArtist) {
   const artist = encodedArtist ? decodeURIComponent(encodedArtist) : (epMatch ? epMatch.artist : 'Raj Shamani');
   if (titleEl) titleEl.textContent = title;
   if (subEl) subEl.textContent = `${artist} • Sandify Podcast Stream`;
+  const miniTitle = document.getElementById('sandifyYtMiniTitle');
+  const miniSub = document.getElementById('sandifyYtMiniSub');
+  if (miniTitle) miniTitle.textContent = title;
+  if (miniSub) miniSub.textContent = `${artist} • Playing in background`;
 
   if (podView) podView.style.display = 'none';
+  watchView.classList.remove('is-minimized');
   watchView.style.display = 'block';
   window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  sandifyYtShouldPlay = true;
+  startSandifyBgKeepAlive();
+  updateSandifyYtMediaSession(epMatch || { videoId, title, artist });
 
   if (upNextEl) {
     const seenUp = new Set([videoId]);
@@ -5901,7 +5978,13 @@ async function playYouTubePodcast(videoId, encodedTitle, encodedArtist) {
           startSandifyYtProgressLoop();
         },
         onStateChange: (e) => {
-          updateSandifyYtPlayIcon(e.data === window.YT.PlayerState.PLAYING);
+          const isPlay = e.data === window.YT.PlayerState.PLAYING;
+          updateSandifyYtPlayIcon(isPlay);
+          if (isPlay) {
+            startSandifyBgKeepAlive();
+          } else if (e.data === window.YT.PlayerState.PAUSED && document.hidden && sandifyYtShouldPlay) {
+            setTimeout(() => { try { sandifyYtPlayer.playVideo(); } catch (_) {} }, 250);
+          }
         },
         onError: () => {
           // Retry once unmuted->muted in case browser autoplay policy blocked audio start
@@ -5915,9 +5998,31 @@ async function playYouTubePodcast(videoId, encodedTitle, encodedArtist) {
   }
 }
 
+function minimizeYouTubePodcast() {
+  const podView = document.getElementById('sandifyPodcastsView');
+  const watchView = document.getElementById('sandifyPodcastWatchView');
+  if (watchView && sandifyYtPendingVideoId && watchView.style.display !== 'none') {
+    watchView.classList.add('is-minimized');
+  }
+  if (podView && currentSandifyTab === 'podcasts') podView.style.display = 'block';
+}
+
+function expandYouTubePodcast() {
+  const podView = document.getElementById('sandifyPodcastsView');
+  const watchView = document.getElementById('sandifyPodcastWatchView');
+  if (!watchView) return;
+  if (podView) podView.style.display = 'none';
+  watchView.classList.remove('is-minimized');
+  watchView.style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 function closeYouTubePodcast() {
   const podView = document.getElementById('sandifyPodcastsView');
   const watchView = document.getElementById('sandifyPodcastWatchView');
+  sandifyYtShouldPlay = false;
+  sandifyYtPendingVideoId = null;
+  stopSandifyBgKeepAlive();
   if (sandifyYtTimer) {
     clearInterval(sandifyYtTimer);
     sandifyYtTimer = null;
@@ -5925,7 +6030,10 @@ function closeYouTubePodcast() {
   if (sandifyYtPlayer && typeof sandifyYtPlayer.stopVideo === 'function') {
     sandifyYtPlayer.stopVideo();
   }
-  if (watchView) watchView.style.display = 'none';
+  if (watchView) {
+    watchView.classList.remove('is-minimized');
+    watchView.style.display = 'none';
+  }
   if (podView && currentSandifyTab === 'podcasts') podView.style.display = 'block';
 }
 
@@ -5933,9 +6041,13 @@ function toggleSandifyYtPlay() {
   if (!sandifyYtPlayer || typeof sandifyYtPlayer.getPlayerState !== 'function') return;
   const st = sandifyYtPlayer.getPlayerState();
   if (st === window.YT.PlayerState.PLAYING) {
+    sandifyYtShouldPlay = false;
     sandifyYtPlayer.pauseVideo();
+    stopSandifyBgKeepAlive();
   } else {
+    sandifyYtShouldPlay = true;
     sandifyYtPlayer.playVideo();
+    startSandifyBgKeepAlive();
   }
 }
 
@@ -6004,6 +6116,8 @@ function playNextSandifyYtEpisode() {
 }
 
 window.playYouTubePodcast = playYouTubePodcast;
+window.minimizeYouTubePodcast = minimizeYouTubePodcast;
+window.expandYouTubePodcast = expandYouTubePodcast;
 window.closeYouTubePodcast = closeYouTubePodcast;
 window.toggleSandifyYtPlay = toggleSandifyYtPlay;
 window.seekSandifyYtBy = seekSandifyYtBy;
@@ -7204,9 +7318,8 @@ function switchSandifyTab(tabKey, fromHistory) {
   if (audioEl) audioEl.style.display = tabKey === 'audiobooks' ? 'block' : 'none';
   if (podEl) podEl.style.display = tabKey === 'podcasts' ? 'block' : 'none';
   const watchEl = document.getElementById('sandifyPodcastWatchView');
-  if (watchEl && watchEl.style.display !== 'none') {
-    if (typeof closeYouTubePodcast === 'function') closeYouTubePodcast();
-    watchEl.style.display = 'none';
+  if (watchEl && watchEl.style.display !== 'none' && !watchEl.classList.contains('is-minimized')) {
+    if (typeof minimizeYouTubePodcast === 'function') minimizeYouTubePodcast();
   }
   if (subpageEl) {
     subpageEl.style.display = 'none';
