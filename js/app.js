@@ -6425,15 +6425,65 @@ function toggleSandifyYtMute() {
   }
 }
 
-function toggleSandifyYtFullscreen() {
+function isSandifyMobileDevice() {
+  return (window.matchMedia && window.matchMedia('(max-width: 768px)').matches) ||
+    /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+}
+
+async function toggleSandifyYtFullscreen() {
   const shell = document.getElementById('sandifyWatchPlayerShell');
   if (!shell) return;
-  if (!document.fullscreenElement) {
-    shell.requestFullscreen?.();
+  const isMobile = isSandifyMobileDevice();
+  const isCssFs = shell.classList.contains('is-mobile-landscape-fs');
+  const isNativeFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+
+  if (!isNativeFs && !isCssFs) {
+    if (isMobile) {
+      let enteredNative = false;
+      const reqFs = shell.requestFullscreen || shell.webkitRequestFullscreen;
+      if (reqFs) {
+        try {
+          await reqFs.call(shell);
+          enteredNative = true;
+          if (screen.orientation && typeof screen.orientation.lock === 'function') {
+            await screen.orientation.lock('landscape').catch(() => {
+              // If browser refuses orientation lock, fallback to CSS landscape rotation
+            });
+          }
+        } catch (_) {
+          enteredNative = false;
+        }
+      }
+      if (!enteredNative) {
+        shell.classList.add('is-mobile-landscape-fs');
+      }
+      showSandifyYtControlsTemp();
+    } else {
+      shell.requestFullscreen?.();
+    }
   } else {
-    document.exitFullscreen?.();
+    if (isCssFs) shell.classList.remove('is-mobile-landscape-fs');
+    if (isNativeFs) {
+      const exitFs = document.exitFullscreen || document.webkitExitFullscreen;
+      exitFs?.call(document)?.catch?.(() => {});
+    }
+    try {
+      if (isMobile && screen.orientation && typeof screen.orientation.unlock === 'function') {
+        screen.orientation.unlock();
+      }
+    } catch (_) {}
   }
 }
+
+document.addEventListener('fullscreenchange', () => {
+  const shell = document.getElementById('sandifyWatchPlayerShell');
+  if (!document.fullscreenElement && isSandifyMobileDevice()) {
+    if (shell) shell.classList.remove('is-mobile-landscape-fs');
+    try { screen.orientation?.unlock?.(); } catch (_) {}
+  } else if (document.fullscreenElement && isSandifyMobileDevice()) {
+    showSandifyYtControlsTemp();
+  }
+});
 
 const SANDIFY_YT_SPEEDS = [1, 1.25, 1.5, 2, 0.75];
 let sandifyYtSpeedIdx = 0;
