@@ -5903,6 +5903,22 @@ function ensureSandifyYtApi() {
   return sandifyYtApiPromise;
 }
 
+function getAllSandifyYouTubeEpisodes() {
+  const catEps = Array.isArray(window.PODCAST_CATEGORY_SECTIONS)
+    ? window.PODCAST_CATEGORY_SECTIONS.flatMap(s => s.episodes || [])
+    : [];
+  const raw = [...RAJ_SHAMANI_YT_PODCASTS, ...RAJ_SHAMANI_POPULAR_PODCASTS, ...catEps];
+  const seen = new Set();
+  const out = [];
+  for (const ep of raw) {
+    if (ep && ep.videoId && !seen.has(ep.videoId)) {
+      seen.add(ep.videoId);
+      out.push(ep);
+    }
+  }
+  return out;
+}
+
 async function playYouTubePodcast(videoId, encodedTitle, encodedArtist) {
   const podView = document.getElementById('sandifyPodcastsView');
   const watchView = document.getElementById('sandifyPodcastWatchView');
@@ -5917,10 +5933,10 @@ async function playYouTubePodcast(videoId, encodedTitle, encodedArtist) {
     }
   } catch (_) {}
 
-  const allRajEpisodes = [...RAJ_SHAMANI_YT_PODCASTS, ...RAJ_SHAMANI_POPULAR_PODCASTS];
+  const allRajEpisodes = getAllSandifyYouTubeEpisodes();
   const epMatch = allRajEpisodes.find(e => e.videoId === videoId);
-  const title = encodedTitle ? decodeURIComponent(encodedTitle) : (epMatch ? epMatch.title : 'Raj Shamani Podcast');
-  const artist = encodedArtist ? decodeURIComponent(encodedArtist) : (epMatch ? epMatch.artist : 'Raj Shamani');
+  const title = encodedTitle ? decodeURIComponent(encodedTitle) : (epMatch ? epMatch.title : 'Sandify Podcast');
+  const artist = encodedArtist ? decodeURIComponent(encodedArtist) : (epMatch ? epMatch.artist : 'Sandify Podcasts');
   if (titleEl) titleEl.textContent = title;
   if (subEl) subEl.textContent = `${artist} • Sandify Podcast Stream`;
   const miniTitle = document.getElementById('sandifyYtMiniTitle');
@@ -6108,7 +6124,7 @@ function cycleSandifyYtSpeed() {
 }
 
 function playNextSandifyYtEpisode() {
-  const allRajEpisodes = [...RAJ_SHAMANI_YT_PODCASTS, ...RAJ_SHAMANI_POPULAR_PODCASTS];
+  const allRajEpisodes = getAllSandifyYouTubeEpisodes();
   if (!allRajEpisodes.length) return;
   const idx = allRajEpisodes.findIndex(e => e.videoId === sandifyYtPendingVideoId);
   const next = allRajEpisodes[(idx + 1) % allRajEpisodes.length];
@@ -6203,8 +6219,24 @@ function renderPodcastsList(filterKey) {
   currentPodcastFilter = filterKey;
 
   let html = '';
+  const sections = Array.isArray(window.PODCAST_CATEGORY_SECTIONS) ? window.PODCAST_CATEGORY_SECTIONS : [];
+  const matchedSections = filterKey === 'all'
+    ? sections
+    : sections.filter(s => s.key === filterKey);
 
-  if (filterKey === 'all' || filterKey === 'rajshamani') {
+  for (const sec of matchedSections) {
+    html += `
+      <section class="audiobooks-section-block" aria-label="${sec.title}">
+        <div class="audiobooks-section-header">
+          <h3 class="audiobooks-section-title">${sec.title}</h3>
+          <span class="audiobooks-section-count">${sec.episodes.length} Podcasts</span>
+        </div>
+        <div class="podcasts-cards-grid">${renderYouTubePodcastCardsHtml(sec.episodes)}</div>
+      </section>
+    `;
+  }
+
+  if (filterKey === 'all' || filterKey === 'indian') {
     html += `
       <section class="audiobooks-section-block" aria-label="Most Viewed Raj Shamani Podcasts (2023-2026)">
         <div class="audiobooks-section-header">
@@ -6223,8 +6255,8 @@ function renderPodcastsList(filterKey) {
     `;
   }
 
-  if (filterKey !== 'rajshamani') {
-    const pods = OST_TRACKS.filter(t => t.album === 'poadcasts' && (filterKey === 'all' || t.category === filterKey));
+  if (filterKey === 'all') {
+    const pods = OST_TRACKS.filter(t => t.album === 'poadcasts');
     if (pods.length) {
       const audioCards = pods.map((pod) => `
         <article class="spotify-music-card podcast-card" id="podCard${pod.id}" onclick="playOSTTrack(${pod.id})" title="Play ${pod.title}">
