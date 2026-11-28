@@ -5782,6 +5782,7 @@ let sandifyYtTimer = null;
 let sandifyYtPendingVideoId = null;
 let sandifyYtShouldPlay = false;
 let sandifyBgKeepAliveAudio = null;
+let lastClickedPodcastCardEl = null;
 
 function startSandifyBgKeepAlive() {
   try {
@@ -5919,13 +5920,20 @@ function getAllSandifyYouTubeEpisodes() {
   return out;
 }
 
-async function playYouTubePodcast(videoId, encodedTitle, encodedArtist) {
+async function playYouTubePodcast(videoId, encodedTitle, encodedArtist, cardEl) {
   const podView = document.getElementById('sandifyPodcastsView');
   const watchView = document.getElementById('sandifyPodcastWatchView');
   const titleEl = document.getElementById('ytPodcastPlayerTitle');
   const subEl = document.getElementById('ytPodcastPlayerSub');
   const upNextEl = document.getElementById('sandifyWatchUpNext');
   if (!watchView) return;
+
+  if (cardEl && cardEl.closest && !cardEl.closest('#sandifyWatchUpNext')) {
+    lastClickedPodcastCardEl = cardEl;
+  } else if (!lastClickedPodcastCardEl || !document.body.contains(lastClickedPodcastCardEl)) {
+    const matchInList = document.querySelector(`#podcastsTracklist [data-yt-card="${videoId}"]`);
+    if (matchInList) lastClickedPodcastCardEl = matchInList;
+  }
 
   try {
     if (typeof ostAudio !== 'undefined' && ostAudio && !ostAudio.paused) {
@@ -6014,13 +6022,29 @@ async function playYouTubePodcast(videoId, encodedTitle, encodedArtist) {
   }
 }
 
+function scrollBackToLastPodcastCard(videoId) {
+  const target = (lastClickedPodcastCardEl && document.body.contains(lastClickedPodcastCardEl))
+    ? lastClickedPodcastCardEl
+    : (videoId ? document.querySelector(`#podcastsTracklist [data-yt-card="${videoId}"]`) : null);
+  if (!target) return;
+  requestAnimationFrame(() => {
+    target.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+    target.classList.add('podcast-card-return-focus');
+    setTimeout(() => target.classList.remove('podcast-card-return-focus'), 1600);
+  });
+}
+
 function minimizeYouTubePodcast() {
   const podView = document.getElementById('sandifyPodcastsView');
   const watchView = document.getElementById('sandifyPodcastWatchView');
+  const activeVid = sandifyYtPendingVideoId;
   if (watchView && sandifyYtPendingVideoId && watchView.style.display !== 'none') {
     watchView.classList.add('is-minimized');
   }
-  if (podView && currentSandifyTab === 'podcasts') podView.style.display = 'block';
+  if (podView && currentSandifyTab === 'podcasts') {
+    podView.style.display = 'block';
+    scrollBackToLastPodcastCard(activeVid);
+  }
 }
 
 function expandYouTubePodcast() {
@@ -6036,6 +6060,7 @@ function expandYouTubePodcast() {
 function closeYouTubePodcast() {
   const podView = document.getElementById('sandifyPodcastsView');
   const watchView = document.getElementById('sandifyPodcastWatchView');
+  const activeVid = sandifyYtPendingVideoId;
   sandifyYtShouldPlay = false;
   sandifyYtPendingVideoId = null;
   stopSandifyBgKeepAlive();
@@ -6050,7 +6075,10 @@ function closeYouTubePodcast() {
     watchView.classList.remove('is-minimized');
     watchView.style.display = 'none';
   }
-  if (podView && currentSandifyTab === 'podcasts') podView.style.display = 'block';
+  if (podView && currentSandifyTab === 'podcasts') {
+    podView.style.display = 'block';
+    scrollBackToLastPodcastCard(activeVid);
+  }
 }
 
 function toggleSandifyYtPlay() {
@@ -6196,10 +6224,10 @@ function renderYouTubePodcastCardsHtml(episodes) {
   return episodes.map((ep) => {
     const safeAttr = String(ep.title || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     return `
-    <article class="spotify-music-card podcast-card" onclick="playYouTubePodcast('${ep.videoId}')" title="Play ${safeAttr}">
+    <article class="spotify-music-card podcast-card" data-yt-card="${ep.videoId}" onclick="playYouTubePodcast('${ep.videoId}', null, null, this)" title="Play ${safeAttr}">
       <div class="spotify-card-img-wrap">
         <img src="${ep.banner}" alt="${safeAttr}" class="spotify-card-img" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${ep.videoId}/hqdefault.jpg';">
-        <button class="spotify-card-play" onclick="event.stopPropagation(); playYouTubePodcast('${ep.videoId}');" aria-label="Play ${safeAttr}">
+        <button class="spotify-card-play" onclick="event.stopPropagation(); playYouTubePodcast('${ep.videoId}', null, null, this.closest('.podcast-card'));" aria-label="Play ${safeAttr}">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
         </button>
       </div>
@@ -6210,6 +6238,20 @@ function renderYouTubePodcastCardsHtml(episodes) {
     </article>
   `;
   }).join('');
+}
+
+function renderPodcastScrollRowHtml(rowId, cardsHtml) {
+  return `
+    <div class="podcasts-row-wrap">
+      <button class="n-slider-btn prev" type="button" onclick="scrollNetflixRow('${rowId}', -1)" aria-label="Previous podcasts">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <div class="podcasts-show-row" id="${rowId}">${cardsHtml}</div>
+      <button class="n-slider-btn next" type="button" onclick="scrollNetflixRow('${rowId}', 1)" aria-label="Next podcasts">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+  `;
 }
 
 function renderPodcastsList(filterKey) {
@@ -6233,7 +6275,7 @@ function renderPodcastsList(filterKey) {
           <h4 class="podcasts-show-title">${sh.num}. ${sh.show}</h4>
           <span class="podcasts-show-count">${sh.episodes.length} Videos</span>
         </div>
-        <div class="podcasts-show-row">${renderYouTubePodcastCardsHtml(sh.episodes)}</div>
+        ${renderPodcastScrollRowHtml(`podShowRow_${sh.num}`, renderYouTubePodcastCardsHtml(sh.episodes))}
       </div>
     `).join('');
 
@@ -6255,14 +6297,14 @@ function renderPodcastsList(filterKey) {
           <h3 class="audiobooks-section-title">Most Popular Raj Shamani (2023 &ndash; 2026)</h3>
           <span class="audiobooks-section-count">Most Viewed &bull; ${RAJ_SHAMANI_POPULAR_PODCASTS.length} Episodes</span>
         </div>
-        <div class="podcasts-cards-grid">${renderYouTubePodcastCardsHtml(RAJ_SHAMANI_POPULAR_PODCASTS)}</div>
+        ${renderPodcastScrollRowHtml('podRajPopRow', renderYouTubePodcastCardsHtml(RAJ_SHAMANI_POPULAR_PODCASTS))}
       </section>
       <section class="audiobooks-section-block" aria-label="Latest from Raj Shamani">
         <div class="audiobooks-section-header">
           <h3 class="audiobooks-section-title">Latest from Raj Shamani</h3>
           <span class="audiobooks-section-count">YouTube Live Sync &bull; ${RAJ_SHAMANI_YT_PODCASTS.length} Episodes</span>
         </div>
-        <div class="podcasts-cards-grid">${renderYouTubePodcastCardsHtml(RAJ_SHAMANI_YT_PODCASTS)}</div>
+        ${renderPodcastScrollRowHtml('podRajLatestRow', renderYouTubePodcastCardsHtml(RAJ_SHAMANI_YT_PODCASTS))}
       </section>
     `;
   }
