@@ -14415,6 +14415,63 @@ video {
   gap: 20px;
 }
 
+.podcasts-shows-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.podcasts-show-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.podcasts-show-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.podcasts-show-title {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.podcasts-show-count {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.podcasts-show-row {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+.podcasts-show-row .podcast-card {
+  flex: 0 0 264px;
+  scroll-snap-align: start;
+}
+
+@media (max-width: 768px) {
+  .podcasts-show-row {
+    gap: 12px;
+  }
+
+  .podcasts-show-row .podcast-card {
+    flex: 0 0 210px;
+  }
+}
+
 .yt-podcast-player-wrap {
   margin-top: 20px;
   background: rgba(18, 20, 28, 0.92);

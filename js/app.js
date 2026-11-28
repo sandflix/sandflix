@@ -5905,7 +5905,7 @@ function ensureSandifyYtApi() {
 
 function getAllSandifyYouTubeEpisodes() {
   const catEps = Array.isArray(window.PODCAST_CATEGORY_SECTIONS)
-    ? window.PODCAST_CATEGORY_SECTIONS.flatMap(s => s.episodes || [])
+    ? window.PODCAST_CATEGORY_SECTIONS.flatMap(s => (s.shows || []).flatMap(sh => sh.episodes || []))
     : [];
   const raw = [...RAJ_SHAMANI_YT_PODCASTS, ...RAJ_SHAMANI_POPULAR_PODCASTS, ...catEps];
   const seen = new Set();
@@ -6225,13 +6225,25 @@ function renderPodcastsList(filterKey) {
     : sections.filter(s => s.key === filterKey);
 
   for (const sec of matchedSections) {
+    const shows = sec.shows || [];
+    const totalEps = shows.reduce((acc, sh) => acc + (sh.episodes ? sh.episodes.length : 0), 0);
+    const showsHtml = shows.map((sh) => `
+      <div class="podcasts-show-block">
+        <div class="podcasts-show-header">
+          <h4 class="podcasts-show-title">${sh.num}. ${sh.show}</h4>
+          <span class="podcasts-show-count">${sh.episodes.length} Videos</span>
+        </div>
+        <div class="podcasts-show-row">${renderYouTubePodcastCardsHtml(sh.episodes)}</div>
+      </div>
+    `).join('');
+
     html += `
       <section class="audiobooks-section-block" aria-label="${sec.title}">
         <div class="audiobooks-section-header">
           <h3 class="audiobooks-section-title">${sec.title}</h3>
-          <span class="audiobooks-section-count">${sec.episodes.length} Podcasts</span>
+          <span class="audiobooks-section-count">${shows.length} Shows &bull; ${totalEps} Videos</span>
         </div>
-        <div class="podcasts-cards-grid">${renderYouTubePodcastCardsHtml(sec.episodes)}</div>
+        <div class="podcasts-shows-stack">${showsHtml}</div>
       </section>
     `;
   }
