@@ -14932,6 +14932,69 @@ video {
   color: #1db954;
 }
 
+/* Timestamp Bookmarks & Sidebar Tabs (Up Next / Saved / History) */
+.sandify-yt-bookmarks-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.sandify-yt-bm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(29, 185, 84, 0.14);
+  border: 1px solid rgba(29, 185, 84, 0.35);
+  color: #1db954;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sandify-yt-bm-chip:hover {
+  background: rgba(29, 185, 84, 0.25);
+}
+
+.sandify-yt-bm-del {
+  background: transparent;
+  border: 0;
+  color: rgba(255, 255, 255, 0.65);
+  cursor: pointer;
+  font-size: 0.85rem;
+  padding: 0 2px;
+  line-height: 1;
+}
+
+.sandify-watch-side-header {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sandify-watch-side-tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.sandify-side-tab {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sandify-side-tab.active {
+  background: #1db954;
+  color: #000000;
+  border-color: #1db954;
+}
+
 @media (max-width: 1024px) {
   .sandify-watch-layout {
     grid-template-columns: minmax(0, 1fr);
