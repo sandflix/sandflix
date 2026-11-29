@@ -6323,7 +6323,7 @@ function getAllSandifyYouTubeEpisodes() {
   return out;
 }
 
-async function playYouTubePodcast(videoId, encodedTitle, encodedArtist, cardEl) {
+async function playYouTubePodcast(videoId, encodedTitle, encodedArtist, cardEl, fromHistory) {
   const podView = document.getElementById('sandifyPodcastsView');
   const watchView = document.getElementById('sandifyPodcastWatchView');
   const titleEl = document.getElementById('ytPodcastPlayerTitle');
@@ -6378,6 +6378,15 @@ async function playYouTubePodcast(videoId, encodedTitle, encodedArtist, cardEl) 
   document.body.classList.remove('has-yt-mini-bar');
   watchView.style.display = 'block';
   window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  if (!fromHistory && window.history) {
+    const curState = window.history.state;
+    if (curState && curState.type === 'podcast-watch') {
+      if (typeof replaceAppState === 'function') replaceAppState({ type: 'podcast-watch', videoId }, '#podcast-watch');
+    } else if (typeof pushAppState === 'function') {
+      pushAppState({ type: 'podcast-watch', videoId }, '#podcast-watch');
+    }
+  }
 
   sandifyYtShouldPlay = true;
   startSandifyBgKeepAlive();
@@ -6467,17 +6476,24 @@ function scrollBackToLastPodcastCard(videoId) {
   });
 }
 
-function minimizeYouTubePodcast() {
+function minimizeYouTubePodcast(fromHistory) {
+  if (!fromHistory && window.history && window.history.state && window.history.state.type === 'podcast-watch') {
+    window.history.back();
+    return;
+  }
   const galleryEl = document.getElementById('gallery-view');
   const podView = document.getElementById('sandifyPodcastsView');
   const watchView = document.getElementById('sandifyPodcastWatchView');
   const activeVid = sandifyYtPendingVideoId;
   // Smart UX: if user paused the podcast before going back, close cleanly instead of cluttering screen
   if (!sandifyYtShouldPlay) {
-    closeYouTubePodcast();
+    closeYouTubePodcast(true);
     return;
   }
-  if (galleryEl && currentSandifyTab === 'podcasts') galleryEl.style.display = 'block';
+  if (galleryEl && currentSandifyTab === 'podcasts') {
+    galleryEl.style.display = 'block';
+    galleryEl.classList.add('active');
+  }
   if (watchView && sandifyYtPendingVideoId && watchView.style.display !== 'none') {
     watchView.classList.add('is-minimized');
     document.body.classList.add('has-yt-mini-bar');
@@ -6488,7 +6504,7 @@ function minimizeYouTubePodcast() {
   }
 }
 
-function expandYouTubePodcast() {
+function expandYouTubePodcast(fromHistory) {
   const podView = document.getElementById('sandifyPodcastsView');
   const watchView = document.getElementById('sandifyPodcastWatchView');
   if (!watchView) return;
@@ -6499,9 +6515,23 @@ function expandYouTubePodcast() {
   document.body.classList.remove('has-yt-mini-bar');
   watchView.style.display = 'block';
   window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  if (!fromHistory && window.history) {
+    const curState = window.history.state;
+    if (curState && curState.type === 'podcast-watch') {
+      if (typeof replaceAppState === 'function') replaceAppState({ type: 'podcast-watch', videoId: sandifyYtPendingVideoId }, '#podcast-watch');
+    } else if (typeof pushAppState === 'function') {
+      pushAppState({ type: 'podcast-watch', videoId: sandifyYtPendingVideoId }, '#podcast-watch');
+    }
+  }
 }
 
-function closeYouTubePodcast() {
+function closeYouTubePodcast(fromHistory) {
+  if (!fromHistory && window.history && window.history.state && window.history.state.type === 'podcast-watch') {
+    sandifyYtShouldPlay = false;
+    window.history.back();
+    return;
+  }
   const podView = document.getElementById('sandifyPodcastsView');
   const watchView = document.getElementById('sandifyPodcastWatchView');
   const activeVid = sandifyYtPendingVideoId;
@@ -6521,7 +6551,10 @@ function closeYouTubePodcast() {
     watchView.style.display = 'none';
   }
   const galleryEl = document.getElementById('gallery-view');
-  if (galleryEl && currentSandifyTab === 'podcasts') galleryEl.style.display = 'block';
+  if (galleryEl && currentSandifyTab === 'podcasts') {
+    galleryEl.style.display = 'block';
+    galleryEl.classList.add('active');
+  }
   if (podView && currentSandifyTab === 'podcasts') {
     podView.style.display = 'block';
     scrollBackToLastPodcastCard(activeVid);
@@ -10703,6 +10736,21 @@ window.addEventListener('popstate', function (event) {
   const comingSoonModal = document.getElementById('comingSoonModal');
   if (comingSoonModal && comingSoonModal.classList.contains('active')) {
     closeComingSoonModal(true);
+    return;
+  }
+
+  // 3b. Podcast Watch Page (Device Back button returns cleanly to Podcasts list without blank screen)
+  const podWatchView = document.getElementById('sandifyPodcastWatchView');
+  if (podWatchView && podWatchView.style.display !== 'none' && !podWatchView.classList.contains('is-minimized')) {
+    const shell = document.getElementById('sandifyWatchPlayerShell');
+    if (shell && shell.classList.contains('is-mobile-landscape-fs')) {
+      shell.classList.remove('is-mobile-landscape-fs');
+    }
+    if (typeof minimizeYouTubePodcast === 'function') {
+      minimizeYouTubePodcast(true);
+    }
+    switchPage('gallery', true);
+    switchSandifyTab('podcasts', true);
     return;
   }
 
