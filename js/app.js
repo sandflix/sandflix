@@ -6833,8 +6833,7 @@ function renderPodcastsList(filterKey) {
     const showsHtml = shows.map((sh) => `
       <div class="podcasts-show-block">
         <div class="podcasts-show-header">
-          <h4 class="podcasts-show-title">${sh.num}. ${sh.show}</h4>
-          <span class="podcasts-show-count">${sh.episodes.length} Videos</span>
+          <h4 class="podcasts-show-title">${sh.show}</h4>
         </div>
         ${renderPodcastScrollRowHtml(`podShowRow_${sh.num}`, renderYouTubePodcastCardsHtml(sh.episodes))}
       </div>
@@ -6844,7 +6843,6 @@ function renderPodcastsList(filterKey) {
       <section class="audiobooks-section-block" aria-label="${sec.title}">
         <div class="audiobooks-section-header">
           <h3 class="audiobooks-section-title">${sec.title}</h3>
-          <span class="audiobooks-section-count">${shows.length} Shows &bull; ${totalEps} Videos</span>
         </div>
         <div class="podcasts-shows-stack">${showsHtml}</div>
       </section>
@@ -6856,14 +6854,12 @@ function renderPodcastsList(filterKey) {
       <section class="audiobooks-section-block" aria-label="Most Viewed Raj Shamani Podcasts (2023-2026)">
         <div class="audiobooks-section-header">
           <h3 class="audiobooks-section-title">Most Popular Raj Shamani (2023 &ndash; 2026)</h3>
-          <span class="audiobooks-section-count">Most Viewed &bull; ${RAJ_SHAMANI_POPULAR_PODCASTS.length} Episodes</span>
         </div>
         ${renderPodcastScrollRowHtml('podRajPopRow', renderYouTubePodcastCardsHtml(RAJ_SHAMANI_POPULAR_PODCASTS))}
       </section>
       <section class="audiobooks-section-block" aria-label="Latest from Raj Shamani">
         <div class="audiobooks-section-header">
           <h3 class="audiobooks-section-title">Latest from Raj Shamani</h3>
-          <span class="audiobooks-section-count">YouTube Live Sync &bull; ${RAJ_SHAMANI_YT_PODCASTS.length} Episodes</span>
         </div>
         ${renderPodcastScrollRowHtml('podRajLatestRow', renderYouTubePodcastCardsHtml(RAJ_SHAMANI_YT_PODCASTS))}
       </section>
