@@ -6255,6 +6255,8 @@ async function playYouTubePodcast(videoId, encodedTitle, encodedArtist, cardEl) 
   if (coverArtist) coverArtist.textContent = artist;
   updateSaveSandifyBtn(videoId);
 
+  const galleryEl = document.getElementById('gallery-view');
+  if (galleryEl) galleryEl.style.display = 'none';
   if (podView) podView.style.display = 'none';
   watchView.classList.remove('is-minimized');
   document.body.classList.remove('has-yt-mini-bar');
@@ -6351,6 +6353,7 @@ function scrollBackToLastPodcastCard(videoId) {
 }
 
 function minimizeYouTubePodcast() {
+  const galleryEl = document.getElementById('gallery-view');
   const podView = document.getElementById('sandifyPodcastsView');
   const watchView = document.getElementById('sandifyPodcastWatchView');
   const activeVid = sandifyYtPendingVideoId;
@@ -6359,6 +6362,7 @@ function minimizeYouTubePodcast() {
     closeYouTubePodcast();
     return;
   }
+  if (galleryEl && currentSandifyTab === 'podcasts') galleryEl.style.display = 'block';
   if (watchView && sandifyYtPendingVideoId && watchView.style.display !== 'none') {
     watchView.classList.add('is-minimized');
     document.body.classList.add('has-yt-mini-bar');
@@ -6373,6 +6377,8 @@ function expandYouTubePodcast() {
   const podView = document.getElementById('sandifyPodcastsView');
   const watchView = document.getElementById('sandifyPodcastWatchView');
   if (!watchView) return;
+  const galleryEl = document.getElementById('gallery-view');
+  if (galleryEl) galleryEl.style.display = 'none';
   if (podView) podView.style.display = 'none';
   watchView.classList.remove('is-minimized');
   document.body.classList.remove('has-yt-mini-bar');
@@ -6399,6 +6405,8 @@ function closeYouTubePodcast() {
     watchView.classList.remove('is-minimized');
     watchView.style.display = 'none';
   }
+  const galleryEl = document.getElementById('gallery-view');
+  if (galleryEl && currentSandifyTab === 'podcasts') galleryEl.style.display = 'block';
   if (podView && currentSandifyTab === 'podcasts') {
     podView.style.display = 'block';
     scrollBackToLastPodcastCard(activeVid);
