@@ -6257,6 +6257,7 @@ async function playYouTubePodcast(videoId, encodedTitle, encodedArtist, cardEl) 
 
   if (podView) podView.style.display = 'none';
   watchView.classList.remove('is-minimized');
+  document.body.classList.remove('has-yt-mini-bar');
   watchView.style.display = 'block';
   window.scrollTo({ top: 0, behavior: 'smooth' });
 
@@ -6353,8 +6354,14 @@ function minimizeYouTubePodcast() {
   const podView = document.getElementById('sandifyPodcastsView');
   const watchView = document.getElementById('sandifyPodcastWatchView');
   const activeVid = sandifyYtPendingVideoId;
+  // Smart UX: if user paused the podcast before going back, close cleanly instead of cluttering screen
+  if (!sandifyYtShouldPlay) {
+    closeYouTubePodcast();
+    return;
+  }
   if (watchView && sandifyYtPendingVideoId && watchView.style.display !== 'none') {
     watchView.classList.add('is-minimized');
+    document.body.classList.add('has-yt-mini-bar');
   }
   if (podView && currentSandifyTab === 'podcasts') {
     podView.style.display = 'block';
@@ -6368,6 +6375,7 @@ function expandYouTubePodcast() {
   if (!watchView) return;
   if (podView) podView.style.display = 'none';
   watchView.classList.remove('is-minimized');
+  document.body.classList.remove('has-yt-mini-bar');
   watchView.style.display = 'block';
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -6379,6 +6387,7 @@ function closeYouTubePodcast() {
   sandifyYtShouldPlay = false;
   sandifyYtPendingVideoId = null;
   stopSandifyBgKeepAlive();
+  document.body.classList.remove('has-yt-mini-bar');
   if (sandifyYtTimer) {
     clearInterval(sandifyYtTimer);
     sandifyYtTimer = null;
@@ -6830,6 +6839,9 @@ function pauseActiveVideosForAudio() {
   const cinemaVid = document.getElementById('videoPlayer');
   if (cinemaVid && !cinemaVid.paused) {
     cinemaVid.pause();
+  }
+  if (typeof closeYouTubePodcast === 'function' && sandifyYtPendingVideoId) {
+    closeYouTubePodcast();
   }
 }
 

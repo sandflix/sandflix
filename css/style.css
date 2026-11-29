@@ -15247,6 +15247,16 @@ video {
   display: none;
 }
 
+body.has-yt-mini-bar #gallery-view {
+  padding-bottom: 92px;
+}
+
+@media (max-width: 1024px) {
+  body.has-yt-mini-bar #gallery-view {
+    padding-bottom: 144px;
+  }
+}
+
 /* Persistent Minimized Full-Width Song-Bar Style Podcast Dock (with live video preview) */
 .sandify-podcast-watch-view.is-minimized {
   position: fixed;
