@@ -6660,7 +6660,7 @@ function renderPodcastsList(filterKey) {
     `;
   }
 
-  if (filterKey === 'all' || filterKey === 'indian') {
+  if (filterKey === 'all' || filterKey === 'business') {
     html += `
       <section class="audiobooks-section-block" aria-label="Most Viewed Raj Shamani Podcasts (2023-2026)">
         <div class="audiobooks-section-header">
