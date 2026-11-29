@@ -6161,12 +6161,21 @@ function startSandifyYtProgressLoop() {
     const curEl = document.getElementById('sandifyYtCurTime');
     const durEl = document.getElementById('sandifyYtDurTime');
     const progEl = document.getElementById('sandifyYtProgress');
+    const miniCur = document.getElementById('sandifyYtMiniCur');
+    const miniDur = document.getElementById('sandifyYtMiniDur');
+    const miniProg = document.getElementById('sandifyYtMiniProgress');
     if (curEl) curEl.textContent = formatYtSec(cur);
     if (durEl) durEl.textContent = formatYtSec(dur);
+    if (miniCur) miniCur.textContent = formatYtSec(cur);
+    if (miniDur) miniDur.textContent = formatYtSec(dur);
     if (progEl && dur > 0) {
       const pct = ((cur / dur) * 100).toFixed(2);
       progEl.value = pct;
       progEl.style.setProperty('--yt-prog', `${pct}%`);
+      if (miniProg) {
+        miniProg.value = pct;
+        miniProg.style.setProperty('--yt-prog', `${pct}%`);
+      }
       if (sandifyYtPendingVideoId && cur > 10 && cur < dur - 15) {
         saveSandifyYtResume(sandifyYtPendingVideoId, cur);
       }
@@ -6505,6 +6514,8 @@ function cycleSandifyYtSpeed() {
   }
   const btn = document.getElementById('sandifyYtSpeedBtn');
   if (btn) btn.textContent = `${rate}x`;
+  const mBtn = document.getElementById('sandifyYtMiniSpeedBtn');
+  if (mBtn) mBtn.textContent = `${rate}x`;
 }
 
 function playNextSandifyYtEpisode() {
