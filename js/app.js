@@ -6011,6 +6011,112 @@ function toggleSaveSandifyYtPodcast() {
   updateSaveSandifyBtn(sandifyYtPendingVideoId);
 }
 
+let sandifyYtAutoplay = localStorage.getItem('sandify_yt_autoplay_v1') !== '0';
+let sandifyYtLoop = false;
+let sandifyWatchSideTab = 'upnext';
+
+function toggleSandifyYtAutoplay() {
+  sandifyYtAutoplay = !sandifyYtAutoplay;
+  try { localStorage.setItem('sandify_yt_autoplay_v1', sandifyYtAutoplay ? '1' : '0'); } catch (_) {}
+  const btn = document.getElementById('sandifyYtAutoplayBtn');
+  if (btn) btn.classList.toggle('is-active', sandifyYtAutoplay);
+  showSandifyYtToast(sandifyYtAutoplay ? 'Autoplay Next: On' : 'Autoplay Next: Off');
+}
+
+function toggleSandifyYtLoop() {
+  sandifyYtLoop = !sandifyYtLoop;
+  const btn = document.getElementById('sandifyYtLoopBtn');
+  if (btn) btn.classList.toggle('is-active', sandifyYtLoop);
+  showSandifyYtToast(sandifyYtLoop ? 'Loop Episode: On' : 'Loop Episode: Off');
+}
+
+function getSandifyYtBookmarksMap() {
+  try { return JSON.parse(localStorage.getItem('sandify_yt_bookmarks_v1') || '{}'); } catch (_) { return {}; }
+}
+
+function renderSandifyYtBookmarks(videoId) {
+  const row = document.getElementById('sandifyYtBookmarksRow');
+  if (!row) return;
+  const map = getSandifyYtBookmarksMap();
+  const list = Array.isArray(map[videoId]) ? map[videoId] : [];
+  if (!list.length) {
+    row.style.display = 'none';
+    row.innerHTML = '';
+    return;
+  }
+  row.style.display = 'flex';
+  row.innerHTML = list.map((sec) => `
+    <span class="sandify-yt-bm-chip" onclick="sandifyYtPlayer && sandifyYtPlayer.seekTo && sandifyYtPlayer.seekTo(${sec}, true)">
+      <span>&#128278; ${formatYtSec(sec)}</span>
+      <button class="sandify-yt-bm-del" onclick="event.stopPropagation(); removeSandifyYtTimestampBookmark('${videoId}', ${sec});" title="Remove">&times;</button>
+    </span>
+  `).join('');
+}
+
+function addSandifyYtTimestampBookmark() {
+  if (!sandifyYtPendingVideoId || !sandifyYtPlayer || typeof sandifyYtPlayer.getCurrentTime !== 'function') return;
+  const sec = Math.floor(sandifyYtPlayer.getCurrentTime() || 0);
+  const map = getSandifyYtBookmarksMap();
+  const list = Array.isArray(map[sandifyYtPendingVideoId]) ? map[sandifyYtPendingVideoId] : [];
+  if (!list.includes(sec)) {
+    list.push(sec);
+    list.sort((a, b) => a - b);
+    map[sandifyYtPendingVideoId] = list.slice(0, 15);
+    try { localStorage.setItem('sandify_yt_bookmarks_v1', JSON.stringify(map)); } catch (_) {}
+  }
+  renderSandifyYtBookmarks(sandifyYtPendingVideoId);
+  showSandifyYtToast(`Bookmarked ${formatYtSec(sec)}`);
+}
+
+function removeSandifyYtTimestampBookmark(videoId, sec) {
+  const map = getSandifyYtBookmarksMap();
+  if (!Array.isArray(map[videoId])) return;
+  map[videoId] = map[videoId].filter(s => s !== sec);
+  try { localStorage.setItem('sandify_yt_bookmarks_v1', JSON.stringify(map)); } catch (_) {}
+  renderSandifyYtBookmarks(videoId);
+}
+
+function recordSandifyYtHistory(videoId) {
+  if (!videoId) return;
+  try {
+    const hist = JSON.parse(localStorage.getItem('sandify_yt_history_v1') || '[]').filter(v => v !== videoId);
+    hist.unshift(videoId);
+    localStorage.setItem('sandify_yt_history_v1', JSON.stringify(hist.slice(0, 30)));
+  } catch (_) {}
+}
+
+function renderSandifyWatchSideList() {
+  const upNextEl = document.getElementById('sandifyWatchUpNext');
+  const titleEl = document.getElementById('sandifyWatchSideTitle');
+  if (!upNextEl) return;
+  const allEps = getAllSandifyYouTubeEpisodes();
+  let items = [];
+  if (sandifyWatchSideTab === 'saved') {
+    if (titleEl) titleEl.textContent = 'Saved Podcasts';
+    const savedIds = getSavedSandifyPodcasts();
+    items = savedIds.map(id => allEps.find(e => e.videoId === id)).filter(Boolean);
+  } else if (sandifyWatchSideTab === 'history') {
+    if (titleEl) titleEl.textContent = 'Recently Played';
+    try {
+      const histIds = JSON.parse(localStorage.getItem('sandify_yt_history_v1') || '[]');
+      items = histIds.map(id => allEps.find(e => e.videoId === id)).filter(Boolean);
+    } catch (_) {}
+  } else {
+    if (titleEl) titleEl.textContent = 'Up Next';
+    items = allEps.filter(ep => ep.videoId !== sandifyYtPendingVideoId).slice(0, 24);
+  }
+  upNextEl.innerHTML = items.length
+    ? renderYouTubePodcastCardsHtml(items)
+    : '<p style="color:rgba(255,255,255,0.6);font-size:0.85rem;padding:12px 4px;">No episodes here yet.</p>';
+}
+
+function switchSandifyWatchSideTab(tabKey, btnEl) {
+  sandifyWatchSideTab = tabKey || 'upnext';
+  document.querySelectorAll('.sandify-side-tab').forEach(b => b.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+  renderSandifyWatchSideList();
+}
+
 function shareSandifyYtPodcast() {
   const titleEl = document.getElementById('ytPodcastPlayerTitle');
   const title = titleEl ? titleEl.textContent : 'Sandify Podcast';
@@ -6065,6 +6171,7 @@ document.addEventListener('keydown', (e) => {
   else if (k === 'f') { toggleSandifyYtFullscreen(); }
   else if (k === 't') { toggleSandifyYtTheater(); }
   else if (k === 'n') { playNextSandifyYtEpisode(); }
+  else if (k === 'p') { playPrevSandifyYtEpisode(); }
 });
 
 function startSandifyBgKeepAlive() {
@@ -6110,6 +6217,7 @@ function updateSandifyYtMediaSession(ep) {
     });
     navigator.mediaSession.setActionHandler('seekbackward', () => seekSandifyYtBy(-15));
     navigator.mediaSession.setActionHandler('seekforward', () => seekSandifyYtBy(15));
+    navigator.mediaSession.setActionHandler('previoustrack', () => playPrevSandifyYtEpisode());
     navigator.mediaSession.setActionHandler('nexttrack', () => playNextSandifyYtEpisode());
   } catch (_) {}
 }
@@ -6254,6 +6362,10 @@ async function playYouTubePodcast(videoId, encodedTitle, encodedArtist, cardEl) 
   if (coverTitle) coverTitle.textContent = title;
   if (coverArtist) coverArtist.textContent = artist;
   updateSaveSandifyBtn(videoId);
+  const autoBtn = document.getElementById('sandifyYtAutoplayBtn');
+  if (autoBtn) autoBtn.classList.toggle('is-active', sandifyYtAutoplay);
+  renderSandifyYtBookmarks(videoId);
+  recordSandifyYtHistory(videoId);
 
   const galleryEl = document.getElementById('gallery-view');
   if (galleryEl) galleryEl.style.display = 'none';
@@ -6268,15 +6380,7 @@ async function playYouTubePodcast(videoId, encodedTitle, encodedArtist, cardEl) 
   updateSandifyYtMediaSession(epMatch || { videoId, title, artist });
 
   if (upNextEl) {
-    const seenUp = new Set([videoId]);
-    const others = [];
-    for (const ep of allRajEpisodes) {
-      if (!seenUp.has(ep.videoId)) {
-        seenUp.add(ep.videoId);
-        others.push(ep);
-      }
-    }
-    upNextEl.innerHTML = renderYouTubePodcastCardsHtml(others);
+    renderSandifyWatchSideList();
   }
 
   sandifyYtPendingVideoId = videoId;
@@ -6316,14 +6420,21 @@ async function playYouTubePodcast(videoId, encodedTitle, encodedArtist, cardEl) 
           updateSandifyYtPlayIcon(isPlay);
           if (isPlay) {
             startSandifyBgKeepAlive();
-          } else if (e.data === window.YT.PlayerState.ENDED && sandifyYtSleepMinutes === -1) {
-            sandifyYtShouldPlay = false;
-            stopSandifyBgKeepAlive();
-            const sBtn = document.getElementById('sandifyYtSleepBtn');
-            if (sBtn) { sBtn.textContent = 'Sleep'; sBtn.classList.remove('is-active'); }
-            sandifyYtSleepIdx = 0;
-            sandifyYtSleepMinutes = 0;
-            showSandifyYtToast('Episode Ended • Sleep Timer');
+          } else if (e.data === window.YT.PlayerState.ENDED) {
+            if (sandifyYtSleepMinutes === -1) {
+              sandifyYtShouldPlay = false;
+              stopSandifyBgKeepAlive();
+              const sBtn = document.getElementById('sandifyYtSleepBtn');
+              if (sBtn) { sBtn.textContent = 'Sleep'; sBtn.classList.remove('is-active'); }
+              sandifyYtSleepIdx = 0;
+              sandifyYtSleepMinutes = 0;
+              showSandifyYtToast('Episode Ended • Sleep Timer');
+            } else if (sandifyYtLoop) {
+              sandifyYtPlayer.seekTo(0, true);
+              sandifyYtPlayer.playVideo();
+            } else if (sandifyYtAutoplay) {
+              playNextSandifyYtEpisode();
+            }
           } else if (e.data === window.YT.PlayerState.PAUSED && document.hidden && sandifyYtShouldPlay) {
             setTimeout(() => { try { sandifyYtPlayer.playVideo(); } catch (_) {} }, 250);
           }
@@ -6535,6 +6646,15 @@ function cycleSandifyYtSpeed() {
   if (mBtn) mBtn.textContent = `${rate}x`;
 }
 
+function playPrevSandifyYtEpisode() {
+  const allRajEpisodes = getAllSandifyYouTubeEpisodes();
+  if (!allRajEpisodes.length) return;
+  const idx = allRajEpisodes.findIndex(e => e.videoId === sandifyYtPendingVideoId);
+  const prevIdx = idx <= 0 ? allRajEpisodes.length - 1 : idx - 1;
+  const prev = allRajEpisodes[prevIdx];
+  if (prev) playYouTubePodcast(prev.videoId);
+}
+
 function playNextSandifyYtEpisode() {
   const allRajEpisodes = getAllSandifyYouTubeEpisodes();
   if (!allRajEpisodes.length) return;
@@ -6554,7 +6674,13 @@ window.toggleSandifyYtMute = toggleSandifyYtMute;
 window.toggleSandifyYtFullscreen = toggleSandifyYtFullscreen;
 window.setSandifyYtVolume = setSandifyYtVolume;
 window.cycleSandifyYtSpeed = cycleSandifyYtSpeed;
+window.playPrevSandifyYtEpisode = playPrevSandifyYtEpisode;
 window.playNextSandifyYtEpisode = playNextSandifyYtEpisode;
+window.toggleSandifyYtAutoplay = toggleSandifyYtAutoplay;
+window.toggleSandifyYtLoop = toggleSandifyYtLoop;
+window.addSandifyYtTimestampBookmark = addSandifyYtTimestampBookmark;
+window.removeSandifyYtTimestampBookmark = removeSandifyYtTimestampBookmark;
+window.switchSandifyWatchSideTab = switchSandifyWatchSideTab;
 window.showSandifyYtControlsTemp = showSandifyYtControlsTemp;
 window.hideSandifyYtControlsTemp = hideSandifyYtControlsTemp;
 window.handleSandifyYtOverlayTap = handleSandifyYtOverlayTap;
