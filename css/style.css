@@ -14248,10 +14248,10 @@ video {
   #homeHeroBillboard.home-billboard-netflix-card,
   #moviesHeroBillboard.home-billboard-netflix-card {
     width: auto !important;
-    margin: 10px 12px 20px !important;
-    height: clamp(600px, 74vh, 720px) !important;
-    min-height: 600px !important;
-    max-height: 740px !important;
+    margin: 8px 12px 14px !important;
+    height: clamp(320px, 46vh, 420px) !important;
+    min-height: 320px !important;
+    max-height: 420px !important;
     aspect-ratio: auto !important;
     border-radius: 14px !important;
   }
@@ -14303,14 +14303,14 @@ video {
   .netflix-bb-bottom-left {
     left: 16px;
     right: 16px;
-    bottom: 18px;
+    bottom: 14px;
     top: auto;
     transform: none;
-    gap: 10px;
+    gap: 8px;
   }
 
   .netflix-movie-logo-wrap {
-    width: 230px;
+    width: 195px;
   }
 
   .netflix-bb-meta-line {
@@ -14328,14 +14328,15 @@ video {
 @media (max-width: 480px) {
   #homeHeroBillboard.home-billboard-netflix-card,
   #moviesHeroBillboard.home-billboard-netflix-card {
-    height: clamp(560px, 72vh, 660px) !important;
-    min-height: 560px !important;
-    max-height: 660px !important;
+    margin: 6px 10px 12px !important;
+    height: clamp(270px, 42vh, 350px) !important;
+    min-height: 270px !important;
+    max-height: 350px !important;
     aspect-ratio: auto !important;
   }
 
   .netflix-movie-logo-wrap {
-    width: 200px;
+    width: 165px;
   }
 }
 
@@ -15615,5 +15616,28 @@ body.has-yt-mini-bar #gallery-view {
   .podcasts-cards-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
+  }
+
+  /* Mobile-only: keep Home & Movies pages sized tightly to their actual content */
+  #home-view,
+  #movies-view {
+    min-height: auto !important;
+    height: auto !important;
+    padding-bottom: 68px !important;
+  }
+
+  body.has-yt-mini-bar #home-view,
+  body.has-yt-mini-bar #movies-view {
+    padding-bottom: 120px !important;
+  }
+
+  #home-view .netflix-rows-container,
+  #movies-view .netflix-rows-container {
+    padding-bottom: 0 !important;
+  }
+
+  #home-view .netflix-row:last-child,
+  #movies-view .netflix-row:last-child {
+    margin-bottom: 0 !important;
   }
 }
