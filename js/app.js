@@ -6342,6 +6342,10 @@ async function playYouTubePodcast(videoId, encodedTitle, encodedArtist, cardEl) 
     if (typeof ostAudio !== 'undefined' && ostAudio && !ostAudio.paused) {
       ostAudio.pause();
     }
+    ['homeBillboardVideo', 'moviesBillboardVideo', 'trailerVideo', 'videoPlayer', 'nbpVideo'].forEach((vidId) => {
+      const el = document.getElementById(vidId);
+      if (el && !el.paused) el.pause();
+    });
   } catch (_) {}
 
   const allRajEpisodes = getAllSandifyYouTubeEpisodes();
@@ -6965,6 +6969,15 @@ function formatOSTTime(seconds) {
 }
 
 // Pause any active video player before playing music
+document.addEventListener('play', (e) => {
+  const target = e.target;
+  if (!target || target === sandifyBgKeepAliveAudio) return;
+  if (target.tagName === 'VIDEO' && target.muted) return;
+  if (typeof sandifyYtPendingVideoId !== 'undefined' && sandifyYtPendingVideoId && typeof closeYouTubePodcast === 'function') {
+    closeYouTubePodcast();
+  }
+}, true);
+
 function pauseActiveVideosForAudio() {
   const trailerVid = document.getElementById('trailerVideo');
   if (trailerVid && !trailerVid.paused) {
@@ -8503,6 +8516,10 @@ function openNetflixBlackPlayer(targetTime, fromHistory) {
 
   const cinemaVideo = document.getElementById('videoPlayer');
   if (cinemaVideo && !cinemaVideo.paused) cinemaVideo.pause();
+
+  if (typeof closeYouTubePodcast === 'function' && typeof sandifyYtPendingVideoId !== 'undefined' && sandifyYtPendingVideoId) {
+    closeYouTubePodcast();
+  }
 
   if (!modal) return;
 
