@@ -27,7 +27,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/android-chrome-192x192.png?v=3">
   <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/android-chrome-512x512.png?v=3">
 
-  <link rel="stylesheet" href="css/style.css?v=20261129_v204_10_podcast_categories">
+  <link rel="stylesheet" href="css/style.css?v=20261129_v205_podcast_categories_dropdown">
 
   <!-- Exact Netflix Desktop Pill Search Capsule Styling (1:1 Replica of Netflix Desktop Reference) -->
 
@@ -1688,18 +1688,27 @@
           </p>
         </div>
       </div>
-      <div class="sandify-hub-chips" id="podcastsFilterChips">
-        <button class="sandify-s-chip active" onclick="filterPodcasts('all', this)">All Podcasts</button>
-        <button class="sandify-s-chip" onclick="filterPodcasts('spirituality', this)">Spirituality &amp; Sanatan Dharma</button>
-        <button class="sandify-s-chip" onclick="filterPodcasts('history', this)">History &amp; Mythology</button>
-        <button class="sandify-s-chip" onclick="filterPodcasts('business', this)">Business &amp; Entrepreneurship</button>
-        <button class="sandify-s-chip" onclick="filterPodcasts('science', this)">Science &amp; Technology</button>
-        <button class="sandify-s-chip" onclick="filterPodcasts('horror', this)">Horror &amp; Mystery</button>
-        <button class="sandify-s-chip" onclick="filterPodcasts('psychology', this)">Psychology &amp; Human Behaviour</button>
-        <button class="sandify-s-chip" onclick="filterPodcasts('finance', this)">Finance &amp; Money</button>
-        <button class="sandify-s-chip" onclick="filterPodcasts('motivation', this)">Motivation &amp; Self Improvement</button>
-        <button class="sandify-s-chip" onclick="filterPodcasts('crime', this)">True Crime &amp; Investigation</button>
-        <button class="sandify-s-chip" onclick="filterPodcasts('documentary', this)">Documentary &amp; Storytelling</button>
+      <div class="sandify-hub-chips podcast-chips-with-dropdown" id="podcastsFilterChips">
+        <button class="sandify-s-chip active" id="podcastsAllChip" onclick="selectPodcastCategory('all', 'Categories', this)">All Podcasts</button>
+        <div class="netflix-genre-dropdown podcast-cat-dropdown" id="podcastCatDropdown">
+          <button class="sandify-s-chip podcast-cat-btn" id="podcastCatDropdownBtn" onclick="togglePodcastCategoryDropdown(event)" aria-haspopup="true" aria-expanded="false">
+            <span id="currentPodcastCatLabel">Categories</span>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><polygon points="7 10 12 15 17 10"></polygon></svg>
+          </button>
+          <div class="genre-dropdown-menu" id="podcastCatDropdownMenu">
+            <a href="javascript:void(0)" class="genre-all-link active" onclick="selectPodcastCategory('all', 'Categories', this)">All Categories</a>
+            <a href="javascript:void(0)" onclick="selectPodcastCategory('spirituality', 'Spirituality &amp; Sanatan Dharma', this)">Spirituality &amp; Sanatan Dharma</a>
+            <a href="javascript:void(0)" onclick="selectPodcastCategory('history', 'History &amp; Mythology', this)">History &amp; Mythology</a>
+            <a href="javascript:void(0)" onclick="selectPodcastCategory('business', 'Business &amp; Entrepreneurship', this)">Business &amp; Entrepreneurship</a>
+            <a href="javascript:void(0)" onclick="selectPodcastCategory('science', 'Science &amp; Technology', this)">Science &amp; Technology</a>
+            <a href="javascript:void(0)" onclick="selectPodcastCategory('horror', 'Horror &amp; Mystery', this)">Horror &amp; Mystery</a>
+            <a href="javascript:void(0)" onclick="selectPodcastCategory('psychology', 'Psychology &amp; Human Behaviour', this)">Psychology &amp; Human Behaviour</a>
+            <a href="javascript:void(0)" onclick="selectPodcastCategory('finance', 'Finance &amp; Money', this)">Finance &amp; Money</a>
+            <a href="javascript:void(0)" onclick="selectPodcastCategory('motivation', 'Motivation &amp; Self Improvement', this)">Motivation &amp; Self Improvement</a>
+            <a href="javascript:void(0)" onclick="selectPodcastCategory('crime', 'True Crime &amp; Investigation', this)">True Crime &amp; Investigation</a>
+            <a href="javascript:void(0)" onclick="selectPodcastCategory('documentary', 'Documentary &amp; Storytelling', this)">Documentary &amp; Storytelling</a>
+          </div>
+        </div>
       </div>
 
       <!-- Podcasts Sections: Latest from Raj Shamani & Featured Audio Podcasts -->
@@ -2381,10 +2390,10 @@
   </div>
 
   <!-- Main Application Script (Production Ready - Fast Cached) -->
-  <script src="js/movies-rows-data.js?v=20261129_v204_10_podcast_categories"></script>
-  <script src="js/tracks-data.js?v=20261129_v204_10_podcast_categories"></script>
-  <script src="js/podcasts-categories-data.js?v=20261129_v204_10_podcast_categories"></script>
-  <script src="js/app.js?v=20261129_v204_10_podcast_categories"></script>
+  <script src="js/movies-rows-data.js?v=20261129_v205_podcast_categories_dropdown"></script>
+  <script src="js/tracks-data.js?v=20261129_v205_podcast_categories_dropdown"></script>
+  <script src="js/podcasts-categories-data.js?v=20261129_v205_podcast_categories_dropdown"></script>
+  <script src="js/app.js?v=20261129_v205_podcast_categories_dropdown"></script>
 </body>
 
 </html>

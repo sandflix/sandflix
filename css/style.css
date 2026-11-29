@@ -15019,6 +15019,36 @@ video {
   }
 }
 
+.podcast-chips-with-dropdown {
+  overflow: visible !important;
+  flex-wrap: wrap;
+  align-items: center;
+  position: relative;
+  z-index: 40;
+}
+
+.podcast-cat-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.podcast-cat-btn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+}
+
+.podcast-cat-dropdown .genre-dropdown-menu {
+  width: 280px;
+  max-height: 420px;
+}
+
+.podcast-cat-dropdown .genre-dropdown-menu a.active {
+  background: rgba(29, 185, 84, 0.22);
+  color: #1db954;
+  font-weight: 700;
+}
+
 /* Native & Mobile Horizontal Fullscreen Stage Sizing */
 .sandify-watch-player-shell:fullscreen,
 .sandify-watch-player-shell:-webkit-full-screen {
