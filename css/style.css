@@ -15365,11 +15365,18 @@ video {
   transform: scale(1.06);
 }
 
+@media (min-width: 769px) and (max-width: 1024px) {
+  .sandify-podcast-watch-view.is-minimized {
+    right: 16px;
+    bottom: 76px;
+  }
+}
+
 @media (max-width: 768px) {
   .sandify-podcast-watch-view.is-minimized {
     left: 10px;
     right: 10px;
-    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(70px + env(safe-area-inset-bottom, 0px));
     width: auto;
     height: 62px;
     padding: 6px 10px;
