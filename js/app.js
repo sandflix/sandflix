@@ -6712,11 +6712,64 @@ function renderPodcastsList(filterKey) {
   container.innerHTML = html;
 }
 
+function togglePodcastCategoryDropdown(event) {
+  if (event) event.stopPropagation();
+  const menu = document.getElementById('podcastCatDropdownMenu');
+  const btn = document.getElementById('podcastCatDropdownBtn');
+  if (!menu) return;
+  const open = menu.classList.toggle('show');
+  if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+
+function selectPodcastCategory(filterKey, label, el) {
+  const menu = document.getElementById('podcastCatDropdownMenu');
+  const allBtn = document.getElementById('podcastsAllChip');
+  const catBtn = document.getElementById('podcastCatDropdownBtn');
+  const lblEl = document.getElementById('currentPodcastCatLabel');
+
+  if (menu) menu.classList.remove('show');
+  if (catBtn) catBtn.setAttribute('aria-expanded', 'false');
+
+  if (filterKey === 'all') {
+    if (allBtn) allBtn.classList.add('active');
+    if (catBtn) catBtn.classList.remove('active');
+    if (lblEl) lblEl.textContent = 'Categories';
+  } else {
+    if (allBtn) allBtn.classList.remove('active');
+    if (catBtn) catBtn.classList.add('active');
+    if (lblEl) lblEl.textContent = label || 'Categories';
+  }
+
+  if (menu) {
+    menu.querySelectorAll('a').forEach(a => a.classList.remove('active'));
+    if (el && el.tagName === 'A') {
+      el.classList.add('active');
+    } else if (filterKey === 'all') {
+      const firstLink = menu.querySelector('a');
+      if (firstLink) firstLink.classList.add('active');
+    }
+  }
+
+  renderPodcastsList(filterKey);
+}
+
+document.addEventListener('click', (e) => {
+  const dd = document.getElementById('podcastCatDropdown');
+  const menu = document.getElementById('podcastCatDropdownMenu');
+  const btn = document.getElementById('podcastCatDropdownBtn');
+  if (menu && dd && !dd.contains(e.target)) {
+    menu.classList.remove('show');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+});
+
 function filterPodcasts(filterKey, btnEl) {
   document.querySelectorAll('#podcastsFilterChips .sandify-s-chip').forEach(b => b.classList.remove('active'));
   if (btnEl) btnEl.classList.add('active');
   renderPodcastsList(filterKey);
 }
+window.togglePodcastCategoryDropdown = togglePodcastCategoryDropdown;
+window.selectPodcastCategory = selectPodcastCategory;
 window.renderPodcastsList = renderPodcastsList;
 window.filterPodcasts = filterPodcasts;
 if (document.readyState === 'loading') {
