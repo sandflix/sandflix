@@ -184,6 +184,27 @@ function switchPage(pageKey, fromHistory) {
 }
 window.switchPage = switchPage;
 
+// Universal Back Button Handler for Movies, Shows, Music, Audiobooks & Podcasts
+function handlePageBack(fallbackTarget) {
+  // If browser history has a previous page in this session, use history.back()
+  if (window.history && window.history.length > 1) {
+    window.history.back();
+    return;
+  }
+  // Otherwise switch to designated fallback
+  if (fallbackTarget === 'home') {
+    switchPage('home');
+  } else if (fallbackTarget === 'gallery-home') {
+    switchPage('gallery');
+    if (typeof switchSandifyTab === 'function') {
+      switchSandifyTab('home');
+    }
+  } else {
+    switchPage('home');
+  }
+}
+window.handlePageBack = handlePageBack;
+
 // Act Switcher Engine (Act 1: 01:30:07 | Act 2: 01:30:16)
 const ACT_CONFIG = {
   act1: {
