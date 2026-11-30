@@ -14503,11 +14503,12 @@ video {
     flex: 0 0 210px;
   }
 
+  /* Hide left/right slider arrow buttons on mobile for podcasts - touch swipe remains smooth */
   .podcasts-row-wrap .n-slider-btn {
-    top: 59px !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
   }
 }
 
