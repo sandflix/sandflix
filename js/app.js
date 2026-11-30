@@ -8524,6 +8524,8 @@ const SANDFLIX_EMBED_MOVIES = {
   'supergirl_woman_of_tomorrow': { title: 'Supergirl: Woman of Tomorrow (2026)', tmdb: '1081003' },
   'godzilla_minus_zero': { title: 'Godzilla Minus Zero (2026)', tmdb: '1381071' },
   'project_hail_mary': { title: 'Project Hail Mary (2026)', tmdb: '687163' },
+  'drishyam_the_conclusion': { title: 'Drishyam: The Conclusion (2026)', tmdb: '1269325' },
+  'ak47': { title: 'Aadarsha Kutumbam House No: 47 – AK47 (2026)', tmdb: '1496785' },
   'daayra': { title: 'Daayra (2026)', tmdb: '1215889' },
   'vishwanath_and_sons': { title: 'Vishwanath & Sons (2026)', tmdb: '1408162' },
   'gajab_raat': { title: 'Gajab Raat (2026)', tmdb: '1453407' },
@@ -10431,6 +10433,26 @@ function openMovieDetailsModal(movieKey, fromHistory) {
       dur: 'March 2026',
       desc: 'Ryland Grace, a middle-school science teacher turned lone survivor of an interstellar desperate mission, awakens from a coma with amnesia light-years from Earth. As our sun dies from an alien microbe, Grace must combine scientific deduction and an extraordinary interspecies friendship with an alien named Rocky to save humanity.'
     },
+    'drishyam_the_conclusion': {
+      title: 'DRISHYAM: THE CONCLUSION',
+      hero: 'assets/images/drishyam_landscape.jpg',
+      poster: 'assets/images/drishyam_poster.jpg',
+      year: '2026', age: 'U/A 16+', dur: '2h 45m',
+      desc: 'Vijay Salgaonkar (Ajay Devgn) faces the ultimate reckoning in the electrifying final chapter of the iconic crime saga. As the past resurfaces and the law closes in, Vijay goes to unprecedented lengths to shield his family once and for all. Directed by Abhishek Pathak, starring Ajay Devgn, Tabu, Shriya Saran, Jaideep Ahlawat.',
+      cast: 'Ajay Devgn, Tabu, Shriya Saran, Jaideep Ahlawat, Rajat Kapoor, Ishita Dutta',
+      director: 'Abhishek Pathak',
+      genres: 'Crime, Thriller, Drama'
+    },
+    'ak47': {
+      title: 'AADARSHA KUTUMBAM HOUSE NO: 47 – AK47',
+      hero: 'assets/images/ak47_landscape.jpg',
+      poster: 'assets/images/ak47_poster.jpg',
+      year: '2026', age: 'U/A 13+', dur: '2h 29m',
+      desc: 'Chittibabu (Venkatesh), a debt-ridden family man, hits a sudden ₹100 crore lottery jackpot and moves into a luxurious villa at House No. 47. But when a ruthless dacoit gang targets their new home, Chitti must unleash wit and courage to protect his family. Directed by Trivikram Srinivas, starring Venkatesh Daggubati & Srinidhi Shetty.',
+      cast: 'Venkatesh Daggubati, Srinidhi Shetty, Nara Rohith, Nivetha Pethuraj, Rao Ramesh',
+      director: 'Trivikram Srinivas',
+      genres: 'Action, Comedy, Family Drama'
+    },
         'daayra': {
           title: 'DAAYRA',
           hero: 'assets/images/daayra_landscape.jpg?v=20261120_v106_new_premieres',
@@ -12042,6 +12064,40 @@ const sandflixCatalog = [
     "industry": "Hollywood Cinema",
     "quality": "4K UHD"
   },
+{
+  "key": "drishyam_the_conclusion",
+  "title": "Drishyam: The Conclusion",
+  "year": "2026",
+  "age": "U/A 16+",
+  "dur": "2h 45m",
+  "desc": "Vijay Salgaonkar (Ajay Devgn) faces the ultimate reckoning in the electrifying final chapter of the iconic crime saga. As the past resurfaces and the law closes in, Vijay goes to unprecedented lengths to shield his family once and for all. Directed by Abhishek Pathak, starring Ajay Devgn, Tabu, Shriya Saran, Jaideep Ahlawat.",
+  "hero": "assets/images/drishyam_landscape.jpg",
+  "poster": "assets/images/drishyam_poster.jpg",
+  "genres": [
+    "Crime",
+    "Thriller",
+    "Drama"
+  ],
+  "industry": "Indian Cinema",
+  "quality": "4K UHD"
+},
+{
+  "key": "ak47",
+  "title": "Aadarsha Kutumbam House No: 47 – AK47",
+  "year": "2026",
+  "age": "U/A 13+",
+  "dur": "2h 29m",
+  "desc": "Chittibabu (Venkatesh), a debt-ridden family man, hits a sudden ₹100 crore lottery jackpot and moves into a luxurious villa at House No. 47. But when a ruthless dacoit gang targets their new home, Chitti must unleash wit and courage to protect his family. Directed by Trivikram Srinivas, starring Venkatesh Daggubati & Srinidhi Shetty.",
+  "hero": "assets/images/ak47_landscape.jpg",
+  "poster": "assets/images/ak47_poster.jpg",
+  "genres": [
+    "Action",
+    "Comedy",
+    "Family Drama"
+  ],
+  "industry": "Indian Cinema",
+  "quality": "4K UHD"
+},
 {
   "key": "daayra",
   "title": "Daayra",
