@@ -15690,3 +15690,122 @@ body.has-yt-mini-bar #gallery-view {
     margin-bottom: 0 !important;
   }
 }
+
+/* ==========================================================================
+   TOP 10 MOVIES SHOWCASE ROW (Transparent Cutout Numbers + Infinite Carousel)
+   ========================================================================== */
+.top10-showcase-track {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  padding: 10px 4% 14px !important;
+  overflow-x: auto !important;
+  scroll-snap-type: none !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+.top10-showcase-track::-webkit-scrollbar {
+  display: none !important;
+}
+
+.top10-showcase-card {
+  flex: 0 0 265px !important;
+  width: 265px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  cursor: pointer !important;
+  position: relative !important;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  overflow: visible !important;
+}
+
+.top10-showcase-card:hover {
+  transform: scale(1.06) !important;
+  z-index: 12 !important;
+}
+
+.top10-card-media {
+  position: relative;
+  width: 100%;
+  background: transparent;
+  overflow: visible;
+}
+
+.top10-card-media img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1040 / 840;
+  object-fit: contain;
+  display: block;
+  background: transparent;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.65));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.top10-card-hover-actions {
+  position: absolute;
+  right: 10px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  z-index: 5;
+  background: rgba(14, 14, 14, 0.86);
+  backdrop-filter: blur(8px);
+  padding: 5px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.top10-showcase-card:hover .top10-card-hover-actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.top10-showcase-row .n-slider-btn {
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+}
+
+@media (max-width: 1024px) {
+  .top10-showcase-card {
+    flex: 0 0 228px !important;
+    width: 228px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .top10-showcase-track {
+    gap: 10px !important;
+    padding: 6px 14px 10px !important;
+  }
+
+  .top10-showcase-card {
+    flex: 0 0 192px !important;
+    width: 192px !important;
+  }
+
+  .top10-showcase-card:hover {
+    transform: none !important;
+  }
+
+  .top10-card-hover-actions {
+    display: none !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .top10-showcase-card {
+    flex: 0 0 172px !important;
+    width: 172px !important;
+  }
+}
