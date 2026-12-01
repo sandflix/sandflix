@@ -189,6 +189,9 @@
 
     var currentEmbedTmdbId = '';
     var currentEmbedServer = 1;
+    var currentEmbedType = 'movie';
+    var currentEmbedSeason = 1;
+    var currentEmbedEpisode = 1;
 
     function switchEmbedServer(serverNum) {
       var iframe = document.getElementById('nbpEmbedIframe');
@@ -208,6 +211,21 @@
         }
       });
 
+      if (currentEmbedType === 'tv') {
+        var s = currentEmbedSeason || 1;
+        var e = currentEmbedEpisode || 1;
+        if (serverNum === 1) {
+          iframe.src = 'https://peachify.net/tv/' + currentEmbedTmdbId + '/' + s + '/' + e;
+        } else if (serverNum === 2) {
+          iframe.src = 'https://api.codespecters.com/embed/tv/' + currentEmbedTmdbId + '/' + s + '/' + e + '?apikey=' + getCodeSpectersKey();
+        } else if (serverNum === 3) {
+          iframe.src = 'https://embedmaster.link/tv/' + currentEmbedTmdbId + '/' + s + '/' + e;
+        } else if (serverNum === 4) {
+          iframe.src = 'https://autoembed.co/tv/tmdb/' + currentEmbedTmdbId + '-' + s + '-' + e;
+        }
+        return;
+      }
+
       if (serverNum === 1) {
         iframe.src = 'https://peachify.net/movie/' + currentEmbedTmdbId;
       } else if (serverNum === 2) {
@@ -222,6 +240,9 @@
 
     function openEmbedPlayer(tmdbId, title, defaultServer, historyKey) {
       defaultServer = defaultServer || 1;
+      currentEmbedType = 'movie';
+      currentEmbedSeason = 1;
+      currentEmbedEpisode = 1;
       currentEmbedTmdbId = String(tmdbId);
       var modal = document.getElementById('netflixBlackPlayerModal');
       var video = document.getElementById('nbpVideo');
@@ -254,6 +275,44 @@
       } catch(e){}
     }
     window.openEmbedPlayer = openEmbedPlayer;
+
+    function openShowEpisodePlayer(tmdbId, season, episode, title, defaultServer) {
+      defaultServer = defaultServer || 1;
+      currentEmbedType = 'tv';
+      currentEmbedSeason = parseInt(season, 10) || 1;
+      currentEmbedEpisode = parseInt(episode, 10) || 1;
+      currentEmbedTmdbId = String(tmdbId);
+      var modal = document.getElementById('netflixBlackPlayerModal');
+      var video = document.getElementById('nbpVideo');
+      var embedIframe = document.getElementById('nbpEmbedIframe');
+      var titleDisplay = document.getElementById('nbpCenterTitle');
+      var spinner = document.getElementById('nbpSpinner');
+      var serverBar = document.getElementById('nbpEmbedServerBar');
+
+      if (modal) {
+        modal.classList.add('active');
+        modal.classList.add('is-embed-active');
+        modal.setAttribute('aria-hidden', 'false');
+      }
+      document.body.style.overflow = 'hidden';
+      if (video) {
+        try { video.pause(); video.currentTime = 0; } catch(e){}
+        video.style.display = 'none';
+      }
+      if (titleDisplay) titleDisplay.textContent = title;
+      if (serverBar) serverBar.style.display = 'none';
+      if (embedIframe) embedIframe.style.display = 'block';
+
+      switchEmbedServer(defaultServer);
+
+      if (spinner) spinner.classList.remove('active');
+      try {
+        if (window.history && window.history.pushState) {
+          window.history.pushState({ type: 'netflix-player', targetTime: 'tv_' + tmdbId + '_s' + currentEmbedSeason + 'e' + currentEmbedEpisode }, null, '#player');
+        }
+      } catch(e){}
+    }
+    window.openShowEpisodePlayer = openShowEpisodePlayer;
 
     function openNetflixBlackPlayer(targetTime, fromHistory) {
       if (typeof window.__realOpenNetflixBlackPlayer === 'function') {
