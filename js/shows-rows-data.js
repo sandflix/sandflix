@@ -259,8 +259,6 @@
       '<article class="n-card compact official-master-card show-series-card" onclick="openShowDetailsModal(\'' + s.key + '\')" title="' + s.title + ' (' + s.seasonLabel + ')">' +
       '<div class="n-card-thumb">' +
       '<img src="' + s.landscape + '" data-poster="' + s.poster + '" alt="' + s.shortTitle + '" loading="lazy" decoding="async">' +
-      '<span class="n-card-top-tag">' + s.seasonLabel.toUpperCase() + '</span>' +
-      '<span class="n-card-quality-tag">' + s.episodeCountLabel.toUpperCase() + '</span>' +
       '<div class="n-card-overlay">' +
       '<div class="n-card-actions">' +
       '<button class="n-btn-circle play" onclick="event.stopPropagation(); openShowEpisodePlayer(\'' + s.tmdb + '\', ' + s.season + ', 1, \'' + ep1Title.replace(/'/g, "\\'") + '\');" title="Play ' + s.seasonLabel + ' Episode 1">' +
