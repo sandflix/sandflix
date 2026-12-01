@@ -62,7 +62,9 @@
       genres: 'Comedy • Talk Show • Variety',
       audio: 'Hindi [Original]',
       landscape: 'assets/images/great_indian_kapil_show_landscape.jpg',
-      poster: 'assets/images/great_indian_kapil_show_poster.jpg',
+      
+      jo posters hain, wo achhe se design karna.unke andar jo series hai, unka proper name, aur series jo Netflix ke andar hota hai, card hota hai, card ke andar proper series ka name visible hota hai.usi prakar ke poster add karna and achhe wale poster add karna.
+        poster: 'assets/images/great_indian_kapil_show_poster.jpg',
       desc: 'Kapil Sharma and his iconic comedy family return for Season 5 with blockbuster celebrity guests, hilarious sketches, musical madness, and non-stop weekend laughter. 10 episodes released out of 13 scheduled.',
       episodes: buildEpisodes(13, {
         season: 5,
@@ -257,31 +259,31 @@
     var ep1Title = s.shortTitle + ' — S' + s.season + ' E1';
     return (
       '<article class="n-card compact official-master-card show-series-card" onclick="openShowDetailsModal(\'' + s.key + '\')" title="' + s.title + ' (' + s.seasonLabel + ')">' +
-        '<div class="n-card-thumb">' +
-          '<img src="' + s.landscape + '" data-poster="' + s.poster + '" alt="' + s.shortTitle + '" loading="lazy" decoding="async">' +
-          '<span class="n-card-top-tag">' + s.seasonLabel.toUpperCase() + '</span>' +
-          '<span class="n-card-quality-tag">' + s.episodeCountLabel.toUpperCase() + '</span>' +
-          '<div class="n-card-overlay">' +
-            '<div class="n-card-actions">' +
-              '<button class="n-btn-circle play" onclick="event.stopPropagation(); openShowEpisodePlayer(\'' + s.tmdb + '\', ' + s.season + ', 1, \'' + ep1Title.replace(/'/g, "\\'") + '\');" title="Play ' + s.seasonLabel + ' Episode 1">' +
-                '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>' +
-              '</button>' +
-              '<button class="n-btn-circle" onclick="event.stopPropagation(); toggleMyList(this);" title="My List">' +
-                '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>' +
-              '</button>' +
-              '<button class="n-btn-circle" onclick="event.stopPropagation(); alert(\'Added to Liked list!\');" title="Like">' +
-                '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>' +
-              '</button>' +
-              '<button class="n-btn-circle chevron" onclick="event.stopPropagation(); openShowDetailsModal(\'' + s.key + '\');" title="View All Episodes">' +
-                '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>' +
-              '</button>' +
-            '</div>' +
-            '<div class="n-card-info">' +
-              '<h4 class="n-movie-name">' + s.shortTitle + '</h4>' +
-              '<p class="n-card-genres">' + s.seasonLabel + ' &bull; ' + s.episodeCountLabel + ' &bull; ' + s.genres + '</p>' +
-            '</div>' +
-          '</div>' +
-        '</div>' +
+      '<div class="n-card-thumb">' +
+      '<img src="' + s.landscape + '" data-poster="' + s.poster + '" alt="' + s.shortTitle + '" loading="lazy" decoding="async">' +
+      '<span class="n-card-top-tag">' + s.seasonLabel.toUpperCase() + '</span>' +
+      '<span class="n-card-quality-tag">' + s.episodeCountLabel.toUpperCase() + '</span>' +
+      '<div class="n-card-overlay">' +
+      '<div class="n-card-actions">' +
+      '<button class="n-btn-circle play" onclick="event.stopPropagation(); openShowEpisodePlayer(\'' + s.tmdb + '\', ' + s.season + ', 1, \'' + ep1Title.replace(/'/g, "\\'") + '\');" title="Play ' + s.seasonLabel + ' Episode 1">' +
+      '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>' +
+      '</button>' +
+      '<button class="n-btn-circle" onclick="event.stopPropagation(); toggleMyList(this);" title="My List">' +
+      '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>' +
+      '</button>' +
+      '<button class="n-btn-circle" onclick="event.stopPropagation(); alert(\'Added to Liked list!\');" title="Like">' +
+      '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>' +
+      '</button>' +
+      '<button class="n-btn-circle chevron" onclick="event.stopPropagation(); openShowDetailsModal(\'' + s.key + '\');" title="View All Episodes">' +
+      '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>' +
+      '</button>' +
+      '</div>' +
+      '<div class="n-card-info">' +
+      '<h4 class="n-movie-name">' + s.shortTitle + '</h4>' +
+      '<p class="n-card-genres">' + s.seasonLabel + ' &bull; ' + s.episodeCountLabel + ' &bull; ' + s.genres + '</p>' +
+      '</div>' +
+      '</div>' +
+      '</div>' +
       '</article>'
     );
   }
@@ -311,11 +313,55 @@
   }
 
   var currentModalShowKey = null;
+  var currentModalSeason = 1;
+
+  function renderShowModalEpisodes(s, seasonNum) {
+    var epListEl = document.getElementById('showsModalEpisodesList');
+    if (!epListEl || !s) return;
+    currentModalSeason = parseInt(seasonNum, 10) || s.season || 1;
+    var playLabel = document.getElementById('sModalPlayLabel');
+    if (playLabel) playLabel.textContent = 'Play S' + currentModalSeason + ' E1';
+
+    epListEl.innerHTML = s.episodes.map(function (ep) {
+      var epPlayTitle = (s.shortTitle + ' — S' + currentModalSeason + ' E' + ep.number + ' (' + ep.title + ')').replace(/'/g, "\\'");
+      var statusClass = (currentModalSeason === s.season && ep.status === 'Scheduled') ? 'is-scheduled' : 'is-released';
+      var statusText = (currentModalSeason === s.season) ? ep.status : 'Released';
+      return (
+        '<div class="shows-ep-row" onclick="closeShowDetailsModal(true); openShowEpisodePlayer(\'' + s.tmdb + '\', ' + currentModalSeason + ', ' + ep.number + ', \'' + epPlayTitle + '\');" role="button" tabindex="0">' +
+        '<div class="shows-ep-num">' + ep.number + '</div>' +
+        '<div class="shows-ep-thumb">' +
+        '<img src="' + s.landscape + '" alt="' + ep.title + '" loading="lazy">' +
+        '<div class="shows-ep-play-overlay">' +
+        '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>' +
+        '</div>' +
+        '</div>' +
+        '<div class="shows-ep-info">' +
+        '<div class="shows-ep-top">' +
+        '<span class="shows-ep-title">' + ep.number + '. ' + ep.title + '</span>' +
+        '<span class="shows-ep-meta">' +
+        '<span class="shows-ep-status ' + statusClass + '">' + statusText + '</span>' +
+        '<span class="shows-ep-dur">' + ep.duration + '</span>' +
+        '</span>' +
+        '</div>' +
+        '<p class="shows-ep-desc">' + ep.overview + '</p>' +
+        '</div>' +
+        '</div>'
+      );
+    }).join('');
+  }
+
+  function changeShowModalSeason(seasonVal) {
+    var s = currentModalShowKey ? SANDFLIX_SHOWS_DB[currentModalShowKey] : null;
+    if (!s) return;
+    renderShowModalEpisodes(s, seasonVal);
+  }
+  window.changeShowModalSeason = changeShowModalSeason;
 
   function openShowDetailsModal(showKey) {
     var s = SANDFLIX_SHOWS_DB[showKey];
     if (!s) return;
     currentModalShowKey = showKey;
+    currentModalSeason = s.season || 1;
 
     var modal = document.getElementById('showsEpisodeModal');
     if (!modal) return;
@@ -333,11 +379,10 @@
     var genresEl = document.getElementById('sModalGenres');
     var audioEl = document.getElementById('sModalAudio');
     var seasonLabelEl = document.getElementById('sModalSeasonLabel');
-    var epListEl = document.getElementById('showsModalEpisodesList');
 
     if (heroImg) heroImg.src = s.landscape;
     if (titleEl) titleEl.textContent = s.title;
-    if (playLabel) playLabel.textContent = 'Play S' + s.season + ' E1';
+    if (playLabel) playLabel.textContent = 'Play S' + currentModalSeason + ' E1';
     if (seasonBadge) seasonBadge.textContent = s.seasonLabel;
     if (yearEl) yearEl.textContent = s.year;
     if (ageEl) ageEl.textContent = s.age;
@@ -347,35 +392,22 @@
     if (typeEl) typeEl.textContent = s.type;
     if (genresEl) genresEl.textContent = s.genres;
     if (audioEl) audioEl.textContent = s.audio;
-    if (seasonLabelEl) seasonLabelEl.textContent = s.seasonLabel + ' • ' + s.episodeCountLabel;
-
-    if (epListEl) {
-      epListEl.innerHTML = s.episodes.map(function (ep) {
-        var epPlayTitle = (s.shortTitle + ' — S' + s.season + ' E' + ep.number + ' (' + ep.title + ')').replace(/'/g, "\\'");
-        var statusClass = ep.status === 'Scheduled' ? 'is-scheduled' : 'is-released';
-        return (
-          '<div class="shows-ep-row" onclick="closeShowDetailsModal(true); openShowEpisodePlayer(\'' + s.tmdb + '\', ' + s.season + ', ' + ep.number + ', \'' + epPlayTitle + '\');" role="button" tabindex="0">' +
-            '<div class="shows-ep-num">' + ep.number + '</div>' +
-            '<div class="shows-ep-thumb">' +
-              '<img src="' + s.landscape + '" alt="' + ep.title + '" loading="lazy">' +
-              '<div class="shows-ep-play-overlay">' +
-                '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>' +
-              '</div>' +
-            '</div>' +
-            '<div class="shows-ep-info">' +
-              '<div class="shows-ep-top">' +
-                '<span class="shows-ep-title">' + ep.number + '. ' + ep.title + '</span>' +
-                '<span class="shows-ep-meta">' +
-                  '<span class="shows-ep-status ' + statusClass + '">' + ep.status + '</span>' +
-                  '<span class="shows-ep-dur">' + ep.duration + '</span>' +
-                '</span>' +
-              '</div>' +
-              '<p class="shows-ep-desc">' + ep.overview + '</p>' +
-            '</div>' +
-          '</div>'
-        );
-      }).join('');
+    if (seasonLabelEl) {
+      if (s.season > 1) {
+        var optionsHtml = '';
+        for (var sn = s.season; sn >= 1; sn--) {
+          optionsHtml += '<option value="' + sn + '"' + (sn === s.season ? ' selected' : '') + '>Season ' + sn + '</option>';
+        }
+        seasonLabelEl.innerHTML =
+          '<select id="sModalSeasonSelect" class="shows-season-select" onchange="changeShowModalSeason(this.value)" aria-label="Select Season">' +
+          optionsHtml +
+          '</select>';
+      } else {
+        seasonLabelEl.textContent = s.seasonLabel + ' • ' + s.episodeCountLabel;
+      }
     }
+
+    renderShowModalEpisodes(s, currentModalSeason);
 
     modal.classList.add('active');
     modal.setAttribute('aria-hidden', 'false');
@@ -399,7 +431,7 @@
     var s = currentModalShowKey ? SANDFLIX_SHOWS_DB[currentModalShowKey] : null;
     if (!s) return;
     closeShowDetailsModal(true);
-    openShowEpisodePlayer(s.tmdb, s.season, 1, s.shortTitle + ' — S' + s.season + ' E1');
+    openShowEpisodePlayer(s.tmdb, currentModalSeason, 1, s.shortTitle + ' — S' + currentModalSeason + ' E1');
   }
   window.playCurrentShowFirstEpisode = playCurrentShowFirstEpisode;
 
