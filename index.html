@@ -987,6 +987,8 @@
        PAGE: SHOWS VIEW (Shared across PC, Laptop, Tablet & Mobile)
        ========================================================================= -->
   <section class="page-view" id="shows-view">
+
+    <!-- Netflix Style Sub-Header / Genre Filter Bar (Matches Movies Page) -->
     <div class="netflix-genre-header">
       <div class="netflix-genre-left">
         <button class="page-title-back-btn" onclick="handlePageBack('home')" aria-label="Back" title="Back">
@@ -996,24 +998,187 @@
           </svg>
         </button>
         <h1 class="netflix-genre-title">Shows</h1>
+        <div class="netflix-genre-dropdown">
+          <button class="genre-select-btn" id="showsGenreDropdownBtn" onclick="toggleShowsGenreDropdown()">
+            <span id="currentShowsGenreLabel">Genres</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="7 10 12 15 17 10"></polygon></svg>
+          </button>
+          <div class="genre-dropdown-menu" id="showsGenreDropdownMenu">
+            <a href="javascript:void(0)" class="genre-all-link" onclick="selectShowGenre('all', 'All Shows')">All Shows</a>
+            <a href="javascript:void(0)" onclick="selectShowGenre('trending', 'Trending Now')">Trending Now</a>
+            <a href="javascript:void(0)" onclick="selectShowGenre('indian', 'Indian Web Series &amp; Comedy')">Indian Web Series &amp; Comedy</a>
+            <a href="javascript:void(0)" onclick="selectShowGenre('thriller', 'Sci-Fi, Thriller &amp; Mystery')">Sci-Fi, Thriller &amp; Mystery</a>
+            <a href="javascript:void(0)" onclick="selectShowGenre('reality', 'Reality, Sports &amp; Specials')">Reality, Sports &amp; Specials</a>
+          </div>
+        </div>
       </div>
     </div>
 
-    <div class="shows-coming-soon-wrap">
-      <div class="shows-coming-soon-card">
-        <span class="shows-badge">SANDFLIX SERIES</span>
-        <h2 class="shows-heading">Shows &amp; Web Series</h2>
-        <p class="shows-subtext">Curated TV shows and original series are being added here soon. Meanwhile, explore all movies or browse Trending on Home.</p>
-        <div class="shows-actions">
-          <button class="btn-n-play" onclick="switchPage('movies')">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-            <span>Browse Movies</span>
+    <!-- Netflix-Style Full-Bleed Rounded Hero Billboard for Shows Page (FROM: Season 4) -->
+    <div class="netflix-billboard home-billboard home-billboard-netflix-card" id="showsHeroBillboard" onclick="openShowDetailsModal('from_s4')" title="Click anywhere on Billboard to view FROM Season 4 Episodes">
+      
+      <!-- Backdrop Image (FROM Season 4 Landscape) -->
+      <div class="billboard-backdrop" id="showsBillboardBackdrop" style="background-image: url('assets/images/shows_hero_from_backdrop.jpg');"></div>
+
+      <!-- Cinematic Vignettes -->
+      <div class="netflix-bb-scrim"></div>
+
+      <!-- BOTTOM-LEFT: Custom FROM Series Logo, Metadata & Action Buttons -->
+      <div class="netflix-bb-bottom-left">
+        <div class="netflix-movie-logo-wrap" aria-label="FROM">
+          <svg class="netflix-movie-crest-logo" viewBox="0 0 360 110" role="img" aria-label="FROM">
+            <defs>
+              <linearGradient id="showFromMetallic" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="50%" stop-color="#d1d5db"/>
+                <stop offset="100%" stop-color="#9ca3af"/>
+              </linearGradient>
+              <radialGradient id="showFromCrimson" cx="45%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#dc2626" stop-opacity="0.65"/>
+                <stop offset="55%" stop-color="#7f1d1d" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="120" cy="56" rx="115" ry="42" fill="url(#showFromCrimson)"/>
+            <text x="2" y="84" text-anchor="start" font-family="'Cinzel', Georgia, serif" font-weight="900" font-size="82" letter-spacing="12" fill="url(#showFromMetallic)" stroke="#fca5a5" stroke-width="0.7">FROM</text>
+          </svg>
+        </div>
+
+        <div class="netflix-bb-meta-line">
+          <span>Series</span>
+          <span class="nbb-dot">&bull;</span>
+          <span>Sci-Fi Horror</span>
+          <span class="nbb-dot">&bull;</span>
+          <span>2026</span>
+          <span class="nbb-dot">&bull;</span>
+          <span>Season 4 (10 Episodes)</span>
+          <span class="nbb-dot">&bull;</span>
+          <span class="nbb-rating">A 18+</span>
+        </div>
+
+        <div class="billboard-actions" onclick="event.stopPropagation()">
+          <!-- Primary Play S4 E1 Button -->
+          <button class="btn-n-play" onclick="openShowEpisodePlayer('124364', 4, 1, 'FROM — Season 4 • Episode 1')" title="Play FROM Season 4 Episode 1">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <span>Play S4 E1</span>
           </button>
-          <button class="btn-n-info" onclick="switchPage('home')">
-            <span>Back to Home</span>
+
+          <!-- Episodes & Info Button -->
+          <button class="btn-n-info" onclick="openShowDetailsModal('from_s4')" title="All Episodes &amp; Info">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <span>Episodes &amp; Info</span>
           </button>
         </div>
       </div>
+
+      <!-- BOTTOM-RIGHT: Non-Clickable Netflix Mood Pills -->
+      <div class="netflix-bb-bottom-right" aria-hidden="true">
+        <span class="netflix-bb-tag-pill">
+          <span class="nbb-pill-badge-top">TOP<br>10</span>
+          <span>Top 10</span>
+        </span>
+        <span class="netflix-bb-tag-pill">
+          <svg class="nbb-pill-icon-gold" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"></path>
+          </svg>
+          <span>Sci-Fi, Mystery &amp; Horror</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Netflix Category Rows Section for Shows -->
+    <div class="netflix-rows-container">
+
+      <!-- Shows Row 1: All 10 Shows & Series -->
+      <section class="netflix-row" id="showsRowTrending" data-show-category="trending">
+        <div class="row-header">
+          <h2 class="row-title">
+            <span>Trending Shows &amp; Series on SANDFLIX</span>
+          </h2>
+        </div>
+
+        <div class="n-carousel-wrap">
+          <button class="n-slider-btn prev" onclick="slideNetflixRow('showsRowTrackTrending', -1)" aria-label="Previous shows">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <div class="netflix-slider-track single-movie-track" id="showsRowTrackTrending">
+            <!-- Rendered dynamically via js/shows-rows-data.js -->
+          </div>
+          <button class="n-slider-btn next" onclick="slideNetflixRow('showsRowTrackTrending', 1)" aria-label="Next shows">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Shows Row 2: Indian Web Series & Comedy -->
+      <section class="netflix-row" id="showsRowIndian" data-show-category="indian">
+        <div class="row-header">
+          <h2 class="row-title">
+            <span>Indian Web Series &amp; Comedy</span>
+          </h2>
+        </div>
+
+        <div class="n-carousel-wrap">
+          <button class="n-slider-btn prev" onclick="slideNetflixRow('showsRowTrackIndian', -1)" aria-label="Previous shows">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <div class="netflix-slider-track single-movie-track" id="showsRowTrackIndian">
+            <!-- Rendered dynamically via js/shows-rows-data.js -->
+          </div>
+          <button class="n-slider-btn next" onclick="slideNetflixRow('showsRowTrackIndian', 1)" aria-label="Next shows">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Shows Row 3: Sci-Fi, Thriller & Mystery Series -->
+      <section class="netflix-row" id="showsRowThriller" data-show-category="thriller">
+        <div class="row-header">
+          <h2 class="row-title">
+            <span>Sci-Fi, Thriller &amp; Mystery Series</span>
+          </h2>
+        </div>
+
+        <div class="n-carousel-wrap">
+          <button class="n-slider-btn prev" onclick="slideNetflixRow('showsRowTrackThriller', -1)" aria-label="Previous shows">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <div class="netflix-slider-track single-movie-track" id="showsRowTrackThriller">
+            <!-- Rendered dynamically via js/shows-rows-data.js -->
+          </div>
+          <button class="n-slider-btn next" onclick="slideNetflixRow('showsRowTrackThriller', 1)" aria-label="Next shows">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Shows Row 4: Reality, Sports & Holiday Specials -->
+      <section class="netflix-row" id="showsRowReality" data-show-category="reality">
+        <div class="row-header">
+          <h2 class="row-title">
+            <span>Reality, Sports &amp; Holiday Specials</span>
+          </h2>
+        </div>
+
+        <div class="n-carousel-wrap">
+          <button class="n-slider-btn prev" onclick="slideNetflixRow('showsRowTrackReality', -1)" aria-label="Previous shows">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <div class="netflix-slider-track single-movie-track" id="showsRowTrackReality">
+            <!-- Rendered dynamically via js/shows-rows-data.js -->
+          </div>
+          <button class="n-slider-btn next" onclick="slideNetflixRow('showsRowTrackReality', 1)" aria-label="Next shows">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+      </section>
+
     </div>
   </section>
 
@@ -1928,6 +2093,74 @@
     </div>
   </div>
 
+  <!-- =========================================================================
+       NETFLIX SHOWS EPISODE MODAL (Dedicated Episode-Wise List & TMDB Playback)
+       ========================================================================= -->
+  <div class="netflix-detail-modal" id="showsEpisodeModal" onclick="closeShowDetailsModal()" aria-hidden="true">
+    <div class="n-modal-dialog shows-ep-dialog" onclick="event.stopPropagation()">
+      <button class="n-modal-close" onclick="closeShowDetailsModal()" aria-label="Close dialog">&times;</button>
+
+      <div class="n-modal-hero">
+        <img src="assets/images/shows_hero_from_backdrop.jpg" id="sModalHeroImg" alt="Show Hero" decoding="async">
+        <div class="n-modal-hero-gradient"></div>
+        <div class="n-modal-hero-content">
+          <h2 class="n-modal-title" id="sModalTitle">FROM</h2>
+          <div class="n-modal-actions">
+            <button class="btn-n-play" id="sModalPlayBtn" onclick="playCurrentShowFirstEpisode();">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+              <span id="sModalPlayLabel">Play S4 E1</span>
+            </button>
+            <button class="btn-n-circle" onclick="toggleMyList(this)" title="Add to My List">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </button>
+            <button class="btn-n-circle" onclick="alert('Added to Liked list!');" title="Like">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="n-modal-body">
+        <div class="n-modal-col-main">
+          <div class="n-modal-meta">
+            <span class="match" id="sModalSeasonBadge">Season 4</span>
+            <span class="year" id="sModalYear">2026</span>
+            <span class="age" id="sModalAge">U/A 16+</span>
+            <span class="dur" id="sModalEpCount">10 Episodes</span>
+            <span class="badge">HD / 4K</span>
+            <span class="badge" id="sModalTmdbBadge">TMDB: 124364</span>
+          </div>
+          <p class="n-modal-desc" id="sModalDesc"></p>
+        </div>
+        <div class="n-modal-col-side">
+          <div class="n-modal-info-item">
+            <span class="label">Type:</span>
+            <span class="val" id="sModalType">TV Series</span>
+          </div>
+          <div class="n-modal-info-item">
+            <span class="label">Genres:</span>
+            <span class="val" id="sModalGenres">Sci-Fi, Horror, Mystery</span>
+          </div>
+          <div class="n-modal-info-item">
+            <span class="label">Audio:</span>
+            <span class="val" id="sModalAudio">Hindi, English</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Netflix-Style Episodes List Section -->
+      <div class="shows-episodes-section">
+        <div class="shows-episodes-header">
+          <h3 class="shows-episodes-heading">Episodes</h3>
+          <span class="shows-season-pill" id="sModalSeasonLabel">Season 4</span>
+        </div>
+        <div class="shows-episodes-list" id="showsModalEpisodesList">
+          <!-- Rendered dynamically via js/shows-rows-data.js -->
+        </div>
+      </div>
+    </div>
+  </div>
+
 <!-- =========================================================================
        MOBILE BOTTOM NAVIGATION BAR (Fixed Native OTT Tab Bar for Android & Mobile)
        ========================================================================= -->
@@ -2509,6 +2742,7 @@
 
   <!-- Main Application Script (Production Ready - Fast Cached) -->
   <script src="js/movies-rows-data.js?v=20261201_v221_top10_50_cards_loop"></script>
+  <script src="js/shows-rows-data.js?v=20261201_shows_v1"></script>
   <script src="js/tracks-data.js?v=20261201_v221_top10_50_cards_loop"></script>
   <script src="js/podcasts-categories-data.js?v=20261201_v221_top10_50_cards_loop"></script>
   <script src="js/app.js?v=20261201_v221_top10_50_cards_loop"></script>
