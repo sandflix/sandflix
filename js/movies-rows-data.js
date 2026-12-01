@@ -146,42 +146,49 @@
     if (!track || track.dataset.top10LoopBound === '1') return;
     track.dataset.top10LoopBound = '1';
 
-    const TOTAL_SETS = 5; // 5 pairs of 10 = 50 cards for seamless Netflix loop
+    const TOTAL_SETS = 5;
     const getSetWidth = () => track.scrollWidth / TOTAL_SETS;
 
-    const jumpInstant = (targetLeft) => {
-      const prevSnap = track.style.scrollBehavior;
-      track.style.scrollBehavior = 'auto';
-      try {
-        track.scrollTo({ left: targetLeft, behavior: 'instant' });
-      } catch (e) {
-        track.scrollLeft = targetLeft;
-      }
-      track.style.scrollBehavior = prevSnap || '';
-    };
-
-    // Start cleanly at #1 of the middle (3rd) set so 20 cards exist on left & 29 on right
+    // Position at the start of the middle set (Set 3 of 5 = #1) once visible & laid out
     const resetToMiddle = () => {
+      if (track.dataset.top10Initialized === '1') return;
       const setW = getSetWidth();
-      if (setW > 0) jumpInstant(setW * 2);
+      if (setW > 100) {
+        track.dataset.top10Initialized = '1';
+        const prevSnap = track.style.scrollBehavior;
+        track.style.scrollBehavior = 'auto';
+        track.scrollLeft = setW * 2;
+        track.style.scrollBehavior = prevSnap || '';
+      }
     };
     requestAnimationFrame(resetToMiddle);
     setTimeout(resetToMiddle, 250);
+
+    if (typeof ResizeObserver === 'function') {
+      const ro = new ResizeObserver(function () {
+        resetToMiddle();
+      });
+      ro.observe(track);
+    }
 
     let scrollTimer = null;
     track.addEventListener('scroll', function () {
       clearTimeout(scrollTimer);
       scrollTimer = setTimeout(function () {
         const setW = getSetWidth();
-        if (setW <= 0) return;
+        if (setW <= 100) return;
         const left = track.scrollLeft;
-        // Silently recenter into middle set whenever drifting into outer sets (1st or 4th/5th)
-        if (left >= setW * 3.2) {
-          jumpInstant(left - setW * 2);
-        } else if (left <= setW * 0.8) {
-          jumpInstant(left + setW * 2);
+        // Keep scroll position inside the middle buffer (Sets 2 & 3 of 5)
+        if (left >= setW * 3.5) {
+          track.style.scrollBehavior = 'auto';
+          track.scrollLeft = left - setW * 2;
+          track.style.scrollBehavior = '';
+        } else if (left < setW) {
+          track.style.scrollBehavior = 'auto';
+          track.scrollLeft = left + setW * 2;
+          track.style.scrollBehavior = '';
         }
-      }, 90);
+      }, 70);
     }, { passive: true });
   }
 
@@ -189,10 +196,8 @@
     Object.keys(SANDFLIX_ROW_CARDS).forEach(function (homeTrackId) {
       const isTop10 = homeTrackId === 'rowTrackTop10Movies';
       const baseHtml = SANDFLIX_ROW_CARDS[homeTrackId].join('\n');
-      // 10-10 ke 5 pairs = 50 cards for Top 10 infinite loop carousel
-      const cardsHtml = isTop10
-        ? [baseHtml, baseHtml, baseHtml, baseHtml, baseHtml].join('\n')
-        : baseHtml;
+      // 5 sets of 10 = 50 cards for seamless infinite Top 10 looping
+      const cardsHtml = isTop10 ? [baseHtml, baseHtml, baseHtml, baseHtml, baseHtml].join('\n') : baseHtml;
 
       const homeTrack = document.getElementById(homeTrackId);
       if (homeTrack) {
