@@ -25,15 +25,16 @@
     wwe_wargames_s40: {
       key: 'wwe_wargames_s40',
       tmdb: '1741419',
+      embedType: 'movie',
       title: 'WWE Survivor Series: WarGames (2026)',
       shortTitle: 'WWE Survivor Series: WarGames',
-      type: 'TV Special / Event Series',
+      type: 'Movie / Special Event',
       season: 40,
-      seasonLabel: 'Season 40',
-      episodeCountLabel: '1 Special Event',
+      seasonLabel: 'Season 40 • Special Event',
+      episodeCountLabel: 'Full Event',
       year: '2026',
       age: 'U/A 13+',
-      genres: 'Sports • Wrestling • Action',
+      genres: 'Sports • Wrestling • Action • Movie Event',
       audio: 'English, Hindi',
       landscape: 'assets/images/wwe_survivor_series_wargames_landscape.jpg',
       poster: 'assets/images/wwe_survivor_series_wargames_poster.jpg',
@@ -44,7 +45,7 @@
           title: 'WWE Survivor Series: WarGames 2026 (Full Show)',
           duration: '3h 15m',
           status: 'Released',
-          overview: 'Full Season 40 WarGames premium live event featuring Men’s & Women’s WarGames matches.'
+          overview: 'Full Season 40 WarGames premium live event (Movie-type TMDB ID: 1741419) featuring Men’s & Women’s WarGames matches.'
         }
       ]
     },
@@ -251,17 +252,26 @@
 
   window.SANDFLIX_SHOWS_DB = SANDFLIX_SHOWS_DB;
 
+  function buildShowPlayCall(s, seasonNum, epNum, playTitle) {
+    var safeTitle = String(playTitle || s.shortTitle).replace(/'/g, "\\'");
+    if (s.embedType === 'movie') {
+      return "openEmbedPlayer('" + s.tmdb + "', '" + safeTitle + "', 1, '" + s.key + "')";
+    }
+    return "openShowEpisodePlayer('" + s.tmdb + "', " + seasonNum + ", " + epNum + ", '" + safeTitle + "')";
+  }
+
   function createShowCardHtml(showKey) {
     var s = SANDFLIX_SHOWS_DB[showKey];
     if (!s) return '';
-    var ep1Title = s.shortTitle + ' — S' + s.season + ' E1';
+    var ep1Title = s.embedType === 'movie' ? s.title : (s.shortTitle + ' — S' + s.season + ' E1');
+    var playCall = buildShowPlayCall(s, s.season, 1, ep1Title);
     return (
       '<article class="n-card compact official-master-card show-series-card" onclick="openShowDetailsModal(\'' + s.key + '\')" title="' + s.title + ' (' + s.seasonLabel + ')">' +
       '<div class="n-card-thumb">' +
       '<img src="' + s.landscape + '" data-poster="' + s.poster + '" alt="' + s.shortTitle + '" loading="lazy" decoding="async">' +
       '<div class="n-card-overlay">' +
       '<div class="n-card-actions">' +
-      '<button class="n-btn-circle play" onclick="event.stopPropagation(); openShowEpisodePlayer(\'' + s.tmdb + '\', ' + s.season + ', 1, \'' + ep1Title.replace(/'/g, "\\'") + '\');" title="Play ' + s.seasonLabel + ' Episode 1">' +
+      '<button class="n-btn-circle play" onclick="event.stopPropagation(); ' + playCall + ';" title="Play ' + s.shortTitle + '">' +
       '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>' +
       '</button>' +
       '<button class="n-btn-circle" onclick="event.stopPropagation(); toggleMyList(this);" title="My List">' +
@@ -316,14 +326,17 @@
     if (!epListEl || !s) return;
     currentModalSeason = parseInt(seasonNum, 10) || s.season || 1;
     var playLabel = document.getElementById('sModalPlayLabel');
-    if (playLabel) playLabel.textContent = 'Play S' + currentModalSeason + ' E1';
+    if (playLabel) playLabel.textContent = s.embedType === 'movie' ? 'Play Full Show' : ('Play S' + currentModalSeason + ' E1');
 
     epListEl.innerHTML = s.episodes.map(function (ep) {
-      var epPlayTitle = (s.shortTitle + ' — S' + currentModalSeason + ' E' + ep.number + ' (' + ep.title + ')').replace(/'/g, "\\'");
+      var epPlayTitle = s.embedType === 'movie'
+        ? (s.title + ' — ' + ep.title)
+        : (s.shortTitle + ' — S' + currentModalSeason + ' E' + ep.number + ' (' + ep.title + ')');
+      var epPlayCall = buildShowPlayCall(s, currentModalSeason, ep.number, epPlayTitle);
       var statusClass = (currentModalSeason === s.season && ep.status === 'Scheduled') ? 'is-scheduled' : 'is-released';
       var statusText = (currentModalSeason === s.season) ? ep.status : 'Released';
       return (
-        '<div class="shows-ep-row" onclick="closeShowDetailsModal(true); openShowEpisodePlayer(\'' + s.tmdb + '\', ' + currentModalSeason + ', ' + ep.number + ', \'' + epPlayTitle + '\');" role="button" tabindex="0">' +
+        '<div class="shows-ep-row" onclick="closeShowDetailsModal(true); ' + epPlayCall + ';" role="button" tabindex="0">' +
         '<div class="shows-ep-num">' + ep.number + '</div>' +
         '<div class="shows-ep-thumb">' +
         '<img src="' + s.landscape + '" alt="' + ep.title + '" loading="lazy">' +
@@ -378,7 +391,7 @@
 
     if (heroImg) heroImg.src = s.landscape;
     if (titleEl) titleEl.textContent = s.title;
-    if (playLabel) playLabel.textContent = 'Play S' + currentModalSeason + ' E1';
+    if (playLabel) playLabel.textContent = s.embedType === 'movie' ? 'Play Full Show' : ('Play S' + currentModalSeason + ' E1');
     if (seasonBadge) seasonBadge.textContent = s.seasonLabel;
     if (yearEl) yearEl.textContent = s.year;
     if (ageEl) ageEl.textContent = s.age;
@@ -389,7 +402,7 @@
     if (genresEl) genresEl.textContent = s.genres;
     if (audioEl) audioEl.textContent = s.audio;
     if (seasonLabelEl) {
-      if (s.season > 1) {
+      if (s.embedType !== 'movie' && s.season > 1) {
         var optionsHtml = '';
         for (var sn = s.season; sn >= 1; sn--) {
           optionsHtml += '<option value="' + sn + '"' + (sn === s.season ? ' selected' : '') + '>Season ' + sn + '</option>';
@@ -427,7 +440,11 @@
     var s = currentModalShowKey ? SANDFLIX_SHOWS_DB[currentModalShowKey] : null;
     if (!s) return;
     closeShowDetailsModal(true);
-    openShowEpisodePlayer(s.tmdb, currentModalSeason, 1, s.shortTitle + ' — S' + currentModalSeason + ' E1');
+    if (s.embedType === 'movie') {
+      openEmbedPlayer(s.tmdb, s.title, 1, s.key);
+    } else {
+      openShowEpisodePlayer(s.tmdb, currentModalSeason, 1, s.shortTitle + ' — S' + currentModalSeason + ' E1');
+    }
   }
   window.playCurrentShowFirstEpisode = playCurrentShowFirstEpisode;
 
