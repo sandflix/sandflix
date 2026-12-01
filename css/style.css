@@ -16086,3 +16086,12 @@ body.has-yt-mini-bar #gallery-view {
     margin-bottom: 0 !important;
   }
 }
+
+@media (max-width: 480px) {
+  #showsHeroBillboard.home-billboard-netflix-card {
+    height: clamp(560px, 72vh, 660px) !important;
+    min-height: 560px !important;
+    max-height: 660px !important;
+    aspect-ratio: auto !important;
+  }
+}
