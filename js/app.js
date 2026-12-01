@@ -8228,8 +8228,8 @@ function slideNetflixRow(trackId, direction) {
     const firstCard = track.querySelector('.n-card') || track.firstElementChild;
     const cardRect = firstCard ? firstCard.getBoundingClientRect() : null;
     const cardWidth = cardRect && cardRect.width > 50 ? cardRect.width : 250;
-    const gap = 12;
-    const step = cardWidth + gap;
+    const computedGap = parseFloat(window.getComputedStyle(track).columnGap || window.getComputedStyle(track).gap) || 12;
+    const step = cardWidth + computedGap;
 
     // Viewport-based pagination (smoothly slide visible items minus one, or minimum 1 full card)
     const visibleCards = Math.max(1, Math.floor(track.clientWidth / step));
@@ -8238,6 +8238,24 @@ function slideNetflixRow(trackId, direction) {
 
     const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
     if (maxScroll <= 5) return; // Row fits completely on screen, no slide needed
+
+    // Seamless 50-card infinite loop for Top 10 Movies row
+    if (track.classList.contains('top10-showcase-track')) {
+      const setW = track.scrollWidth / 5;
+      if (setW > 100) {
+        if (direction < 0 && track.scrollLeft < setW * 0.8) {
+          track.style.scrollBehavior = 'auto';
+          track.scrollLeft += setW * 2;
+          track.style.scrollBehavior = '';
+        } else if (direction > 0 && track.scrollLeft > setW * 3.6) {
+          track.style.scrollBehavior = 'auto';
+          track.scrollLeft -= setW * 2;
+          track.style.scrollBehavior = '';
+        }
+      }
+      track.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+      return;
+    }
 
     const currentScroll = track.scrollLeft;
 
