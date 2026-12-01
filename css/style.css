@@ -16012,11 +16012,11 @@ body.has-yt-mini-bar #gallery-view {
 #showsHeroBillboard.home-billboard-netflix-card {
   position: relative !important;
   display: block !important;
-  max-width: 1035px !important;
-  width: calc((100% - 64px) * 0.75) !important;
-  height: clamp(1320px, calc((100vh - 60px) * 2), 1800px) !important;
-  min-height: 1320px !important;
-  max-height: 1800px !important;
+  max-width: 1380px !important;
+  width: calc(100% - 64px) !important;
+  height: clamp(660px, calc(100vh - 60px), 900px) !important;
+  min-height: 660px !important;
+  max-height: 900px !important;
   margin: 10px auto 26px !important;
   padding: 0 !important;
   border-radius: 16px !important;
@@ -16043,20 +16043,20 @@ body.has-yt-mini-bar #gallery-view {
 
 @media (max-width: 1024px) {
   #showsHeroBillboard.home-billboard-netflix-card {
-    width: calc((100% - 32px) * 0.75) !important;
-    height: clamp(1080px, calc((100vh - 70px) * 2), 1400px) !important;
-    min-height: 1080px !important;
-    max-height: 1400px !important;
+    width: calc(100% - 32px) !important;
+    height: clamp(540px, calc(100vh - 70px), 700px) !important;
+    min-height: 540px !important;
+    max-height: 700px !important;
   }
 }
 
 @media (max-width: 768px) {
   #showsHeroBillboard.home-billboard-netflix-card {
-    width: calc((100% - 24px) * 0.75) !important;
-    margin: 10px auto 20px !important;
-    height: clamp(1200px, 148vh, 1440px) !important;
-    min-height: 1200px !important;
-    max-height: 1480px !important;
+    width: auto !important;
+    margin: 10px 12px 20px !important;
+    height: clamp(600px, 74vh, 720px) !important;
+    min-height: 600px !important;
+    max-height: 740px !important;
     aspect-ratio: auto !important;
     border-radius: 14px !important;
   }
@@ -16089,9 +16089,9 @@ body.has-yt-mini-bar #gallery-view {
 
 @media (max-width: 480px) {
   #showsHeroBillboard.home-billboard-netflix-card {
-    height: clamp(1120px, 144vh, 1320px) !important;
-    min-height: 1120px !important;
-    max-height: 1320px !important;
+    height: clamp(560px, 72vh, 660px) !important;
+    min-height: 560px !important;
+    max-height: 660px !important;
     aspect-ratio: auto !important;
   }
 }
