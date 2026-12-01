@@ -62,9 +62,7 @@
       genres: 'Comedy • Talk Show • Variety',
       audio: 'Hindi [Original]',
       landscape: 'assets/images/great_indian_kapil_show_landscape.jpg',
-      
-      jo posters hain, wo achhe se design karna.unke andar jo series hai, unka proper name, aur series jo Netflix ke andar hota hai, card hota hai, card ke andar proper series ka name visible hota hai.usi prakar ke poster add karna and achhe wale poster add karna.
-        poster: 'assets/images/great_indian_kapil_show_poster.jpg',
+      poster: 'assets/images/great_indian_kapil_show_poster.jpg',
       desc: 'Kapil Sharma and his iconic comedy family return for Season 5 with blockbuster celebrity guests, hilarious sketches, musical madness, and non-stop weekend laughter. 10 episodes released out of 13 scheduled.',
       episodes: buildEpisodes(13, {
         season: 5,
