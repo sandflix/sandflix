@@ -160,28 +160,6 @@
         epOverviewPrefix: 'MTV Roadies Season 21 – Rebirth'
       })
     },
-    salish_christmas_s1: {
-      key: 'salish_christmas_s1',
-      tmdb: '341600',
-      title: "Salish's 12 Games of Christmas (2026)",
-      shortTitle: "Salish's 12 Games of Christmas",
-      type: 'TV Series',
-      season: 1,
-      seasonLabel: 'Season 1',
-      episodeCountLabel: '7 Episodes',
-      year: '2026',
-      age: 'U/A 7+',
-      genres: 'Family • Holiday • Comedy',
-      audio: 'English',
-      landscape: 'assets/images/salish_12_games_christmas_landscape.jpg',
-      poster: 'assets/images/salish_12_games_christmas_poster.jpg',
-      desc: 'Festive challenges, surprise twists, and holiday chaos unfold across 7 fun-filled episodes in this heartwarming 2026 Christmas competition series.',
-      episodes: buildEpisodes(7, {
-        season: 1,
-        duration: '28m',
-        epOverviewPrefix: "Salish's 12 Games of Christmas"
-      })
-    },
     the_body_s1: {
       key: 'the_body_s1',
       tmdb: '291507',
@@ -297,7 +275,7 @@
   var SHOWS_ROW_KEYS = {
     showsRowTrackTrending: [
       'from_s4', 'kapil_show_s5', 'dhindora_s2', 'akka_s1', 'wwe_wargames_s40',
-      'roadies_s21', 'the_body_s1', 'the_blue_road_s1', 'manglik_s1', 'salish_christmas_s1'
+      'roadies_s21', 'the_body_s1', 'the_blue_road_s1', 'manglik_s1'
     ],
     showsRowTrackIndian: [
       'kapil_show_s5', 'dhindora_s2', 'akka_s1', 'roadies_s21', 'manglik_s1'
@@ -306,7 +284,7 @@
       'from_s4', 'akka_s1', 'the_body_s1', 'the_blue_road_s1'
     ],
     showsRowTrackReality: [
-      'wwe_wargames_s40', 'kapil_show_s5', 'roadies_s21', 'salish_christmas_s1'
+      'wwe_wargames_s40', 'kapil_show_s5', 'roadies_s21'
     ]
   };
 
