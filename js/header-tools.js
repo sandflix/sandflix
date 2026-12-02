@@ -267,7 +267,7 @@
       orbEl.classList.add('is-thinking');
     }
 
-    var endpoint = window.SANDFLIX_AI_ENDPOINT || '';
+    var endpoint = window.SANDFLIX_AI_ENDPOINT || (location.hostname !== 'sandflix.github.io' && location.protocol.indexOf('http') === 0 ? '/api/ai-talk' : '');
     if (endpoint) {
       fetch(endpoint, {
         method: 'POST',

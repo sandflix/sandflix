@@ -10,8 +10,11 @@ Poadcasts/*.m4a
 !move_trailer_hd.mp4
 *.wav
 
-# Vercel & Cache
+# Vercel, Secrets & Cache
 .vercel
+.env
+.env.local
+.env.*.local
 node_modules
 
 # Temp & testing frames
