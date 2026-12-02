@@ -16141,13 +16141,28 @@ body.has-yt-mini-bar #gallery-view {
 }
 
 .btn-header-ai-talk {
-  border-color: rgba(56, 189, 248, 0.55);
-  background: linear-gradient(135deg, rgba(37, 99, 235, 0.35), rgba(139, 92, 246, 0.35));
+  position: relative;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  padding: 8px 16px;
+  background:
+    linear-gradient(135deg, rgba(16, 18, 28, 0.96), rgba(20, 22, 34, 0.96)) padding-box,
+    linear-gradient(120deg, #38bdf8, #818cf8, #c084fc, #38bdf8) border-box;
+  background-size: 100% 100%, 220% 220%;
+  color: #f8fafc;
+  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: transform 0.18s ease, box-shadow 0.22s ease, background-position 0.4s ease;
+}
+
+.btn-header-ai-talk .ai-talk-sparkle-icon {
+  color: #60a5fa;
+  filter: drop-shadow(0 0 6px rgba(96, 165, 250, 0.7));
+  flex-shrink: 0;
 }
 
 .btn-header-ai-talk:hover {
-  background: linear-gradient(135deg, rgba(37, 99, 235, 0.55), rgba(139, 92, 246, 0.55));
-  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.3);
+  background-position: 0 0, 100% 50%;
+  box-shadow: 0 8px 26px rgba(99, 102, 241, 0.42), 0 0 14px rgba(56, 189, 248, 0.3);
 }
 
 @media (max-width: 768px) {
@@ -16881,10 +16896,42 @@ body.has-yt-mini-bar #gallery-view {
 @media (max-width: 768px) {
   #ai-talk-view {
     padding-top: 58px !important;
+    padding-bottom: 76px !important;
+  }
+
+  .ait-topbar {
+    padding: 12px 14px !important;
+  }
+
+  .ait-topbar-controls {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .ait-voice-select {
+    max-width: 170px;
+    font-size: 0.76rem;
   }
 
   .ait-workspace {
-    width: calc(100% - 20px);
-    min-height: 72vh;
+    width: calc(100% - 16px);
+    min-height: calc(100dvh - 180px);
+    border-radius: 14px;
+  }
+
+  .ait-messages {
+    max-height: calc(100dvh - 330px);
+    padding: 14px;
+  }
+
+  .ait-live-orb {
+    width: 144px;
+    height: 144px;
+  }
+
+  .ait-live-orb-core {
+    width: 110px;
+    height: 110px;
   }
 }
