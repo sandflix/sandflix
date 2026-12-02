@@ -292,8 +292,8 @@
   }
 
   function finishAiTalkTurn(userText, replyText, actions, isVoiceMode) {
-    aitChatHistory.push({ role: 'user', parts: [{ text: userText }] });
-    aitChatHistory.push({ role: 'model', parts: [{ text: replyText }] });
+    aitChatHistory.push({ role: 'user', content: userText });
+    aitChatHistory.push({ role: 'assistant', content: replyText });
 
     appendAiTalkPageMessage('assistant', replyText, actions);
 
