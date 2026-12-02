@@ -11,6 +11,26 @@ const path = require('path');
 const PORT = 3000;
 const ROOT_DIR = __dirname;
 
+// Load local .env file into process.env (zero external dependencies)
+(function loadLocalEnv() {
+  try {
+    const envPath = path.join(ROOT_DIR, '.env');
+    if (!fs.existsSync(envPath)) return;
+    const lines = fs.readFileSync(envPath, 'utf8').split(/\r?\n/);
+    for (const line of lines) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith('#')) continue;
+      const eqIdx = trimmed.indexOf('=');
+      if (eqIdx === -1) continue;
+      const key = trimmed.slice(0, eqIdx).trim();
+      const val = trimmed.slice(eqIdx + 1).trim().replace(/^['"]|['"]$/g, '');
+      if (key && !(key in process.env)) {
+        process.env[key] = val;
+      }
+    }
+  } catch (e) {}
+})();
+
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -31,6 +51,69 @@ const MIME_TYPES = {
 
 const server = http.createServer((req, res) => {
   let reqPath = decodeURIComponent(req.url.split('?')[0]);
+
+  // REST API: Sandflix AI Talk (OpenRouter + NVIDIA Nemotron 3 Ultra Free)
+  if (reqPath === '/api/ai-talk') {
+    if (req.method === 'OPTIONS') {
+      res.writeHead(200, {
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Methods': 'POST, OPTIONS',
+        'Access-Control-Allow-Headers': 'Content-Type'
+      });
+      return res.end();
+    }
+    if (req.method !== 'POST') {
+      res.writeHead(405, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ error: 'Method not allowed' }));
+    }
+    const apiKey = process.env.OPENROUTER_API_KEY;
+    if (!apiKey) {
+      res.writeHead(503, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ error: 'OPENROUTER_API_KEY missing in .env' }));
+    }
+    let bodyStr = '';
+    req.on('data', chunk => { bodyStr += chunk; });
+    req.on('end', async () => {
+      try {
+        const parsed = JSON.parse(bodyStr || '{}');
+        const message = parsed.message;
+        const history = Array.isArray(parsed.history) ? parsed.history.slice(-12) : [];
+        if (!message) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({ error: 'Missing message' }));
+        }
+        const messages = [
+          {
+            role: 'system',
+            content: 'You are Sandflix AI, a warm, friendly, human-like voice and chat companion for Sandflix (Movies, TV Shows & Series, Music, Podcasts, Audiobooks). Speak naturally in Hindi, Hinglish, or English.'
+          },
+          ...history.map(m => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: String(m.content || '') })).filter(m => m.content),
+          { role: 'user', content: String(message) }
+        ];
+        const upstream = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${apiKey}`,
+            'HTTP-Referer': 'https://sandflix.github.io/sandflix/',
+            'X-Title': 'SANDFLIX AI Talk',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ model: 'nvidia/nemotron-3-ultra-550b-a55b:free', messages })
+        });
+        const data = await upstream.json();
+        const reply = data?.choices?.[0]?.message?.content || 'Sorry, please try again.';
+        res.writeHead(upstream.ok ? 200 : upstream.status, {
+          'Content-Type': 'application/json',
+          'Access-Control-Allow-Origin': '*'
+        });
+        return res.end(JSON.stringify({ reply }));
+      } catch (err) {
+        res.writeHead(500, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify({ error: 'OpenRouter request failed' }));
+      }
+    });
+    return;
+  }
 
   // REST API: Local AudioBookss Library Endpoint
   if (reqPath === '/api/audiobooks') {
