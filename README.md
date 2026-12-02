@@ -163,3 +163,13 @@ Aapki local video file ke liye ek modern, full-featured OTT/Cinema style web pla
 - **T**: Theater Mode toggle
 - **M**: Mute / Unmute
 - **0 - 9**: Jump directly to 0% - 90% of the movie
+
+---
+
+## 🤖 AI Talk, Public APIs & Engineering References:
+- **Engineering Skills Reference:** [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills)
+- **Public APIs Directory:** [public-apis](https://github.com/public-apis/public-apis) & [APILayer](https://apilayer.com/?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo)
+- **Sandflix Backend & AI Endpoints:**
+  - `POST /api/ai-talk` — Conversation API (OpenRouter `nvidia/nemotron-3-ultra-550b-a55b:free` + free fallback)
+  - `POST /api/tts` — Human-like Female TTS (ElevenLabs `eleven_multilingual_v2` when `ELEVENLABS_API_KEY` is set + Microsoft Edge Neural `hi-IN-SwaraNeural` / `en-IN-NeerjaExpressiveNeural` fallback)
+  - `GET /api/catalog` — Structured entertainment catalog API (Movies, Shows, Audiobooks, Podcasts)
