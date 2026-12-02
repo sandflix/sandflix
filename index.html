@@ -27,7 +27,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/android-chrome-192x192.png?v=3">
   <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/android-chrome-512x512.png?v=3">
 
-  <link rel="stylesheet" href="css/style.css?v=20261202_tools_v1">
+  <link rel="stylesheet" href="css/style.css?v=20261202_tools_v2">
 
   <!-- Exact Netflix Desktop Pill Search Capsule Styling (1:1 Replica of Netflix Desktop Reference) -->
 
@@ -90,16 +90,19 @@
           </div>
         </div>
 
-        <button class="btn-header-tool btn-header-scanner" onclick="openSandflixScannerModal()" title="Open Sandflix QR Scanner" aria-label="Sandflix QR Scanner">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
-            <path d="M14 14h3v3h-3z"></path>
-            <path d="M17 17h4v4h-4z"></path>
-            <path d="M21 14v.01M14 21v.01"></path>
+        <button class="btn-header-tool btn-header-scanner btn-header-icon-only" onclick="openSandflixScannerModal()" title="Sandflix QR Scanner" aria-label="Sandflix QR Scanner">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7V5a1 1 0 0 1 1-1h2"></path>
+            <path d="M17 4h2a1 1 0 0 1 1 1v2"></path>
+            <path d="M20 17v2a1 1 0 0 1-1 1h-2"></path>
+            <path d="M7 20H5a1 1 0 0 1-1-1v-2"></path>
+            <rect x="7.5" y="7.5" width="3.5" height="3.5" rx="0.6" fill="currentColor" stroke="none"></rect>
+            <rect x="13" y="7.5" width="3.5" height="3.5" rx="0.6" fill="currentColor" stroke="none"></rect>
+            <rect x="7.5" y="13" width="3.5" height="3.5" rx="0.6" fill="currentColor" stroke="none"></rect>
+            <rect x="13" y="13" width="1.6" height="1.6" rx="0.3" fill="currentColor" stroke="none"></rect>
+            <rect x="15" y="15" width="1.6" height="1.6" rx="0.3" fill="currentColor" stroke="none"></rect>
+            <line x1="3" y1="12" x2="21" y2="12" stroke="#e50914" stroke-width="1.6"></line>
           </svg>
-          <span>Scanner</span>
         </button>
 
         <button class="btn-header-tool btn-header-ai-talk" onclick="openSandflixAiTalkModal()" title="Talk with Sandflix AI (Chat &amp; Voice)" aria-label="AI Talk">
