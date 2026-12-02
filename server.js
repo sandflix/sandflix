@@ -161,6 +161,47 @@ const server = http.createServer((req, res) => {
           });
           return res.end(cachedBuf);
         }
+
+        // Tier 1: ElevenLabs Multilingual v2 (when ELEVENLABS_API_KEY is set in .env)
+        const elevenKey = process.env.ELEVENLABS_API_KEY;
+        if (elevenKey) {
+          (async () => {
+            try {
+              const voiceId = process.env.ELEVENLABS_VOICE_ID || 'EXAVITQu4vr4xnSDxMaL';
+              const elRes = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}`, {
+                method: 'POST',
+                signal: AbortSignal.timeout(10000),
+                headers: {
+                  'xi-api-key': elevenKey,
+                  'Content-Type': 'application/json',
+                  Accept: 'audio/mpeg'
+                },
+                body: JSON.stringify({
+                  text: text.slice(0, 800),
+                  model_id: 'eleven_multilingual_v2',
+                  voice_settings: { stability: 0.45, similarity_boost: 0.8 }
+                })
+              });
+              if (elRes.ok) {
+                const audioBuf = Buffer.from(await elRes.arrayBuffer());
+                if (global.__ttsCache.size >= 100) {
+                  global.__ttsCache.delete(global.__ttsCache.keys().next().value);
+                }
+                global.__ttsCache.set(cacheKey, audioBuf);
+                res.writeHead(200, {
+                  'Content-Type': 'audio/mpeg',
+                  'Content-Length': audioBuf.length,
+                  'Access-Control-Allow-Origin': '*'
+                });
+                return res.end(audioBuf);
+              }
+            } catch (e) {}
+            runEdgeTts();
+          })();
+          return;
+        }
+
+        function runEdgeTts() {
         const py = spawn('python', ['-m', 'edge_tts', '--voice', voice, '--text', text.slice(0, 800), '--write-media', '-']);
         const chunks = [];
         py.stdout.on('data', d => chunks.push(d));
@@ -191,12 +232,32 @@ const server = http.createServer((req, res) => {
           });
           res.end(audioBuf);
         });
+        }
+        runEdgeTts();
       } catch (e) {
         res.writeHead(500, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({ error: 'Invalid TTS request' }));
       }
     });
     return;
+  }
+
+  // REST API: Sandflix Backend Catalog Data Endpoint
+  if (reqPath === '/api/catalog') {
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Access-Control-Allow-Origin': '*'
+    });
+    return res.end(JSON.stringify({
+      success: true,
+      platform: 'SANDFLIX',
+      services: ['Movies', 'TV Shows & Series', 'Music', 'Podcasts', 'Audiobooks'],
+      endpoints: {
+        aiTalk: '/api/ai-talk',
+        tts: '/api/tts',
+        audiobooks: '/api/audiobooks'
+      }
+    }));
   }
 
   // REST API: Local AudioBookss Library Endpoint
