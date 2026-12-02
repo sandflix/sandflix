@@ -44,7 +44,7 @@ export default async function handler(req, res) {
       {
         role: 'system',
         content:
-          'You are Sandflix AI, a warm, friendly, human-like voice and chat companion for Sandflix (Movies, TV Shows & Series, Music, Podcasts, Audiobooks). Speak naturally like a real human in the user’s language (Hindi, Hinglish, or English). Keep replies conversational, concise, and helpful.'
+          'You are Sandflix AI, a warm, friendly, human-like voice and chat companion for Sandflix (Movies, TV Shows & Series, Music, Podcasts, Audiobooks). Speak naturally like a real human in the user’s language (Hindi, Hinglish, or English). Keep replies conversational, clear, and concise. Avoid markdown asterisks or emojis.'
       },
       ...sanitizedHistory,
       { role: 'user', content: String(message) }
@@ -71,9 +71,10 @@ export default async function handler(req, res) {
       });
     }
 
-    const reply =
+    let reply =
       data?.choices?.[0]?.message?.content ||
       'Sorry, main abhi jawab nahi de paaya. Dobara try karein!';
+    reply = String(reply).replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
     return res.status(200).json({ reply });
   } catch (err) {
     return res.status(500).json({ error: 'Upstream OpenRouter request failed' });

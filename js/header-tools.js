@@ -236,24 +236,96 @@
   }
   window.resetAiTalkPageChat = resetAiTalkPageChat;
 
-  function speakAiTalkPage(text, onDone) {
+  var activeTtsAudio = null;
+  var aitSilenceTimer = null;
+
+  function stopAllAiSpeech() {
+    if (activeTtsAudio) {
+      try {
+        activeTtsAudio.pause();
+        activeTtsAudio.src = '';
+      } catch (e) {}
+      activeTtsAudio = null;
+    }
+    if (window.speechSynthesis) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+  }
+
+  function pickBestBrowserVoice() {
+    if (!('speechSynthesis' in window)) return null;
+    var voices = window.speechSynthesis.getVoices() || [];
+    var preferred = voices.find(function (v) {
+      return /natural|neural|google|online/i.test(v.name) && /^(hi|en-IN|en-US)/i.test(v.lang);
+    });
+    return preferred || voices.find(function (v) { return /^(hi|en-IN)/i.test(v.lang); }) || null;
+  }
+
+  function speakWithBrowserFallback(clean, onDone) {
     if (!('speechSynthesis' in window)) {
       if (onDone) onDone();
       return;
     }
     try {
       window.speechSynthesis.cancel();
-      var clean = String(text).replace(/\*\*/g, '').replace(/\n/g, ' ');
       var utter = new SpeechSynthesisUtterance(clean);
-      var voiceChoice = (document.getElementById('aitVoiceSelect') || {}).value || 'Aoede';
-      utter.pitch = voiceChoice === 'Charon' ? 0.85 : (voiceChoice === 'Puck' ? 1.08 : 1.0);
-      utter.rate = 1.02;
+      var bestVoice = pickBestBrowserVoice();
+      if (bestVoice) utter.voice = bestVoice;
+      utter.rate = 1.0;
+      utter.pitch = 1.0;
       utter.onend = function () { if (onDone) onDone(); };
       utter.onerror = function () { if (onDone) onDone(); };
       window.speechSynthesis.speak(utter);
     } catch (e) {
       if (onDone) onDone();
     }
+  }
+
+  function speakAiTalkPage(text, onDone) {
+    stopAllAiSpeech();
+    var clean = String(text || '').replace(/[*_#`~<>]/g, '').replace(/\n+/g, ' ').trim();
+    if (!clean) {
+      if (onDone) onDone();
+      return;
+    }
+
+    var canUseNeuralTts = location.hostname !== 'sandflix.github.io' && location.protocol.indexOf('http') === 0;
+    if (!canUseNeuralTts) {
+      speakWithBrowserFallback(clean, onDone);
+      return;
+    }
+
+    var voiceChoice = (document.getElementById('aitVoiceSelect') || {}).value || 'en-US-AvaMultilingualNeural';
+    fetch('/api/tts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: clean, voice: voiceChoice })
+    })
+      .then(function (r) {
+        if (!r.ok) throw new Error('TTS HTTP ' + r.status);
+        return r.blob();
+      })
+      .then(function (blob) {
+        var url = URL.createObjectURL(blob);
+        var audio = new Audio(url);
+        activeTtsAudio = audio;
+        audio.onended = function () {
+          URL.revokeObjectURL(url);
+          if (activeTtsAudio === audio) activeTtsAudio = null;
+          if (onDone) onDone();
+        };
+        audio.onerror = function () {
+          URL.revokeObjectURL(url);
+          if (activeTtsAudio === audio) activeTtsAudio = null;
+          speakWithBrowserFallback(clean, onDone);
+        };
+        audio.play().catch(function () {
+          speakWithBrowserFallback(clean, onDone);
+        });
+      })
+      .catch(function () {
+        speakWithBrowserFallback(clean, onDone);
+      });
   }
 
   function processAiTalkPageTurn(cleanText, isVoiceMode) {
@@ -394,32 +466,89 @@
       aitLiveActive = false;
       return;
     }
+    if (aitSilenceTimer) {
+      clearTimeout(aitSilenceTimer);
+      aitSilenceTimer = null;
+    }
     try {
       aitPageRec = new SpeechRec();
       aitPageRec.lang = 'en-IN';
-      aitPageRec.interimResults = false;
+      aitPageRec.continuous = true;
+      aitPageRec.interimResults = true;
+
+      var committedBuffer = '';
+      var latestInterim = '';
+      var submitted = false;
+
       if (orbEl) orbEl.classList.add('is-listening');
-      if (statusEl) statusEl.textContent = 'Listening... Speak now';
+      if (statusEl) statusEl.textContent = 'Listening... Speak naturally';
       if (captionEl) captionEl.textContent = 'Hands-free Live Voice active';
 
+      function submitBufferedSpeech() {
+        if (submitted) return;
+        var fullText = (committedBuffer + ' ' + latestInterim).replace(/\s+/g, ' ').trim();
+        if (!fullText || !aitLiveActive) return;
+        submitted = true;
+        if (aitSilenceTimer) {
+          clearTimeout(aitSilenceTimer);
+          aitSilenceTimer = null;
+        }
+        try { aitPageRec.stop(); } catch (err) {}
+        if (orbEl) orbEl.classList.remove('is-listening');
+        if (captionEl) captionEl.textContent = 'You: "' + fullText + '"';
+        initAiTalkPageGreeting();
+        appendAiTalkPageMessage('user', fullText);
+        processAiTalkPageTurn(fullText, true);
+      }
+
       aitPageRec.onresult = function (e) {
-        var tr = e.results && e.results[0] && e.results[0][0] ? e.results[0][0].transcript : '';
-        if (orbEl) orbEl.classList.remove('is-listening');
-        if (tr && aitLiveActive) {
-          if (captionEl) captionEl.textContent = 'You: "' + tr + '"';
-          initAiTalkPageGreeting();
-          appendAiTalkPageMessage('user', tr);
-          processAiTalkPageTurn(tr, true);
-        } else if (aitLiveActive) {
-          startAiTalkLiveListen();
+        if (!aitLiveActive || submitted) return;
+        var interim = '';
+        var finals = '';
+        for (var i = 0; i < e.results.length; i++) {
+          var res = e.results[i];
+          var txt = res[0] ? res[0].transcript : '';
+          if (res.isFinal) finals += txt + ' ';
+          else interim += txt + ' ';
+        }
+        committedBuffer = finals.trim();
+        latestInterim = interim.trim();
+        var livePreview = (committedBuffer + ' ' + latestInterim).replace(/\s+/g, ' ').trim();
+        if (livePreview && captionEl) {
+          captionEl.textContent = 'You: "' + livePreview + '"';
+        }
+        if (aitSilenceTimer) clearTimeout(aitSilenceTimer);
+        if (livePreview) {
+          aitSilenceTimer = setTimeout(submitBufferedSpeech, 1150);
         }
       };
-      aitPageRec.onerror = function () {
+
+      aitPageRec.onerror = function (ev) {
         if (orbEl) orbEl.classList.remove('is-listening');
-        if (aitLiveActive) {
-          if (statusEl) statusEl.textContent = 'Tap the orb to resume listening';
+        if (aitLiveActive && !submitted) {
+          if (ev && ev.error === 'no-speech') {
+            setTimeout(function () {
+              if (aitLiveActive && !submitted) startAiTalkLiveListen();
+            }, 250);
+          } else if (statusEl) {
+            statusEl.textContent = 'Tap the orb to resume listening';
+          }
         }
       };
+
+      aitPageRec.onend = function () {
+        if (aitLiveActive && !submitted) {
+          var pending = (committedBuffer + ' ' + latestInterim).replace(/\s+/g, ' ').trim();
+          if (pending) {
+            submitBufferedSpeech();
+          } else {
+            setTimeout(function () {
+              if (aitLiveActive) startAiTalkLiveListen();
+            }, 250);
+          }
+        }
+      };
+
       aitPageRec.start();
     } catch (e) {
       stopAiTalkLiveCall();
@@ -428,6 +557,10 @@
 
   function stopAiTalkLiveCall() {
     aitLiveActive = false;
+    if (aitSilenceTimer) {
+      clearTimeout(aitSilenceTimer);
+      aitSilenceTimer = null;
+    }
     var orbEl = document.getElementById('aitLiveOrb');
     var statusEl = document.getElementById('aitLiveStatus');
     var callBtn = document.getElementById('aitLiveCallBtn');
@@ -439,12 +572,18 @@
     if (aitPageRec) {
       try { aitPageRec.stop(); } catch (e) {}
     }
-    if (window.speechSynthesis) {
-      try { window.speechSynthesis.cancel(); } catch (e) {}
-    }
+    stopAllAiSpeech();
   }
 
   function toggleAiTalkLiveCall() {
+    var orbEl = document.getElementById('aitLiveOrb');
+    // Barge-in: if AI is currently speaking, interrupt and immediately listen again
+    if (aitLiveActive && orbEl && orbEl.classList.contains('is-speaking')) {
+      stopAllAiSpeech();
+      orbEl.classList.remove('is-speaking');
+      startAiTalkLiveListen();
+      return;
+    }
     if (aitLiveActive) {
       stopAiTalkLiveCall();
       return;
