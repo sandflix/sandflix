@@ -162,13 +162,13 @@ const server = http.createServer((req, res) => {
           return res.end(cachedBuf);
         }
 
-        // Tier 1: ElevenLabs Multilingual v2 (when ELEVENLABS_API_KEY is set in .env)
+        // Tier 1: ElevenLabs Multilingual v2 (tries custom voice f1abxvIEijusskcPWE5x, falls back to premade Sarah EXAVITQu4vr4xnSDxMaL on Free Plan 402)
         const elevenKey = process.env.ELEVENLABS_API_KEY;
         if (elevenKey) {
           (async () => {
             try {
-              const voiceId = process.env.ELEVENLABS_VOICE_ID || 'f1abxvIEijusskcPWE5x';
-              const elRes = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}`, {
+              const primaryVoice = process.env.ELEVENLABS_VOICE_ID || 'f1abxvIEijusskcPWE5x';
+              const callEleven = (vId) => fetch(`https://api.elevenlabs.io/v1/text-to-speech/${vId}`, {
                 method: 'POST',
                 signal: AbortSignal.timeout(10000),
                 headers: {
@@ -182,6 +182,10 @@ const server = http.createServer((req, res) => {
                   voice_settings: { stability: 0.45, similarity_boost: 0.8 }
                 })
               });
+              let elRes = await callEleven(primaryVoice);
+              if (elRes.status === 402 && primaryVoice !== 'EXAVITQu4vr4xnSDxMaL') {
+                elRes = await callEleven('EXAVITQu4vr4xnSDxMaL');
+              }
               if (elRes.ok) {
                 const audioBuf = Buffer.from(await elRes.arrayBuffer());
                 if (global.__ttsCache.size >= 100) {
