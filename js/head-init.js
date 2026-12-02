@@ -111,6 +111,7 @@
           'home': 'home-view',
           'movies': 'movies-view',
           'shows': 'shows-view',
+          'scanner': 'scanner-view',
           'trailer': 'trailer-view',
           'watch': 'watch-view',
           'gallery': 'gallery-view',
