@@ -167,7 +167,7 @@ const server = http.createServer((req, res) => {
         if (elevenKey) {
           (async () => {
             try {
-              const voiceId = process.env.ELEVENLABS_VOICE_ID || 'EXAVITQu4vr4xnSDxMaL';
+              const voiceId = process.env.ELEVENLABS_VOICE_ID || 'f1abxvIEijusskcPWE5x';
               const elRes = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}`, {
                 method: 'POST',
                 signal: AbortSignal.timeout(10000),

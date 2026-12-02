@@ -19,8 +19,8 @@ export default async function handler(req, res) {
     const clean = String(text || '').replace(/[*_#`~<>]/g, '').trim().slice(0, 800);
     if (!clean) return res.status(400).json({ error: 'Missing text' });
 
-    // Sarah (EXAVITQu4vr4xnSDxMaL) — warm natural female voice on ElevenLabs Multilingual v2
-    const voiceId = process.env.ELEVENLABS_VOICE_ID || 'EXAVITQu4vr4xnSDxMaL';
+    // Permanent ElevenLabs Voice ID: f1abxvIEijusskcPWE5x
+    const voiceId = process.env.ELEVENLABS_VOICE_ID || 'f1abxvIEijusskcPWE5x';
     const upstream = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}`, {
       method: 'POST',
       signal: AbortSignal.timeout(10000),
