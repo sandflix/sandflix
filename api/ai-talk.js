@@ -1,6 +1,6 @@
-// Vercel Serverless Function for Sandflix AI Talk
-// Store your API key safely in Vercel Project Settings -> Environment Variables:
-//   GEMINI_API_KEY = <your-key>
+// Vercel Serverless Function for Sandflix AI Talk (OpenRouter + NVIDIA Nemotron 3 Ultra Free)
+// Set in Vercel Project Settings -> Environment Variables:
+//   OPENROUTER_API_KEY = <your-openrouter-api-key>
 // Never commit API keys to GitHub!
 
 export default async function handler(req, res) {
@@ -16,10 +16,10 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = process.env.OPENROUTER_API_KEY;
   if (!apiKey) {
     return res.status(503).json({
-      error: 'GEMINI_API_KEY is not configured in Vercel Environment Variables.'
+      error: 'OPENROUTER_API_KEY is not configured in Vercel Environment Variables.'
     });
   }
 
@@ -29,31 +29,53 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: 'Missing message' });
     }
 
-    const contents = [
-      ...history.slice(-12),
-      { role: 'user', parts: [{ text: String(message) }] }
+    const sanitizedHistory = Array.isArray(history)
+      ? history.slice(-12).map((item) => ({
+          role: item && item.role === 'assistant' ? 'assistant' : 'user',
+          content: String(
+            (item && item.content) ||
+            (item && item.parts && item.parts[0] && item.parts[0].text) ||
+            ''
+          )
+        })).filter((m) => m.content)
+      : [];
+
+    const messages = [
+      {
+        role: 'system',
+        content:
+          'You are Sandflix AI, a warm, friendly, human-like voice and chat companion for Sandflix (Movies, TV Shows & Series, Music, Podcasts, Audiobooks). Speak naturally like a real human in the user’s language (Hindi, Hinglish, or English). Keep replies conversational, concise, and helpful.'
+      },
+      ...sanitizedHistory,
+      { role: 'user', content: String(message) }
     ];
 
-    const upstream = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          systemInstruction: {
-            parts: [{
-              text: 'You are Sandflix AI, a warm, natural, human-like entertainment companion for Sandflix (Movies, TV Shows, Music, Podcasts, Audiobooks). Reply concisely in the user’s language (Hindi, Hinglish, or English).'
-            }]
-          },
-          contents
-        })
-      }
-    );
+    const upstream = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'HTTP-Referer': 'https://sandflix.github.io/sandflix/',
+        'X-Title': 'SANDFLIX AI Talk',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        model: 'nvidia/nemotron-3-ultra-550b-a55b:free',
+        messages
+      })
+    });
 
     const data = await upstream.json();
-    const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Sorry, I could not generate a response right now.';
+    if (!upstream.ok) {
+      return res.status(upstream.status).json({
+        error: data?.error?.message || 'OpenRouter request failed'
+      });
+    }
+
+    const reply =
+      data?.choices?.[0]?.message?.content ||
+      'Sorry, main abhi jawab nahi de paaya. Dobara try karein!';
     return res.status(200).json({ reply });
   } catch (err) {
-    return res.status(500).json({ error: 'Upstream AI request failed' });
+    return res.status(500).json({ error: 'Upstream OpenRouter request failed' });
   }
 }
