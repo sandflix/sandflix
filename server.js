@@ -8,6 +8,7 @@ const https = require('https');
 const fs = require('fs');
 const path = require('path');
 
+const { spawn } = require('child_process');
 const PORT = 3000;
 const ROOT_DIR = __dirname;
 
@@ -85,7 +86,7 @@ const server = http.createServer((req, res) => {
         const messages = [
           {
             role: 'system',
-            content: 'You are Sandflix AI, a warm, friendly, human-like voice and chat companion for Sandflix (Movies, TV Shows & Series, Music, Podcasts, Audiobooks). Speak naturally in Hindi, Hinglish, or English.'
+            content: 'You are Sandflix AI, a warm, natural, human-like voice and chat companion for Sandflix (Movies, TV Shows & Series, Music, Podcasts, Audiobooks). Speak like a real human in natural Hindi, Hinglish, or English matching the user. Keep replies conversational, clear, and concise (2-4 sentences for voice). Do not use markdown asterisks, bullet symbols, or emojis.'
           },
           ...history.map(m => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: String(m.content || '') })).filter(m => m.content),
           { role: 'user', content: String(message) }
@@ -101,7 +102,8 @@ const server = http.createServer((req, res) => {
           body: JSON.stringify({ model: 'nvidia/nemotron-3-ultra-550b-a55b:free', messages })
         });
         const data = await upstream.json();
-        const reply = data?.choices?.[0]?.message?.content || 'Sorry, please try again.';
+        let reply = data?.choices?.[0]?.message?.content || 'Sorry, please try again.';
+        reply = String(reply).replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
         res.writeHead(upstream.ok ? 200 : upstream.status, {
           'Content-Type': 'application/json',
           'Access-Control-Allow-Origin': '*'
@@ -110,6 +112,71 @@ const server = http.createServer((req, res) => {
       } catch (err) {
         res.writeHead(500, { 'Content-Type': 'application/json' });
         return res.end(JSON.stringify({ error: 'OpenRouter request failed' }));
+      }
+    });
+    return;
+  }
+
+  // REST API: Neural Human-Like TTS via edge-tts
+  if (reqPath === '/api/tts') {
+    if (req.method === 'OPTIONS') {
+      res.writeHead(200, {
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Methods': 'POST, OPTIONS',
+        'Access-Control-Allow-Headers': 'Content-Type'
+      });
+      return res.end();
+    }
+    if (req.method !== 'POST') {
+      res.writeHead(405, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ error: 'Method not allowed' }));
+    }
+    let bodyStr = '';
+    req.on('data', chunk => { bodyStr += chunk; });
+    req.on('end', () => {
+      try {
+        const parsed = JSON.parse(bodyStr || '{}');
+        const text = String(parsed.text || '').replace(/[*_#`~<>]/g, '').trim();
+        const allowedVoices = new Set([
+          'en-US-AvaMultilingualNeural',
+          'hi-IN-SwaraNeural',
+          'en-IN-NeerjaExpressiveNeural',
+          'en-IN-PrabhatNeural',
+          'hi-IN-MadhurNeural'
+        ]);
+        const voice = allowedVoices.has(parsed.voice) ? parsed.voice : 'en-US-AvaMultilingualNeural';
+        if (!text) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({ error: 'Missing text' }));
+        }
+        const py = spawn('python', ['-m', 'edge_tts', '--voice', voice, '--text', text.slice(0, 1200), '--write-media', '-']);
+        const chunks = [];
+        py.stdout.on('data', d => chunks.push(d));
+        py.on('error', () => {
+          if (!res.headersSent) {
+            res.writeHead(500, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ error: 'TTS spawn error' }));
+          }
+        });
+        py.on('close', code => {
+          if (code !== 0 || chunks.length === 0) {
+            if (!res.headersSent) {
+              res.writeHead(500, { 'Content-Type': 'application/json' });
+              res.end(JSON.stringify({ error: 'TTS generation failed' }));
+            }
+            return;
+          }
+          const audioBuf = Buffer.concat(chunks);
+          res.writeHead(200, {
+            'Content-Type': 'audio/mpeg',
+            'Content-Length': audioBuf.length,
+            'Access-Control-Allow-Origin': '*'
+          });
+          res.end(audioBuf);
+        });
+      } catch (e) {
+        res.writeHead(500, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: 'Invalid TTS request' }));
       }
     });
     return;
