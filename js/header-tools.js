@@ -532,7 +532,7 @@
       return;
     }
 
-    var voiceChoice = (document.getElementById('aitVoiceSelect') || {}).value || 'hi-IN-SwaraNeural';
+    var voiceChoice = (document.getElementById('aitVoiceSelect') || {}).value || 'f1abxvIEijusskcPWE5x';
     var ttsCtrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     var ttsTimer = ttsCtrl ? setTimeout(function () { ttsCtrl.abort(); }, 8000) : null;
 
