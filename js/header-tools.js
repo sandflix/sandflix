@@ -170,12 +170,30 @@
   var aitPageListening = false;
   var aitChatHistory = [];
 
+  var AIT_STORAGE_KEY = 'sandflix_aitalk_history_v1';
+
+  function saveAiChatHistory() {
+    try {
+      localStorage.setItem(AIT_STORAGE_KEY, JSON.stringify(aitChatHistory.slice(-20)));
+    } catch (e) {}
+  }
+
   function initAiTalkPageGreeting() {
     var list = document.getElementById('aitPageMessages');
     if (!list || list.children.length > 0) return;
+    try {
+      var saved = JSON.parse(localStorage.getItem(AIT_STORAGE_KEY) || '[]');
+      if (Array.isArray(saved) && saved.length > 0) {
+        aitChatHistory = saved.slice(-20);
+        aitChatHistory.forEach(function (m) {
+          appendAiTalkPageMessage(m.role === 'user' ? 'user' : 'assistant', m.content, []);
+        });
+        return;
+      }
+    } catch (e) {}
     appendAiTalkPageMessage(
       'assistant',
-      'Namaste! Main **Sandflix AI** hoon. Aap **Chat** ya **Live Voice** mode me mujhse Movies, Shows, Episodes, Music, Podcasts ya kisi bhi topic par human-like baat kar sakte hain!',
+      'नमस्ते! मैं Sandflix AI हूँ। आप मुझसे Movies, Shows, Songs, Podcasts या Audiobooks के बारे में सीधे पूछ सकते हैं या Live Voice में बात कर सकते हैं।',
       [
         { label: 'Start Live Voice', action: "switchAiTalkPageMode('voice'); toggleAiTalkLiveCall();" },
         { label: 'Browse Shows', action: "switchPage('shows');" }
@@ -183,7 +201,48 @@
     );
   }
 
+  function showAiTypingIndicator() {
+    var list = document.getElementById('aitPageMessages');
+    if (!list || document.getElementById('aitTypingRow')) return;
+    var row = document.createElement('div');
+    row.id = 'aitTypingRow';
+    row.className = 'ai-msg-row assistant';
+    row.innerHTML =
+      '<div class="ai-msg-avatar">AI</div>' +
+      '<div class="ai-msg-bubble assistant"><span class="ait-typing-dots"><span></span><span></span><span></span></span></div>';
+    list.appendChild(row);
+    list.scrollTop = list.scrollHeight;
+  }
+
+  function hideAiTypingIndicator() {
+    var el = document.getElementById('aitTypingRow');
+    if (el && el.parentNode) el.parentNode.removeChild(el);
+  }
+
+  function copyAiMsgText(btn) {
+    var bubble = btn && btn.closest ? btn.closest('.ai-msg-bubble') : null;
+    var textNode = bubble ? bubble.querySelector('.ai-msg-text-body') : null;
+    var txt = textNode ? textNode.textContent : '';
+    if (txt && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () {
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = 'Copy'; }, 1500);
+      });
+    }
+  }
+  window.copyAiMsgText = copyAiMsgText;
+
+  function replayAiMsgAudio(btn) {
+    unlockMobileAudio();
+    var bubble = btn && btn.closest ? btn.closest('.ai-msg-bubble') : null;
+    var textNode = bubble ? bubble.querySelector('.ai-msg-text-body') : null;
+    var txt = textNode ? textNode.textContent : '';
+    if (txt) speakAiTalkPage(txt);
+  }
+  window.replayAiMsgAudio = replayAiMsgAudio;
+
   function appendAiTalkPageMessage(role, text, actions) {
+    hideAiTypingIndicator();
     var list = document.getElementById('aitPageMessages');
     if (!list) return;
     var row = document.createElement('div');
@@ -197,9 +256,14 @@
           return '<button type="button" class="ai-action-chip" onclick="' + a.action + '">' + escapeHtml(a.label) + '</button>';
         }).join('') + '</div>';
       }
+      var utilsHtml =
+        '<div class="ai-msg-utils">' +
+          '<button type="button" class="ai-util-btn" onclick="replayAiMsgAudio(this)" title="Listen">Listen</button>' +
+          '<button type="button" class="ai-util-btn" onclick="copyAiMsgText(this)" title="Copy">Copy</button>' +
+        '</div>';
       row.innerHTML =
         '<div class="ai-msg-avatar">AI</div>' +
-        '<div class="ai-msg-bubble assistant"><div>' + formatAiText(text) + '</div>' + actionsHtml + '</div>';
+        '<div class="ai-msg-bubble assistant"><div class="ai-msg-text-body">' + formatAiText(text) + '</div>' + actionsHtml + utilsHtml + '</div>';
     }
     list.appendChild(row);
     list.scrollTop = list.scrollHeight;
@@ -227,11 +291,10 @@
 
   function resetAiTalkPageChat() {
     aitChatHistory = [];
+    try { localStorage.removeItem(AIT_STORAGE_KEY); } catch (e) {}
     var list = document.getElementById('aitPageMessages');
     if (list) list.innerHTML = '';
-    if (window.speechSynthesis) {
-      try { window.speechSynthesis.cancel(); } catch (e) {}
-    }
+    stopAllAiSpeech();
     initAiTalkPageGreeting();
   }
   window.resetAiTalkPageChat = resetAiTalkPageChat;
@@ -589,6 +652,22 @@
       orbEl.classList.add('is-thinking');
     }
 
+    if (!isVoiceMode) showAiTypingIndicator();
+
+    // Direct page navigation commands
+    if (/^(open|go to|show|kholo)\s+(movies?|shows?|scanner|music|podcasts?|audiobooks?)/i.test(cleanText)) {
+      var ql = cleanText.toLowerCase();
+      var navMsg = 'Opening that section on Sandflix now.';
+      if (ql.indexOf('movie') !== -1 && typeof window.switchPage === 'function') { window.switchPage('movies'); navMsg = 'Movies section khol diya hai.'; }
+      else if (ql.indexOf('show') !== -1 && typeof window.switchPage === 'function') { window.switchPage('shows'); navMsg = 'Shows section khol diya hai.'; }
+      else if (ql.indexOf('scanner') !== -1 && typeof window.switchPage === 'function') { window.switchPage('scanner'); navMsg = 'Scanner & Services page khol diya hai.'; }
+      else if (ql.indexOf('music') !== -1 && typeof window.switchPage === 'function') { window.switchPage('gallery'); if (window.switchSandifyTab) window.switchSandifyTab('music'); navMsg = 'Sandify Music open kar diya hai.'; }
+      else if (ql.indexOf('podcast') !== -1 && typeof window.switchPage === 'function') { window.switchPage('gallery'); if (window.switchSandifyTab) window.switchSandifyTab('podcasts'); navMsg = 'Podcasts open kar diya hai.'; }
+      else if (ql.indexOf('audiobook') !== -1 && typeof window.switchPage === 'function') { window.switchPage('gallery'); if (window.switchSandifyTab) window.switchSandifyTab('audiobooks'); navMsg = 'Audiobooks open kar diya hai.'; }
+      finishAiTalkTurn(cleanText, navMsg, [], isVoiceMode);
+      return;
+    }
+
     // Check for direct Sandflix playback request or catalog match
     var wantsPlay = /\b(play|watch|listen|start|chalao|chala|bajao|sunao|dikhao)\b/i.test(cleanText);
     var matchedItem = findCatalogMatch(cleanText);
@@ -640,6 +719,7 @@
   function finishAiTalkTurn(userText, replyText, actions, isVoiceMode) {
     aitChatHistory.push({ role: 'user', content: userText });
     aitChatHistory.push({ role: 'assistant', content: replyText });
+    saveAiChatHistory();
 
     appendAiTalkPageMessage('assistant', replyText, actions);
 
@@ -1110,9 +1190,9 @@
       };
     }
 
-    // Default helpful response
+    // Default helpful response (direct, never echoing what user said)
     return {
-      text: 'Aapne poochha: "' + rawQuery + '". Sandflix par aap **Movies**, **Shows & Series** (episode-wise Sandflix playback), aur **Sandify Tracks** (Music, Audiobooks, Podcasts) explore kar sakte hain. Kisi specific title ka naam bolein ya likhein!',
+      text: 'Sandflix पर आप Movies, Shows & Series, Music, Podcasts और Audiobooks देख और सुन सकते हैं। किसी भी title का नाम बोलें या नीचे से section चुनें!',
       actions: [
         { label: 'Explore Movies', action: "switchPage('movies');" },
         { label: 'Explore Shows', action: "switchPage('shows');" },
@@ -1120,6 +1200,12 @@
       ]
     };
   }
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && aitLiveActive) {
+      stopAiTalkLiveCall();
+    }
+  });
 
   function sendAiTalkPrompt(text) {
     var clean = String(text || '').trim();
