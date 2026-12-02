@@ -27,19 +27,113 @@
 
   function copySandflixSiteLink() {
     var url = window.location.origin + window.location.pathname;
-    var label = document.getElementById('copySiteLinkLabel');
+    var labels = [
+      document.getElementById('copySiteLinkLabel'),
+      document.getElementById('scannerPageCopyLabel')
+    ];
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url).then(function () {
-        if (label) {
-          label.textContent = 'Copied!';
-          setTimeout(function () { label.textContent = 'Copy Site Link'; }, 1800);
-        }
+        labels.forEach(function (lbl) {
+          if (lbl) {
+            lbl.textContent = 'Copied!';
+            setTimeout(function () { lbl.textContent = 'Copy Site Link'; }, 1800);
+          }
+        });
       });
-    } else if (label) {
-      label.textContent = url;
+    } else {
+      labels.forEach(function (lbl) {
+        if (lbl) lbl.textContent = url;
+      });
     }
   }
   window.copySandflixSiteLink = copySandflixSiteLink;
+
+  // =========================================================================
+  // 1B. SCANNER PAGE SERVICES ROWS RENDERER
+  // =========================================================================
+  function buildServiceCard(item) {
+    return (
+      '<article class="n-card compact official-master-card" onclick="' + item.action + '" title="' + item.title + '">' +
+        '<div class="n-card-thumb">' +
+          '<img src="' + item.img + '" alt="' + item.title + '" loading="lazy" decoding="async">' +
+          '<div class="n-card-overlay">' +
+            '<div class="n-card-actions">' +
+              '<button class="n-btn-circle play" onclick="event.stopPropagation(); ' + item.action + '" title="' + item.title + '">' +
+                '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>' +
+              '</button>' +
+            '</div>' +
+            '<div class="n-card-info">' +
+              '<h4 class="n-movie-name">' + item.title + '</h4>' +
+              '<p class="n-card-genres">' + item.meta + '</p>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</article>'
+    );
+  }
+
+  function renderScannerServicesPage() {
+    // 1. Movies Trending (clone top trending cards from #rowTrackTrending if available)
+    var moviesTarget = document.getElementById('scannerRowMovies');
+    var homeMoviesTrack = document.getElementById('rowTrackTrending');
+    if (moviesTarget && homeMoviesTrack && homeMoviesTrack.children.length > 0) {
+      moviesTarget.innerHTML = Array.prototype.slice.call(homeMoviesTrack.children, 0, 8)
+        .map(function (node) { return node.outerHTML; })
+        .join('');
+    }
+
+    // 2. TV Shows & Series Trending (clone from #showsRowTrackTrending if available)
+    var showsTarget = document.getElementById('scannerRowShows');
+    var showsTrack = document.getElementById('showsRowTrackTrending');
+    if (showsTarget && showsTrack && showsTrack.children.length > 0) {
+      showsTarget.innerHTML = Array.prototype.slice.call(showsTrack.children, 0, 9)
+        .map(function (node) { return node.outerHTML; })
+        .join('');
+    }
+
+    // 3. Music (Sandify Tracks)
+    var musicTarget = document.getElementById('scannerRowMusic');
+    if (musicTarget) {
+      var musicItems = [
+        { title: 'Ramayana Official OST', meta: 'Music • Hans Zimmer & A. R. Rahman', img: 'assets/images/hero_banner_hd.jpg', action: "switchPage('gallery'); switchSandifyTab('music');" },
+        { title: 'Arijit Singh Essential Hits', meta: 'Music • Romantic & Soulful', img: 'assets/images/arijit_singh_hd.jpg', action: "switchPage('gallery'); switchSandifyTab('music');" },
+        { title: 'Sidhu Moose Wala Anthems', meta: 'Music • Punjabi Hip-Hop', img: 'assets/images/sidhu_hits_hd.jpg', action: "switchPage('gallery'); switchSandifyTab('music');" },
+        { title: 'Nusrat Fateh Ali Khan', meta: 'Music • Sufi & Qawwali Classics', img: 'assets/images/nusrat_fateh_ali_khan_hd.jpg', action: "switchPage('gallery'); switchSandifyTab('music');" }
+      ];
+      musicTarget.innerHTML = musicItems.map(buildServiceCard).join('');
+    }
+
+    // 4. Podcasts
+    var podTarget = document.getElementById('scannerRowPodcasts');
+    if (podTarget) {
+      var podItems = [
+        { title: 'Stronger Soul Motivation', meta: 'Podcast • Mindset & Daily Growth', img: 'assets/images/podcasts/pod_01.jpg', action: "switchPage('gallery'); switchSandifyTab('podcasts');" },
+        { title: 'Philosophy & Focus Talks', meta: 'Podcast • Deep Conversations', img: 'assets/images/podcasts/pod_02.jpg', action: "switchPage('gallery'); switchSandifyTab('podcasts');" },
+        { title: 'Creators & Cinema Hub', meta: 'Podcast • Storytelling', img: 'assets/images/podcasts/pod_03.jpg', action: "switchPage('gallery'); switchSandifyTab('podcasts');" },
+        { title: 'Wisdom & Culture Series', meta: 'Podcast • Featured Episodes', img: 'assets/images/podcasts/pod_04.jpg', action: "switchPage('gallery'); switchSandifyTab('podcasts');" }
+      ];
+      podTarget.innerHTML = podItems.map(buildServiceCard).join('');
+    }
+
+    // 5. Audiobooks
+    var bookTarget = document.getElementById('scannerRowAudiobooks');
+    if (bookTarget) {
+      var bookItems = [
+        { title: 'Epic Mythology Narrations', meta: 'Audiobook • Hindi & English', img: 'assets/images/audiobooks/book_01.jpg', action: "switchPage('gallery'); switchSandifyTab('audiobooks');" },
+        { title: 'Self-Mastery & Discipline', meta: 'Audiobook • Non-Fiction', img: 'assets/images/audiobooks/book_02.jpg', action: "switchPage('gallery'); switchSandifyTab('audiobooks');" },
+        { title: 'Mystery & Suspense Tales', meta: 'Audiobook • Drama', img: 'assets/images/audiobooks/book_03.jpg', action: "switchPage('gallery'); switchSandifyTab('audiobooks');" },
+        { title: 'Timeless Classics Collection', meta: 'Audiobook • Curated Series', img: 'assets/images/audiobooks/book_04.jpg', action: "switchPage('gallery'); switchSandifyTab('audiobooks');" }
+      ];
+      bookTarget.innerHTML = bookItems.map(buildServiceCard).join('');
+    }
+  }
+  window.renderScannerServicesPage = renderScannerServicesPage;
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderScannerServicesPage);
+  } else {
+    renderScannerServicesPage();
+  }
 
   // =========================================================================
   // 2. SANDFLIX AI TALK PLATFORM (Chat & Voice)

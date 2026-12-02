@@ -27,7 +27,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/android-chrome-192x192.png?v=3">
   <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/android-chrome-512x512.png?v=3">
 
-  <link rel="stylesheet" href="css/style.css?v=20261202_tools_v2">
+  <link rel="stylesheet" href="css/style.css?v=20261202_scanner_page_v1">
 
   <!-- Exact Netflix Desktop Pill Search Capsule Styling (1:1 Replica of Netflix Desktop Reference) -->
 
@@ -90,7 +90,7 @@
           </div>
         </div>
 
-        <button class="btn-header-tool btn-header-scanner btn-header-icon-only" onclick="openSandflixScannerModal()" title="Sandflix QR Scanner" aria-label="Sandflix QR Scanner">
+        <button class="btn-header-tool btn-header-scanner btn-header-icon-only" onclick="switchPage('scanner')" title="Sandflix QR Scanner &amp; Services" aria-label="Sandflix QR Scanner">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4 7V5a1 1 0 0 1 1-1h2"></path>
             <path d="M17 4h2a1 1 0 0 1 1 1v2"></path>
@@ -1200,7 +1200,118 @@
   </section>
 
   <!-- =========================================================================
-       PAGE 2: MOVIE TRAILER VIEW (Exclusive 4K Theatrical Showcase)
+       PAGE: SCANNER & ALL SERVICES VIEW
+       ========================================================================= -->
+  <section class="page-view" id="scanner-view">
+    <div class="netflix-genre-header">
+      <div class="netflix-genre-left">
+        <button class="page-title-back-btn" onclick="handlePageBack('home')" aria-label="Back" title="Back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
+        <h1 class="netflix-genre-title">Scanner &amp; Services</h1>
+      </div>
+    </div>
+
+    <!-- Top Scanner Hero Card -->
+    <div class="scanner-page-hero-wrap">
+      <div class="scanner-page-hero-card">
+        <div class="scanner-page-qr-box">
+          <img src="assets/images/sandflix_qr_scanner.jpg" alt="Sandflix Scan To Enter QR Code" class="scanner-page-qr-img">
+          <div class="scanner-page-qr-actions">
+            <a href="assets/images/sandflix_qr_scanner.jpg" download="Sandflix-QR-Scanner.jpg" class="sandflix-scanner-btn primary">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              <span>Download QR</span>
+            </a>
+            <button type="button" class="sandflix-scanner-btn" onclick="copySandflixSiteLink()">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span id="scannerPageCopyLabel">Copy Site Link</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="scanner-page-info-box">
+          <span class="scanner-page-eyebrow">SANDFLIX OFFICIAL SCANNER</span>
+          <h2 class="scanner-page-heading">Scan to Enter Your Entertainment Universe</h2>
+          <p class="scanner-page-desc">
+            Is QR code ko scan karke kisi bhi mobile ya device par seedha <strong>SANDFLIX</strong> open karein. Neeche hamari website par available sabhi services ke trending cards diye gaye hain:
+          </p>
+          <div class="scanner-services-pills">
+            <button type="button" class="scanner-service-pill" onclick="switchPage('movies')">🎬 Movies</button>
+            <button type="button" class="scanner-service-pill" onclick="switchPage('shows')">📺 TV Shows &amp; Series</button>
+            <button type="button" class="scanner-service-pill" onclick="switchPage('gallery'); switchSandifyTab('music');">🎵 Music</button>
+            <button type="button" class="scanner-service-pill" onclick="switchPage('gallery'); switchSandifyTab('podcasts');">🎙️ Podcasts</button>
+            <button type="button" class="scanner-service-pill" onclick="switchPage('gallery'); switchSandifyTab('audiobooks');">📚 Audiobooks</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- All Services Trending Cards -->
+    <div class="netflix-rows-container" id="scannerServicesRows">
+      <section class="netflix-row">
+        <div class="row-header">
+          <h2 class="row-title"><span>Movies &mdash; Trending Now</span></h2>
+          <button class="sandify-see-all-btn" onclick="switchPage('movies')">View All Movies &rarr;</button>
+        </div>
+        <div class="n-carousel-wrap">
+          <button class="n-slider-btn prev" onclick="slideNetflixRow('scannerRowMovies', -1)" aria-label="Previous"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+          <div class="netflix-slider-track single-movie-track" id="scannerRowMovies"></div>
+          <button class="n-slider-btn next" onclick="slideNetflixRow('scannerRowMovies', 1)" aria-label="Next"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+      </section>
+
+      <section class="netflix-row">
+        <div class="row-header">
+          <h2 class="row-title"><span>TV Shows &amp; Web Series &mdash; Trending</span></h2>
+          <button class="sandify-see-all-btn" onclick="switchPage('shows')">View All Shows &rarr;</button>
+        </div>
+        <div class="n-carousel-wrap">
+          <button class="n-slider-btn prev" onclick="slideNetflixRow('scannerRowShows', -1)" aria-label="Previous"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+          <div class="netflix-slider-track single-movie-track" id="scannerRowShows"></div>
+          <button class="n-slider-btn next" onclick="slideNetflixRow('scannerRowShows', 1)" aria-label="Next"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+      </section>
+
+      <section class="netflix-row">
+        <div class="row-header">
+          <h2 class="row-title"><span>Music &mdash; Sandify Tracks</span></h2>
+          <button class="sandify-see-all-btn" onclick="switchPage('gallery'); switchSandifyTab('music');">Open Music &rarr;</button>
+        </div>
+        <div class="n-carousel-wrap">
+          <button class="n-slider-btn prev" onclick="slideNetflixRow('scannerRowMusic', -1)" aria-label="Previous"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+          <div class="netflix-slider-track single-movie-track" id="scannerRowMusic"></div>
+          <button class="n-slider-btn next" onclick="slideNetflixRow('scannerRowMusic', 1)" aria-label="Next"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+      </section>
+
+      <section class="netflix-row">
+        <div class="row-header">
+          <h2 class="row-title"><span>Podcasts &mdash; Featured Shows</span></h2>
+          <button class="sandify-see-all-btn" onclick="switchPage('gallery'); switchSandifyTab('podcasts');">Open Podcasts &rarr;</button>
+        </div>
+        <div class="n-carousel-wrap">
+          <button class="n-slider-btn prev" onclick="slideNetflixRow('scannerRowPodcasts', -1)" aria-label="Previous"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+          <div class="netflix-slider-track single-movie-track" id="scannerRowPodcasts"></div>
+          <button class="n-slider-btn next" onclick="slideNetflixRow('scannerRowPodcasts', 1)" aria-label="Next"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+      </section>
+
+      <section class="netflix-row">
+        <div class="row-header">
+          <h2 class="row-title"><span>Audiobooks &mdash; Top Narrations</span></h2>
+          <button class="sandify-see-all-btn" onclick="switchPage('gallery'); switchSandifyTab('audiobooks');">Open Audiobooks &rarr;</button>
+        </div>
+        <div class="n-carousel-wrap">
+          <button class="n-slider-btn prev" onclick="slideNetflixRow('scannerRowAudiobooks', -1)" aria-label="Previous"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+          <div class="netflix-slider-track single-movie-track" id="scannerRowAudiobooks"></div>
+          <button class="n-slider-btn next" onclick="slideNetflixRow('scannerRowAudiobooks', 1)" aria-label="Next"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+      </section>
+    </div>
+  </section>
        ========================================================================= -->
   <!-- =========================================================================
        PAGE 3: STILLS, FRAMES & OFFICIAL SOUNDTRACK VIEW
@@ -2830,7 +2941,7 @@
   <!-- Main Application Script (Production Ready - Fast Cached) -->
   <script src="js/movies-rows-data.js?v=20261201_v221_top10_50_cards_loop"></script>
   <script src="js/shows-rows-data.js?v=20261201_shows_v3"></script>
-  <script src="js/header-tools.js?v=20261202_tools_v1"></script>
+  <script src="js/header-tools.js?v=20261202_scanner_page_v1"></script>
   <script src="js/tracks-data.js?v=20261201_v221_top10_50_cards_loop"></script>
   <script src="js/podcasts-categories-data.js?v=20261201_v221_top10_50_cards_loop"></script>
   <script src="js/app.js?v=20261201_v221_top10_50_cards_loop"></script>

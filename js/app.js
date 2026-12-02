@@ -102,6 +102,7 @@ function switchPage(pageKey, fromHistory) {
     'home': 'home-view',
     'movies': 'movies-view',
     'shows': 'shows-view',
+    'scanner': 'scanner-view',
     'gallery': 'gallery-view',
     'search': 'search-view'
   };
