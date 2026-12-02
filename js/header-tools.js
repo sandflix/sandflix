@@ -465,7 +465,7 @@
       return;
     }
 
-    var voiceChoice = (document.getElementById('aitVoiceSelect') || {}).value || 'en-US-AvaMultilingualNeural';
+    var voiceChoice = (document.getElementById('aitVoiceSelect') || {}).value || 'hi-IN-SwaraNeural';
     var ttsCtrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     var ttsTimer = ttsCtrl ? setTimeout(function () { ttsCtrl.abort(); }, 8000) : null;
 
