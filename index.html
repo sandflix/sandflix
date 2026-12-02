@@ -27,7 +27,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/android-chrome-192x192.png?v=3">
   <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/android-chrome-512x512.png?v=3">
 
-  <link rel="stylesheet" href="css/style.css?v=20261202_scanner_page_v2">
+  <link rel="stylesheet" href="css/style.css?v=20261202_aitalk_v1">
 
   <!-- Exact Netflix Desktop Pill Search Capsule Styling (1:1 Replica of Netflix Desktop Reference) -->
 
@@ -105,7 +105,7 @@
           </svg>
         </button>
 
-        <button class="btn-header-tool btn-header-ai-talk" onclick="openSandflixAiTalkModal()" title="Talk with Sandflix AI (Chat &amp; Voice)" aria-label="AI Talk">
+        <button class="btn-header-tool btn-header-ai-talk" onclick="switchPage('ai-talk')" title="Talk with Sandflix AI (Chat &amp; Live Voice)" aria-label="AI Talk">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
             <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
@@ -1312,7 +1312,91 @@
       </section>
     </div>
   </section>
+
+  <!-- =========================================================================
+       PAGE: AI TALK VIEW (ChatGPT Voice / Gemini Live Style Platform)
        ========================================================================= -->
+  <section class="page-view" id="ai-talk-view">
+    <div class="netflix-genre-header ait-topbar">
+      <div class="netflix-genre-left">
+        <button class="page-title-back-btn" onclick="handlePageBack('home')" aria-label="Back" title="Back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
+        <h1 class="netflix-genre-title">Sandflix AI Talk</h1>
+      </div>
+
+      <div class="ait-topbar-controls">
+        <div class="ait-mode-switch" role="tablist" aria-label="AI Talk Mode">
+          <button type="button" class="ait-mode-btn active" id="aitModeChatBtn" onclick="switchAiTalkPageMode('chat')">Chat</button>
+          <button type="button" class="ait-mode-btn" id="aitModeVoiceBtn" onclick="switchAiTalkPageMode('voice')">Live Voice</button>
+        </div>
+        <select id="aitVoiceSelect" class="ait-voice-select" aria-label="Select AI Voice">
+          <option value="Aoede">Voice: Aoede (Warm)</option>
+          <option value="Kore">Voice: Kore (Clear)</option>
+          <option value="Puck">Voice: Puck (Friendly)</option>
+          <option value="Charon">Voice: Charon (Deep)</option>
+        </select>
+        <button type="button" class="sandflix-ai-pill" onclick="resetAiTalkPageChat()">New Chat</button>
+      </div>
+    </div>
+
+    <div class="ait-workspace">
+      <!-- Chat Mode Panel -->
+      <div class="ait-chat-panel active" id="aitChatPanel">
+        <div class="ait-messages" id="aitPageMessages"></div>
+
+        <div class="ait-suggestions">
+          <button type="button" class="sandflix-ai-chip" onclick="sendAiTalkPagePrompt('Recommend a thriller show on Sandflix')">Best Thriller Shows</button>
+          <button type="button" class="sandflix-ai-chip" onclick="sendAiTalkPagePrompt('Show me comedy series')">Comedy Series</button>
+          <button type="button" class="sandflix-ai-chip" onclick="sendAiTalkPagePrompt('Tell me about Ramayana Part One')">About Ramayana</button>
+          <button type="button" class="sandflix-ai-chip" onclick="sendAiTalkPagePrompt('Play Arijit Singh or Hanuman Chalisa')">Music &amp; Podcasts</button>
+        </div>
+
+        <form class="ait-inputbar" onsubmit="handleAiTalkPageSubmit(event)">
+          <button type="button" class="sandflix-ai-mic-btn" id="aitPageMicBtn" onclick="toggleAiTalkPageMic()" title="Speak to AI" aria-label="Speak">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+              <line x1="12" y1="19" x2="12" y2="22"></line>
+            </svg>
+          </button>
+          <input type="text" id="aitPageInput" class="sandflix-ai-input" placeholder="Message Sandflix AI or tap mic to talk..." autocomplete="off" />
+          <button type="button" class="ait-live-cta" onclick="switchAiTalkPageMode('voice')" title="Switch to Live Voice Call">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v20M6 7v10M18 7v10M2 10v4M22 10v4"></path></svg>
+            <span>Live</span>
+          </button>
+          <button type="submit" class="sandflix-ai-send-btn" title="Send" aria-label="Send">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+          </button>
+        </form>
+      </div>
+
+      <!-- Live Voice Mode Panel (ChatGPT Voice / Gemini Live Style) -->
+      <div class="ait-voice-panel" id="aitVoicePanel">
+        <div class="ait-voice-stage">
+          <div class="ait-live-orb" id="aitLiveOrb" onclick="toggleAiTalkLiveCall()">
+            <div class="ait-live-orb-ring"></div>
+            <div class="ait-live-orb-core"></div>
+          </div>
+          <h2 class="ait-live-status" id="aitLiveStatus">Tap the orb to start Live Voice</h2>
+          <p class="ait-live-caption" id="aitLiveCaption">Speak naturally in Hindi, Hinglish, or English</p>
+        </div>
+
+        <div class="ait-live-controls">
+          <button type="button" class="ait-live-btn" id="aitLiveCallBtn" onclick="toggleAiTalkLiveCall()">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>
+            <span id="aitLiveCallLabel">Start Live Talk</span>
+          </button>
+          <button type="button" class="ait-live-btn secondary" onclick="switchAiTalkPageMode('chat')">
+            <span>Back to Chat</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
   <!-- =========================================================================
        PAGE 3: STILLS, FRAMES & OFFICIAL SOUNDTRACK VIEW
        ========================================================================= -->
@@ -2941,7 +3025,7 @@
   <!-- Main Application Script (Production Ready - Fast Cached) -->
   <script src="js/movies-rows-data.js?v=20261201_v221_top10_50_cards_loop"></script>
   <script src="js/shows-rows-data.js?v=20261201_shows_v3"></script>
-  <script src="js/header-tools.js?v=20261202_scanner_page_v2"></script>
+  <script src="js/header-tools.js?v=20261202_aitalk_v1"></script>
   <script src="js/tracks-data.js?v=20261201_v221_top10_50_cards_loop"></script>
   <script src="js/podcasts-categories-data.js?v=20261201_v221_top10_50_cards_loop"></script>
   <script src="js/app.js?v=20261201_v221_top10_50_cards_loop"></script>

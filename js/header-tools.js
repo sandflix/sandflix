@@ -163,6 +163,308 @@
   }
 
   // =========================================================================
+  // 3. DEDICATED AI TALK PAGE (#ai-talk-view) — Chat + Continuous Live Voice
+  // =========================================================================
+  var aitLiveActive = false;
+  var aitPageRec = null;
+  var aitPageListening = false;
+  var aitChatHistory = [];
+
+  function initAiTalkPageGreeting() {
+    var list = document.getElementById('aitPageMessages');
+    if (!list || list.children.length > 0) return;
+    appendAiTalkPageMessage(
+      'assistant',
+      'Namaste! Main **Sandflix AI** hoon. Aap **Chat** ya **Live Voice** mode me mujhse Movies, Shows, Episodes, Music, Podcasts ya kisi bhi topic par human-like baat kar sakte hain!',
+      [
+        { label: 'Start Live Voice', action: "switchAiTalkPageMode('voice'); toggleAiTalkLiveCall();" },
+        { label: 'Browse Shows', action: "switchPage('shows');" }
+      ]
+    );
+  }
+
+  function appendAiTalkPageMessage(role, text, actions) {
+    var list = document.getElementById('aitPageMessages');
+    if (!list) return;
+    var row = document.createElement('div');
+    row.className = 'ai-msg-row ' + role;
+    if (role === 'user') {
+      row.innerHTML = '<div class="ai-msg-bubble user">' + escapeHtml(text) + '</div>';
+    } else {
+      var actionsHtml = '';
+      if (actions && actions.length) {
+        actionsHtml = '<div class="ai-msg-actions">' + actions.map(function (a) {
+          return '<button type="button" class="ai-action-chip" onclick="' + a.action + '">' + escapeHtml(a.label) + '</button>';
+        }).join('') + '</div>';
+      }
+      row.innerHTML =
+        '<div class="ai-msg-avatar">AI</div>' +
+        '<div class="ai-msg-bubble assistant"><div>' + formatAiText(text) + '</div>' + actionsHtml + '</div>';
+    }
+    list.appendChild(row);
+    list.scrollTop = list.scrollHeight;
+  }
+
+  function switchAiTalkPageMode(mode) {
+    var chatPanel = document.getElementById('aitChatPanel');
+    var voicePanel = document.getElementById('aitVoicePanel');
+    var chatBtn = document.getElementById('aitModeChatBtn');
+    var voiceBtn = document.getElementById('aitModeVoiceBtn');
+    if (mode === 'voice') {
+      if (chatPanel) chatPanel.classList.remove('active');
+      if (voicePanel) voicePanel.classList.add('active');
+      if (chatBtn) chatBtn.classList.remove('active');
+      if (voiceBtn) voiceBtn.classList.add('active');
+    } else {
+      stopAiTalkLiveCall();
+      if (voicePanel) voicePanel.classList.remove('active');
+      if (chatPanel) chatPanel.classList.add('active');
+      if (voiceBtn) voiceBtn.classList.remove('active');
+      if (chatBtn) chatBtn.classList.add('active');
+    }
+  }
+  window.switchAiTalkPageMode = switchAiTalkPageMode;
+
+  function resetAiTalkPageChat() {
+    aitChatHistory = [];
+    var list = document.getElementById('aitPageMessages');
+    if (list) list.innerHTML = '';
+    if (window.speechSynthesis) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+    initAiTalkPageGreeting();
+  }
+  window.resetAiTalkPageChat = resetAiTalkPageChat;
+
+  function speakAiTalkPage(text, onDone) {
+    if (!('speechSynthesis' in window)) {
+      if (onDone) onDone();
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      var clean = String(text).replace(/\*\*/g, '').replace(/\n/g, ' ');
+      var utter = new SpeechSynthesisUtterance(clean);
+      var voiceChoice = (document.getElementById('aitVoiceSelect') || {}).value || 'Aoede';
+      utter.pitch = voiceChoice === 'Charon' ? 0.85 : (voiceChoice === 'Puck' ? 1.08 : 1.0);
+      utter.rate = 1.02;
+      utter.onend = function () { if (onDone) onDone(); };
+      utter.onerror = function () { if (onDone) onDone(); };
+      window.speechSynthesis.speak(utter);
+    } catch (e) {
+      if (onDone) onDone();
+    }
+  }
+
+  function processAiTalkPageTurn(cleanText, isVoiceMode) {
+    var statusEl = document.getElementById('aitLiveStatus');
+    var captionEl = document.getElementById('aitLiveCaption');
+    var orbEl = document.getElementById('aitLiveOrb');
+
+    if (isVoiceMode && statusEl) statusEl.textContent = 'Thinking...';
+    if (orbEl) {
+      orbEl.classList.remove('is-listening');
+      orbEl.classList.add('is-thinking');
+    }
+
+    var endpoint = window.SANDFLIX_AI_ENDPOINT || '';
+    if (endpoint) {
+      fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: cleanText, history: aitChatHistory })
+      })
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+        .then(function (data) {
+          var replyText = data && data.reply ? data.reply : generateSandflixAiReply(cleanText).text;
+          finishAiTalkTurn(cleanText, replyText, [], isVoiceMode);
+        })
+        .catch(function () {
+          var fallback = generateSandflixAiReply(cleanText);
+          finishAiTalkTurn(cleanText, fallback.text, fallback.actions, isVoiceMode);
+        });
+    } else {
+      setTimeout(function () {
+        var reply = generateSandflixAiReply(cleanText);
+        finishAiTalkTurn(cleanText, reply.text, reply.actions, isVoiceMode);
+      }, 260);
+    }
+  }
+
+  function finishAiTalkTurn(userText, replyText, actions, isVoiceMode) {
+    aitChatHistory.push({ role: 'user', parts: [{ text: userText }] });
+    aitChatHistory.push({ role: 'model', parts: [{ text: replyText }] });
+
+    appendAiTalkPageMessage('assistant', replyText, actions);
+
+    var statusEl = document.getElementById('aitLiveStatus');
+    var captionEl = document.getElementById('aitLiveCaption');
+    var orbEl = document.getElementById('aitLiveOrb');
+
+    if (orbEl) {
+      orbEl.classList.remove('is-thinking');
+      orbEl.classList.add('is-speaking');
+    }
+    if (isVoiceMode && statusEl) statusEl.textContent = 'Speaking...';
+    if (isVoiceMode && captionEl) captionEl.textContent = replyText.replace(/\*\*/g, '');
+
+    if (isVoiceMode || isAutoSpeakEnabled) {
+      speakAiTalkPage(replyText, function () {
+        if (orbEl) orbEl.classList.remove('is-speaking');
+        if (aitLiveActive) {
+          startAiTalkLiveListen();
+        } else if (statusEl) {
+          statusEl.textContent = 'Tap the orb to start Live Voice';
+        }
+      });
+    } else if (orbEl) {
+      orbEl.classList.remove('is-speaking');
+    }
+  }
+
+  function sendAiTalkPagePrompt(text) {
+    var clean = String(text || '').trim();
+    if (!clean) return;
+    initAiTalkPageGreeting();
+    appendAiTalkPageMessage('user', clean);
+    processAiTalkPageTurn(clean, false);
+  }
+  window.sendAiTalkPagePrompt = sendAiTalkPagePrompt;
+
+  function handleAiTalkPageSubmit(event) {
+    if (event) event.preventDefault();
+    var input = document.getElementById('aitPageInput');
+    if (!input) return;
+    var val = input.value.trim();
+    if (!val) return;
+    input.value = '';
+    sendAiTalkPagePrompt(val);
+  }
+  window.handleAiTalkPageSubmit = handleAiTalkPageSubmit;
+
+  function toggleAiTalkPageMic() {
+    var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      initAiTalkPageGreeting();
+      appendAiTalkPageMessage('assistant', 'Is browser me Voice Mic supported nahi hai. Aap neeche type karke baat kar sakte hain.', []);
+      return;
+    }
+    if (aitPageListening && aitPageRec) {
+      try { aitPageRec.stop(); } catch (e) {}
+      aitPageListening = false;
+      var btn = document.getElementById('aitPageMicBtn');
+      if (btn) btn.classList.remove('listening');
+      return;
+    }
+    try {
+      aitPageRec = new SpeechRec();
+      aitPageRec.lang = 'en-IN';
+      aitPageRec.interimResults = false;
+      aitPageListening = true;
+      var btn = document.getElementById('aitPageMicBtn');
+      if (btn) btn.classList.add('listening');
+      aitPageRec.onresult = function (e) {
+        var tr = e.results && e.results[0] && e.results[0][0] ? e.results[0][0].transcript : '';
+        aitPageListening = false;
+        if (btn) btn.classList.remove('listening');
+        if (tr) sendAiTalkPagePrompt(tr);
+      };
+      aitPageRec.onerror = function () {
+        aitPageListening = false;
+        if (btn) btn.classList.remove('listening');
+      };
+      aitPageRec.onend = function () {
+        aitPageListening = false;
+        if (btn) btn.classList.remove('listening');
+      };
+      aitPageRec.start();
+    } catch (e) {
+      aitPageListening = false;
+    }
+  }
+  window.toggleAiTalkPageMic = toggleAiTalkPageMic;
+
+  function startAiTalkLiveListen() {
+    var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var statusEl = document.getElementById('aitLiveStatus');
+    var captionEl = document.getElementById('aitLiveCaption');
+    var orbEl = document.getElementById('aitLiveOrb');
+    if (!SpeechRec) {
+      if (statusEl) statusEl.textContent = 'Voice Mic not supported in this browser';
+      aitLiveActive = false;
+      return;
+    }
+    try {
+      aitPageRec = new SpeechRec();
+      aitPageRec.lang = 'en-IN';
+      aitPageRec.interimResults = false;
+      if (orbEl) orbEl.classList.add('is-listening');
+      if (statusEl) statusEl.textContent = 'Listening... Speak now';
+      if (captionEl) captionEl.textContent = 'Hands-free Live Voice active';
+
+      aitPageRec.onresult = function (e) {
+        var tr = e.results && e.results[0] && e.results[0][0] ? e.results[0][0].transcript : '';
+        if (orbEl) orbEl.classList.remove('is-listening');
+        if (tr && aitLiveActive) {
+          if (captionEl) captionEl.textContent = 'You: "' + tr + '"';
+          initAiTalkPageGreeting();
+          appendAiTalkPageMessage('user', tr);
+          processAiTalkPageTurn(tr, true);
+        } else if (aitLiveActive) {
+          startAiTalkLiveListen();
+        }
+      };
+      aitPageRec.onerror = function () {
+        if (orbEl) orbEl.classList.remove('is-listening');
+        if (aitLiveActive) {
+          if (statusEl) statusEl.textContent = 'Tap the orb to resume listening';
+        }
+      };
+      aitPageRec.start();
+    } catch (e) {
+      stopAiTalkLiveCall();
+    }
+  }
+
+  function stopAiTalkLiveCall() {
+    aitLiveActive = false;
+    var orbEl = document.getElementById('aitLiveOrb');
+    var statusEl = document.getElementById('aitLiveStatus');
+    var callBtn = document.getElementById('aitLiveCallBtn');
+    var callLabel = document.getElementById('aitLiveCallLabel');
+    if (orbEl) orbEl.classList.remove('is-listening', 'is-thinking', 'is-speaking');
+    if (statusEl) statusEl.textContent = 'Tap the orb to start Live Voice';
+    if (callBtn) callBtn.classList.remove('active');
+    if (callLabel) callLabel.textContent = 'Start Live Talk';
+    if (aitPageRec) {
+      try { aitPageRec.stop(); } catch (e) {}
+    }
+    if (window.speechSynthesis) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+  }
+
+  function toggleAiTalkLiveCall() {
+    if (aitLiveActive) {
+      stopAiTalkLiveCall();
+      return;
+    }
+    aitLiveActive = true;
+    var callBtn = document.getElementById('aitLiveCallBtn');
+    var callLabel = document.getElementById('aitLiveCallLabel');
+    if (callBtn) callBtn.classList.add('active');
+    if (callLabel) callLabel.textContent = 'End Live Talk';
+    startAiTalkLiveListen();
+  }
+  window.toggleAiTalkLiveCall = toggleAiTalkLiveCall;
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAiTalkPageGreeting);
+  } else {
+    initAiTalkPageGreeting();
+  }
+
+  // =========================================================================
   // 2. SANDFLIX AI TALK PLATFORM (Chat & Voice)
   // =========================================================================
   function openSandflixAiTalkModal() {
