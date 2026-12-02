@@ -112,6 +112,7 @@
           'movies': 'movies-view',
           'shows': 'shows-view',
           'scanner': 'scanner-view',
+          'ai-talk': 'ai-talk-view',
           'trailer': 'trailer-view',
           'watch': 'watch-view',
           'gallery': 'gallery-view',
