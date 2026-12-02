@@ -371,6 +371,34 @@
     return bestScore >= 0.55 ? best : null;
   }
 
+  var aitPersistentAudio = (typeof Audio !== 'undefined') ? new Audio() : null;
+  var aitAudioUnlocked = false;
+  var aitCachedVoices = [];
+
+  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    try {
+      aitCachedVoices = window.speechSynthesis.getVoices() || [];
+      window.speechSynthesis.onvoiceschanged = function () {
+        aitCachedVoices = window.speechSynthesis.getVoices() || [];
+      };
+    } catch (e) {}
+  }
+
+  function unlockMobileAudio() {
+    if (aitAudioUnlocked) return;
+    aitAudioUnlocked = true;
+    if (aitPersistentAudio) {
+      try {
+        aitPersistentAudio.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+        var p = aitPersistentAudio.play();
+        if (p && p.catch) p.catch(function () {});
+      } catch (e) {}
+    }
+    if ('speechSynthesis' in window) {
+      try { aitCachedVoices = window.speechSynthesis.getVoices() || aitCachedVoices; } catch (e) {}
+    }
+  }
+
   function stopAllAiSpeech() {
     if (aitTtsWatchdog) {
       clearTimeout(aitTtsWatchdog);
@@ -379,7 +407,8 @@
     if (activeTtsAudio) {
       try {
         activeTtsAudio.pause();
-        activeTtsAudio.src = '';
+        activeTtsAudio.onended = null;
+        activeTtsAudio.onerror = null;
       } catch (e) {}
       activeTtsAudio = null;
     }
@@ -388,23 +417,52 @@
     }
   }
 
-  function pickBestFemaleBrowserVoice() {
+  function pickBestFemaleBrowserVoice(hasHindi) {
     if (!('speechSynthesis' in window)) return null;
-    var voices = window.speechSynthesis.getVoices() || [];
-    var femalePattern = /ava|swara|neerja|aria|heera|kalpana|jenny|samantha|zira|female|google हिन्दी|google uk english female/i;
-    var malePattern = /\b(david|mark|prabhat|madhur|ravi|george|daniel|alex)\b/i;
+    var voices = (aitCachedVoices && aitCachedVoices.length) ? aitCachedVoices : (window.speechSynthesis.getVoices() || []);
+    var femalePattern = /swara|neerja|lekha|veena|heera|kalpana|ava|aria|jenny|samantha|google हिन्दी|google uk english female|female/i;
+    var malePattern = /\b(david|mark|prabhat|madhur|ravi|george|daniel|alex|rishi)\b/i;
+
+    if (hasHindi) {
+      var hiNatural = voices.find(function (v) {
+        return /^hi/i.test(v.lang) && /natural|neural|google|online|swara|lekha|heera|kalpana/i.test(v.name) && !malePattern.test(v.name);
+      });
+      if (hiNatural) return hiNatural;
+      var anyHi = voices.find(function (v) { return /^hi/i.test(v.lang) && !malePattern.test(v.name); });
+      if (anyHi) return anyHi;
+    }
+
+    var inNatural = voices.find(function (v) {
+      return /^en-IN/i.test(v.lang) && femalePattern.test(v.name) && !malePattern.test(v.name);
+    });
+    if (inNatural) return inNatural;
 
     var naturalFemale = voices.find(function (v) {
       return /natural|neural|google|online/i.test(v.name) && femalePattern.test(v.name) && !malePattern.test(v.name);
     });
     if (naturalFemale) return naturalFemale;
 
-    var anyFemale = voices.find(function (v) {
+    return voices.find(function (v) {
       return femalePattern.test(v.name) && !malePattern.test(v.name) && /^(hi|en)/i.test(v.lang);
-    });
-    if (anyFemale) return anyFemale;
+    }) || null;
+  }
 
-    return voices.find(function (v) { return /^(hi|en-IN)/i.test(v.lang) && !malePattern.test(v.name); }) || null;
+  function splitSpeechChunks(text) {
+    var parts = String(text || '').match(/[^.!?।]+[.!?।]*/g) || [text];
+    var chunks = [];
+    var buf = '';
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i].trim();
+      if (!p) continue;
+      if ((buf + ' ' + p).length > 160 && buf) {
+        chunks.push(buf.trim());
+        buf = p;
+      } else {
+        buf = buf ? (buf + ' ' + p) : p;
+      }
+    }
+    if (buf.trim()) chunks.push(buf.trim());
+    return chunks.length ? chunks : [text];
   }
 
   function speakWithBrowserFallback(clean, safeDone) {
@@ -414,23 +472,32 @@
     }
     try {
       window.speechSynthesis.cancel();
-      var utter = new SpeechSynthesisUtterance(clean);
-      var bestVoice = pickBestFemaleBrowserVoice();
-      if (bestVoice) utter.voice = bestVoice;
-      utter.rate = 0.98;
-      utter.pitch = 1.08;
-      utter.onend = safeDone;
-      utter.onerror = safeDone;
-      window.speechSynthesis.speak(utter);
+      var hasHindi = /[\u0900-\u097F]/.test(clean);
+      var bestVoice = pickBestFemaleBrowserVoice(hasHindi);
+      var chunks = splitSpeechChunks(clean);
+      var idx = 0;
 
-      // Watchdog: Chrome speechSynthesis.onend sometimes fails to fire
-      var estMs = Math.min(24000, Math.max(4500, clean.length * 85));
+      var estMs = Math.min(28000, Math.max(5000, clean.length * 95));
       aitTtsWatchdog = setTimeout(function () {
-        if (window.speechSynthesis && window.speechSynthesis.speaking) {
-          try { window.speechSynthesis.cancel(); } catch (e) {}
-        }
+        try { window.speechSynthesis.cancel(); } catch (e) {}
         safeDone();
       }, estMs);
+
+      function speakNextChunk() {
+        if (idx >= chunks.length) {
+          safeDone();
+          return;
+        }
+        var utter = new SpeechSynthesisUtterance(chunks[idx++]);
+        utter.lang = hasHindi ? 'hi-IN' : 'en-IN';
+        if (bestVoice) utter.voice = bestVoice;
+        utter.rate = 0.98;
+        utter.pitch = 1.05;
+        utter.onend = speakNextChunk;
+        utter.onerror = safeDone;
+        window.speechSynthesis.speak(utter);
+      }
+      speakNextChunk();
     } catch (e) {
       safeDone();
     }
@@ -482,9 +549,10 @@
       })
       .then(function (blob) {
         var url = URL.createObjectURL(blob);
-        var audio = new Audio(url);
+        var audio = aitPersistentAudio || new Audio();
+        audio.src = url;
         activeTtsAudio = audio;
-        var estMs = Math.min(26000, Math.max(5000, clean.length * 95));
+        var estMs = Math.min(28000, Math.max(5000, clean.length * 95));
         aitTtsWatchdog = setTimeout(safeDone, estMs);
 
         audio.onended = function () {
@@ -497,9 +565,13 @@
           if (activeTtsAudio === audio) activeTtsAudio = null;
           speakWithBrowserFallback(clean, safeDone);
         };
-        audio.play().catch(function () {
-          speakWithBrowserFallback(clean, safeDone);
-        });
+        var playPromise = audio.play();
+        if (playPromise && playPromise.catch) {
+          playPromise.catch(function () {
+            URL.revokeObjectURL(url);
+            speakWithBrowserFallback(clean, safeDone);
+          });
+        }
       })
       .catch(function () {
         if (ttsTimer) clearTimeout(ttsTimer);
@@ -597,6 +669,7 @@
   }
 
   function sendAiTalkPagePrompt(text) {
+    unlockMobileAudio();
     var clean = String(text || '').trim();
     if (!clean) return;
     initAiTalkPageGreeting();
@@ -617,6 +690,7 @@
   window.handleAiTalkPageSubmit = handleAiTalkPageSubmit;
 
   function toggleAiTalkPageMic() {
+    unlockMobileAudio();
     var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRec) {
       initAiTalkPageGreeting();
@@ -672,88 +746,90 @@
       clearTimeout(aitSilenceTimer);
       aitSilenceTimer = null;
     }
-    try {
-      aitPageRec = new SpeechRec();
-      aitPageRec.lang = 'en-IN';
-      aitPageRec.continuous = true;
-      aitPageRec.interimResults = true;
+    if (aitPageRec) {
+      try {
+        aitPageRec.onresult = null;
+        aitPageRec.onerror = null;
+        aitPageRec.onend = null;
+        aitPageRec.abort();
+      } catch (e) {}
+      aitPageRec = null;
+    }
 
-      var committedBuffer = '';
-      var latestInterim = '';
+    try {
+      var rec = new SpeechRec();
+      aitPageRec = rec;
+      rec.lang = 'en-IN';
+      rec.continuous = false;
+      rec.interimResults = true;
+
+      var latestTranscript = '';
       var submitted = false;
 
       if (orbEl) orbEl.classList.add('is-listening');
-      if (statusEl) statusEl.textContent = 'Listening... Speak naturally';
-      if (captionEl) captionEl.textContent = 'Hands-free Live Voice active';
+      if (statusEl) statusEl.textContent = 'Listening... Speak now';
+      if (captionEl) captionEl.textContent = 'Speak in Hindi, Hinglish, or English';
 
-      function submitBufferedSpeech() {
+      function submitTranscript(txt) {
         if (submitted) return;
-        var fullText = (committedBuffer + ' ' + latestInterim).replace(/\s+/g, ' ').trim();
-        if (!fullText || !aitLiveActive) return;
+        var clean = String(txt || '').replace(/\s+/g, ' ').trim();
+        if (!clean || !aitLiveActive) return;
         submitted = true;
-        if (aitSilenceTimer) {
-          clearTimeout(aitSilenceTimer);
-          aitSilenceTimer = null;
-        }
-        try { aitPageRec.stop(); } catch (err) {}
         if (orbEl) orbEl.classList.remove('is-listening');
-        if (captionEl) captionEl.textContent = 'You: "' + fullText + '"';
+        if (captionEl) captionEl.textContent = 'You: "' + clean + '"';
         initAiTalkPageGreeting();
-        appendAiTalkPageMessage('user', fullText);
-        processAiTalkPageTurn(fullText, true);
+        appendAiTalkPageMessage('user', clean);
+        processAiTalkPageTurn(clean, true);
       }
 
-      aitPageRec.onresult = function (e) {
+      rec.onresult = function (e) {
         if (!aitLiveActive || submitted) return;
-        var interim = '';
-        var finals = '';
+        var combined = '';
+        var isFinal = false;
         for (var i = 0; i < e.results.length; i++) {
           var res = e.results[i];
-          var txt = res[0] ? res[0].transcript : '';
-          if (res.isFinal) finals += txt + ' ';
-          else interim += txt + ' ';
+          if (res[0] && res[0].transcript) combined += res[0].transcript + ' ';
+          if (res.isFinal) isFinal = true;
         }
-        committedBuffer = finals.trim();
-        latestInterim = interim.trim();
-        var livePreview = (committedBuffer + ' ' + latestInterim).replace(/\s+/g, ' ').trim();
-        if (livePreview && captionEl) {
-          captionEl.textContent = 'You: "' + livePreview + '"';
+        latestTranscript = combined.trim();
+        if (latestTranscript && captionEl) {
+          captionEl.textContent = 'You: "' + latestTranscript + '"';
         }
-        if (aitSilenceTimer) clearTimeout(aitSilenceTimer);
-        if (livePreview) {
-          aitSilenceTimer = setTimeout(submitBufferedSpeech, 1150);
+        if (isFinal && latestTranscript) {
+          try { rec.stop(); } catch (err) {}
+          submitTranscript(latestTranscript);
         }
       };
 
-      aitPageRec.onerror = function (ev) {
+      rec.onerror = function (ev) {
         if (orbEl) orbEl.classList.remove('is-listening');
-        if (aitLiveActive && !submitted) {
-          if (ev && ev.error === 'no-speech') {
-            setTimeout(function () {
-              if (aitLiveActive && !submitted) startAiTalkLiveListen();
-            }, 250);
-          } else if (statusEl) {
-            statusEl.textContent = 'Tap the orb to resume listening';
-          }
-        }
-      };
-
-      aitPageRec.onend = function () {
-        if (aitLiveActive && !submitted) {
-          var pending = (committedBuffer + ' ' + latestInterim).replace(/\s+/g, ' ').trim();
-          if (pending) {
-            submitBufferedSpeech();
+        if (!submitted && aitLiveActive) {
+          var errCode = ev && ev.error ? ev.error : '';
+          if (errCode === 'not-allowed' || errCode === 'service-not-allowed') {
+            stopAiTalkLiveCall();
+            if (statusEl) statusEl.textContent = 'Microphone permission denied';
           } else {
-            setTimeout(function () {
-              if (aitLiveActive) startAiTalkLiveListen();
-            }, 250);
+            // Calmly pause instead of flickering on/off
+            if (statusEl) statusEl.textContent = 'Tap orb to speak';
           }
         }
       };
 
-      aitPageRec.start();
+      rec.onend = function () {
+        if (orbEl) orbEl.classList.remove('is-listening');
+        if (!submitted && aitLiveActive) {
+          if (latestTranscript) {
+            submitTranscript(latestTranscript);
+          } else {
+            if (statusEl) statusEl.textContent = 'Tap orb to speak';
+          }
+        }
+      };
+
+      rec.start();
     } catch (e) {
-      stopAiTalkLiveCall();
+      if (orbEl) orbEl.classList.remove('is-listening');
+      if (statusEl) statusEl.textContent = 'Tap orb to speak';
     }
   }
 
@@ -772,17 +848,29 @@
     if (callBtn) callBtn.classList.remove('active');
     if (callLabel) callLabel.textContent = 'Start Live Talk';
     if (aitPageRec) {
-      try { aitPageRec.stop(); } catch (e) {}
+      try {
+        aitPageRec.onresult = null;
+        aitPageRec.onerror = null;
+        aitPageRec.onend = null;
+        aitPageRec.abort();
+      } catch (e) {}
+      aitPageRec = null;
     }
     stopAllAiSpeech();
   }
 
   function toggleAiTalkLiveCall() {
+    unlockMobileAudio();
     var orbEl = document.getElementById('aitLiveOrb');
-    // Barge-in: if AI is currently speaking, interrupt and immediately listen again
+    // Barge-in: if AI is speaking, interrupt and immediately listen again
     if (aitLiveActive && orbEl && orbEl.classList.contains('is-speaking')) {
       stopAllAiSpeech();
       orbEl.classList.remove('is-speaking');
+      startAiTalkLiveListen();
+      return;
+    }
+    // If call is active but paused ("Tap orb to speak"), resume listening instead of ending
+    if (aitLiveActive && orbEl && !orbEl.classList.contains('is-listening') && !orbEl.classList.contains('is-thinking')) {
       startAiTalkLiveListen();
       return;
     }

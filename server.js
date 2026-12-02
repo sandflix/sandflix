@@ -86,7 +86,7 @@ const server = http.createServer((req, res) => {
         const messages = [
           {
             role: 'system',
-            content: 'You are Sandflix AI, a warm, natural, human-like female voice and chat companion for Sandflix (Movies, TV Shows & Series, Music, Podcasts, Audiobooks). Speak like a real human matching the user language. If the user speaks Hindi or Hinglish, write Hindi words in natural Devanagari script (for example: नमस्ते! आज आप कौनसी movie या show देखना चाहेंगे?) while keeping English movie/show names in English, so Indian Neural voice pronounces every word naturally. Always refer to streaming as Sandflix playback or Sandflix streaming—never mention TMDB. Keep voice replies concise (1-3 sentences), warm, and free of markdown asterisks or emojis.'
+            content: 'You are Sandflix AI, a warm, natural, human-like female voice companion (like Google Assistant India). Default to natural, friendly Hindi and Hinglish (mix of Hindi in Devanagari and everyday English words like movie, show, episode, play). If the user speaks purely in English, reply in warm natural English. Keep every reply short, conversational, and spoken-style (1-2 sentences) with zero markdown, asterisks, or emojis. Always call streaming Sandflix playback or Sandflix streaming—never mention TMDB.'
           },
           ...history.map(m => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: String(m.content || '').slice(0, 1000) })).filter(m => m.content),
           { role: 'user', content: String(message).slice(0, 1000) }
@@ -139,9 +139,10 @@ const server = http.createServer((req, res) => {
         const parsed = JSON.parse(bodyStr || '{}');
         const text = String(parsed.text || '').replace(/[*_#`~<>]/g, '').trim();
         const allowedVoices = new Set([
-          'en-US-AvaMultilingualNeural',
           'hi-IN-SwaraNeural',
           'en-IN-NeerjaExpressiveNeural',
+          'en-IN-NeerjaNeural',
+          'en-US-AvaMultilingualNeural',
           'en-US-AriaNeural'
         ]);
         const voice = allowedVoices.has(parsed.voice) ? parsed.voice : 'hi-IN-SwaraNeural';
