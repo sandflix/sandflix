@@ -238,8 +238,144 @@
 
   var activeTtsAudio = null;
   var aitSilenceTimer = null;
+  var aitTtsWatchdog = null;
+  var aitCatalogCache = null;
+
+  function buildSandflixCatalogIndex() {
+    if (aitCatalogCache) return aitCatalogCache;
+    var items = [];
+
+    // 1. Shows & Series (from SANDFLIX_SHOWS_DB)
+    var showsDb = window.SANDFLIX_SHOWS_DB || {};
+    Object.keys(showsDb).forEach(function (key) {
+      var s = showsDb[key];
+      if (!s) return;
+      items.push({
+        kind: 'show',
+        title: s.shortTitle || s.title,
+        fullTitle: s.title,
+        meta: s.seasonLabel + ' • ' + s.episodeCountLabel + ' • ' + s.genres,
+        playFn: function () {
+          if (s.embedType === 'movie') {
+            if (typeof window.openEmbedPlayer === 'function') window.openEmbedPlayer(s.tmdb, s.title, 1, s.key);
+          } else if (typeof window.openShowEpisodePlayer === 'function') {
+            window.openShowEpisodePlayer(s.tmdb, s.season, 1, (s.shortTitle || s.title) + ' — S' + s.season + ' E1');
+          }
+        },
+        openFn: function () {
+          if (typeof window.switchPage === 'function') window.switchPage('shows');
+          if (typeof window.openShowDetailsModal === 'function') window.openShowDetailsModal(s.key);
+        }
+      });
+    });
+
+    // 2. Movies (from #rowTrackTrending & #movies-view cards)
+    var seenMovies = {};
+    var movieCards = document.querySelectorAll('#rowTrackTrending .n-card, #movies-view .n-card');
+    movieCards.forEach(function (card) {
+      var nameEl = card.querySelector('.n-movie-name');
+      var title = nameEl ? nameEl.textContent.trim() : '';
+      if (!title || seenMovies[title.toLowerCase()]) return;
+      seenMovies[title.toLowerCase()] = true;
+      var genreEl = card.querySelector('.n-card-genres');
+      items.push({
+        kind: 'movie',
+        title: title,
+        fullTitle: title,
+        meta: genreEl ? genreEl.textContent.trim() : 'Movie',
+        playFn: function () {
+          var playBtn = card.querySelector('.n-btn-circle.play');
+          if (playBtn) playBtn.click();
+          else card.click();
+        },
+        openFn: function () {
+          var infoBtn = card.querySelector('.n-btn-circle.chevron');
+          if (infoBtn) infoBtn.click();
+          else if (typeof window.switchPage === 'function') window.switchPage('movies');
+        }
+      });
+    });
+
+    // 3. Songs & Audiobooks (from .spotify-row[data-track-id])
+    var trackRows = document.querySelectorAll('.spotify-row[data-track-id]');
+    trackRows.forEach(function (row) {
+      var tid = parseInt(row.getAttribute('data-track-id'), 10);
+      var nameEl = row.querySelector('.s-track-name');
+      var artistEl = row.querySelector('.s-track-artist');
+      var album = row.getAttribute('data-album') || '';
+      var title = nameEl ? nameEl.textContent.trim() : '';
+      if (!tid || !title) return;
+      items.push({
+        kind: album === 'audiobookss' || tid >= 306 ? 'audiobook' : 'song',
+        title: title,
+        fullTitle: title,
+        meta: artistEl ? artistEl.textContent.trim() : 'Sandify Track',
+        playFn: function () {
+          if (typeof window.playOSTTrack === 'function') window.playOSTTrack(tid);
+        },
+        openFn: function () {
+          if (typeof window.switchPage === 'function') window.switchPage('gallery');
+          if (typeof window.switchSandifyTab === 'function') window.switchSandifyTab(tid >= 306 ? 'audiobooks' : 'music');
+        }
+      });
+    });
+
+    // 4. Podcasts (from PODCAST_CATEGORY_SECTIONS)
+    var sections = Array.isArray(window.PODCAST_CATEGORY_SECTIONS) ? window.PODCAST_CATEGORY_SECTIONS : [];
+    sections.forEach(function (sec) {
+      (sec.shows || []).forEach(function (sh) {
+        (sh.episodes || []).forEach(function (ep) {
+          if (!ep || !ep.videoId || !ep.title) return;
+          items.push({
+            kind: 'podcast',
+            title: ep.title,
+            fullTitle: ep.title,
+            meta: ep.show || ep.artist || sec.title || 'Podcast',
+            playFn: function () {
+              if (typeof window.playYouTubePodcast === 'function') window.playYouTubePodcast(ep.videoId, null, null, null);
+            },
+            openFn: function () {
+              if (typeof window.switchPage === 'function') window.switchPage('gallery');
+              if (typeof window.switchSandifyTab === 'function') window.switchSandifyTab('podcasts');
+            }
+          });
+        });
+      });
+    });
+
+    aitCatalogCache = items;
+    return items;
+  }
+
+  function findCatalogMatch(query) {
+    var q = String(query || '').toLowerCase().replace(/[^a-z0-9\u0900-\u097f\s]/g, ' ').trim();
+    if (!q) return null;
+    var items = buildSandflixCatalogIndex();
+    var cleanedQuery = q.replace(/\b(play|watch|listen|open|start|chalao|chala|bajao|sunao|dikhao|movie|show|series|song|audiobook|podcast|sandflix|please|karo)\b/g, ' ').replace(/\s+/g, ' ').trim();
+    if (cleanedQuery.length < 3) return null;
+
+    var best = null;
+    var bestScore = 0;
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      var t = it.title.toLowerCase();
+      if (t === cleanedQuery) return it;
+      if (t.indexOf(cleanedQuery) !== -1 || cleanedQuery.indexOf(t) !== -1) {
+        var score = Math.min(t.length, cleanedQuery.length) / Math.max(t.length, cleanedQuery.length) + 0.5;
+        if (score > bestScore) {
+          bestScore = score;
+          best = it;
+        }
+      }
+    }
+    return bestScore >= 0.55 ? best : null;
+  }
 
   function stopAllAiSpeech() {
+    if (aitTtsWatchdog) {
+      clearTimeout(aitTtsWatchdog);
+      aitTtsWatchdog = null;
+    }
     if (activeTtsAudio) {
       try {
         activeTtsAudio.pause();
@@ -252,56 +388,95 @@
     }
   }
 
-  function pickBestBrowserVoice() {
+  function pickBestFemaleBrowserVoice() {
     if (!('speechSynthesis' in window)) return null;
     var voices = window.speechSynthesis.getVoices() || [];
-    var preferred = voices.find(function (v) {
-      return /natural|neural|google|online/i.test(v.name) && /^(hi|en-IN|en-US)/i.test(v.lang);
+    var femalePattern = /ava|swara|neerja|aria|heera|kalpana|jenny|samantha|zira|female|google हिन्दी|google uk english female/i;
+    var malePattern = /\b(david|mark|prabhat|madhur|ravi|george|daniel|alex)\b/i;
+
+    var naturalFemale = voices.find(function (v) {
+      return /natural|neural|google|online/i.test(v.name) && femalePattern.test(v.name) && !malePattern.test(v.name);
     });
-    return preferred || voices.find(function (v) { return /^(hi|en-IN)/i.test(v.lang); }) || null;
+    if (naturalFemale) return naturalFemale;
+
+    var anyFemale = voices.find(function (v) {
+      return femalePattern.test(v.name) && !malePattern.test(v.name) && /^(hi|en)/i.test(v.lang);
+    });
+    if (anyFemale) return anyFemale;
+
+    return voices.find(function (v) { return /^(hi|en-IN)/i.test(v.lang) && !malePattern.test(v.name); }) || null;
   }
 
-  function speakWithBrowserFallback(clean, onDone) {
+  function speakWithBrowserFallback(clean, safeDone) {
     if (!('speechSynthesis' in window)) {
-      if (onDone) onDone();
+      safeDone();
       return;
     }
     try {
       window.speechSynthesis.cancel();
       var utter = new SpeechSynthesisUtterance(clean);
-      var bestVoice = pickBestBrowserVoice();
+      var bestVoice = pickBestFemaleBrowserVoice();
       if (bestVoice) utter.voice = bestVoice;
-      utter.rate = 1.0;
-      utter.pitch = 1.0;
-      utter.onend = function () { if (onDone) onDone(); };
-      utter.onerror = function () { if (onDone) onDone(); };
+      utter.rate = 0.98;
+      utter.pitch = 1.08;
+      utter.onend = safeDone;
+      utter.onerror = safeDone;
       window.speechSynthesis.speak(utter);
+
+      // Watchdog: Chrome speechSynthesis.onend sometimes fails to fire
+      var estMs = Math.min(24000, Math.max(4500, clean.length * 85));
+      aitTtsWatchdog = setTimeout(function () {
+        if (window.speechSynthesis && window.speechSynthesis.speaking) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        safeDone();
+      }, estMs);
     } catch (e) {
-      if (onDone) onDone();
+      safeDone();
     }
   }
 
   function speakAiTalkPage(text, onDone) {
     stopAllAiSpeech();
-    var clean = String(text || '').replace(/[*_#`~<>]/g, '').replace(/\n+/g, ' ').trim();
-    if (!clean) {
+    var doneCalled = false;
+    function safeDone() {
+      if (doneCalled) return;
+      doneCalled = true;
+      if (aitTtsWatchdog) {
+        clearTimeout(aitTtsWatchdog);
+        aitTtsWatchdog = null;
+      }
       if (onDone) onDone();
+    }
+
+    var clean = String(text || '')
+      .replace(/[*_#`~<>]/g, '')
+      .replace(/\bTMDB\b/gi, 'Sandflix')
+      .replace(/\n+/g, ' ')
+      .trim();
+    if (!clean) {
+      safeDone();
       return;
     }
 
     var canUseNeuralTts = location.hostname !== 'sandflix.github.io' && location.protocol.indexOf('http') === 0;
     if (!canUseNeuralTts) {
-      speakWithBrowserFallback(clean, onDone);
+      speakWithBrowserFallback(clean, safeDone);
       return;
     }
 
     var voiceChoice = (document.getElementById('aitVoiceSelect') || {}).value || 'en-US-AvaMultilingualNeural';
+    var ttsCtrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var ttsTimer = ttsCtrl ? setTimeout(function () { ttsCtrl.abort(); }, 8000) : null;
+
     fetch('/api/tts', {
       method: 'POST',
+      signal: ttsCtrl ? ttsCtrl.signal : undefined,
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ text: clean, voice: voiceChoice })
     })
       .then(function (r) {
+        if (ttsTimer) clearTimeout(ttsTimer);
         if (!r.ok) throw new Error('TTS HTTP ' + r.status);
         return r.blob();
       })
@@ -309,28 +484,31 @@
         var url = URL.createObjectURL(blob);
         var audio = new Audio(url);
         activeTtsAudio = audio;
+        var estMs = Math.min(26000, Math.max(5000, clean.length * 95));
+        aitTtsWatchdog = setTimeout(safeDone, estMs);
+
         audio.onended = function () {
           URL.revokeObjectURL(url);
           if (activeTtsAudio === audio) activeTtsAudio = null;
-          if (onDone) onDone();
+          safeDone();
         };
         audio.onerror = function () {
           URL.revokeObjectURL(url);
           if (activeTtsAudio === audio) activeTtsAudio = null;
-          speakWithBrowserFallback(clean, onDone);
+          speakWithBrowserFallback(clean, safeDone);
         };
         audio.play().catch(function () {
-          speakWithBrowserFallback(clean, onDone);
+          speakWithBrowserFallback(clean, safeDone);
         });
       })
       .catch(function () {
-        speakWithBrowserFallback(clean, onDone);
+        if (ttsTimer) clearTimeout(ttsTimer);
+        speakWithBrowserFallback(clean, safeDone);
       });
   }
 
   function processAiTalkPageTurn(cleanText, isVoiceMode) {
     var statusEl = document.getElementById('aitLiveStatus');
-    var captionEl = document.getElementById('aitLiveCaption');
     var orbEl = document.getElementById('aitLiveOrb');
 
     if (isVoiceMode && statusEl) statusEl.textContent = 'Thinking...';
@@ -339,19 +517,43 @@
       orbEl.classList.add('is-thinking');
     }
 
+    // Check for direct Sandflix playback request or catalog match
+    var wantsPlay = /\b(play|watch|listen|start|chalao|chala|bajao|sunao|dikhao)\b/i.test(cleanText);
+    var matchedItem = findCatalogMatch(cleanText);
+    if (wantsPlay && matchedItem) {
+      var playReply = 'Sure! Starting Sandflix playback for ' + matchedItem.title + '.';
+      var playActions = [
+        { label: 'Play Now', action: "sendAiTalkPagePrompt('play " + matchedItem.title.replace(/'/g, "\\'") + "')" }
+      ];
+      try { matchedItem.playFn(); } catch (e) {}
+      finishAiTalkTurn(cleanText, playReply, playActions, isVoiceMode);
+      return;
+    }
+
     var endpoint = window.SANDFLIX_AI_ENDPOINT || (location.hostname !== 'sandflix.github.io' && location.protocol.indexOf('http') === 0 ? '/api/ai-talk' : '');
     if (endpoint) {
+      var catalog = buildSandflixCatalogIndex();
+      var summaryHint = ' [Sandflix Catalog: ' + catalog.slice(0, 28).map(function (c) { return c.title + ' (' + c.kind + ')'; }).join(', ') + ']';
+      var aiCtrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var aiTimer = aiCtrl ? setTimeout(function () { aiCtrl.abort(); }, 10000) : null;
+
       fetch(endpoint, {
         method: 'POST',
+        signal: aiCtrl ? aiCtrl.signal : undefined,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: cleanText, history: aitChatHistory })
+        body: JSON.stringify({ message: cleanText + (aitChatHistory.length === 0 ? summaryHint : ''), history: aitChatHistory })
       })
-        .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+        .then(function (r) {
+          if (aiTimer) clearTimeout(aiTimer);
+          return r.ok ? r.json() : Promise.reject(r.status);
+        })
         .then(function (data) {
-          var replyText = data && data.reply ? data.reply : generateSandflixAiReply(cleanText).text;
-          finishAiTalkTurn(cleanText, replyText, [], isVoiceMode);
+          var rawReply = data && data.reply ? data.reply : generateSandflixAiReply(cleanText).text;
+          var sanitized = String(rawReply).replace(/\bTMDB\b/gi, 'Sandflix');
+          finishAiTalkTurn(cleanText, sanitized, [], isVoiceMode);
         })
         .catch(function () {
+          if (aiTimer) clearTimeout(aiTimer);
           var fallback = generateSandflixAiReply(cleanText);
           finishAiTalkTurn(cleanText, fallback.text, fallback.actions, isVoiceMode);
         });
@@ -359,7 +561,7 @@
       setTimeout(function () {
         var reply = generateSandflixAiReply(cleanText);
         finishAiTalkTurn(cleanText, reply.text, reply.actions, isVoiceMode);
-      }, 260);
+      }, 220);
     }
   }
 
@@ -810,13 +1012,23 @@
       };
     }
 
+    var catalogHit = findCatalogMatch(rawQuery);
+    if (catalogHit) {
+      return {
+        text: '**' + catalogHit.title + '** (' + catalogHit.kind.toUpperCase() + ' • ' + catalogHit.meta + ') Sandflix streaming par available hai.',
+        actions: [
+          { label: 'Play on Sandflix', action: "sendAiTalkPagePrompt('play " + catalogHit.title.replace(/'/g, "\\'") + "')" }
+        ]
+      };
+    }
+
     // Default helpful response
     return {
-      text: 'Aapne poochha: "' + rawQuery + '". Sandflix par aap **Movies**, **Shows & Series** (episode-wise TMDB playback), aur **Sandify Tracks** explore kar sakte hain. Kisi specific show ya movie ka naam likhein ya neeche diye buttons try karein!',
+      text: 'Aapne poochha: "' + rawQuery + '". Sandflix par aap **Movies**, **Shows & Series** (episode-wise Sandflix playback), aur **Sandify Tracks** (Music, Audiobooks, Podcasts) explore kar sakte hain. Kisi specific title ka naam bolein ya likhein!',
       actions: [
-        { label: 'Explore Movies', action: "closeSandflixAiTalkModal(); switchPage('movies');" },
-        { label: 'Explore Shows', action: "closeSandflixAiTalkModal(); switchPage('shows');" },
-        { label: 'Sandify Tracks', action: "closeSandflixAiTalkModal(); switchPage('gallery');" }
+        { label: 'Explore Movies', action: "switchPage('movies');" },
+        { label: 'Explore Shows', action: "switchPage('shows');" },
+        { label: 'Sandify Tracks', action: "switchPage('gallery');" }
       ]
     };
   }

@@ -44,14 +44,15 @@ export default async function handler(req, res) {
       {
         role: 'system',
         content:
-          'You are Sandflix AI, a warm, friendly, human-like voice and chat companion for Sandflix (Movies, TV Shows & Series, Music, Podcasts, Audiobooks). Speak naturally like a real human in the user’s language (Hindi, Hinglish, or English). Keep replies conversational, clear, and concise. Avoid markdown asterisks or emojis.'
+          'You are Sandflix AI, a warm, friendly, human-like female voice and chat companion for Sandflix (Movies, TV Shows & Series, Music, Podcasts, Audiobooks). Speak naturally like a real human in the user’s language (Hindi, Hinglish, or English). Always refer to playback as Sandflix playback or Sandflix streaming—never mention TMDB. Keep replies conversational, concise, and free of markdown asterisks or emojis.'
       },
       ...sanitizedHistory,
-      { role: 'user', content: String(message) }
+      { role: 'user', content: String(message).slice(0, 1000) }
     ];
 
     const upstream = await fetch('https://openrouter.ai/api/v1/chat/completions', {
       method: 'POST',
+      signal: AbortSignal.timeout(12000),
       headers: {
         Authorization: `Bearer ${apiKey}`,
         'HTTP-Referer': 'https://sandflix.github.io/sandflix/',

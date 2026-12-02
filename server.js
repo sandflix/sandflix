@@ -86,13 +86,14 @@ const server = http.createServer((req, res) => {
         const messages = [
           {
             role: 'system',
-            content: 'You are Sandflix AI, a warm, natural, human-like voice and chat companion for Sandflix (Movies, TV Shows & Series, Music, Podcasts, Audiobooks). Speak like a real human in natural Hindi, Hinglish, or English matching the user. Keep replies conversational, clear, and concise (2-4 sentences for voice). Do not use markdown asterisks, bullet symbols, or emojis.'
+            content: 'You are Sandflix AI, a warm, natural, human-like female voice and chat companion for Sandflix (Movies, TV Shows & Series, Music, Podcasts, Audiobooks). Speak like a real human in natural Hindi, Hinglish, or English matching the user. Always refer to streaming as Sandflix playback or Sandflix streaming—never mention TMDB or external embeds. Keep voice replies concise (1-3 sentences), natural, and free of markdown asterisks, bullet symbols, or emojis.'
           },
-          ...history.map(m => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: String(m.content || '') })).filter(m => m.content),
-          { role: 'user', content: String(message) }
+          ...history.map(m => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: String(m.content || '').slice(0, 1000) })).filter(m => m.content),
+          { role: 'user', content: String(message).slice(0, 1000) }
         ];
         const upstream = await fetch('https://openrouter.ai/api/v1/chat/completions', {
           method: 'POST',
+          signal: AbortSignal.timeout(12000),
           headers: {
             Authorization: `Bearer ${apiKey}`,
             'HTTP-Referer': 'https://sandflix.github.io/sandflix/',
@@ -141,15 +142,25 @@ const server = http.createServer((req, res) => {
           'en-US-AvaMultilingualNeural',
           'hi-IN-SwaraNeural',
           'en-IN-NeerjaExpressiveNeural',
-          'en-IN-PrabhatNeural',
-          'hi-IN-MadhurNeural'
+          'en-US-AriaNeural'
         ]);
         const voice = allowedVoices.has(parsed.voice) ? parsed.voice : 'en-US-AvaMultilingualNeural';
         if (!text) {
           res.writeHead(400, { 'Content-Type': 'application/json' });
           return res.end(JSON.stringify({ error: 'Missing text' }));
         }
-        const py = spawn('python', ['-m', 'edge_tts', '--voice', voice, '--text', text.slice(0, 1200), '--write-media', '-']);
+        global.__ttsCache = global.__ttsCache || new Map();
+        const cacheKey = voice + '|' + text.slice(0, 800);
+        if (global.__ttsCache.has(cacheKey)) {
+          const cachedBuf = global.__ttsCache.get(cacheKey);
+          res.writeHead(200, {
+            'Content-Type': 'audio/mpeg',
+            'Content-Length': cachedBuf.length,
+            'Access-Control-Allow-Origin': '*'
+          });
+          return res.end(cachedBuf);
+        }
+        const py = spawn('python', ['-m', 'edge_tts', '--voice', voice, '--text', text.slice(0, 800), '--write-media', '-']);
         const chunks = [];
         py.stdout.on('data', d => chunks.push(d));
         py.on('error', () => {
@@ -167,6 +178,11 @@ const server = http.createServer((req, res) => {
             return;
           }
           const audioBuf = Buffer.concat(chunks);
+          if (global.__ttsCache.size >= 100) {
+            const firstKey = global.__ttsCache.keys().next().value;
+            global.__ttsCache.delete(firstKey);
+          }
+          global.__ttsCache.set(cacheKey, audioBuf);
           res.writeHead(200, {
             'Content-Type': 'audio/mpeg',
             'Content-Length': audioBuf.length,
