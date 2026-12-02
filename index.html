@@ -27,7 +27,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/android-chrome-192x192.png?v=3">
   <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/android-chrome-512x512.png?v=3">
 
-  <link rel="stylesheet" href="css/style.css?v=20261202_aitalk_v5">
+  <link rel="stylesheet" href="css/style.css?v=20261202_aitalk_v6">
 
   <!-- Exact Netflix Desktop Pill Search Capsule Styling (1:1 Replica of Netflix Desktop Reference) -->
 
@@ -105,12 +105,13 @@
           </svg>
         </button>
 
-        <button class="btn-header-tool btn-header-ai-talk" onclick="switchPage('ai-talk')" title="Talk with Sandflix AI (Chat &amp; Live Voice)" aria-label="AI Talk">
-          <svg class="ai-talk-sparkle-icon" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
-            <path d="M12 2L14.2 8.4L20.5 10.6L14.2 12.8L12 19.2L9.8 12.8L3.5 10.6L9.8 8.4L12 2Z"></path>
-            <path d="M19 15L19.9 17.6L22.5 18.5L19.9 19.4L19 22L18.1 19.4L15.5 18.5L18.1 17.6L19 15Z" opacity="0.85"></path>
-          </svg>
-          <span>AI Talk</span>
+        <button class="btn-header-tool btn-header-ai-talk btn-sandflix-talk-ai" onclick="switchPage('ai-talk')" title="Talk to AI (Sandflix Chat &amp; Live Voice)" aria-label="Talk to AI">
+          <img src="assets/images/sandflix_s_logo.png" alt="Sandflix" class="stai-logo">
+          <span class="stai-divider" aria-hidden="true"></span>
+          <span class="stai-label">Talk to AI</span>
+          <span class="stai-play-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="11" height="11" fill="#ffffff"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+          </span>
         </button>
       </div>
     </div>
