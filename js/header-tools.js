@@ -91,38 +91,65 @@
         .join('');
     }
 
-    // 3. Music (Sandify Tracks)
+    // 3. Songs / Music (Real Sandify Tracks with Direct Play)
     var musicTarget = document.getElementById('scannerRowMusic');
     if (musicTarget) {
       var musicItems = [
-        { title: 'Ramayana Official OST', meta: 'Music • Hans Zimmer & A. R. Rahman', img: 'assets/images/hero_banner_hd.jpg', action: "switchPage('gallery'); switchSandifyTab('music');" },
-        { title: 'Arijit Singh Essential Hits', meta: 'Music • Romantic & Soulful', img: 'assets/images/arijit_singh_hd.jpg', action: "switchPage('gallery'); switchSandifyTab('music');" },
-        { title: 'Sidhu Moose Wala Anthems', meta: 'Music • Punjabi Hip-Hop', img: 'assets/images/sidhu_hits_hd.jpg', action: "switchPage('gallery'); switchSandifyTab('music');" },
-        { title: 'Nusrat Fateh Ali Khan', meta: 'Music • Sufi & Qawwali Classics', img: 'assets/images/nusrat_fateh_ali_khan_hd.jpg', action: "switchPage('gallery'); switchSandifyTab('music');" }
+        { title: 'Dharthi Hai Ambar', meta: 'Song • A.R. Rahman × Hans Zimmer', img: 'assets/images/tracks/track_01.jpg', action: 'playOSTTrack(1)' },
+        { title: 'Shree Hanuman Chalisa', meta: 'Song • A.R. Rahman × Shankar Mahadevan', img: 'assets/images/tracks/track_07.jpg', action: 'playOSTTrack(7)' },
+        { title: 'Main Ram (Dasharath Suta)', meta: 'Song • Sachet Tandon • Kumar Vishwas', img: 'assets/images/tracks/track_08.jpg', action: 'playOSTTrack(8)' },
+        { title: 'Breathless Hanuman Chalisa', meta: 'Song • Shankar Mahadevan', img: 'assets/images/tracks/track_24.jpg', action: 'playOSTTrack(24)' },
+        { title: 'Shiv Tandav Stotram (16D)', meta: 'Song • Sacred Mantras', img: 'assets/images/tracks/track_32.jpg', action: 'playOSTTrack(32)' },
+        { title: 'Arijit Singh Essential Hits', meta: 'Song Collection • Romantic & Soulful', img: 'assets/images/arijit_singh_hd.jpg', action: "switchPage('gallery'); switchSandifyTab('music');" },
+        { title: 'Sidhu Moose Wala Anthems', meta: 'Song Collection • Punjabi Hip-Hop', img: 'assets/images/sidhu_hits_hd.jpg', action: "switchPage('gallery'); switchSandifyTab('music');" },
+        { title: 'Nusrat Fateh Ali Khan', meta: 'Song Collection • Sufi & Qawwali', img: 'assets/images/nusrat_fateh_ali_khan_hd.jpg', action: "switchPage('gallery'); switchSandifyTab('music');" }
       ];
       musicTarget.innerHTML = musicItems.map(buildServiceCard).join('');
     }
 
-    // 4. Podcasts
+    // 4. Podcasts (Real Episodes from PODCAST_CATEGORY_SECTIONS with Direct Play)
     var podTarget = document.getElementById('scannerRowPodcasts');
     if (podTarget) {
-      var podItems = [
-        { title: 'Stronger Soul Motivation', meta: 'Podcast • Mindset & Daily Growth', img: 'assets/images/podcasts/pod_01.jpg', action: "switchPage('gallery'); switchSandifyTab('podcasts');" },
-        { title: 'Philosophy & Focus Talks', meta: 'Podcast • Deep Conversations', img: 'assets/images/podcasts/pod_02.jpg', action: "switchPage('gallery'); switchSandifyTab('podcasts');" },
-        { title: 'Creators & Cinema Hub', meta: 'Podcast • Storytelling', img: 'assets/images/podcasts/pod_03.jpg', action: "switchPage('gallery'); switchSandifyTab('podcasts');" },
-        { title: 'Wisdom & Culture Series', meta: 'Podcast • Featured Episodes', img: 'assets/images/podcasts/pod_04.jpg', action: "switchPage('gallery'); switchSandifyTab('podcasts');" }
-      ];
+      var podItems = [];
+      var sections = Array.isArray(window.PODCAST_CATEGORY_SECTIONS) ? window.PODCAST_CATEGORY_SECTIONS : [];
+      for (var si = 0; si < sections.length && podItems.length < 8; si++) {
+        var shows = sections[si].shows || [];
+        for (var shi = 0; shi < shows.length && podItems.length < 8; shi++) {
+          var eps = shows[shi].episodes || [];
+          if (eps.length > 0) {
+            var ep = eps[0];
+            podItems.push({
+              title: ep.title,
+              meta: 'Podcast • ' + (ep.show || ep.artist || 'Featured'),
+              img: ep.banner || ('https://i.ytimg.com/vi/' + ep.videoId + '/hqdefault.jpg'),
+              action: "playYouTubePodcast('" + ep.videoId + "', null, null, this)"
+            });
+          }
+        }
+      }
+      if (podItems.length === 0) {
+        podItems = [
+          { title: 'संपूर्ण गीता | Bhagawad Geeta', meta: 'Podcast • सनातन – Eternal Way of Life', img: 'https://i.ytimg.com/vi/28sptQICKCk/hqdefault.jpg', action: "playYouTubePodcast('28sptQICKCk', null, null, this)" },
+          { title: 'RAMAYAN KE RAHASYA | Akshat Gupta', meta: 'Podcast • TRS', img: 'https://i.ytimg.com/vi/Byjh0Og_XVs/hqdefault.jpg', action: "playYouTubePodcast('Byjh0Og_XVs', null, null, this)" },
+          { title: 'Unplugged ft. Sudhanshu Trivedi', meta: 'Podcast • Hinduism', img: 'https://i.ytimg.com/vi/Ma7G842vHlc/hqdefault.jpg', action: "playYouTubePodcast('Ma7G842vHlc', null, null, this)" },
+          { title: 'Rasraj Ji Maharaj | Hanuman Chalisa', meta: 'Podcast • TRS', img: 'https://i.ytimg.com/vi/ZFb-W1PAcnI/hqdefault.jpg', action: "playYouTubePodcast('ZFb-W1PAcnI', null, null, this)" }
+        ];
+      }
       podTarget.innerHTML = podItems.map(buildServiceCard).join('');
     }
 
-    // 5. Audiobooks
+    // 5. Audiobooks (Real Books from Library with Direct Play)
     var bookTarget = document.getElementById('scannerRowAudiobooks');
     if (bookTarget) {
       var bookItems = [
-        { title: 'Epic Mythology Narrations', meta: 'Audiobook • Hindi & English', img: 'assets/images/audiobooks/book_01.jpg', action: "switchPage('gallery'); switchSandifyTab('audiobooks');" },
-        { title: 'Self-Mastery & Discipline', meta: 'Audiobook • Non-Fiction', img: 'assets/images/audiobooks/book_02.jpg', action: "switchPage('gallery'); switchSandifyTab('audiobooks');" },
-        { title: 'Mystery & Suspense Tales', meta: 'Audiobook • Drama', img: 'assets/images/audiobooks/book_03.jpg', action: "switchPage('gallery'); switchSandifyTab('audiobooks');" },
-        { title: 'Timeless Classics Collection', meta: 'Audiobook • Curated Series', img: 'assets/images/audiobooks/book_04.jpg', action: "switchPage('gallery'); switchSandifyTab('audiobooks');" }
+        { title: 'The 7 Habits of Highly Effective People', meta: 'Audiobook • Stephen R. Covey', img: 'assets/images/audiobooks/book_01.jpg', action: 'playOSTTrack(306)' },
+        { title: 'The Subtle Art of Not Giving a F*ck', meta: 'Audiobook • Mark Manson', img: 'assets/images/audiobooks/book_02.jpg', action: 'playOSTTrack(307)' },
+        { title: 'Sapiens: A Brief History of Humankind', meta: 'Audiobook • Yuval Noah Harari', img: 'assets/images/audiobooks/book_03.jpg', action: 'playOSTTrack(308)' },
+        { title: 'Think Like a Monk', meta: 'Audiobook • Jay Shetty', img: 'assets/images/audiobooks/book_04.jpg', action: 'playOSTTrack(309)' },
+        { title: 'How to Talk to the Universe', meta: 'Audiobook • Manifestation Series', img: 'assets/images/audiobooks/book_05.jpg', action: 'playOSTTrack(310)' },
+        { title: 'Rich Dad Poor Dad', meta: 'Audiobook • Personal Finance', img: 'assets/images/audiobooks/book_06.jpg', action: 'playOSTTrack(311)' },
+        { title: 'Atomic Habits', meta: 'Audiobook • Habit Mastery', img: 'assets/images/audiobooks/book_07.jpg', action: 'playOSTTrack(312)' },
+        { title: 'The Psychology of Money', meta: 'Audiobook • Wealth & Mindset', img: 'assets/images/audiobooks/book_08.jpg', action: 'playOSTTrack(313)' }
       ];
       bookTarget.innerHTML = bookItems.map(buildServiceCard).join('');
     }

@@ -16517,10 +16517,10 @@ body.has-yt-mini-bar #gallery-view {
 
 .scanner-page-hero-card {
   display: grid;
-  grid-template-columns: 300px 1fr;
-  gap: 28px;
+  grid-template-columns: 380px 1fr;
+  gap: 32px;
   align-items: center;
-  padding: 26px;
+  padding: 30px;
   border-radius: 16px;
   background: linear-gradient(145deg, rgba(24, 24, 30, 0.96), rgba(12, 12, 16, 0.98));
   border: 1px solid rgba(229, 9, 20, 0.35);
@@ -16531,15 +16531,15 @@ body.has-yt-mini-bar #gallery-view {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 
 .scanner-page-qr-img {
   width: 100%;
-  max-width: 280px;
-  border-radius: 12px;
+  max-width: 360px;
+  border-radius: 14px;
   display: block;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .scanner-page-qr-actions {
@@ -16590,20 +16590,37 @@ body.has-yt-mini-bar #gallery-view {
 }
 
 .scanner-service-pill {
-  padding: 8px 15px;
-  border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.07);
-  color: #ffffff;
-  font-size: 0.86rem;
-  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 24px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(40, 40, 40, 0.72);
+  color: #f0f0f0;
+  font-family: var(--font-ui);
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.25px;
   cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .scanner-service-pill:hover {
-  background: rgba(229, 9, 20, 0.28);
-  border-color: rgba(229, 9, 20, 0.7);
+  background: #ffffff;
+  color: #141414;
+  border-color: #ffffff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+.scanner-service-pill:active {
+  transform: scale(0.95);
+  background: rgba(65, 65, 65, 0.85);
 }
 
 @media (max-width: 1024px) {
@@ -16633,6 +16650,6 @@ body.has-yt-mini-bar #gallery-view {
   }
 
   .scanner-page-qr-img {
-    max-width: 240px;
+    max-width: 310px;
   }
 }
