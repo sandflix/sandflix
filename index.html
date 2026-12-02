@@ -27,7 +27,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/android-chrome-192x192.png?v=3">
   <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/android-chrome-512x512.png?v=3">
 
-  <link rel="stylesheet" href="css/style.css?v=20261201_shows_banner_v3">
+  <link rel="stylesheet" href="css/style.css?v=20261202_tools_v1">
 
   <!-- Exact Netflix Desktop Pill Search Capsule Styling (1:1 Replica of Netflix Desktop Reference) -->
 
@@ -90,11 +90,25 @@
           </div>
         </div>
 
-        <button class="btn-play-header" onclick="startCinemaStream()">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        <button class="btn-header-tool btn-header-scanner" onclick="openSandflixScannerModal()" title="Open Sandflix QR Scanner" aria-label="Sandflix QR Scanner">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <path d="M14 14h3v3h-3z"></path>
+            <path d="M17 17h4v4h-4z"></path>
+            <path d="M21 14v.01M14 21v.01"></path>
           </svg>
-          <span>Watch Film</span>
+          <span>Scanner</span>
+        </button>
+
+        <button class="btn-header-tool btn-header-ai-talk" onclick="openSandflixAiTalkModal()" title="Talk with Sandflix AI (Chat &amp; Voice)" aria-label="AI Talk">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+            <line x1="12" y1="19" x2="12" y2="22"></line>
+          </svg>
+          <span>AI Talk</span>
         </button>
       </div>
     </div>
@@ -2161,6 +2175,76 @@
     </div>
   </div>
 
+  <!-- =========================================================================
+       SANDFLIX QR SCANNER MODAL
+       ========================================================================= -->
+  <div class="sandflix-tool-modal" id="sandflixScannerModal" onclick="closeSandflixScannerModal()" aria-hidden="true">
+    <div class="sandflix-scanner-dialog" onclick="event.stopPropagation()">
+      <button class="sandflix-tool-close" onclick="closeSandflixScannerModal()" aria-label="Close Scanner">&times;</button>
+      <div class="sandflix-scanner-body">
+        <img src="assets/images/sandflix_qr_scanner.jpg" alt="Sandflix Scan To Enter QR Code" class="sandflix-scanner-img">
+        <div class="sandflix-scanner-actions">
+          <a href="assets/images/sandflix_qr_scanner.jpg" download="Sandflix-QR-Scanner.jpg" class="sandflix-scanner-btn primary">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>Download QR</span>
+          </a>
+          <button type="button" class="sandflix-scanner-btn" id="copySiteLinkBtn" onclick="copySandflixSiteLink()">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <span id="copySiteLinkLabel">Copy Site Link</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SANDFLIX AI TALK PLATFORM MODAL (ChatGPT / Gemini Style Chat & Voice)
+       ========================================================================= -->
+  <div class="sandflix-tool-modal" id="sandflixAiTalkModal" onclick="closeSandflixAiTalkModal()" aria-hidden="true">
+    <div class="sandflix-ai-dialog" onclick="event.stopPropagation()">
+      <div class="sandflix-ai-header">
+        <div class="sandflix-ai-brand">
+          <div class="sandflix-ai-orb" id="aiTalkOrb"></div>
+          <div>
+            <h3 class="sandflix-ai-title">Sandflix AI</h3>
+            <span class="sandflix-ai-sub" id="aiTalkStatusText">Chat &amp; Voice Assistant</span>
+          </div>
+        </div>
+        <div class="sandflix-ai-header-actions">
+          <button type="button" class="sandflix-ai-pill active" id="aiTalkVoiceToggle" onclick="toggleAiTalkAutoSpeak()" title="Toggle AI Voice Reply">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+            <span id="aiTalkVoiceToggleLabel">Voice On</span>
+          </button>
+          <button type="button" class="sandflix-ai-pill" onclick="resetSandflixAiChat()" title="New Chat">New Chat</button>
+          <button type="button" class="sandflix-tool-close inline" onclick="closeSandflixAiTalkModal()" aria-label="Close AI Talk">&times;</button>
+        </div>
+      </div>
+
+      <div class="sandflix-ai-messages" id="aiTalkMessages"></div>
+
+      <div class="sandflix-ai-suggestions" id="aiTalkSuggestions">
+        <button type="button" class="sandflix-ai-chip" onclick="sendAiTalkPrompt('Recommend a thriller show on Sandflix')">Best Thriller Shows</button>
+        <button type="button" class="sandflix-ai-chip" onclick="sendAiTalkPrompt('Show me comedy series')">Comedy Series</button>
+        <button type="button" class="sandflix-ai-chip" onclick="sendAiTalkPrompt('Tell me about Ramayana Part One')">About Ramayana</button>
+        <button type="button" class="sandflix-ai-chip" onclick="sendAiTalkPrompt('What can I listen to on Sandify Tracks?')">Music &amp; Podcasts</button>
+      </div>
+
+      <form class="sandflix-ai-inputbar" onsubmit="handleAiTalkSubmit(event)">
+        <button type="button" class="sandflix-ai-mic-btn" id="aiTalkMicBtn" onclick="toggleAiTalkMic()" title="Talk with Voice (Mic)" aria-label="Voice Input">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+            <line x1="12" y1="19" x2="12" y2="22"></line>
+          </svg>
+        </button>
+        <input type="text" id="aiTalkInput" class="sandflix-ai-input" placeholder="Ask Sandflix AI anything or tap mic to talk..." autocomplete="off" />
+        <button type="submit" class="sandflix-ai-send-btn" title="Send" aria-label="Send message">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
 <!-- =========================================================================
        MOBILE BOTTOM NAVIGATION BAR (Fixed Native OTT Tab Bar for Android & Mobile)
        ========================================================================= -->
@@ -2743,6 +2827,7 @@
   <!-- Main Application Script (Production Ready - Fast Cached) -->
   <script src="js/movies-rows-data.js?v=20261201_v221_top10_50_cards_loop"></script>
   <script src="js/shows-rows-data.js?v=20261201_shows_v3"></script>
+  <script src="js/header-tools.js?v=20261202_tools_v1"></script>
   <script src="js/tracks-data.js?v=20261201_v221_top10_50_cards_loop"></script>
   <script src="js/podcasts-categories-data.js?v=20261201_v221_top10_50_cards_loop"></script>
   <script src="js/app.js?v=20261201_v221_top10_50_cards_loop"></script>
