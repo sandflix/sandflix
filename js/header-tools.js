@@ -716,7 +716,8 @@
       .replace(/[*_#`~<>]/g, '')
       .replace(/\bTMDB\b/gi, 'Sandflix')
       .replace(/\n+/g, ' ')
-      .trim();
+      .trim()
+      .slice(0, 280);
     if (!clean) {
       safeDone();
       return;
@@ -1123,7 +1124,7 @@
               try { rec.stop(); } catch (err) {}
               submitTranscript(latestTranscript);
             }
-          }, 750);
+          }, 550);
         }
       };
 
