@@ -20,12 +20,12 @@ async function synthesizeFastEdgeNodeTts(text) {
   if (global.__edgeNodeBlockedUntil && Date.now() < global.__edgeNodeBlockedUntil) return null;
   const clean = String(text || '').replace(/[*_#`~<>]/g, '').trim().slice(0, 320);
   if (!clean) return null;
-  const hasHindi = /[\u0900-\u097f]/.test(clean);
-  const voiceName = hasHindi ? 'hi-IN-SwaraNeural' : 'en-US-AvaMultilingualNeural';
+  // AvaMultilingualNeural handles English, Hinglish, and Hindi warmly & naturally without spelling "Hi" as "H-I-I"
+  const voiceName = 'en-US-AvaMultilingualNeural';
   const tts = new MsEdgeTTS();
   let timer = null;
   const timeoutPromise = new Promise(resolve => {
-    timer = setTimeout(() => resolve({ timedOut: true }), 2800);
+    timer = setTimeout(() => resolve({ timedOut: true }), 6500);
   });
   const synthPromise = (async () => {
     try {
@@ -41,7 +41,7 @@ async function synthesizeFastEdgeNodeTts(text) {
   const res = await Promise.race([synthPromise, timeoutPromise]);
   if (timer) clearTimeout(timer);
   if (!res || res.timedOut) {
-    global.__edgeNodeBlockedUntil = Date.now() + 10 * 60 * 1000;
+    global.__edgeNodeBlockedUntil = Date.now() + 2 * 60 * 1000;
     return null;
   }
   return res;
@@ -268,40 +268,21 @@ const server = http.createServer((req, res) => {
           .replace(/\b(youtube|tmdb|spotify)\b/gi, 'Sandflix')
           .trim();
 
-        // Bundled first-sentence audio (capped at 3.8s so /api/ai-talk never stalls)
-        let audioBase64 = '';
-        let audioMime = '';
-        let audioText = '';
+        // Non-blocking background pre-warm so AI text arrives in ~1.5s while TTS starts immediately
         try {
           const cleanTts = reply.replace(/[*_#`~<>]/g, '').replace(/\n+/g, ' ').trim().slice(0, 280);
           if (cleanTts) {
             const firstMatch = cleanTts.match(/^(.{18,135}?[.!?।])\s+(.+)$/);
-            const firstSnip = firstMatch ? firstMatch[1].trim() : cleanTts;
-            const secondSnip = firstMatch ? firstMatch[2].trim() : '';
-
-            if (parsed.includeAudio) {
-              const ttsOut = await Promise.race([
-                synthesizeSweetTts(firstSnip),
-                new Promise(resolve => setTimeout(() => resolve(null), 3800))
-              ]);
-              if (ttsOut && ttsOut.buf) {
-                audioBase64 = ttsOut.buf.toString('base64');
-                audioMime = ttsOut.mime || 'audio/mpeg';
-                audioText = firstSnip;
-              }
-            }
-
-            // Pre-warm remaining sentence (or full reply if not bundled) in background
-            const warmTarget = parsed.includeAudio ? secondSnip : cleanTts;
-            if (warmTarget) {
-              global.__ttsCache = global.__ttsCache || new Map();
-              global.__ttsInFlight = global.__ttsInFlight || new Map();
-              const ck = 'cgSgspJ2msm6clMCkdW9|' + warmTarget;
+            const snippets = firstMatch ? [firstMatch[1].trim(), firstMatch[2].trim()] : [cleanTts];
+            global.__ttsCache = global.__ttsCache || new Map();
+            global.__ttsInFlight = global.__ttsInFlight || new Map();
+            snippets.forEach(sn => {
+              const ck = 'cgSgspJ2msm6clMCkdW9|' + sn;
               if (!global.__ttsCache.has(ck) && !global.__ttsInFlight.has(ck)) {
-                const p = synthesizeSweetTts(warmTarget).finally(() => global.__ttsInFlight.delete(ck));
+                const p = synthesizeSweetTts(sn).finally(() => global.__ttsInFlight.delete(ck));
                 global.__ttsInFlight.set(ck, p);
               }
-            }
+            });
           }
         } catch (e) {}
 
@@ -309,7 +290,7 @@ const server = http.createServer((req, res) => {
           'Content-Type': 'application/json',
           'Access-Control-Allow-Origin': '*'
         });
-        return res.end(JSON.stringify({ reply, audioBase64, audioMime, audioText }));
+        return res.end(JSON.stringify({ reply }));
       } catch (err) {
         res.writeHead(500, { 'Content-Type': 'application/json' });
         return res.end(JSON.stringify({ error: 'OpenRouter request failed' }));
@@ -351,7 +332,7 @@ const server = http.createServer((req, res) => {
           'EXAVITQu4vr4xnSDxMaL',
           'f1abxvIEijusskcPWE5x'
         ]);
-        const voice = allowedVoices.has(parsed.voice) ? parsed.voice : 'hi-IN-SwaraNeural';
+        const voice = allowedVoices.has(parsed.voice) ? parsed.voice : 'en-US-AvaMultilingualNeural';
         if (!text) {
           res.writeHead(400, { 'Content-Type': 'application/json' });
           return res.end(JSON.stringify({ error: 'Missing text' }));
@@ -508,7 +489,7 @@ const server = http.createServer((req, res) => {
         }
 
         function runEdgeTts() {
-        const py = spawn('python', ['-m', 'edge_tts', '--voice', voice, '--text', text.slice(0, 800), '--write-media', '-']);
+        const py = spawn('python', ['-m', 'edge_tts', '--voice', voice, '--rate=+4%', '--pitch=+2Hz', '--text', text.slice(0, 800), '--write-media', '-']);
         const chunks = [];
         py.stdout.on('data', d => chunks.push(d));
         py.on('error', () => {

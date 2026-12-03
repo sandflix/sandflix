@@ -998,7 +998,7 @@
         method: 'POST',
         signal: aiCtrl ? aiCtrl.signal : undefined,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: cleanText, catalogContext: catalogContext, history: aitChatHistory, includeAudio: isVoiceMode || isAutoSpeakEnabled })
+        body: JSON.stringify({ message: cleanText, catalogContext: catalogContext, history: aitChatHistory, includeAudio: false })
       })
         .then(function (r) {
           if (aiTimer) clearTimeout(aiTimer);
@@ -1255,7 +1255,7 @@
               try { rec.stop(); } catch (err) {}
               submitTranscript(latestTranscript);
             }
-          }, 550);
+          }, 450);
         }
       };
 
