@@ -20,8 +20,7 @@ async function synthesizeFastEdgeNodeTts(text) {
   if (global.__edgeNodeBlockedUntil && Date.now() < global.__edgeNodeBlockedUntil) return null;
   const clean = String(text || '').replace(/[*_#`~<>]/g, '').trim().slice(0, 320);
   if (!clean) return null;
-  // AvaMultilingualNeural handles English, Hinglish, and Hindi warmly & naturally without spelling "Hi" as "H-I-I"
-  const voiceName = 'en-US-AvaMultilingualNeural';
+  const voiceName = 'en-IN-NeerjaExpressiveNeural';
   const tts = new MsEdgeTTS();
   let timer = null;
   const timeoutPromise = new Promise(resolve => {
@@ -71,15 +70,7 @@ async function synthesizeSweetTts(text) {
   const ck = 'cgSgspJ2msm6clMCkdW9|' + clean;
   if (global.__ttsCache.has(ck)) return global.__ttsCache.get(ck);
 
-  // 1. Unlimited fast msedge-tts (AvaMultilingual / Swara)
-  const edgeRes = await synthesizeFastEdgeNodeTts(clean);
-  if (edgeRes && edgeRes.buf) {
-    if (global.__ttsCache.size >= 200) global.__ttsCache.delete(global.__ttsCache.keys().next().value);
-    global.__ttsCache.set(ck, edgeRes);
-    return edgeRes;
-  }
-
-  // 2. Soft, sweet, lovely Gemini Leda human voice fallback
+  // 1. Soft, sweet, lovely Maya-AI-like Gemini Leda human voice (Priority 1)
   const gemKey = (process.env.GEMINI_API_KEY || '').trim();
   const gemBlocked = global.__gemTtsBlockedUntil && Date.now() < global.__gemTtsBlockedUntil;
   if (gemKey && !gemBlocked) {
@@ -88,10 +79,10 @@ async function synthesizeSweetTts(text) {
         `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${encodeURIComponent(gemKey)}`,
         {
           method: 'POST',
-          signal: AbortSignal.timeout(8000),
+          signal: AbortSignal.timeout(7000),
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            contents: [{ parts: [{ text: 'Speak softly, sweetly, and gently like a caring best friend reading this verbatim: "' + clean + '"' }] }],
+            contents: [{ parts: [{ text: 'Speak softly, sweetly, and warmly in natural Hinglish/Hindi like a caring young friend reading this verbatim: "' + clean + '"' }] }],
             generationConfig: {
               responseModalities: ['AUDIO'],
               speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Leda' } } }
@@ -110,9 +101,17 @@ async function synthesizeSweetTts(text) {
           return out;
         }
       } else if (gRes.status === 429) {
-        global.__gemTtsBlockedUntil = Date.now() + 60 * 1000;
+        global.__gemTtsBlockedUntil = Date.now() + 45 * 1000;
       }
     } catch (e) {}
+  }
+
+  // 2. Expressive Indian English/Hinglish NeerjaExpressiveNeural fallback (msedge-tts)
+  const edgeRes = await synthesizeFastEdgeNodeTts(clean);
+  if (edgeRes && edgeRes.buf) {
+    if (global.__ttsCache.size >= 200) global.__ttsCache.delete(global.__ttsCache.keys().next().value);
+    global.__ttsCache.set(ck, edgeRes);
+    return edgeRes;
   }
   return null;
 }
@@ -332,7 +331,7 @@ const server = http.createServer((req, res) => {
           'EXAVITQu4vr4xnSDxMaL',
           'f1abxvIEijusskcPWE5x'
         ]);
-        const voice = allowedVoices.has(parsed.voice) ? parsed.voice : 'en-US-AvaMultilingualNeural';
+        const voice = allowedVoices.has(parsed.voice) ? parsed.voice : 'en-IN-NeerjaExpressiveNeural';
         if (!text) {
           res.writeHead(400, { 'Content-Type': 'application/json' });
           return res.end(JSON.stringify({ error: 'Missing text' }));
@@ -443,45 +442,15 @@ const server = http.createServer((req, res) => {
             }
 
             if (geminiTtsKey) {
-              try {
-                const gRes = await fetch(
-                  `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${encodeURIComponent(geminiTtsKey)}`,
-                  {
-                    method: 'POST',
-                    signal: AbortSignal.timeout(10000),
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                      contents: [{
-                        parts: [{ text: 'Read this sentence aloud verbatim in a warm friendly female voice: "' + text.slice(0, 320) + '"' }]
-                      }],
-                      generationConfig: {
-                        responseModalities: ['AUDIO'],
-                        speechConfig: {
-                          voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Aoede' } }
-                        }
-                      }
-                    })
-                  }
-                );
-                if (gRes.ok) {
-                  const gJson = await gRes.json();
-                  const inline = gJson?.candidates?.[0]?.content?.parts?.[0]?.inlineData;
-                  if (inline && inline.data) {
-                    const rawPcm = Buffer.from(inline.data, 'base64');
-                    const wavBuf = wrapPcm24kToWav(rawPcm);
-                    if (global.__ttsCache.size >= 200) {
-                      global.__ttsCache.delete(global.__ttsCache.keys().next().value);
-                    }
-                    global.__ttsCache.set(cacheKey, { buf: wavBuf, mime: 'audio/wav' });
-                    res.writeHead(200, {
-                      'Content-Type': 'audio/wav',
-                      'Content-Length': wavBuf.length,
-                      'Access-Control-Allow-Origin': '*'
-                    });
-                    return res.end(wavBuf);
-                  }
-                }
-              } catch (e) {}
+              const ttsRes = await synthesizeSweetTts(text);
+              if (ttsRes && ttsRes.buf) {
+                res.writeHead(200, {
+                  'Content-Type': ttsRes.mime || 'audio/wav',
+                  'Content-Length': ttsRes.buf.length,
+                  'Access-Control-Allow-Origin': '*'
+                });
+                return res.end(ttsRes.buf);
+              }
             }
             runEdgeTts();
           })();
@@ -642,6 +611,56 @@ const server = http.createServer((req, res) => {
         return res.end(JSON.stringify({ error: 'Failed to log demand' }));
       }
     });
+    return;
+  }
+
+  // REST API: Gemini Live Ephemeral Token (Maya-AI style real-time Native Audio)
+  if (reqPath === '/api/gemini-live-token') {
+    if (req.method === 'OPTIONS') {
+      res.writeHead(200, {
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Methods': 'POST, OPTIONS',
+        'Access-Control-Allow-Headers': 'Content-Type'
+      });
+      return res.end();
+    }
+    if (req.method !== 'POST') {
+      res.writeHead(405, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ error: 'Method not allowed' }));
+    }
+    const geminiKey = (process.env.GEMINI_API_KEY || '').trim();
+    if (!geminiKey) {
+      res.writeHead(503, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+      return res.end(JSON.stringify({ error: 'GEMINI_API_KEY missing in .env' }));
+    }
+    (async () => {
+      try {
+        const now = Date.now();
+        const expireTime = new Date(now + 30 * 60 * 1000).toISOString();
+        const newSessionExpireTime = new Date(now + 2 * 60 * 1000).toISOString();
+        const tokenRes = await fetch('https://generativelanguage.googleapis.com/v1beta/auth_tokens', {
+          method: 'POST',
+          signal: AbortSignal.timeout(10000),
+          headers: { 'x-goog-api-key': geminiKey, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ uses: 1, expireTime, newSessionExpireTime })
+        });
+        const data = await tokenRes.json().catch(() => ({}));
+        if (!tokenRes.ok || !data || !data.name) {
+          res.writeHead(tokenRes.status || 502, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+          return res.end(JSON.stringify({ error: (data && data.error && data.error.message) || 'Failed to create Gemini ephemeral token' }));
+        }
+        res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+        return res.end(JSON.stringify({
+          token: data.name,
+          expireTime,
+          model: 'models/gemini-3.8-live',
+          wsBaseUrl: 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent'
+        }));
+      } catch (e) {
+        res.writeHead(500, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+        return res.end(JSON.stringify({ error: 'Gemini token request failed' }));
+      }
+    })();
     return;
   }
 
