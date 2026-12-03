@@ -1234,7 +1234,7 @@
 
           if (sc.turnComplete && aitGeminiAiTranscript.trim()) {
             initAiTalkPageGreeting();
-            appendAiTalkPageMessage('ai', aitGeminiAiTranscript.trim());
+            appendAiTalkPageMessage('assistant', aitGeminiAiTranscript.trim());
             aitGeminiAiTranscript = '';
           }
         } catch (err) {}
