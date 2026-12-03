@@ -3,10 +3,11 @@
   function buildEpisodes(total, options) {
     var opts = options || {};
     var releasedCount = typeof opts.released === 'number' ? opts.released : total;
+    var startNum = typeof opts.start === 'number' ? opts.start : 1;
     var duration = opts.duration || '44m';
     var customTitles = opts.titles || {};
     var list = [];
-    for (var i = 1; i <= total; i++) {
+    for (var i = startNum; i <= total; i++) {
       var isScheduled = i > releasedCount;
       list.push({
         number: i,
@@ -409,6 +410,30 @@
         duration: '50m',
         epOverviewPrefix: 'Money Heist (La casa de papel)'
       })
+    },
+    indias_got_latent_s2: {
+      key: 'indias_got_latent_s2',
+      tmdb: '262838',
+      isTop10: true,
+      title: "India's Got Latent (2026)",
+      shortTitle: "India's Got Latent",
+      type: 'Reality Comedy',
+      season: 2,
+      seasonLabel: 'Season 2',
+      episodeCountLabel: 'Episodes 2–9',
+      year: '2026',
+      age: 'A 18+',
+      genres: 'Comedy • Reality • Talent Show',
+      audio: 'Hindi [Original]',
+      landscape: 'assets/images/shows/indias_got_latent_landscape.jpg',
+      poster: 'assets/images/shows/indias_got_latent_poster.jpg',
+      desc: 'Samay Raina and a rotating panel of celebrity judges roast, rate, and celebrate India’s most bizarre, unfiltered, and unexpectedly brilliant latent talents in Season 2 (Episodes 2–9).',
+      episodes: buildEpisodes(9, {
+        start: 2,
+        season: 2,
+        duration: '58m',
+        epOverviewPrefix: "India's Got Latent Season 2"
+      })
     }
   };
 
@@ -425,8 +450,9 @@
   function createShowCardHtml(showKey) {
     var s = SANDFLIX_SHOWS_DB[showKey];
     if (!s) return '';
-    var ep1Title = s.embedType === 'movie' ? s.title : (s.shortTitle + ' — S' + s.season + ' E1');
-    var playCall = buildShowPlayCall(s, s.season, 1, ep1Title);
+    var firstEp = (s.episodes && s.episodes.length) ? s.episodes[0].number : 1;
+    var ep1Title = s.embedType === 'movie' ? s.title : (s.shortTitle + ' — S' + s.season + ' E' + firstEp);
+    var playCall = buildShowPlayCall(s, s.season, firstEp, ep1Title);
     var top10TagHtml = s.isTop10 ? '<span class="n-card-top-tag">TOP 10</span>' : '';
     return (
       '<article class="n-card compact official-master-card show-series-card" onclick="openShowDetailsModal(\'' + s.key + '\')" title="' + s.title + ' (' + s.seasonLabel + ')">' +
@@ -460,13 +486,13 @@
 
   var SHOWS_ROW_KEYS = {
     showsRowTrackTrending: [
-      'melbourne_mates_s1', 'trinity_s1', 'berlin_lady_s1', 'rana_naidu_s2',
+      'indias_got_latent_s2', 'melbourne_mates_s1', 'trinity_s1', 'berlin_lady_s1', 'rana_naidu_s2',
       'taskaree_s1', 'wednesday_s2', 'super_subbu_s1', 'money_heist_s5',
       'from_s4', 'kapil_show_s5', 'dhindora_s2', 'akka_s1', 'wwe_wargames_s40',
       'roadies_s21', 'the_body_s1', 'the_blue_road_s1', 'manglik_s1'
     ],
     showsRowTrackIndian: [
-      'melbourne_mates_s1', 'rana_naidu_s2', 'taskaree_s1', 'super_subbu_s1',
+      'indias_got_latent_s2', 'melbourne_mates_s1', 'rana_naidu_s2', 'taskaree_s1', 'super_subbu_s1',
       'kapil_show_s5', 'dhindora_s2', 'akka_s1', 'roadies_s21', 'manglik_s1'
     ],
     showsRowTrackThriller: [
@@ -474,7 +500,7 @@
       'rana_naidu_s2', 'taskaree_s1', 'from_s4', 'akka_s1', 'the_body_s1', 'the_blue_road_s1'
     ],
     showsRowTrackReality: [
-      'wwe_wargames_s40', 'kapil_show_s5', 'roadies_s21'
+      'indias_got_latent_s2', 'wwe_wargames_s40', 'kapil_show_s5', 'roadies_s21'
     ]
   };
 
