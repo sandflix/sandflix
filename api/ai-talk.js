@@ -56,7 +56,7 @@ export default async function handler(req, res) {
     if (geminiKey) {
       try {
         const gemRes = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`,
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(geminiKey)}`,
           {
             method: 'POST',
             signal: AbortSignal.timeout(7000),
@@ -72,8 +72,7 @@ export default async function handler(req, res) {
               ],
               generationConfig: {
                 temperature: 0.7,
-                maxOutputTokens: 160,
-                thinkingConfig: { thinkingBudget: 0 }
+                maxOutputTokens: 160
               }
             })
           }
@@ -102,7 +101,7 @@ export default async function handler(req, res) {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          model: 'google/gemini-2.0-flash-001',
+          model: 'nvidia/nemotron-3-ultra-550b-a55b:free',
           messages,
           max_tokens: 160
         })
