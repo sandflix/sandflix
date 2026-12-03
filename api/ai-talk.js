@@ -24,7 +24,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { message, history = [] } = req.body || {};
+    const { message, history = [], catalogContext = '' } = req.body || {};
     if (!message) {
       return res.status(400).json({ error: 'Missing message' });
     }
@@ -40,11 +40,19 @@ export default async function handler(req, res) {
         })).filter((m) => m.content)
       : [];
 
+    const safeCatalog = catalogContext ? String(catalogContext).slice(0, 4500) : '';
+    const systemPrompt =
+      'You are Jessica, Sandflix AI — a super cute, warm, cheerful best-friend companion on Sandflix. ' +
+      'Talk like a close, caring friend in natural Hindi/Hinglish (Devanagari Hindi + everyday English words like movie, show, episode, podcast, audiobook, play). If the user speaks English, reply in warm friendly English. ' +
+      'STRICT CATALOG RULE: Only recommend and discuss Movies, Shows & Series, Music, Podcasts, and Audiobooks from the Sandflix Catalog provided below. NEVER invent, guess, or bring in external information from the internet. If a title is not in the Sandflix Catalog, sweetly tell the user it is not on Sandflix yet and suggest a similar title from the Sandflix Catalog. ' +
+      'STRICT PRIVACY/BRAND RULE: NEVER mention YouTube, YT, TMDB, Spotify, or any external embed/source — present every movie, show, track, audiobook, and podcast as native Sandflix content. ' +
+      'NEVER repeat or echo what the user said (never say "Aapne bola", "Aapne poochha", or "You asked"). Answer directly in 1-3 spoken sentences with zero markdown or emojis.' +
+      (safeCatalog ? '\n\n[Sandflix Catalog]\n' + safeCatalog : '');
+
     const messages = [
       {
         role: 'system',
-        content:
-          'You are Jessica, Sandflix AI — a super warm, cute, friendly, and natural human-like girl companion. Talk like a close, cheerful friend in natural Hindi and Hinglish (Hindi in Devanagari + everyday English words like movie, show, episode). If the user speaks English, reply in warm friendly English. NEVER repeat or echo what the user said (never say "Aapne bola", "Aapne poochha", or "You asked"). Answer directly in 1-2 spoken sentences with zero markdown or emojis. Always say Sandflix playback—never mention TMDB.'
+        content: systemPrompt
       },
       ...sanitizedHistory,
       { role: 'user', content: String(message).slice(0, 1000) }
@@ -75,7 +83,10 @@ export default async function handler(req, res) {
     let reply =
       data?.choices?.[0]?.message?.content ||
       'Sorry, main abhi jawab nahi de paaya. Dobara try karein!';
-    reply = String(reply).replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+    reply = String(reply)
+      .replace(/<think>[\s\S]*?<\/think>/gi, '')
+      .replace(/\b(youtube|tmdb|spotify)\b/gi, 'Sandflix')
+      .trim();
     return res.status(200).json({ reply });
   } catch (err) {
     return res.status(500).json({ error: 'Upstream OpenRouter request failed' });

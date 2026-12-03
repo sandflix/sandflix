@@ -193,9 +193,10 @@
     } catch (e) {}
     appendAiTalkPageMessage(
       'assistant',
-      'नमस्ते! मैं Sandflix AI हूँ। आप मुझसे Movies, Shows, Songs, Podcasts या Audiobooks के बारे में सीधे पूछ सकते हैं या Live Voice में बात कर सकते हैं।',
+      'हे दोस्त! मैं **Jessica** हूँ — तुम्हारी Sandflix buddy! आज मूड क्या है? यहाँ **Movies**, **Shows & Series**, **Music**, **Podcasts** और **Audiobooks** सब कुछ है — बस बोलो या लिखो, हम साथ में enjoy करते हैं!',
       [
         { label: 'Start Live Voice', action: "switchAiTalkPageMode('voice'); toggleAiTalkLiveCall();" },
+        { label: 'Explore Podcasts', action: "sendAiTalkPagePrompt('Sandflix par kaunse podcasts available hain?')" },
         { label: 'Browse Shows', action: "switchPage('shows');" }
       ]
     );
@@ -422,8 +423,9 @@
     for (var i = 0; i < items.length; i++) {
       var it = items[i];
       var t = it.title.toLowerCase();
+      var m = (it.meta || '').toLowerCase();
       if (t === cleanedQuery) return it;
-      if (t.indexOf(cleanedQuery) !== -1 || cleanedQuery.indexOf(t) !== -1) {
+      if (t.indexOf(cleanedQuery) !== -1 || cleanedQuery.indexOf(t) !== -1 || (m && m.indexOf(cleanedQuery) !== -1)) {
         var score = Math.min(t.length, cleanedQuery.length) / Math.max(t.length, cleanedQuery.length) + 0.5;
         if (score > bestScore) {
           bestScore = score;
@@ -431,7 +433,61 @@
         }
       }
     }
-    return bestScore >= 0.55 ? best : null;
+    return bestScore >= 0.45 ? best : null;
+  }
+
+  function buildSandflixCatalogContext(userQuery) {
+    var items = buildSandflixCatalogIndex();
+    var shows = [];
+    var movies = [];
+    var audiobooks = [];
+    var songs = [];
+    var seenPodcastShows = {};
+    var podcastShows = [];
+
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      if (it.kind === 'show' && shows.length < 18) shows.push(it.title);
+      else if (it.kind === 'movie' && movies.length < 22) movies.push(it.title);
+      else if (it.kind === 'audiobook' && audiobooks.length < 18) audiobooks.push(it.title);
+      else if (it.kind === 'song' && songs.length < 18) songs.push(it.title + (it.meta ? ' - ' + it.meta : ''));
+      else if (it.kind === 'podcast' && it.meta && !seenPodcastShows[it.meta]) {
+        seenPodcastShows[it.meta] = true;
+        if (podcastShows.length < 35) podcastShows.push(it.meta);
+      }
+    }
+
+    var podCats = Array.isArray(window.PODCAST_CATEGORY_SECTIONS)
+      ? window.PODCAST_CATEGORY_SECTIONS.map(function (c) { return c.title; }).filter(Boolean)
+      : [];
+
+    var words = String(userQuery || '').toLowerCase().replace(/[^a-z0-9\u0900-\u097f\s]/g, ' ').split(/\s+/).filter(function (w) { return w.length >= 3; });
+    var matched = [];
+    if (words.length) {
+      for (var j = 0; j < items.length; j++) {
+        var item = items[j];
+        var hay = (item.title + ' ' + (item.meta || '') + ' ' + item.kind).toLowerCase();
+        var hit = 0;
+        for (var w = 0; w < words.length; w++) {
+          if (hay.indexOf(words[w]) !== -1) hit++;
+        }
+        if (hit > 0) matched.push({ score: hit, text: item.title + ' (' + item.kind + (item.meta ? ' • ' + item.meta : '') + ')' });
+      }
+      matched.sort(function (a, b) { return b.score - a.score; });
+    }
+
+    var lines = [
+      'Shows & Series: ' + (shows.join(', ') || 'FROM, The Great Indian Kapil Show, Dhindora, Akka, WWE Survivor Series, MTV Roadies, The Body, The Blue Road, Manglik'),
+      'Movies: ' + (movies.join(', ') || 'Ramayana: Part One, 418, Drishyam: The Conclusion, Pushpa 2, Alpha'),
+      'Audiobooks: ' + (audiobooks.join(', ') || 'The 7 Habits of Highly Effective People, The Subtle Art of Not Giving a F*ck, Sapiens'),
+      'Music (Sandify Tracks): Arijit Singh, Sidhu Moose Wala, Nusrat Fateh Ali Khan, Stronger Soul Motivation | Tracks: ' + songs.slice(0, 12).join(', '),
+      'Podcast Categories: ' + (podCats.join(', ') || 'Spirituality & Sanatan Dharma, History & Mythology, Business & Entrepreneurship, Science & Technology, Horror & Mystery, Psychology, Finance, Motivation, True Crime, Documentary'),
+      'Podcast Shows: ' + podcastShows.join(', ')
+    ];
+    if (matched.length) {
+      lines.push('Best Matching Sandflix Items for User Query: ' + matched.slice(0, 12).map(function (m) { return m.text; }).join(' | '));
+    }
+    return lines.join('\n');
   }
 
   var aitPersistentAudio = (typeof Audio !== 'undefined') ? new Audio() : null;
@@ -695,8 +751,7 @@
 
     var endpoint = window.SANDFLIX_AI_ENDPOINT || (location.protocol.indexOf('http') === 0 ? (getSandflixApiBase() + '/api/ai-talk') : '');
     if (endpoint) {
-      var catalog = buildSandflixCatalogIndex();
-      var summaryHint = ' [Sandflix Catalog: ' + catalog.slice(0, 28).map(function (c) { return c.title + ' (' + c.kind + ')'; }).join(', ') + ']';
+      var catalogContext = buildSandflixCatalogContext(cleanText);
       var aiCtrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
       var aiTimer = aiCtrl ? setTimeout(function () { aiCtrl.abort(); }, 10000) : null;
 
@@ -704,7 +759,7 @@
         method: 'POST',
         signal: aiCtrl ? aiCtrl.signal : undefined,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: cleanText + (aitChatHistory.length === 0 ? summaryHint : ''), history: aitChatHistory })
+        body: JSON.stringify({ message: cleanText, catalogContext: catalogContext, history: aitChatHistory })
       })
         .then(function (r) {
           if (aiTimer) clearTimeout(aiTimer);
@@ -712,7 +767,7 @@
         })
         .then(function (data) {
           var rawReply = data && data.reply ? data.reply : generateSandflixAiReply(cleanText).text;
-          var sanitized = String(rawReply).replace(/\bTMDB\b/gi, 'Sandflix');
+          var sanitized = String(rawReply).replace(/\b(TMDB|YouTube|Spotify)\b/gi, 'Sandflix');
           finishAiTalkTurn(cleanText, sanitized, [], isVoiceMode);
         })
         .catch(function () {
@@ -1212,12 +1267,43 @@
       };
     }
 
-    // 5. Music / Podcasts / Audiobooks / Sandify
-    if (/music|song|gaana|audio|podcast|audiobook|sandify|arijit|sidhu|nusrat/.test(q)) {
+    // 5. Podcasts (all Sandflix podcast categories & shows — never mention YouTube)
+    if (/podcast|ranveer|raj shamani|chanakya|osho|gita|mahabharata|huberman|diary of a ceo|ted talks|khooni|true crime|spirituality/.test(q)) {
       return {
-        text: '**Sandify Tracks** me aap Arijit Singh, Sidhu Moose Wala, Nusrat Fateh Ali Khan ke tracks, **Audiobooks**, aur **Podcasts** ek hi jagah sun sakte hain.',
+        text: 'Sandflix Podcasts me 10 mast categories hain — **Spirituality & Sanatan Dharma** (Geeta, Chanakya Neeti, Osho, The Ranveer Show हिंदी), **Horror & Mystery** (Khooni Monday), **Business** (Raj Shamani, Diary Of A CEO), **Science** (Huberman Lab, TED Talks), aur **True Crime**! Kaunsa chalau dost?',
         actions: [
-          { label: 'Open Sandify Tracks', action: "closeSandflixAiTalkModal(); switchPage('gallery');" }
+          { label: 'Open Podcasts', action: "closeSandflixAiTalkModal(); switchPage('gallery'); if (window.switchSandifyTab) switchSandifyTab('podcasts');" }
+        ]
+      };
+    }
+
+    // 6. Audiobooks
+    if (/audiobook|book|kitaab|sapiens|habits|subtle art/.test(q)) {
+      return {
+        text: 'Sandflix Audiobooks me **The 7 Habits of Highly Effective People**, **The Subtle Art of Not Giving a F*ck**, aur **Sapiens** jaise top audiobooks available hain. Abhi sunna chahoge?',
+        actions: [
+          { label: 'Open Audiobooks', action: "closeSandflixAiTalkModal(); switchPage('gallery'); if (window.switchSandifyTab) switchSandifyTab('audiobooks');" }
+        ]
+      };
+    }
+
+    // 7. Music / Sandify Tracks
+    if (/music|song|gaana|audio|sandify|arijit|sidhu|nusrat/.test(q)) {
+      return {
+        text: '**Sandify Tracks** me tum Arijit Singh, Sidhu Moose Wala, Nusrat Fateh Ali Khan ke superhit gaane aur Stronger Soul Motivation ek hi jagah sun sakte ho!',
+        actions: [
+          { label: 'Open Sandify Music', action: "closeSandflixAiTalkModal(); switchPage('gallery'); if (window.switchSandifyTab) switchSandifyTab('music');" }
+        ]
+      };
+    }
+
+    // 8. Surprise / Mood Recommendation
+    if (/surprise|mood|bore|kya dekhu|suggest|recommend/.test(q)) {
+      return {
+        text: 'Chalo ek cute surprise! Agar suspense chahiye to **FROM Season 4** dekho, hasna ho to **The Great Indian Kapil Show**, aur chill karne ke liye **The Ranveer Show हिंदी** podcast ya **Arijit Singh** lagao!',
+        actions: [
+          { label: 'Watch FROM S4', action: "closeSandflixAiTalkModal(); switchPage('shows'); openShowDetailsModal('from_s4');" },
+          { label: 'Open Podcasts', action: "closeSandflixAiTalkModal(); switchPage('gallery'); if (window.switchSandifyTab) switchSandifyTab('podcasts');" }
         ]
       };
     }
@@ -1232,14 +1318,14 @@
       };
     }
 
-    // 7. Greeting / General conversation
+    // 9. Greeting / General conversation
     if (/^(hi|hello|hey|namaste|hlo|kaise|kya haal)/.test(q)) {
       return {
-        text: 'Namaste! Main bilkul badhiya hoon. Bataiye aaj aap kaunsi **Movie**, **Show/Series**, ya **Music/Podcast** explore karna chahenge?',
+        text: 'हे दोस्त! मैं बिल्कुल मस्त हूँ, तुम बताओ? आज Sandflix पर कौनसी **Movie**, **Show**, **Music**, **Audiobook** या **Podcast** enjoy करें?',
         actions: [
           { label: 'Movies', action: "closeSandflixAiTalkModal(); switchPage('movies');" },
           { label: 'Shows', action: "closeSandflixAiTalkModal(); switchPage('shows');" },
-          { label: 'Sandify Tracks', action: "closeSandflixAiTalkModal(); switchPage('gallery');" }
+          { label: 'Podcasts', action: "closeSandflixAiTalkModal(); switchPage('gallery'); if (window.switchSandifyTab) switchSandifyTab('podcasts');" }
         ]
       };
     }
