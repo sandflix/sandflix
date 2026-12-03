@@ -27,7 +27,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/android-chrome-192x192.png?v=3">
   <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/android-chrome-512x512.png?v=3">
 
-  <link rel="stylesheet" href="css/style.css?v=20261203_scanner_redesign_v7">
+  <link rel="stylesheet" href="css/style.css?v=20261203_share_fasttts_v8">
 
   <!-- Exact Netflix Desktop Pill Search Capsule Styling (1:1 Replica of Netflix Desktop Reference) -->
 
@@ -1236,6 +1236,22 @@
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
               <span id="scannerPageCopyLabel">Copy Site Link</span>
             </button>
+            <button type="button" class="sandflix-scanner-btn sandflix-share-icon-btn" onclick="shareSandflixSite(event)" title="Share Sandflix (WhatsApp, Instagram, LinkedIn, Facebook, More)" aria-label="Share Sandflix">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+              </svg>
+            </button>
+          </div>
+          <div class="scanner-share-popover" id="scannerSharePopover" aria-hidden="true">
+            <button type="button" class="scanner-share-opt" onclick="shareToSocial('whatsapp')">WhatsApp</button>
+            <button type="button" class="scanner-share-opt" onclick="shareToSocial('instagram')">Instagram</button>
+            <button type="button" class="scanner-share-opt" onclick="shareToSocial('linkedin')">LinkedIn</button>
+            <button type="button" class="scanner-share-opt" onclick="shareToSocial('facebook')">Facebook</button>
+            <button type="button" class="scanner-share-opt" onclick="shareToSocial('copy')">Copy Link</button>
           </div>
         </div>
 
@@ -3048,7 +3064,7 @@
   <!-- Main Application Script (Production Ready - Fast Cached) -->
   <script src="js/movies-rows-data.js?v=20261201_v221_top10_50_cards_loop"></script>
   <script src="js/shows-rows-data.js?v=20261201_shows_v3"></script>
-  <script src="js/header-tools.js?v=20261203_fast_tts_v6"></script>
+  <script src="js/header-tools.js?v=20261203_share_fasttts_v8"></script>
   <script src="js/tracks-data.js?v=20261201_v221_top10_50_cards_loop"></script>
   <script src="js/podcasts-categories-data.js?v=20261201_v221_top10_50_cards_loop"></script>
   <script src="js/app.js?v=20261202_aitalk_v2"></script>
