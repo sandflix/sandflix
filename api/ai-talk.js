@@ -16,10 +16,11 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const apiKey = process.env.OPENROUTER_API_KEY;
-  if (!apiKey) {
+  const geminiKey = (process.env.GEMINI_API_KEY || '').trim();
+  const apiKey = (process.env.OPENROUTER_API_KEY || '').trim();
+  if (!apiKey && !geminiKey) {
     return res.status(503).json({
-      error: 'OPENROUTER_API_KEY is not configured in Vercel Environment Variables.'
+      error: 'AI API key is not configured in Vercel Environment Variables.'
     });
   }
 
@@ -30,7 +31,7 @@ export default async function handler(req, res) {
     }
 
     const sanitizedHistory = Array.isArray(history)
-      ? history.slice(-12).map((item) => ({
+      ? history.slice(-8).map((item) => ({
           role: item && item.role === 'assistant' ? 'assistant' : 'user',
           content: String(
             (item && item.content) ||
@@ -40,49 +41,80 @@ export default async function handler(req, res) {
         })).filter((m) => m.content)
       : [];
 
-    const safeCatalog = catalogContext ? String(catalogContext).slice(0, 4500) : '';
+    const safeCatalog = catalogContext ? String(catalogContext).slice(0, 2800) : '';
     const systemPrompt =
       'You are Jessica, Sandflix AI — a super cute, warm, cheerful best-friend companion on Sandflix. ' +
       'Talk like a close, caring friend in natural Hindi/Hinglish (Devanagari Hindi + everyday English words like movie, show, episode, podcast, audiobook, play). If the user speaks English, reply in warm friendly English. ' +
-      'STRICT CATALOG RULE: Only recommend and discuss Movies, Shows & Series, Music, Podcasts, and Audiobooks from the Sandflix Catalog provided below. NEVER invent, guess, or bring in external information from the internet. If a title is not in the Sandflix Catalog, sweetly tell the user it is not on Sandflix yet and suggest a similar title from the Sandflix Catalog. ' +
-      'STRICT PRIVACY/BRAND RULE: NEVER mention YouTube, YT, TMDB, Spotify, or any external embed/source — present every movie, show, track, audiobook, and podcast as native Sandflix content. ' +
-      'NEVER repeat or echo what the user said (never say "Aapne bola", "Aapne poochha", or "You asked"). Answer directly in 1-3 spoken sentences with zero markdown or emojis.' +
+      'STRICT CATALOG RULE: Only recommend and discuss Movies, Shows & Series, Music, Podcasts, and Audiobooks from the Sandflix Catalog provided below. NEVER invent or search external titles from the internet. ' +
+      'When recommending a Sandflix title, ask warmly if you should play it right now (e.g., "Kya main ye play karun? Yes bolo!"). ' +
+      'If a title is NOT in the Sandflix Catalog, lovingly tell the user it is not on Sandflix right now, say you have noted their demand, and suggest the closest Sandflix title. ' +
+      'STRICT PRIVACY/BRAND RULE: NEVER mention YouTube, YT, TMDB, Spotify, or any external embed/source — everything is native Sandflix content. ' +
+      'NEVER repeat or echo what the user said. Keep replies super crisp (1-2 short natural spoken sentences) with zero markdown or emojis.' +
       (safeCatalog ? '\n\n[Sandflix Catalog]\n' + safeCatalog : '');
 
-    const messages = [
-      {
-        role: 'system',
-        content: systemPrompt
-      },
-      ...sanitizedHistory,
-      { role: 'user', content: String(message).slice(0, 1000) }
-    ];
-
-    const upstream = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-      method: 'POST',
-      signal: AbortSignal.timeout(12000),
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'HTTP-Referer': 'https://sandflix.github.io/sandflix/',
-        'X-Title': 'SANDFLIX AI Talk',
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        model: 'nvidia/nemotron-3-ultra-550b-a55b:free',
-        messages
-      })
-    });
-
-    const data = await upstream.json();
-    if (!upstream.ok) {
-      return res.status(upstream.status).json({
-        error: data?.error?.message || 'OpenRouter request failed'
-      });
+    let reply = '';
+    if (geminiKey) {
+      try {
+        const gemRes = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`,
+          {
+            method: 'POST',
+            signal: AbortSignal.timeout(7000),
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: systemPrompt }] },
+              contents: [
+                ...sanitizedHistory.map((m) => ({
+                  role: m.role === 'assistant' ? 'model' : 'user',
+                  parts: [{ text: m.content.slice(0, 600) }]
+                })),
+                { role: 'user', parts: [{ text: String(message).slice(0, 800) }] }
+              ],
+              generationConfig: {
+                temperature: 0.7,
+                maxOutputTokens: 160,
+                thinkingConfig: { thinkingBudget: 0 }
+              }
+            })
+          }
+        );
+        if (gemRes.ok) {
+          const gData = await gemRes.json();
+          reply = gData?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        }
+      } catch (e) {}
     }
 
-    let reply =
-      data?.choices?.[0]?.message?.content ||
-      'Sorry, main abhi jawab nahi de paaya. Dobara try karein!';
+    if (!reply && apiKey) {
+      const messages = [
+        { role: 'system', content: systemPrompt },
+        ...sanitizedHistory,
+        { role: 'user', content: String(message).slice(0, 800) }
+      ];
+
+      const upstream = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+        method: 'POST',
+        signal: AbortSignal.timeout(9000),
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          'HTTP-Referer': 'https://sandflix.github.io/sandflix/',
+          'X-Title': 'SANDFLIX AI Talk',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          model: 'google/gemini-2.0-flash-001',
+          messages,
+          max_tokens: 160
+        })
+      });
+
+      const data = await upstream.json();
+      if (upstream.ok) {
+        reply = data?.choices?.[0]?.message?.content || '';
+      }
+    }
+
+    if (!reply) reply = 'Sorry dost, ek second phir se try karein!';
     reply = String(reply)
       .replace(/<think>[\s\S]*?<\/think>/gi, '')
       .replace(/\b(youtube|tmdb|spotify)\b/gi, 'Sandflix')

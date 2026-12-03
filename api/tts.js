@@ -20,7 +20,7 @@ export default async function handler(req, res) {
     if (!clean) return res.status(400).json({ error: 'Missing text' });
 
     // Permanent ElevenLabs Voice: Jessica (cgSgspJ2msm6clMCkdW9)
-    const upstream = await fetch('https://api.elevenlabs.io/v1/text-to-speech/cgSgspJ2msm6clMCkdW9', {
+    const upstream = await fetch('https://api.elevenlabs.io/v1/text-to-speech/cgSgspJ2msm6clMCkdW9?optimize_streaming_latency=3', {
       method: 'POST',
       signal: AbortSignal.timeout(10000),
       headers: {
