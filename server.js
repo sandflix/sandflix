@@ -305,69 +305,6 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  // REST API: Gemini Live API Ephemeral Token Endpoint (keeps GEMINI_API_KEY private on server)
-  if (reqPath === '/api/gemini-live-token') {
-    if (req.method === 'OPTIONS') {
-      res.writeHead(200, {
-        'Access-Control-Allow-Origin': '*',
-        'Access-Control-Allow-Methods': 'POST, OPTIONS',
-        'Access-Control-Allow-Headers': 'Content-Type'
-      });
-      return res.end();
-    }
-    if (req.method !== 'POST') {
-      res.writeHead(405, { 'Content-Type': 'application/json' });
-      return res.end(JSON.stringify({ error: 'Method not allowed' }));
-    }
-    const geminiKey = (process.env.GEMINI_API_KEY || '').trim();
-    if (!geminiKey) {
-      res.writeHead(503, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
-      return res.end(JSON.stringify({ error: 'GEMINI_API_KEY missing in .env' }));
-    }
-    (async () => {
-      try {
-        const now = Date.now();
-        const expireTime = new Date(now + 30 * 60 * 1000).toISOString();
-        const newSessionExpireTime = new Date(now + 2 * 60 * 1000).toISOString();
-        const tokenRes = await fetch('https://generativelanguage.googleapis.com/v1beta/auth_tokens', {
-          method: 'POST',
-          signal: AbortSignal.timeout(10000),
-          headers: {
-            'x-goog-api-key': geminiKey,
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            uses: 1,
-            expireTime,
-            newSessionExpireTime
-          })
-        });
-        const data = await tokenRes.json().catch(() => ({}));
-        if (!tokenRes.ok || !data || !data.name) {
-          res.writeHead(tokenRes.status || 502, {
-            'Content-Type': 'application/json',
-            'Access-Control-Allow-Origin': '*'
-          });
-          return res.end(JSON.stringify({ error: (data && data.error && data.error.message) || 'Failed to create Gemini ephemeral token' }));
-        }
-        res.writeHead(200, {
-          'Content-Type': 'application/json',
-          'Access-Control-Allow-Origin': '*'
-        });
-        return res.end(JSON.stringify({
-          token: data.name,
-          expireTime,
-          model: 'models/gemini-3.8-live',
-          wsBaseUrl: 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent'
-        }));
-      } catch (e) {
-        res.writeHead(500, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
-        return res.end(JSON.stringify({ error: 'Gemini token request failed' }));
-      }
-    })();
-    return;
-  }
-
   // REST API: Sandflix Backend Catalog Data Endpoint
   if (reqPath === '/api/catalog') {
     res.writeHead(200, {
@@ -381,8 +318,6 @@ const server = http.createServer((req, res) => {
       endpoints: {
         aiTalk: '/api/ai-talk',
         tts: '/api/tts',
-        stt: '/api/stt',
-        geminiLiveToken: '/api/gemini-live-token',
         audiobooks: '/api/audiobooks'
       }
     }));
