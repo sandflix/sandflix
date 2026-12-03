@@ -42,7 +42,7 @@ export default async function handler(req, res) {
       token: data.name,
       expireTime,
       model: 'models/gemini-3.8-live',
-      wsBaseUrl: 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent'
+      wsBaseUrl: 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained'
     });
   } catch (err) {
     return res.status(500).json({ error: 'Gemini token upstream error' });
