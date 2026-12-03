@@ -1,19 +1,26 @@
-*.mkv
+AudioBookss
+Poadcasts
+arijit_singh_tracks
+Nusrat Fateh Ali Khan
+audio
+audio2
+sidhu moose wala songs
+Stronger Soul Motivation
+scratch
+assets
+top10
+scripts
+.qodo
 *.mp4
+*.m4a
+*.mp3
 *.wav
-*.py
-*.bat
+*.jpg
+*.png
+*.mkv
+*.mov
+*.avi
+*.webm
+*.zip
 *.log
-scene_*.jpg
-check_*.jpg
-frame_*.jpg
-clean_start.jpg
-intro_audio.wav
 .git
-.github
-node_modules
-Ramayana.*
-server.py
-server.js
-start_player.bat
-README.md
