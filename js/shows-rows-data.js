@@ -225,6 +225,190 @@
         duration: '38m',
         epOverviewPrefix: 'Manglik Season 1'
       })
+    },
+    melbourne_mates_s1: {
+      key: 'melbourne_mates_s1',
+      tmdb: '344186',
+      isTop10: true,
+      title: 'Melbourne Mates (2026)',
+      shortTitle: 'Melbourne Mates',
+      type: 'Web Series',
+      season: 1,
+      seasonLabel: 'Season 1',
+      episodeCountLabel: '6 Episodes',
+      year: '2026',
+      age: 'U/A 16+',
+      genres: 'Comedy • Drama • Friendship',
+      audio: 'Hindi Dub Available, Telugu',
+      landscape: 'assets/images/shows/melbourne_mates_landscape.jpg',
+      poster: 'assets/images/shows/melbourne_mates_poster.jpg',
+      desc: 'Four young roommates navigating life, ambition, love, and hilarious cultural mishaps in Melbourne across 6 binge-worthy episodes with Hindi dub available.',
+      episodes: buildEpisodes(6, {
+        season: 1,
+        duration: '36m',
+        epOverviewPrefix: 'Melbourne Mates Season 1'
+      })
+    },
+    trinity_s1: {
+      key: 'trinity_s1',
+      tmdb: '294607',
+      isTop10: true,
+      title: 'Trinity (2026)',
+      shortTitle: 'Trinity',
+      type: 'TV Series',
+      season: 1,
+      seasonLabel: 'Season 1',
+      episodeCountLabel: '8 Episodes',
+      year: '2026',
+      age: 'A 18+',
+      genres: 'Thriller • Crime • Drama',
+      audio: 'English, Hindi',
+      landscape: 'assets/images/shows/trinity_landscape.jpg',
+      poster: 'assets/images/shows/trinity_poster.jpg',
+      desc: 'Released 1 December 2026. A gripping political and military conspiracy connects a naval commander aboard a nuclear submarine to the highest corridors of power.',
+      episodes: buildEpisodes(8, {
+        season: 1,
+        duration: '52m',
+        epOverviewPrefix: 'Trinity Season 1'
+      })
+    },
+    berlin_lady_s1: {
+      key: 'berlin_lady_s1',
+      tmdb: '308014',
+      isTop10: true,
+      title: 'Berlin and the Lady with an Ermine (2026)',
+      shortTitle: 'Berlin and the Lady with an Ermine',
+      type: 'TV Series',
+      season: 1,
+      seasonLabel: 'Season 1',
+      episodeCountLabel: '8 Episodes',
+      year: '2026',
+      age: 'A 18+',
+      genres: 'Heist • Crime • Thriller',
+      audio: 'Spanish, English, Hindi',
+      landscape: 'assets/images/shows/berlin_lady_landscape.jpg',
+      poster: 'assets/images/shows/berlin_lady_poster.jpg',
+      desc: 'Premiered 15 May 2026. Berlin and his master crew reunite in Seville for an audacious art-world heist targeting a priceless Da Vinci masterpiece across 8 episodes.',
+      episodes: buildEpisodes(8, {
+        season: 1,
+        duration: '48m',
+        epOverviewPrefix: 'Berlin and the Lady with an Ermine S01'
+      })
+    },
+    rana_naidu_s2: {
+      key: 'rana_naidu_s2',
+      tmdb: '203202',
+      isTop10: true,
+      title: 'Rana Naidu (2023–2025)',
+      shortTitle: 'Rana Naidu',
+      type: 'Web Series',
+      season: 2,
+      seasonLabel: 'Seasons 1–2',
+      episodeCountLabel: '10 Episodes',
+      year: '2023–2025',
+      age: 'A 18+',
+      genres: 'Action • Crime • Drama',
+      audio: 'Hindi [Original], Telugu, Tamil',
+      landscape: 'assets/images/shows/rana_naidu_landscape.jpg',
+      poster: 'assets/images/shows/rana_naidu_poster.jpg',
+      desc: 'Mumbai’s go-to celebrity fixer handles the dirtiest scandals of the rich and famous while battling explosive family turf wars across 2 gritty seasons.',
+      episodes: buildEpisodes(10, {
+        season: 2,
+        duration: '47m',
+        epOverviewPrefix: 'Rana Naidu'
+      })
+    },
+    taskaree_s1: {
+      key: 'taskaree_s1',
+      tmdb: '308482',
+      isTop10: true,
+      title: "Taskaree: The Smuggler's Web (2026)",
+      shortTitle: "Taskaree: The Smuggler's Web",
+      type: 'Web Series',
+      season: 1,
+      seasonLabel: 'Season 1',
+      episodeCountLabel: '7 Episodes',
+      year: '2026',
+      age: 'U/A 16+',
+      genres: 'Crime • Thriller • Investigation',
+      audio: 'Hindi [Original]',
+      landscape: 'assets/images/shows/taskaree_landscape.jpg',
+      poster: 'assets/images/shows/taskaree_poster.jpg',
+      desc: 'A high-stakes Hindi crime thriller following an elite customs intelligence unit dismantling an international smuggling syndicate across 7 intense episodes.',
+      episodes: buildEpisodes(7, {
+        season: 1,
+        duration: '46m',
+        epOverviewPrefix: "Taskaree: The Smuggler's Web S01"
+      })
+    },
+    wednesday_s2: {
+      key: 'wednesday_s2',
+      tmdb: '119051',
+      isTop10: true,
+      title: 'Wednesday (2022–2025)',
+      shortTitle: 'Wednesday',
+      type: 'TV Series',
+      season: 2,
+      seasonLabel: 'Seasons 1–2',
+      episodeCountLabel: '8 Episodes',
+      year: '2022–2025',
+      age: 'U/A 13+',
+      genres: 'Mystery • Supernatural • Comedy',
+      audio: 'English, Hindi',
+      landscape: 'assets/images/shows/wednesday_landscape.jpg',
+      poster: 'assets/images/shows/wednesday_poster.jpg',
+      desc: 'Smart, sarcastic, and a little dead inside, Wednesday Addams investigates chilling supernatural mysteries at Nevermore Academy across 2 seasons.',
+      episodes: buildEpisodes(8, {
+        season: 2,
+        duration: '50m',
+        epOverviewPrefix: 'Wednesday'
+      })
+    },
+    super_subbu_s1: {
+      key: 'super_subbu_s1',
+      tmdb: '283609',
+      isTop10: false,
+      title: 'Super Subbu (2026)',
+      shortTitle: 'Super Subbu',
+      type: 'Web Series',
+      season: 1,
+      seasonLabel: 'Season 1',
+      episodeCountLabel: '7 Episodes',
+      year: '2026',
+      age: 'U/A 16+',
+      genres: 'Comedy • Drama • Family',
+      audio: 'Hindi Audio Available, Telugu',
+      landscape: 'assets/images/shows/super_subbu_landscape.jpg',
+      poster: 'assets/images/shows/super_subbu_poster.jpg',
+      desc: 'A quirky small-town teacher gets caught in hilarious chaos when an unexpected assignment turns his quiet life upside down across 7 episodes.',
+      episodes: buildEpisodes(7, {
+        season: 1,
+        duration: '35m',
+        epOverviewPrefix: 'Super Subbu Season 1'
+      })
+    },
+    money_heist_s5: {
+      key: 'money_heist_s5',
+      tmdb: '71446',
+      isTop10: false,
+      title: 'Money Heist (La casa de papel) (2017–2021)',
+      shortTitle: 'Money Heist',
+      type: 'TV Series',
+      season: 5,
+      seasonLabel: 'Seasons 1–5',
+      episodeCountLabel: '13 Episodes',
+      year: '2017–2021',
+      age: 'A 18+',
+      genres: 'Heist • Crime • Thriller',
+      audio: 'Spanish, English, Hindi',
+      landscape: 'assets/images/shows/money_heist_landscape.jpg',
+      poster: 'assets/images/shows/money_heist_poster.jpg',
+      desc: 'Original Title: La casa de papel. An enigmatic mastermind known as The Professor recruits eight specialists to pull off history’s greatest heists across 5 seasons.',
+      episodes: buildEpisodes(13, {
+        season: 5,
+        duration: '50m',
+        epOverviewPrefix: 'Money Heist (La casa de papel)'
+      })
     }
   };
 
@@ -243,10 +427,12 @@
     if (!s) return '';
     var ep1Title = s.embedType === 'movie' ? s.title : (s.shortTitle + ' — S' + s.season + ' E1');
     var playCall = buildShowPlayCall(s, s.season, 1, ep1Title);
+    var top10TagHtml = s.isTop10 ? '<span class="n-card-top-tag">TOP 10</span>' : '';
     return (
       '<article class="n-card compact official-master-card show-series-card" onclick="openShowDetailsModal(\'' + s.key + '\')" title="' + s.title + ' (' + s.seasonLabel + ')">' +
       '<div class="n-card-thumb">' +
       '<img src="' + s.landscape + '" data-poster="' + s.poster + '" alt="' + s.shortTitle + '" loading="lazy" decoding="async">' +
+      top10TagHtml +
       '<div class="n-card-overlay">' +
       '<div class="n-card-actions">' +
       '<button class="n-btn-circle play" onclick="event.stopPropagation(); ' + playCall + ';" title="Play ' + s.shortTitle + '">' +
@@ -274,14 +460,18 @@
 
   var SHOWS_ROW_KEYS = {
     showsRowTrackTrending: [
+      'melbourne_mates_s1', 'trinity_s1', 'berlin_lady_s1', 'rana_naidu_s2',
+      'taskaree_s1', 'wednesday_s2', 'super_subbu_s1', 'money_heist_s5',
       'from_s4', 'kapil_show_s5', 'dhindora_s2', 'akka_s1', 'wwe_wargames_s40',
       'roadies_s21', 'the_body_s1', 'the_blue_road_s1', 'manglik_s1'
     ],
     showsRowTrackIndian: [
+      'melbourne_mates_s1', 'rana_naidu_s2', 'taskaree_s1', 'super_subbu_s1',
       'kapil_show_s5', 'dhindora_s2', 'akka_s1', 'roadies_s21', 'manglik_s1'
     ],
     showsRowTrackThriller: [
-      'from_s4', 'akka_s1', 'the_body_s1', 'the_blue_road_s1'
+      'trinity_s1', 'berlin_lady_s1', 'wednesday_s2', 'money_heist_s5',
+      'rana_naidu_s2', 'taskaree_s1', 'from_s4', 'akka_s1', 'the_body_s1', 'the_blue_road_s1'
     ],
     showsRowTrackReality: [
       'wwe_wargames_s40', 'kapil_show_s5', 'roadies_s21'
