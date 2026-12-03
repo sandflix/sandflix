@@ -99,7 +99,7 @@ const server = http.createServer((req, res) => {
         if (geminiKey) {
           try {
             const gemRes = await fetch(
-              `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`,
+              `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(geminiKey)}`,
               {
                 method: 'POST',
                 signal: AbortSignal.timeout(7000),
@@ -115,8 +115,7 @@ const server = http.createServer((req, res) => {
                   ],
                   generationConfig: {
                     temperature: 0.7,
-                    maxOutputTokens: 160,
-                    thinkingConfig: { thinkingBudget: 0 }
+                    maxOutputTokens: 160
                   }
                 })
               }
@@ -143,7 +142,7 @@ const server = http.createServer((req, res) => {
               'X-Title': 'SANDFLIX AI Talk',
               'Content-Type': 'application/json'
             },
-            body: JSON.stringify({ model: 'google/gemini-2.0-flash-001', messages, max_tokens: 160 })
+            body: JSON.stringify({ model: 'nvidia/nemotron-3-ultra-550b-a55b:free', messages, max_tokens: 160 })
           });
           const data = await upstream.json();
           reply = data?.choices?.[0]?.message?.content || '';
