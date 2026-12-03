@@ -16122,16 +16122,18 @@ body.has-yt-mini-bar #gallery-view {
 }
 
 .btn-header-scanner {
-  border: 1px solid rgba(229, 9, 20, 0.22);
-  background: linear-gradient(135deg, rgba(229, 9, 20, 0.1), rgba(18, 18, 22, 0.92));
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.48), inset 0 1px 1px rgba(255, 255, 255, 0.18);
 }
 
 .btn-header-icon-only {
   width: 44px;
   height: 44px;
   padding: 0;
-  border-radius: 12px;
+  border-radius: 9999px;
   justify-content: center;
 }
 
@@ -16141,9 +16143,9 @@ body.has-yt-mini-bar #gallery-view {
 }
 
 .btn-header-scanner:hover {
-  background: linear-gradient(135deg, rgba(229, 9, 20, 0.28), rgba(28, 28, 34, 0.96));
-  border-color: rgba(229, 9, 20, 0.5);
-  box-shadow: 0 4px 14px rgba(229, 9, 20, 0.22);
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.58), inset 0 1px 1px rgba(255, 255, 255, 0.24);
 }
 
 .btn-header-ai-talk.btn-sandflix-talk-ai {
@@ -16215,24 +16217,20 @@ body.has-yt-mini-bar #gallery-view {
   width: 60px;
   height: 60px;
   padding: 4px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(255, 72, 82, 0.58);
-  background:
-    radial-gradient(circle at 32% 22%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 42%),
-    radial-gradient(circle at 50% 42%, rgba(229, 9, 20, 0.34) 0%, rgba(30, 12, 16, 0.92) 58%, rgba(10, 10, 14, 0.98) 100%);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   box-shadow:
-    0 10px 22px rgba(0, 0, 0, 0.72),
-    0 4px 0 rgba(145, 8, 16, 0.85),
-    0 0 22px rgba(229, 9, 20, 0.34),
-    inset 0 2px 4px rgba(255, 255, 255, 0.38),
-    inset 0 -6px 10px rgba(0, 0, 0, 0.65);
+    0 6px 20px rgba(0, 0, 0, 0.52),
+    inset 0 1px 1px rgba(255, 255, 255, 0.22),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.35);
   cursor: pointer;
   overflow: visible;
   transform-style: preserve-3d;
   perspective: 500px;
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease, background 0.24s ease;
 }
 
 .btn-header-ai-talk.btn-sandflix-talk-ai.btn-sandflix-ai-mascot::before {
@@ -16243,7 +16241,7 @@ body.has-yt-mini-bar #gallery-view {
   width: 68%;
   height: 36%;
   border-radius: 50%;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 100%);
   pointer-events: none;
   z-index: 1;
 }
@@ -16256,20 +16254,19 @@ body.has-yt-mini-bar #gallery-view {
   width: 52%;
   height: 8px;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0) 75%);
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 75%);
   pointer-events: none;
   z-index: 1;
 }
 
 .btn-header-ai-talk.btn-sandflix-talk-ai.btn-sandflix-ai-mascot:hover {
-  transform: translateY(-3px) scale(1.09) rotateX(6deg);
-  border-color: rgba(255, 92, 102, 0.95);
+  transform: translateY(-2px) scale(1.08) rotateX(6deg);
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.3);
   box-shadow:
-    0 14px 28px rgba(229, 9, 20, 0.45),
-    0 5px 0 rgba(175, 10, 20, 0.92),
-    0 0 28px rgba(229, 9, 20, 0.48),
-    inset 0 2px 5px rgba(255, 255, 255, 0.46),
-    inset 0 -6px 10px rgba(0, 0, 0, 0.55);
+    0 10px 24px rgba(0, 0, 0, 0.62),
+    inset 0 1px 1px rgba(255, 255, 255, 0.28),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.35);
 }
 
 .btn-header-ai-talk.btn-sandflix-talk-ai.btn-sandflix-ai-mascot:active {
@@ -16326,7 +16323,7 @@ body.has-yt-mini-bar #gallery-view {
   .btn-header-icon-only {
     width: 38px;
     height: 38px;
-    border-radius: 10px;
+    border-radius: 9999px;
   }
 
   .btn-header-icon-only svg {
