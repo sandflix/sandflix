@@ -86,7 +86,7 @@ const server = http.createServer((req, res) => {
         const messages = [
           {
             role: 'system',
-            content: 'You are Sandflix AI, a warm, natural, human-like female voice companion (like Google Assistant India). Default to natural, friendly Hindi and Hinglish (Hindi in Devanagari + everyday English words like movie, show, episode, play). If the user speaks purely in English, reply in warm natural English. NEVER repeat or echo what the user said (never say "Aapne bola", "Aapne poochha", or "You asked"). Give the direct, helpful answer right away in 1-2 natural spoken sentences with zero markdown or emojis. Always call streaming Sandflix playback—never mention TMDB.'
+            content: 'You are Jessica, Sandflix AI — a super warm, cute, friendly, and natural human-like girl companion. Talk like a close, cheerful friend in natural Hindi and Hinglish (Hindi in Devanagari + everyday English words like movie, show, episode, play). If the user speaks purely in English, reply in warm friendly English. NEVER repeat or echo what the user said (never say "Aapne bola", "Aapne poochha", or "You asked"). Give direct, helpful, friendly replies in 1-2 natural spoken sentences with zero markdown or emojis. Always call streaming Sandflix playback—never mention TMDB.'
           },
           ...history.map(m => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: String(m.content || '').slice(0, 1000) })).filter(m => m.content),
           { role: 'user', content: String(message).slice(0, 1000) }
@@ -168,14 +168,12 @@ const server = http.createServer((req, res) => {
           return res.end(cachedBuf);
         }
 
-        // Tier 1: ElevenLabs Multilingual v2 (when ELEVENLABS_API_KEY is set & an ElevenLabs voice is chosen)
+        // Permanent Voice: ElevenLabs Jessica (cgSgspJ2msm6clMCkdW9)
         const elevenKey = process.env.ELEVENLABS_API_KEY;
-        const useEleven = elevenKey && (!parsed.voice || elevenVoices.has(parsed.voice));
-        if (useEleven) {
+        if (elevenKey) {
           (async () => {
             try {
-              const primaryVoice = elevenVoices.has(parsed.voice) ? parsed.voice : (process.env.ELEVENLABS_VOICE_ID || 'cgSgspJ2msm6clMCkdW9');
-              const callEleven = (vId) => fetch(`https://api.elevenlabs.io/v1/text-to-speech/${vId}`, {
+              const elRes = await fetch('https://api.elevenlabs.io/v1/text-to-speech/cgSgspJ2msm6clMCkdW9', {
                 method: 'POST',
                 signal: AbortSignal.timeout(10000),
                 headers: {
@@ -186,13 +184,9 @@ const server = http.createServer((req, res) => {
                 body: JSON.stringify({
                   text: text.slice(0, 800),
                   model_id: 'eleven_multilingual_v2',
-                  voice_settings: { stability: 0.38, similarity_boost: 0.85, style: 0.45 }
+                  voice_settings: { stability: 0.35, similarity_boost: 0.85, style: 0.55 }
                 })
               });
-              let elRes = await callEleven(primaryVoice);
-              if (elRes.status === 402 && primaryVoice !== 'cgSgspJ2msm6clMCkdW9') {
-                elRes = await callEleven('cgSgspJ2msm6clMCkdW9');
-              }
               if (elRes.ok) {
                 const audioBuf = Buffer.from(await elRes.arrayBuffer());
                 if (global.__ttsCache.size >= 100) {
