@@ -17055,6 +17055,124 @@ body.has-yt-mini-bar #gallery-view {
   .scanner-qr-stage {
     max-width: 300px;
   }
+
+  #scanner-view .scanner-page-qr-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr 44px;
+    gap: 8px;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+    align-items: stretch;
+  }
+
+  #scanner-view .scanner-page-qr-actions .sandflix-scanner-btn {
+    min-height: 44px;
+    height: 44px;
+    padding: 0 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    line-height: 1;
+    border-radius: 9999px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  }
+
+  #scanner-view .scanner-page-qr-actions .sandflix-scanner-btn svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  #scanner-view .scanner-page-qr-actions .sandflix-share-icon-btn {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0 !important;
+  }
+
+  #scanner-view .scanner-share-popover {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: min(300px, calc(100vw - 40px));
+    bottom: calc(100% + 10px);
+    padding: 10px;
+    border-radius: 16px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  }
+
+  #scanner-view .scanner-share-popover-grid {
+    gap: 8px;
+  }
+
+  #scanner-view .scanner-share-item {
+    min-height: 44px;
+    padding: 8px 10px;
+    font-size: 0.8rem;
+    border-radius: 12px;
+  }
+
+  #scanner-view .scanner-services-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  #scanner-view .scanner-service-pill {
+    flex: 1 1 calc(50% - 8px);
+    min-height: 42px;
+    padding: 9px 12px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    justify-content: center;
+    border-radius: 9999px;
+    gap: 7px;
+  }
+
+  #scanner-view .scanner-service-pill svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 400px) {
+  #scanner-view .scanner-page-hero-card {
+    padding: 14px;
+    gap: 16px;
+  }
+
+  #scanner-view .scanner-page-qr-actions {
+    grid-template-columns: 1fr 1fr 42px;
+    gap: 6px;
+  }
+
+  #scanner-view .scanner-page-qr-actions .sandflix-scanner-btn {
+    font-size: 0.74rem;
+    padding: 0 8px;
+    gap: 5px;
+    height: 42px;
+    min-height: 42px;
+  }
+
+  #scanner-view .scanner-page-qr-actions .sandflix-share-icon-btn {
+    width: 42px;
+    height: 42px;
+    min-height: 42px;
+  }
+
+  #scanner-view .scanner-service-pill {
+    min-height: 40px;
+    padding: 8px 10px;
+    font-size: 0.78rem;
+  }
 }
 
 /* =========================================================================
