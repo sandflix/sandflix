@@ -749,7 +749,7 @@
     return '';
   }
 
-  function speakAiTalkPage(text, onDone) {
+  function speakAiTalkPage(text, onDone, bundledAudio) {
     stopAllAiSpeech();
     var doneCalled = false;
     function safeDone() {
@@ -796,6 +796,13 @@
       });
     }
 
+    function base64ToBlob(b64, mime) {
+      var bin = atob(b64);
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new Blob([bytes], { type: mime || 'audio/mpeg' });
+    }
+
     function playTtsBlob(blob, fallbackText, onComplete) {
       var url = URL.createObjectURL(blob);
       var audio = aitPersistentAudio || new Audio();
@@ -825,6 +832,30 @@
           speakWithBrowserFallback(fallbackText, onComplete);
         });
       }
+    }
+
+    // 0ms-gap instant playback when /api/ai-talk bundled the audio
+    if (bundledAudio && bundledAudio.audioBase64) {
+      var firstBlob = base64ToBlob(bundledAudio.audioBase64, bundledAudio.audioMime);
+      var firstTxt = bundledAudio.audioText || clean;
+      var remainingTxt = '';
+      if (clean.length > firstTxt.length + 3 && clean.indexOf(firstTxt) === 0) {
+        remainingTxt = clean.slice(firstTxt.length).trim();
+      }
+      if (remainingTxt) {
+        var nextPromise = fetchTtsBlob(remainingTxt).catch(function () { return null; });
+        playTtsBlob(firstBlob, firstTxt, function () {
+          if (doneCalled) return;
+          nextPromise.then(function (b2) {
+            if (doneCalled) return;
+            if (b2) playTtsBlob(b2, remainingTxt, safeDone);
+            else speakWithBrowserFallback(remainingTxt, safeDone);
+          });
+        });
+      } else {
+        playTtsBlob(firstBlob, firstTxt, safeDone);
+      }
+      return;
     }
 
     // Sentence-pipelined TTS: fetch & play sentence 1 immediately while pre-fetching sentence 2 in parallel
@@ -953,13 +984,13 @@
     if (endpoint) {
       var catalogContext = buildSandflixCatalogContext(cleanText);
       var aiCtrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      var aiTimer = aiCtrl ? setTimeout(function () { aiCtrl.abort(); }, 8000) : null;
+      var aiTimer = aiCtrl ? setTimeout(function () { aiCtrl.abort(); }, 12000) : null;
 
       fetch(endpoint, {
         method: 'POST',
         signal: aiCtrl ? aiCtrl.signal : undefined,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: cleanText, catalogContext: catalogContext, history: aitChatHistory })
+        body: JSON.stringify({ message: cleanText, catalogContext: catalogContext, history: aitChatHistory, includeAudio: isVoiceMode || isAutoSpeakEnabled })
       })
         .then(function (r) {
           if (aiTimer) clearTimeout(aiTimer);
@@ -974,7 +1005,8 @@
             aitPendingPlayItem = mentioned;
             replyActions.push({ label: '▶ Play ' + mentioned.title.slice(0, 22), action: 'playSandflixCatalogIndex(' + mentioned.idx + ')' });
           }
-          finishAiTalkTurn(cleanText, sanitized, replyActions, isVoiceMode);
+          var bundledAudio = (data && data.audioBase64) ? { audioBase64: data.audioBase64, audioMime: data.audioMime, audioText: data.audioText } : null;
+          finishAiTalkTurn(cleanText, sanitized, replyActions, isVoiceMode, bundledAudio);
         })
         .catch(function () {
           if (aiTimer) clearTimeout(aiTimer);
@@ -989,7 +1021,7 @@
     }
   }
 
-  function finishAiTalkTurn(userText, replyText, actions, isVoiceMode) {
+  function finishAiTalkTurn(userText, replyText, actions, isVoiceMode, bundledAudio) {
     aitChatHistory.push({ role: 'user', content: userText });
     aitChatHistory.push({ role: 'assistant', content: replyText });
     saveAiChatHistory();
@@ -1015,7 +1047,7 @@
         } else if (statusEl) {
           statusEl.textContent = 'Tap the orb to start Live Voice';
         }
-      });
+      }, bundledAudio);
     } else if (orbEl) {
       orbEl.classList.remove('is-speaking');
     }
