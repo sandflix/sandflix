@@ -48,6 +48,56 @@
   }
   window.copySandflixSiteLink = copySandflixSiteLink;
 
+  function shareSandflixSite(ev) {
+    if (ev && ev.stopPropagation) ev.stopPropagation();
+    var shareUrl = window.location.origin + window.location.pathname;
+    if (window.location.hostname === 'sandflix.github.io') {
+      shareUrl = 'https://sandflix.github.io/sandflix/';
+    }
+    var shareData = {
+      title: 'SANDFLIX — Movies, Shows, Music, Podcasts & Audiobooks',
+      text: 'Watch Movies, Shows & Series, Music, Podcasts & Audiobooks on SANDFLIX!',
+      url: shareUrl
+    };
+    if (navigator.share) {
+      navigator.share(shareData).catch(function () {});
+      return;
+    }
+    var pop = document.getElementById('scannerSharePopover');
+    if (pop) {
+      var isOpen = pop.classList.toggle('active');
+      pop.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+    }
+  }
+  window.shareSandflixSite = shareSandflixSite;
+
+  function shareToSocial(platform) {
+    var shareUrl = window.location.hostname === 'sandflix.github.io'
+      ? 'https://sandflix.github.io/sandflix/'
+      : (window.location.origin + window.location.pathname);
+    var text = 'Watch Movies, Shows & Series, Music, Podcasts & Audiobooks on SANDFLIX!';
+    var encUrl = encodeURIComponent(shareUrl);
+    var encText = encodeURIComponent(text + ' ' + shareUrl);
+    if (platform === 'whatsapp') {
+      window.open('https://wa.me/?text=' + encText, '_blank', 'noopener');
+    } else if (platform === 'linkedin') {
+      window.open('https://www.linkedin.com/sharing/share-offsite/?url=' + encUrl, '_blank', 'noopener');
+    } else if (platform === 'facebook') {
+      window.open('https://www.facebook.com/sharer/sharer.php?u=' + encUrl, '_blank', 'noopener');
+    } else if (platform === 'instagram') {
+      copySandflixSiteLink();
+      window.open('https://www.instagram.com/', '_blank', 'noopener');
+    } else {
+      copySandflixSiteLink();
+    }
+    var pop = document.getElementById('scannerSharePopover');
+    if (pop) {
+      pop.classList.remove('active');
+      pop.setAttribute('aria-hidden', 'true');
+    }
+  }
+  window.shareToSocial = shareToSocial;
+
   // =========================================================================
   // 1B. SCANNER PAGE SERVICES ROWS RENDERER
   // =========================================================================
@@ -730,50 +780,89 @@
     }
 
     var voiceChoice = 'cgSgspJ2msm6clMCkdW9';
-    var ttsCtrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    var ttsTimer = ttsCtrl ? setTimeout(function () { ttsCtrl.abort(); }, 15000) : null;
 
-    fetch(getSandflixApiBase() + '/api/tts', {
-      method: 'POST',
-      signal: ttsCtrl ? ttsCtrl.signal : undefined,
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text: clean, voice: voiceChoice })
-    })
-      .then(function (r) {
-        if (ttsTimer) clearTimeout(ttsTimer);
+    function fetchTtsBlob(snippet) {
+      var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
+      return fetch(getSandflixApiBase() + '/api/tts', {
+        method: 'POST',
+        signal: ctrl ? ctrl.signal : undefined,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: snippet, voice: voiceChoice })
+      }).then(function (r) {
+        if (timer) clearTimeout(timer);
         if (!r.ok) throw new Error('TTS HTTP ' + r.status);
         return r.blob();
-      })
-      .then(function (blob) {
-        var url = URL.createObjectURL(blob);
-        var audio = aitPersistentAudio || new Audio();
-        audio.muted = false;
-        audio.volume = 1.0;
-        audio.src = url;
-        activeTtsAudio = audio;
-        var estMs = Math.min(28000, Math.max(5000, clean.length * 95));
-        aitTtsWatchdog = setTimeout(safeDone, estMs);
+      });
+    }
 
-        audio.onended = function () {
+    function playTtsBlob(blob, fallbackText, onComplete) {
+      var url = URL.createObjectURL(blob);
+      var audio = aitPersistentAudio || new Audio();
+      audio.muted = false;
+      audio.volume = 1.0;
+      audio.src = url;
+      activeTtsAudio = audio;
+      var estMs = Math.min(28000, Math.max(4000, fallbackText.length * 95));
+      aitTtsWatchdog = setTimeout(onComplete, estMs);
+
+      audio.onended = function () {
+        if (aitTtsWatchdog) { clearTimeout(aitTtsWatchdog); aitTtsWatchdog = null; }
+        URL.revokeObjectURL(url);
+        if (activeTtsAudio === audio) activeTtsAudio = null;
+        onComplete();
+      };
+      audio.onerror = function () {
+        if (aitTtsWatchdog) { clearTimeout(aitTtsWatchdog); aitTtsWatchdog = null; }
+        URL.revokeObjectURL(url);
+        if (activeTtsAudio === audio) activeTtsAudio = null;
+        speakWithBrowserFallback(fallbackText, onComplete);
+      };
+      var playPromise = audio.play();
+      if (playPromise && playPromise.catch) {
+        playPromise.catch(function () {
           URL.revokeObjectURL(url);
-          if (activeTtsAudio === audio) activeTtsAudio = null;
-          safeDone();
-        };
-        audio.onerror = function () {
-          URL.revokeObjectURL(url);
-          if (activeTtsAudio === audio) activeTtsAudio = null;
-          speakWithBrowserFallback(clean, safeDone);
-        };
-        var playPromise = audio.play();
-        if (playPromise && playPromise.catch) {
-          playPromise.catch(function () {
-            URL.revokeObjectURL(url);
-            speakWithBrowserFallback(clean, safeDone);
+          speakWithBrowserFallback(fallbackText, onComplete);
+        });
+      }
+    }
+
+    // Sentence-pipelined TTS: fetch & play sentence 1 immediately while pre-fetching sentence 2 in parallel
+    var parts = null;
+    if (clean.length > 70) {
+      var m = clean.match(/^(.{18,135}?[.!?।])\s+(.+)$/);
+      if (m && m[1] && m[2]) {
+        parts = [m[1].trim(), m[2].trim()];
+      }
+    }
+
+    if (parts) {
+      var secondPromise = fetchTtsBlob(parts[1]).catch(function () { return null; });
+      fetchTtsBlob(parts[0])
+        .then(function (blob1) {
+          playTtsBlob(blob1, parts[0], function () {
+            if (doneCalled) return;
+            secondPromise.then(function (blob2) {
+              if (doneCalled) return;
+              if (blob2) {
+                playTtsBlob(blob2, parts[1], safeDone);
+              } else {
+                speakWithBrowserFallback(parts[1], safeDone);
+              }
+            });
           });
-        }
+        })
+        .catch(function () {
+          speakWithBrowserFallback(clean, safeDone);
+        });
+      return;
+    }
+
+    fetchTtsBlob(clean)
+      .then(function (blob) {
+        playTtsBlob(blob, clean, safeDone);
       })
       .catch(function () {
-        if (ttsTimer) clearTimeout(ttsTimer);
         speakWithBrowserFallback(clean, safeDone);
       });
   }

@@ -153,6 +153,64 @@ const server = http.createServer((req, res) => {
           .replace(/<think>[\s\S]*?<\/think>/gi, '')
           .replace(/\b(youtube|tmdb|spotify)\b/gi, 'Sandflix')
           .trim();
+
+        // Pre-warm TTS cache in background immediately so /api/tts hits warm cache or in-flight promise
+        try {
+          const cleanTts = reply.replace(/[*_#`~<>]/g, '').replace(/\n+/g, ' ').trim().slice(0, 280);
+          const gemTtsKey = (process.env.GEMINI_API_KEY || '').trim();
+          if (cleanTts && gemTtsKey) {
+            const firstMatch = cleanTts.match(/^(.{18,135}?[.!?।])\s+(.+)$/);
+            const snippets = firstMatch ? [firstMatch[1].trim(), firstMatch[2].trim()] : [cleanTts];
+            global.__ttsCache = global.__ttsCache || new Map();
+            global.__ttsInFlight = global.__ttsInFlight || new Map();
+            snippets.forEach(sn => {
+              const ck = 'cgSgspJ2msm6clMCkdW9|' + sn;
+              if (!global.__ttsCache.has(ck) && !global.__ttsInFlight.has(ck)) {
+                const p = (async () => {
+                  try {
+                    const gRes = await fetch(
+                      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${encodeURIComponent(gemTtsKey)}`,
+                      {
+                        method: 'POST',
+                        signal: AbortSignal.timeout(10000),
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                          contents: [{ parts: [{ text: 'Speak warmly and briskly like a cute friendly girl: ' + sn }] }],
+                          generationConfig: {
+                            responseModalities: ['AUDIO'],
+                            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Aoede' } } }
+                          }
+                        })
+                      }
+                    );
+                    if (gRes.ok) {
+                      const gJson = await gRes.json();
+                      const inline = gJson?.candidates?.[0]?.content?.parts?.[0]?.inlineData;
+                      if (inline && inline.data) {
+                        const pcm = Buffer.from(inline.data, 'base64');
+                        const hdr = Buffer.alloc(44);
+                        hdr.write('RIFF', 0); hdr.writeUInt32LE(36 + pcm.length, 4); hdr.write('WAVE', 8);
+                        hdr.write('fmt ', 12); hdr.writeUInt32LE(16, 16); hdr.writeUInt16LE(1, 20);
+                        hdr.writeUInt16LE(1, 22); hdr.writeUInt32LE(24000, 24); hdr.writeUInt32LE(48000, 28);
+                        hdr.writeUInt16LE(2, 32); hdr.writeUInt16LE(16, 34); hdr.write('data', 36);
+                        hdr.writeUInt32LE(pcm.length, 40);
+                        const wavBuf = Buffer.concat([hdr, pcm]);
+                        if (global.__ttsCache.size >= 200) global.__ttsCache.delete(global.__ttsCache.keys().next().value);
+                        global.__ttsCache.set(ck, { buf: wavBuf, mime: 'audio/wav' });
+                        return { buf: wavBuf, mime: 'audio/wav' };
+                      }
+                    }
+                  } catch (e) {} finally {
+                    global.__ttsInFlight.delete(ck);
+                  }
+                  return null;
+                })();
+                global.__ttsInFlight.set(ck, p);
+              }
+            });
+          }
+        } catch (e) {}
+
         res.writeHead(200, {
           'Content-Type': 'application/json',
           'Access-Control-Allow-Origin': '*'
@@ -205,6 +263,7 @@ const server = http.createServer((req, res) => {
           return res.end(JSON.stringify({ error: 'Missing text' }));
         }
         global.__ttsCache = global.__ttsCache || new Map();
+        global.__ttsInFlight = global.__ttsInFlight || new Map();
         const cacheKey = (parsed.voice || voice) + '|' + text.slice(0, 800);
         if (global.__ttsCache.has(cacheKey)) {
           const cached = global.__ttsCache.get(cacheKey);
@@ -216,6 +275,26 @@ const server = http.createServer((req, res) => {
             'Access-Control-Allow-Origin': '*'
           });
           return res.end(cachedBuf);
+        }
+        if (global.__ttsInFlight.has(cacheKey)) {
+          (async () => {
+            try {
+              const ready = await global.__ttsInFlight.get(cacheKey);
+              if (ready && ready.buf) {
+                res.writeHead(200, {
+                  'Content-Type': ready.mime || 'audio/wav',
+                  'Content-Length': ready.buf.length,
+                  'Access-Control-Allow-Origin': '*'
+                });
+                return res.end(ready.buf);
+              }
+            } catch (e) {}
+            if (!res.headersSent) {
+              res.writeHead(500, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+              res.end(JSON.stringify({ error: 'TTS failed' }));
+            }
+          })();
+          return;
         }
 
         function wrapPcm24kToWav(pcmBuf) {
