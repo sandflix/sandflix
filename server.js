@@ -17,12 +17,16 @@ try {
 
 async function synthesizeFastEdgeNodeTts(text) {
   if (!MsEdgeTTS || !OUTPUT_FORMAT) return null;
+  if (global.__edgeNodeBlockedUntil && Date.now() < global.__edgeNodeBlockedUntil) return null;
   const clean = String(text || '').replace(/[*_#`~<>]/g, '').trim().slice(0, 320);
   if (!clean) return null;
   const hasHindi = /[\u0900-\u097f]/.test(clean);
   const voiceName = hasHindi ? 'hi-IN-SwaraNeural' : 'en-US-AvaMultilingualNeural';
   const tts = new MsEdgeTTS();
-  const timeoutPromise = new Promise(resolve => setTimeout(() => resolve(null), 5500));
+  let timer = null;
+  const timeoutPromise = new Promise(resolve => {
+    timer = setTimeout(() => resolve({ timedOut: true }), 2800);
+  });
   const synthPromise = (async () => {
     try {
       await tts.setMetadata(voiceName, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);
@@ -34,7 +38,13 @@ async function synthesizeFastEdgeNodeTts(text) {
     } catch (e) {}
     return null;
   })();
-  return Promise.race([synthPromise, timeoutPromise]);
+  const res = await Promise.race([synthPromise, timeoutPromise]);
+  if (timer) clearTimeout(timer);
+  if (!res || res.timedOut) {
+    global.__edgeNodeBlockedUntil = Date.now() + 10 * 60 * 1000;
+    return null;
+  }
+  return res;
 }
 const PORT = 3000;
 const ROOT_DIR = __dirname;
