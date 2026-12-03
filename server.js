@@ -210,7 +210,7 @@ const server = http.createServer((req, res) => {
               `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(geminiKey)}`,
               {
                 method: 'POST',
-                signal: AbortSignal.timeout(7000),
+                signal: AbortSignal.timeout(12000),
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                   systemInstruction: { parts: [{ text: systemPrompt }] },
@@ -256,13 +256,19 @@ const server = http.createServer((req, res) => {
           reply = data?.choices?.[0]?.message?.content || '';
         }
 
-        if (!reply) reply = 'Sorry dost, ek second phir se try karein!';
+        if (!reply) {
+          res.writeHead(502, {
+            'Content-Type': 'application/json',
+            'Access-Control-Allow-Origin': '*'
+          });
+          return res.end(JSON.stringify({ error: 'AI upstream unavailable' }));
+        }
         reply = String(reply)
           .replace(/<think>[\s\S]*?<\/think>/gi, '')
           .replace(/\b(youtube|tmdb|spotify)\b/gi, 'Sandflix')
           .trim();
 
-        // Bundled first-sentence audio for 0ms gap between AI text and Jessica voice
+        // Bundled first-sentence audio (capped at 3.8s so /api/ai-talk never stalls)
         let audioBase64 = '';
         let audioMime = '';
         let audioText = '';
@@ -274,7 +280,10 @@ const server = http.createServer((req, res) => {
             const secondSnip = firstMatch ? firstMatch[2].trim() : '';
 
             if (parsed.includeAudio) {
-              const ttsOut = await synthesizeSweetTts(firstSnip);
+              const ttsOut = await Promise.race([
+                synthesizeSweetTts(firstSnip),
+                new Promise(resolve => setTimeout(() => resolve(null), 3800))
+              ]);
               if (ttsOut && ttsOut.buf) {
                 audioBase64 = ttsOut.buf.toString('base64');
                 audioMime = ttsOut.mime || 'audio/mpeg';
