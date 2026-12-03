@@ -730,7 +730,7 @@
 
     var voiceChoice = 'cgSgspJ2msm6clMCkdW9';
     var ttsCtrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    var ttsTimer = ttsCtrl ? setTimeout(function () { ttsCtrl.abort(); }, 8000) : null;
+    var ttsTimer = ttsCtrl ? setTimeout(function () { ttsCtrl.abort(); }, 15000) : null;
 
     fetch(getSandflixApiBase() + '/api/tts', {
       method: 'POST',
@@ -746,6 +746,8 @@
       .then(function (blob) {
         var url = URL.createObjectURL(blob);
         var audio = aitPersistentAudio || new Audio();
+        audio.muted = false;
+        audio.volume = 1.0;
         audio.src = url;
         activeTtsAudio = audio;
         var estMs = Math.min(28000, Math.max(5000, clean.length * 95));

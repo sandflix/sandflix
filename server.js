@@ -207,48 +207,113 @@ const server = http.createServer((req, res) => {
         global.__ttsCache = global.__ttsCache || new Map();
         const cacheKey = (parsed.voice || voice) + '|' + text.slice(0, 800);
         if (global.__ttsCache.has(cacheKey)) {
-          const cachedBuf = global.__ttsCache.get(cacheKey);
+          const cached = global.__ttsCache.get(cacheKey);
+          const cachedBuf = Buffer.isBuffer(cached) ? cached : cached.buf;
+          const cachedMime = Buffer.isBuffer(cached) ? 'audio/mpeg' : (cached.mime || 'audio/mpeg');
           res.writeHead(200, {
-            'Content-Type': 'audio/mpeg',
+            'Content-Type': cachedMime,
             'Content-Length': cachedBuf.length,
             'Access-Control-Allow-Origin': '*'
           });
           return res.end(cachedBuf);
         }
 
-        // Permanent Voice: ElevenLabs Jessica (cgSgspJ2msm6clMCkdW9)
-        const elevenKey = process.env.ELEVENLABS_API_KEY;
-        if (elevenKey) {
+        function wrapPcm24kToWav(pcmBuf) {
+          const header = Buffer.alloc(44);
+          header.write('RIFF', 0);
+          header.writeUInt32LE(36 + pcmBuf.length, 4);
+          header.write('WAVE', 8);
+          header.write('fmt ', 12);
+          header.writeUInt32LE(16, 16);
+          header.writeUInt16LE(1, 20);
+          header.writeUInt16LE(1, 22);
+          header.writeUInt32LE(24000, 24);
+          header.writeUInt32LE(24000 * 2, 28);
+          header.writeUInt16LE(2, 32);
+          header.writeUInt16LE(16, 34);
+          header.write('data', 36);
+          header.writeUInt32LE(pcmBuf.length, 40);
+          return Buffer.concat([header, pcmBuf]);
+        }
+
+        // Permanent Voice: ElevenLabs Jessica (cgSgspJ2msm6clMCkdW9) -> Gemini Aoede TTS -> edge-tts
+        const elevenKey = (process.env.ELEVENLABS_API_KEY || '').trim();
+        const geminiTtsKey = (process.env.GEMINI_API_KEY || '').trim();
+        if (elevenKey || geminiTtsKey) {
           (async () => {
-            try {
-              const elRes = await fetch('https://api.elevenlabs.io/v1/text-to-speech/cgSgspJ2msm6clMCkdW9?optimize_streaming_latency=3', {
-                method: 'POST',
-                signal: AbortSignal.timeout(10000),
-                headers: {
-                  'xi-api-key': elevenKey,
-                  'Content-Type': 'application/json',
-                  Accept: 'audio/mpeg'
-                },
-                body: JSON.stringify({
-                  text: text.slice(0, 800),
-                  model_id: 'eleven_multilingual_v2',
-                  voice_settings: { stability: 0.35, similarity_boost: 0.85, style: 0.55 }
-                })
-              });
-              if (elRes.ok) {
-                const audioBuf = Buffer.from(await elRes.arrayBuffer());
-                if (global.__ttsCache.size >= 100) {
-                  global.__ttsCache.delete(global.__ttsCache.keys().next().value);
-                }
-                global.__ttsCache.set(cacheKey, audioBuf);
-                res.writeHead(200, {
-                  'Content-Type': 'audio/mpeg',
-                  'Content-Length': audioBuf.length,
-                  'Access-Control-Allow-Origin': '*'
+            if (elevenKey) {
+              try {
+                const elRes = await fetch('https://api.elevenlabs.io/v1/text-to-speech/cgSgspJ2msm6clMCkdW9?optimize_streaming_latency=3', {
+                  method: 'POST',
+                  signal: AbortSignal.timeout(8000),
+                  headers: {
+                    'xi-api-key': elevenKey,
+                    'Content-Type': 'application/json',
+                    Accept: 'audio/mpeg'
+                  },
+                  body: JSON.stringify({
+                    text: text.slice(0, 800),
+                    model_id: 'eleven_multilingual_v2',
+                    voice_settings: { stability: 0.35, similarity_boost: 0.85, style: 0.55 }
+                  })
                 });
-                return res.end(audioBuf);
-              }
-            } catch (e) {}
+                if (elRes.ok) {
+                  const audioBuf = Buffer.from(await elRes.arrayBuffer());
+                  if (global.__ttsCache.size >= 100) {
+                    global.__ttsCache.delete(global.__ttsCache.keys().next().value);
+                  }
+                  global.__ttsCache.set(cacheKey, { buf: audioBuf, mime: 'audio/mpeg' });
+                  res.writeHead(200, {
+                    'Content-Type': 'audio/mpeg',
+                    'Content-Length': audioBuf.length,
+                    'Access-Control-Allow-Origin': '*'
+                  });
+                  return res.end(audioBuf);
+                }
+              } catch (e) {}
+            }
+
+            if (geminiTtsKey) {
+              try {
+                const gRes = await fetch(
+                  `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${encodeURIComponent(geminiTtsKey)}`,
+                  {
+                    method: 'POST',
+                    signal: AbortSignal.timeout(12000),
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                      contents: [{
+                        parts: [{ text: 'Read warmly and naturally like a sweet friendly girl: ' + text.slice(0, 600) }]
+                      }],
+                      generationConfig: {
+                        responseModalities: ['AUDIO'],
+                        speechConfig: {
+                          voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Aoede' } }
+                        }
+                      }
+                    })
+                  }
+                );
+                if (gRes.ok) {
+                  const gJson = await gRes.json();
+                  const inline = gJson?.candidates?.[0]?.content?.parts?.[0]?.inlineData;
+                  if (inline && inline.data) {
+                    const rawPcm = Buffer.from(inline.data, 'base64');
+                    const wavBuf = wrapPcm24kToWav(rawPcm);
+                    if (global.__ttsCache.size >= 100) {
+                      global.__ttsCache.delete(global.__ttsCache.keys().next().value);
+                    }
+                    global.__ttsCache.set(cacheKey, { buf: wavBuf, mime: 'audio/wav' });
+                    res.writeHead(200, {
+                      'Content-Type': 'audio/wav',
+                      'Content-Length': wavBuf.length,
+                      'Access-Control-Allow-Origin': '*'
+                    });
+                    return res.end(wavBuf);
+                  }
+                }
+              } catch (e) {}
+            }
             runEdgeTts();
           })();
           return;
