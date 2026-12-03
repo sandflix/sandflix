@@ -1,0 +1,9 @@
+{
+  "name": "sandflix-ai-talk",
+  "version": "1.0.0",
+  "private": true,
+  "main": "server.js",
+  "dependencies": {
+    "msedge-tts": "^2.0.3"
+  }
+}

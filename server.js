@@ -9,6 +9,33 @@ const fs = require('fs');
 const path = require('path');
 
 const { spawn } = require('child_process');
+let MsEdgeTTS = null;
+let OUTPUT_FORMAT = null;
+try {
+  ({ MsEdgeTTS, OUTPUT_FORMAT } = require('msedge-tts'));
+} catch (e) {}
+
+async function synthesizeFastEdgeNodeTts(text) {
+  if (!MsEdgeTTS || !OUTPUT_FORMAT) return null;
+  const clean = String(text || '').replace(/[*_#`~<>]/g, '').trim().slice(0, 320);
+  if (!clean) return null;
+  const hasHindi = /[\u0900-\u097f]/.test(clean);
+  const voiceName = hasHindi ? 'hi-IN-SwaraNeural' : 'en-US-AvaMultilingualNeural';
+  const tts = new MsEdgeTTS();
+  const timeoutPromise = new Promise(resolve => setTimeout(() => resolve(null), 5500));
+  const synthPromise = (async () => {
+    try {
+      await tts.setMetadata(voiceName, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);
+      const { audioStream } = tts.toStream(clean);
+      const chunks = [];
+      for await (const chunk of audioStream) chunks.push(chunk);
+      const buf = Buffer.concat(chunks);
+      if (buf.length > 0) return { buf, mime: 'audio/mpeg' };
+    } catch (e) {}
+    return null;
+  })();
+  return Promise.race([synthPromise, timeoutPromise]);
+}
 const PORT = 3000;
 const ROOT_DIR = __dirname;
 
@@ -168,6 +195,12 @@ const server = http.createServer((req, res) => {
               if (!global.__ttsCache.has(ck) && !global.__ttsInFlight.has(ck)) {
                 const p = (async () => {
                   try {
+                    const edgeRes = await synthesizeFastEdgeNodeTts(sn);
+                    if (edgeRes && edgeRes.buf) {
+                      if (global.__ttsCache.size >= 200) global.__ttsCache.delete(global.__ttsCache.keys().next().value);
+                      global.__ttsCache.set(ck, edgeRes);
+                      return edgeRes;
+                    }
                     const gRes = await fetch(
                       `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${encodeURIComponent(gemTtsKey)}`,
                       {
@@ -312,12 +345,26 @@ const server = http.createServer((req, res) => {
           return Buffer.concat([header, pcmBuf]);
         }
 
-        // Permanent Voice: ElevenLabs Jessica -> Gemini Aoede TTS -> edge-tts
+        // Permanent Unlimited Voice: msedge-tts (AvaMultilingual / Swara) -> ElevenLabs -> Gemini Aoede -> python edge-tts
         const elevenKey = (process.env.ELEVENLABS_API_KEY || '').trim();
         const geminiTtsKey = (process.env.GEMINI_API_KEY || '').trim();
         const elBlocked = global.__elQuotaExhaustedUntil && Date.now() < global.__elQuotaExhaustedUntil;
-        if (elevenKey || geminiTtsKey) {
+        if (MsEdgeTTS || elevenKey || geminiTtsKey) {
           (async () => {
+            const edgeRes = await synthesizeFastEdgeNodeTts(text);
+            if (edgeRes && edgeRes.buf) {
+              if (global.__ttsCache.size >= 200) {
+                global.__ttsCache.delete(global.__ttsCache.keys().next().value);
+              }
+              global.__ttsCache.set(cacheKey, edgeRes);
+              res.writeHead(200, {
+                'Content-Type': edgeRes.mime,
+                'Content-Length': edgeRes.buf.length,
+                'Access-Control-Allow-Origin': '*'
+              });
+              return res.end(edgeRes.buf);
+            }
+
             if (elevenKey && !elBlocked) {
               try {
                 const elRes = await fetch('https://api.elevenlabs.io/v1/text-to-speech/cgSgspJ2msm6clMCkdW9?optimize_streaming_latency=4', {
