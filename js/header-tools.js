@@ -566,6 +566,12 @@
     }
   }
 
+  function previewSelectedAiVoice() {
+    unlockMobileAudio();
+    speakAiTalkPage('Hey! कैसे हो तुम? आज Sandflix पर साथ में कौनसी movie या show देखें?');
+  }
+  window.previewSelectedAiVoice = previewSelectedAiVoice;
+
   function speakAiTalkPage(text, onDone) {
     stopAllAiSpeech();
     var doneCalled = false;
