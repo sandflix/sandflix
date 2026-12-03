@@ -407,6 +407,13 @@
       });
     });
 
+    for (var idx = 0; idx < items.length; idx++) {
+      items[idx].idx = idx;
+    }
+    aitCatalogCache = items;
+    return items;
+  }
+
   var aitPendingPlayItem = null;
 
   function playSandflixCatalogIndex(idx) {
@@ -467,13 +474,6 @@
       }
     }
     return best;
-  }
-
-    for (var idx = 0; idx < items.length; idx++) {
-      items[idx].idx = idx;
-    }
-    aitCatalogCache = items;
-    return items;
   }
 
   function findCatalogMatch(query) {
