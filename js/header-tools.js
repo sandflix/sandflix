@@ -407,6 +407,71 @@
       });
     });
 
+  var aitPendingPlayItem = null;
+
+  function playSandflixCatalogIndex(idx) {
+    var items = buildSandflixCatalogIndex();
+    var item = items[idx];
+    if (item && typeof item.playFn === 'function') {
+      try { item.playFn(); } catch (e) {}
+    }
+  }
+  window.playSandflixCatalogIndex = playSandflixCatalogIndex;
+
+  function openSandflixCatalogIndex(idx) {
+    var items = buildSandflixCatalogIndex();
+    var item = items[idx];
+    if (item && typeof item.openFn === 'function') {
+      try { item.openFn(); } catch (e) {}
+    }
+  }
+  window.openSandflixCatalogIndex = openSandflixCatalogIndex;
+
+  function logSandflixDemand(queryText, category) {
+    var cleanQ = String(queryText || '').trim().slice(0, 180);
+    if (!cleanQ) return;
+    try {
+      var list = JSON.parse(localStorage.getItem('sandflix_demand_log_v1') || '[]');
+      if (!Array.isArray(list)) list = [];
+      list.push({ timestamp: new Date().toISOString(), query: cleanQ, category: category || 'General' });
+      localStorage.setItem('sandflix_demand_log_v1', JSON.stringify(list.slice(-100)));
+    } catch (e) {}
+    if (location.protocol.indexOf('http') === 0) {
+      fetch(getSandflixApiBase() + '/api/demand', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query: cleanQ, category: category || 'General', source: 'AI Talk' })
+      }).catch(function () {});
+    }
+  }
+
+  function pickClosestSandflixItem(category) {
+    var items = buildSandflixCatalogIndex();
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].kind === category) return items[i];
+    }
+    return items[0] || null;
+  }
+
+  function findCatalogMatchInReply(replyText) {
+    var r = String(replyText || '').toLowerCase();
+    if (!r) return null;
+    var items = buildSandflixCatalogIndex();
+    var best = null;
+    var bestLen = 0;
+    for (var i = 0; i < items.length; i++) {
+      var t = items[i].title.toLowerCase();
+      if (t.length >= 4 && r.indexOf(t) !== -1 && t.length > bestLen) {
+        bestLen = t.length;
+        best = items[i];
+      }
+    }
+    return best;
+  }
+
+    for (var idx = 0; idx < items.length; idx++) {
+      items[idx].idx = idx;
+    }
     aitCatalogCache = items;
     return items;
   }
@@ -722,6 +787,19 @@
 
     if (!isVoiceMode) showAiTypingIndicator();
 
+    // 0. Instant Yes-to-Play Confirmation (<5ms)
+    if (aitPendingPlayItem && /^(yes|yeah|yep|haan|ha|hanji|ji|ok|okay|sure|kar do|kardo|chalao|chala do|play|play it|sunao|dikhao|baja do|bilkul|zaroor)\b/i.test(cleanText)) {
+      var itemToPlay = aitPendingPlayItem;
+      aitPendingPlayItem = null;
+      try { itemToPlay.playFn(); } catch (e) {}
+      var yesReply = 'Yay! Abhi play kar rahi hoon — **' + itemToPlay.title + '** enjoy karo dost!';
+      var yesActions = [
+        { label: '▶ Play Again', action: 'playSandflixCatalogIndex(' + itemToPlay.idx + ')' }
+      ];
+      finishAiTalkTurn(cleanText, yesReply, yesActions, isVoiceMode);
+      return;
+    }
+
     // Direct page navigation commands
     if (/^(open|go to|show|kholo)\s+(movies?|shows?|scanner|music|podcasts?|audiobooks?)/i.test(cleanText)) {
       var ql = cleanText.toLowerCase();
@@ -736,16 +814,46 @@
       return;
     }
 
-    // Check for direct Sandflix playback request or catalog match
-    var wantsPlay = /\b(play|watch|listen|start|chalao|chala|bajao|sunao|dikhao)\b/i.test(cleanText);
+    // Check for direct Sandflix playback or title match across Home, Movies, Shows, Music, Audiobooks, Podcasts
+    var wantsPlay = /\b(play|watch|listen|start|chalao|chala|bajao|sunao|dikhao|lagao)\b/i.test(cleanText);
     var matchedItem = findCatalogMatch(cleanText);
-    if (wantsPlay && matchedItem) {
-      var playReply = 'Sure! Starting Sandflix playback for ' + matchedItem.title + '.';
-      var playActions = [
-        { label: 'Play Now', action: "sendAiTalkPagePrompt('play " + matchedItem.title.replace(/'/g, "\\'") + "')" }
+    if (matchedItem) {
+      var itemActions = [
+        { label: '▶ Play ' + matchedItem.title.slice(0, 22), action: 'playSandflixCatalogIndex(' + matchedItem.idx + ')' },
+        { label: 'Open Details', action: 'openSandflixCatalogIndex(' + matchedItem.idx + ')' }
       ];
-      try { matchedItem.playFn(); } catch (e) {}
-      finishAiTalkTurn(cleanText, playReply, playActions, isVoiceMode);
+      if (wantsPlay) {
+        aitPendingPlayItem = null;
+        try { matchedItem.playFn(); } catch (e) {}
+        finishAiTalkTurn(cleanText, 'Bilkul dost! Abhi Sandflix par **' + matchedItem.title + '** play kar rahi hoon!', itemActions, isVoiceMode);
+        return;
+      }
+      aitPendingPlayItem = matchedItem;
+      finishAiTalkTurn(
+        cleanText,
+        '**' + matchedItem.title + '** (' + matchedItem.kind.toUpperCase() + (matchedItem.meta ? ' • ' + matchedItem.meta : '') + ') Sandflix par available hai! Kya main ye abhi play karun? Yes bolo ya Play button dabao!',
+        itemActions,
+        isVoiceMode
+      );
+      return;
+    }
+
+    // Check if user asked for a specific unavailable title -> log demand + sweet reply
+    var isGenericCategoryAsk = /\b(recommend|suggest|best|top|kaunse|kaunsi|kaunsa|surprise|mood|bore|hi|hello|hey|namaste|kaise|list)\b/i.test(cleanText) ||
+      /^(movies?|shows?|series|music|songs?|podcasts?|audiobooks?)$/i.test(cleanText.trim());
+    var strippedTitleAsk = cleanText.toLowerCase().replace(/\b(play|watch|listen|open|start|chalao|chala|bajao|sunao|dikhao|lagao|movie|show|series|song|gaana|audiobook|podcast|hai|kya|available|on|sandflix|please|karo|batao)\b/g, '').trim();
+    if (!isGenericCategoryAsk && (wantsPlay || /\b(hai|available|milega|milegi)\b/i.test(cleanText)) && strippedTitleAsk.length >= 2) {
+      var reqCat = /podcast/i.test(cleanText) ? 'Podcast' : (/audiobook|book/i.test(cleanText) ? 'Audiobook' : (/song|music|gaana/i.test(cleanText) ? 'Music' : (/show|series|episode/i.test(cleanText) ? 'Show' : 'Movie')));
+      logSandflixDemand(cleanText, reqCat);
+      var closest = pickClosestSandflixItem(reqCat === 'Show' ? 'show' : (reqCat === 'Podcast' ? 'podcast' : (reqCat === 'Audiobook' ? 'audiobook' : (reqCat === 'Music' ? 'song' : 'movie'))));
+      var demandActions = [];
+      var demandReply = 'Aww dost, ye abhi Sandflix par available nahi hai — par maine aapki demand note kar li hai, hum jaldi add karne ki koshish karenge!';
+      if (closest) {
+        aitPendingPlayItem = closest;
+        demandReply += ' Tab tak kya main **' + closest.title + '** play karun? Yes bolo!';
+        demandActions.push({ label: '▶ Play ' + closest.title.slice(0, 22), action: 'playSandflixCatalogIndex(' + closest.idx + ')' });
+      }
+      finishAiTalkTurn(cleanText, demandReply, demandActions, isVoiceMode);
       return;
     }
 
@@ -753,7 +861,7 @@
     if (endpoint) {
       var catalogContext = buildSandflixCatalogContext(cleanText);
       var aiCtrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      var aiTimer = aiCtrl ? setTimeout(function () { aiCtrl.abort(); }, 10000) : null;
+      var aiTimer = aiCtrl ? setTimeout(function () { aiCtrl.abort(); }, 8000) : null;
 
       fetch(endpoint, {
         method: 'POST',
@@ -768,7 +876,13 @@
         .then(function (data) {
           var rawReply = data && data.reply ? data.reply : generateSandflixAiReply(cleanText).text;
           var sanitized = String(rawReply).replace(/\b(TMDB|YouTube|Spotify)\b/gi, 'Sandflix');
-          finishAiTalkTurn(cleanText, sanitized, [], isVoiceMode);
+          var replyActions = [];
+          var mentioned = findCatalogMatchInReply(sanitized);
+          if (mentioned) {
+            aitPendingPlayItem = mentioned;
+            replyActions.push({ label: '▶ Play ' + mentioned.title.slice(0, 22), action: 'playSandflixCatalogIndex(' + mentioned.idx + ')' });
+          }
+          finishAiTalkTurn(cleanText, sanitized, replyActions, isVoiceMode);
         })
         .catch(function () {
           if (aiTimer) clearTimeout(aiTimer);
@@ -994,9 +1108,20 @@
         if (latestTranscript && captionEl) {
           captionEl.textContent = 'You: "' + latestTranscript + '"';
         }
+        if (aitSilenceTimer) {
+          clearTimeout(aitSilenceTimer);
+          aitSilenceTimer = null;
+        }
         if (isFinal && latestTranscript) {
           try { rec.stop(); } catch (err) {}
           submitTranscript(latestTranscript);
+        } else if (latestTranscript) {
+          aitSilenceTimer = setTimeout(function () {
+            if (!submitted && aitLiveActive && latestTranscript) {
+              try { rec.stop(); } catch (err) {}
+              submitTranscript(latestTranscript);
+            }
+          }, 750);
         }
       };
 

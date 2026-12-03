@@ -67,10 +67,11 @@ const server = http.createServer((req, res) => {
       res.writeHead(405, { 'Content-Type': 'application/json' });
       return res.end(JSON.stringify({ error: 'Method not allowed' }));
     }
-    const apiKey = process.env.OPENROUTER_API_KEY;
-    if (!apiKey) {
+    const geminiKey = (process.env.GEMINI_API_KEY || '').trim();
+    const apiKey = (process.env.OPENROUTER_API_KEY || '').trim();
+    if (!apiKey && !geminiKey) {
       res.writeHead(503, { 'Content-Type': 'application/json' });
-      return res.end(JSON.stringify({ error: 'OPENROUTER_API_KEY missing in .env' }));
+      return res.end(JSON.stringify({ error: 'AI API key missing in .env' }));
     }
     let bodyStr = '';
     req.on('data', chunk => { bodyStr += chunk; });
@@ -78,8 +79,8 @@ const server = http.createServer((req, res) => {
       try {
         const parsed = JSON.parse(bodyStr || '{}');
         const message = parsed.message;
-        const catalogContext = parsed.catalogContext ? String(parsed.catalogContext).slice(0, 4500) : '';
-        const history = Array.isArray(parsed.history) ? parsed.history.slice(-12) : [];
+        const catalogContext = parsed.catalogContext ? String(parsed.catalogContext).slice(0, 2800) : '';
+        const history = Array.isArray(parsed.history) ? parsed.history.slice(-8) : [];
         if (!message) {
           res.writeHead(400, { 'Content-Type': 'application/json' });
           return res.end(JSON.stringify({ error: 'Missing message' }));
@@ -87,36 +88,73 @@ const server = http.createServer((req, res) => {
         const systemPrompt =
           'You are Jessica, Sandflix AI — a super cute, warm, cheerful best-friend companion on Sandflix. ' +
           'Talk like a close, caring friend in natural Hindi/Hinglish (Devanagari Hindi + everyday English words like movie, show, episode, podcast, audiobook, play). If the user speaks English, reply in warm friendly English. ' +
-          'STRICT CATALOG RULE: Only recommend and discuss Movies, Shows & Series, Music, Podcasts, and Audiobooks from the Sandflix Catalog provided below. NEVER invent, guess, or bring in external information from the internet. If a title is not in the Sandflix Catalog, sweetly tell the user it is not on Sandflix yet and suggest a similar title from the Sandflix Catalog. ' +
-          'STRICT PRIVACY/BRAND RULE: NEVER mention YouTube, YT, TMDB, Spotify, or any external embed/source — present every movie, show, track, audiobook, and podcast as native Sandflix content. ' +
-          'NEVER repeat or echo what the user said (never say "Aapne bola", "Aapne poochha", or "You asked"). Give direct, friendly replies in 1-3 natural spoken sentences with zero markdown or emojis.' +
+          'STRICT CATALOG RULE: Only recommend and discuss Movies, Shows & Series, Music, Podcasts, and Audiobooks from the Sandflix Catalog provided below. NEVER invent or search external titles from the internet. ' +
+          'When recommending a Sandflix title, ask warmly if you should play it right now (e.g., "Kya main ye play karun? Yes bolo!"). ' +
+          'If a title is NOT in the Sandflix Catalog, lovingly tell the user it is not on Sandflix right now, say you have noted their demand, and suggest the closest Sandflix title. ' +
+          'STRICT PRIVACY/BRAND RULE: NEVER mention YouTube, YT, TMDB, Spotify, or any external embed/source — everything is native Sandflix content. ' +
+          'NEVER repeat or echo what the user said. Keep replies super crisp (1-2 short natural spoken sentences) with zero markdown or emojis.' +
           (catalogContext ? '\n\n[Sandflix Catalog]\n' + catalogContext : '');
-        const messages = [
-          {
-            role: 'system',
-            content: systemPrompt
-          },
-          ...history.map(m => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: String(m.content || '').slice(0, 1000) })).filter(m => m.content),
-          { role: 'user', content: String(message).slice(0, 1000) }
-        ];
-        const upstream = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-          method: 'POST',
-          signal: AbortSignal.timeout(12000),
-          headers: {
-            Authorization: `Bearer ${apiKey}`,
-            'HTTP-Referer': 'https://sandflix.github.io/sandflix/',
-            'X-Title': 'SANDFLIX AI Talk',
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({ model: 'nvidia/nemotron-3-ultra-550b-a55b:free', messages })
-        });
-        const data = await upstream.json();
-        let reply = data?.choices?.[0]?.message?.content || 'Sorry, please try again.';
+
+        let reply = '';
+        if (geminiKey) {
+          try {
+            const gemRes = await fetch(
+              `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`,
+              {
+                method: 'POST',
+                signal: AbortSignal.timeout(7000),
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  systemInstruction: { parts: [{ text: systemPrompt }] },
+                  contents: [
+                    ...history.map(m => ({
+                      role: m.role === 'assistant' ? 'model' : 'user',
+                      parts: [{ text: String(m.content || '').slice(0, 600) }]
+                    })).filter(m => m.parts[0].text),
+                    { role: 'user', parts: [{ text: String(message).slice(0, 800) }] }
+                  ],
+                  generationConfig: {
+                    temperature: 0.7,
+                    maxOutputTokens: 160,
+                    thinkingConfig: { thinkingBudget: 0 }
+                  }
+                })
+              }
+            );
+            if (gemRes.ok) {
+              const gData = await gemRes.json();
+              reply = gData?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+            }
+          } catch (e) {}
+        }
+
+        if (!reply && apiKey) {
+          const messages = [
+            { role: 'system', content: systemPrompt },
+            ...history.map(m => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: String(m.content || '').slice(0, 600) })).filter(m => m.content),
+            { role: 'user', content: String(message).slice(0, 800) }
+          ];
+          const upstream = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+            method: 'POST',
+            signal: AbortSignal.timeout(9000),
+            headers: {
+              Authorization: `Bearer ${apiKey}`,
+              'HTTP-Referer': 'https://sandflix.github.io/sandflix/',
+              'X-Title': 'SANDFLIX AI Talk',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ model: 'google/gemini-2.0-flash-001', messages, max_tokens: 160 })
+          });
+          const data = await upstream.json();
+          reply = data?.choices?.[0]?.message?.content || '';
+        }
+
+        if (!reply) reply = 'Sorry dost, ek second phir se try karein!';
         reply = String(reply)
           .replace(/<think>[\s\S]*?<\/think>/gi, '')
           .replace(/\b(youtube|tmdb|spotify)\b/gi, 'Sandflix')
           .trim();
-        res.writeHead(upstream.ok ? 200 : upstream.status, {
+        res.writeHead(200, {
           'Content-Type': 'application/json',
           'Access-Control-Allow-Origin': '*'
         });
@@ -184,7 +222,7 @@ const server = http.createServer((req, res) => {
         if (elevenKey) {
           (async () => {
             try {
-              const elRes = await fetch('https://api.elevenlabs.io/v1/text-to-speech/cgSgspJ2msm6clMCkdW9', {
+              const elRes = await fetch('https://api.elevenlabs.io/v1/text-to-speech/cgSgspJ2msm6clMCkdW9?optimize_streaming_latency=3', {
                 method: 'POST',
                 signal: AbortSignal.timeout(10000),
                 headers: {
@@ -311,6 +349,64 @@ const server = http.createServer((req, res) => {
       } catch (e) {
         res.writeHead(500, { 'Content-Type': 'application/json' });
         return res.end(JSON.stringify({ error: 'STT request failed' }));
+      }
+    });
+    return;
+  }
+
+  // REST API: Log Unavailable Content Demand to workspace demand.md & demand.json
+  if (reqPath === '/api/demand') {
+    if (req.method === 'OPTIONS') {
+      res.writeHead(200, {
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Methods': 'POST, OPTIONS',
+        'Access-Control-Allow-Headers': 'Content-Type'
+      });
+      return res.end();
+    }
+    if (req.method !== 'POST') {
+      res.writeHead(405, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ error: 'Method not allowed' }));
+    }
+    let bodyStr = '';
+    req.on('data', chunk => { bodyStr += chunk; });
+    req.on('end', () => {
+      try {
+        const parsed = JSON.parse(bodyStr || '{}');
+        const query = String(parsed.query || '').replace(/[|\r\n]+/g, ' ').trim().slice(0, 180);
+        const category = String(parsed.category || 'General').replace(/[|\r\n]+/g, ' ').trim().slice(0, 40);
+        const source = String(parsed.source || 'AI Talk').replace(/[|\r\n]+/g, ' ').trim().slice(0, 40);
+        if (!query) {
+          res.writeHead(400, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+          return res.end(JSON.stringify({ error: 'Missing query' }));
+        }
+        const istTime = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', hour12: true });
+        const demandMdPath = path.join(ROOT_DIR, 'demand.md');
+        if (!fs.existsSync(demandMdPath)) {
+          fs.writeFileSync(
+            demandMdPath,
+            '# Sandflix Content Demand Log\n\nVisitor requests for Movies, Shows & Series, Music, Audiobooks, or Podcasts not yet available on Sandflix.\n\n| Timestamp (IST) | Requested Title / Query | Category | Source |\n| :--- | :--- | :--- | :--- |\n',
+            'utf8'
+          );
+        }
+        fs.appendFileSync(demandMdPath, `| ${istTime} | ${query} | ${category} | ${source} |\n`, 'utf8');
+
+        const demandJsonPath = path.join(ROOT_DIR, 'demand.json');
+        let list = [];
+        try {
+          if (fs.existsSync(demandJsonPath)) {
+            list = JSON.parse(fs.readFileSync(demandJsonPath, 'utf8') || '[]');
+            if (!Array.isArray(list)) list = [];
+          }
+        } catch (e) { list = []; }
+        list.push({ timestamp: istTime, query, category, source });
+        fs.writeFileSync(demandJsonPath, JSON.stringify(list, null, 2), 'utf8');
+
+        res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+        return res.end(JSON.stringify({ success: true, logged: true, query, category }));
+      } catch (e) {
+        res.writeHead(500, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+        return res.end(JSON.stringify({ error: 'Failed to log demand' }));
       }
     });
     return;
