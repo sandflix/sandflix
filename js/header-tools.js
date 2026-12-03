@@ -572,6 +572,12 @@
   }
   window.previewSelectedAiVoice = previewSelectedAiVoice;
 
+  function getSandflixApiBase() {
+    if (window.SANDFLIX_API_BASE) return String(window.SANDFLIX_API_BASE).replace(/\/+$/, '');
+    if (location.hostname === 'sandflix.github.io') return 'https://sandflix-delta.vercel.app';
+    return '';
+  }
+
   function speakAiTalkPage(text, onDone) {
     stopAllAiSpeech();
     var doneCalled = false;
@@ -595,7 +601,7 @@
       return;
     }
 
-    var canUseNeuralTts = location.hostname !== 'sandflix.github.io' && location.protocol.indexOf('http') === 0;
+    var canUseNeuralTts = location.protocol.indexOf('http') === 0;
     if (!canUseNeuralTts) {
       speakWithBrowserFallback(clean, safeDone);
       return;
@@ -605,7 +611,7 @@
     var ttsCtrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     var ttsTimer = ttsCtrl ? setTimeout(function () { ttsCtrl.abort(); }, 8000) : null;
 
-    fetch('/api/tts', {
+    fetch(getSandflixApiBase() + '/api/tts', {
       method: 'POST',
       signal: ttsCtrl ? ttsCtrl.signal : undefined,
       headers: { 'Content-Type': 'application/json' },
@@ -687,7 +693,7 @@
       return;
     }
 
-    var endpoint = window.SANDFLIX_AI_ENDPOINT || (location.hostname !== 'sandflix.github.io' && location.protocol.indexOf('http') === 0 ? '/api/ai-talk' : '');
+    var endpoint = window.SANDFLIX_AI_ENDPOINT || (location.protocol.indexOf('http') === 0 ? (getSandflixApiBase() + '/api/ai-talk') : '');
     if (endpoint) {
       var catalog = buildSandflixCatalogIndex();
       var summaryHint = ' [Sandflix Catalog: ' + catalog.slice(0, 28).map(function (c) { return c.title + ' (' + c.kind + ')'; }).join(', ') + ']';
@@ -804,7 +810,7 @@
         reader.onloadend = function () {
           var b64 = String(reader.result || '').split(',')[1] || '';
           if (!b64) return;
-          fetch('/api/stt', {
+          fetch(getSandflixApiBase() + '/api/stt', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ audioBase64: b64, mimeType: blob.type })

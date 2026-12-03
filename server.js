@@ -513,10 +513,14 @@ const server = http.createServer((req, res) => {
   });
 });
 
-server.listen(PORT, '127.0.0.1', () => {
-  console.log(`=======================================================`);
-  console.log(`🎬 Ramayana (2026) Cinema Server running!`);
-  console.log(`🌐 Open in your browser: http://localhost:${PORT}`);
-  console.log(`=======================================================`);
-});
+if (require.main === module) {
+  server.listen(PORT, '127.0.0.1', () => {
+    console.log(`=======================================================`);
+    console.log(`🎬 Ramayana (2026) Cinema Server running!`);
+    console.log(`🌐 Open in your browser: http://localhost:${PORT}`);
+    console.log(`=======================================================`);
+  });
+}
+
+module.exports = (req, res) => server.emit('request', req, res);
 
