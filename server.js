@@ -175,7 +175,7 @@ const server = http.createServer((req, res) => {
                         signal: AbortSignal.timeout(10000),
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
-                          contents: [{ parts: [{ text: 'Speak warmly and briskly like a cute friendly girl: ' + sn }] }],
+                          contents: [{ parts: [{ text: 'Read this sentence aloud verbatim in a warm friendly female voice: "' + sn + '"' }] }],
                           generationConfig: {
                             responseModalities: ['AUDIO'],
                             speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Aoede' } } }
@@ -289,10 +289,7 @@ const server = http.createServer((req, res) => {
                 return res.end(ready.buf);
               }
             } catch (e) {}
-            if (!res.headersSent) {
-              res.writeHead(500, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
-              res.end(JSON.stringify({ error: 'TTS failed' }));
-            }
+            runEdgeTts();
           })();
           return;
         }
@@ -366,7 +363,7 @@ const server = http.createServer((req, res) => {
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                       contents: [{
-                        parts: [{ text: 'Speak warmly and briskly like a cute friendly girl: ' + text.slice(0, 320) }]
+                        parts: [{ text: 'Read this sentence aloud verbatim in a warm friendly female voice: "' + text.slice(0, 320) + '"' }]
                       }],
                       generationConfig: {
                         responseModalities: ['AUDIO'],
