@@ -775,12 +775,64 @@
   }
   window.handleAiTalkPageSubmit = handleAiTalkPageSubmit;
 
+  var aitWhisperRecorder = null;
+
+  function startWhisperMicFallback(btnEl) {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+      initAiTalkPageGreeting();
+      appendAiTalkPageMessage('assistant', 'Is browser me Voice Mic supported nahi hai. Aap neeche type karke baat kar sakte hain.', []);
+      return;
+    }
+    if (aitWhisperRecorder && aitWhisperRecorder.state === 'recording') {
+      try { aitWhisperRecorder.stop(); } catch (e) {}
+      return;
+    }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      var chunks = [];
+      var rec = new MediaRecorder(stream);
+      aitWhisperRecorder = rec;
+      if (btnEl) btnEl.classList.add('listening');
+
+      rec.ondataavailable = function (ev) {
+        if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+      };
+      rec.onstop = function () {
+        if (btnEl) btnEl.classList.remove('listening');
+        stream.getTracks().forEach(function (t) { t.stop(); });
+        var blob = new Blob(chunks, { type: rec.mimeType || 'audio/webm' });
+        var reader = new FileReader();
+        reader.onloadend = function () {
+          var b64 = String(reader.result || '').split(',')[1] || '';
+          if (!b64) return;
+          fetch('/api/stt', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ audioBase64: b64, mimeType: blob.type })
+          })
+            .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+            .then(function (data) {
+              if (data && data.text) sendAiTalkPagePrompt(data.text);
+            })
+            .catch(function () {});
+        };
+        reader.readAsDataURL(blob);
+      };
+      rec.start();
+      setTimeout(function () {
+        if (rec.state === 'recording') {
+          try { rec.stop(); } catch (e) {}
+        }
+      }, 7000);
+    }).catch(function () {
+      if (btnEl) btnEl.classList.remove('listening');
+    });
+  }
+
   function toggleAiTalkPageMic() {
     unlockMobileAudio();
     var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRec) {
-      initAiTalkPageGreeting();
-      appendAiTalkPageMessage('assistant', 'Is browser me Voice Mic supported nahi hai. Aap neeche type karke baat kar sakte hain.', []);
+      startWhisperMicFallback(document.getElementById('aitPageMicBtn'));
       return;
     }
     if (aitPageListening && aitPageRec) {

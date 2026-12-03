@@ -247,6 +247,64 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  // REST API: Sandflix Whisper STT Endpoint (Groq whisper-large-v3-turbo)
+  if (reqPath === '/api/stt') {
+    if (req.method === 'OPTIONS') {
+      res.writeHead(200, {
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Methods': 'POST, OPTIONS',
+        'Access-Control-Allow-Headers': 'Content-Type'
+      });
+      return res.end();
+    }
+    if (req.method !== 'POST') {
+      res.writeHead(405, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ error: 'Method not allowed' }));
+    }
+    const groqKey = process.env.GROQ_API_KEY;
+    if (!groqKey) {
+      res.writeHead(503, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+      return res.end(JSON.stringify({ error: 'GROQ_API_KEY missing in .env' }));
+    }
+    let bodyStr = '';
+    req.on('data', chunk => {
+      if (bodyStr.length < 8 * 1024 * 1024) bodyStr += chunk;
+    });
+    req.on('end', async () => {
+      try {
+        const parsed = JSON.parse(bodyStr || '{}');
+        if (!parsed.audioBase64) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({ error: 'Missing audioBase64' }));
+        }
+        const mimeType = parsed.mimeType || 'audio/webm';
+        const ext = mimeType.includes('mp4') ? 'mp4' : (mimeType.includes('ogg') ? 'ogg' : 'webm');
+        const audioBuf = Buffer.from(String(parsed.audioBase64), 'base64');
+        const form = new FormData();
+        form.append('file', new Blob([audioBuf], { type: mimeType }), `speech.${ext}`);
+        form.append('model', 'whisper-large-v3-turbo');
+        form.append('prompt', 'Hindi, Hinglish, English conversation about movies, shows, music, podcasts, and audiobooks on Sandflix.');
+
+        const sttRes = await fetch('https://api.groq.com/openai/v1/audio/transcriptions', {
+          method: 'POST',
+          signal: AbortSignal.timeout(12000),
+          headers: { Authorization: `Bearer ${groqKey}` },
+          body: form
+        });
+        const data = await sttRes.json();
+        res.writeHead(sttRes.ok ? 200 : sttRes.status, {
+          'Content-Type': 'application/json',
+          'Access-Control-Allow-Origin': '*'
+        });
+        return res.end(JSON.stringify({ text: (data && data.text ? data.text : '').trim() }));
+      } catch (e) {
+        res.writeHead(500, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify({ error: 'STT request failed' }));
+      }
+    });
+    return;
+  }
+
   // REST API: Sandflix Backend Catalog Data Endpoint
   if (reqPath === '/api/catalog') {
     res.writeHead(200, {
