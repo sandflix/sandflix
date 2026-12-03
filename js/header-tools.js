@@ -511,14 +511,22 @@
   }
 
   function findCatalogMatchInReply(replyText) {
-    var r = String(replyText || '').toLowerCase();
-    if (!r) return null;
+    var raw = String(replyText || '');
+    var r = raw.toLowerCase();
+    if (!r || r.indexOf('sorry dost, ek second') !== -1) return null;
     var items = buildSandflixCatalogIndex();
     var best = null;
     var bestLen = 0;
+    var ignoredWords = { 'phir se': 1, 'ek second': 1, 'sandflix': 1, 'podcasts': 1, 'audiobooks': 1, 'movies': 1, 'shows': 1 };
     for (var i = 0; i < items.length; i++) {
-      var t = items[i].title.toLowerCase();
-      if (t.length >= 4 && r.indexOf(t) !== -1 && t.length > bestLen) {
+      var origTitle = items[i].title;
+      var t = origTitle.toLowerCase().trim();
+      if (ignoredWords[t]) continue;
+      if (t === 'from') {
+        if (/\bFROM\b/.test(raw) && 4 > bestLen) { bestLen = 4; best = items[i]; }
+        continue;
+      }
+      if (t.length >= 6 && r.indexOf(t) !== -1 && t.length > bestLen) {
         bestLen = t.length;
         best = items[i];
       }
@@ -984,7 +992,7 @@
     if (endpoint) {
       var catalogContext = buildSandflixCatalogContext(cleanText);
       var aiCtrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      var aiTimer = aiCtrl ? setTimeout(function () { aiCtrl.abort(); }, 12000) : null;
+      var aiTimer = aiCtrl ? setTimeout(function () { aiCtrl.abort(); }, 16000) : null;
 
       fetch(endpoint, {
         method: 'POST',
@@ -997,15 +1005,17 @@
           return r.ok ? r.json() : Promise.reject(r.status);
         })
         .then(function (data) {
-          var rawReply = data && data.reply ? data.reply : generateSandflixAiReply(cleanText).text;
+          var fallbackObj = generateSandflixAiReply(cleanText);
+          var hasValidReply = data && data.reply && String(data.reply).indexOf('Sorry dost, ek second') === -1;
+          var rawReply = hasValidReply ? data.reply : fallbackObj.text;
           var sanitized = String(rawReply).replace(/\b(TMDB|YouTube|Spotify)\b/gi, 'Sandflix');
-          var replyActions = [];
+          var replyActions = hasValidReply ? [] : (fallbackObj.actions || []);
           var mentioned = findCatalogMatchInReply(sanitized);
-          if (mentioned) {
+          if (mentioned && !replyActions.length) {
             aitPendingPlayItem = mentioned;
             replyActions.push({ label: '▶ Play ' + mentioned.title.slice(0, 22), action: 'playSandflixCatalogIndex(' + mentioned.idx + ')' });
           }
-          var bundledAudio = (data && data.audioBase64) ? { audioBase64: data.audioBase64, audioMime: data.audioMime, audioText: data.audioText } : null;
+          var bundledAudio = (hasValidReply && data && data.audioBase64) ? { audioBase64: data.audioBase64, audioMime: data.audioMime, audioText: data.audioText } : null;
           finishAiTalkTurn(cleanText, sanitized, replyActions, isVoiceMode, bundledAudio);
         })
         .catch(function () {
