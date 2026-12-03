@@ -16903,35 +16903,71 @@ body.has-yt-mini-bar #gallery-view {
 
 .ait-brand-avatar-wrap {
   position: relative;
-  width: 42px;
-  height: 42px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.14), rgba(229, 9, 20, 0.16) 65%, rgba(16, 16, 22, 0.95) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5), 0 0 16px rgba(229, 9, 20, 0.24), inset 0 1px 1px rgba(255, 255, 255, 0.24);
+}
+
+.ait-brand-avatar-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+  border-top-color: rgba(229, 9, 20, 0.85);
+  border-right-color: rgba(255, 255, 255, 0.35);
+  animation: aitOrbSpin 4.5s linear infinite;
+  pointer-events: none;
 }
 
 .ait-brand-avatar {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   object-fit: contain;
   display: block;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
+  animation: aitBotAlive 4.2s ease-in-out infinite;
+}
+
+@keyframes aitBotAlive {
+  0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+  20% { transform: translateY(-2px) rotate(-4deg) scale(1.04); }
+  45% { transform: translateY(0px) rotate(3deg) scale(1.02); }
+  70% { transform: translateY(-1.5px) rotate(-2deg) scale(1.05); }
+  85% { transform: translateY(0.5px) rotate(2deg) scale(0.99); }
 }
 
 .ait-brand-live-dot {
   position: absolute;
-  right: 0;
-  bottom: 0;
+  right: -1px;
+  bottom: -1px;
   width: 10px;
   height: 10px;
   border-radius: 50%;
   background: #22c55e;
   border: 2px solid #0e0e13;
-  box-shadow: 0 0 8px rgba(34, 197, 94, 0.85);
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.9);
+}
+
+.ait-brand-live-dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(34, 197, 94, 0.75);
+  animation: aitDotPing 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes aitDotPing {
+  0% { transform: scale(0.8); opacity: 0.9; }
+  80%, 100% { transform: scale(1.9); opacity: 0; }
 }
 
 .ait-brand-text {
@@ -17151,8 +17187,8 @@ body.has-yt-mini-bar #gallery-view {
 
 .ait-live-orb {
   position: relative;
-  width: 184px;
-  height: 184px;
+  width: 210px;
+  height: 210px;
   border-radius: 50%;
   cursor: pointer;
   display: flex;
@@ -17162,44 +17198,89 @@ body.has-yt-mini-bar #gallery-view {
 }
 
 .ait-live-orb:active {
-  transform: scale(0.96);
+  transform: scale(0.95);
+}
+
+.ait-live-orb-wave {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 75, 85, 0.35);
+  opacity: 0;
+  pointer-events: none;
 }
 
 .ait-live-orb-core {
   position: relative;
-  width: 136px;
-  height: 136px;
+  width: 150px;
+  height: 150px;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 44%),
-    radial-gradient(circle at 50% 45%, #ff4b55 0%, #e50914 48%, #7f1d1d 84%, #2a0709 100%);
-  box-shadow: 0 0 54px rgba(229, 9, 20, 0.55), inset 0 2px 6px rgba(255, 255, 255, 0.34);
+    radial-gradient(circle at 34% 26%, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0) 44%),
+    radial-gradient(circle at 50% 45%, #ff4b55 0%, #e50914 46%, #7f1d1d 84%, #260608 100%);
+  box-shadow: 0 0 54px rgba(229, 9, 20, 0.5), inset 0 2px 8px rgba(255, 255, 255, 0.35);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease;
 }
 
-.ait-orb-mascot {
-  width: 78px;
-  height: 78px;
-  object-fit: contain;
-  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
-  animation: staiBuddyFloat 3.2s ease-in-out infinite;
+.ait-orb-sweep {
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0deg 260deg, rgba(255, 255, 255, 0.36) 320deg, transparent 360deg);
+  opacity: 0.22;
+  animation: aitOrbSpin 6s linear infinite;
   pointer-events: none;
+}
+
+.ait-orb-mascot {
+  position: relative;
+  z-index: 2;
+  width: 82px;
+  height: 82px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.58));
+  animation: aitBotAlive 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.ait-orb-eq {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 14px;
+  margin-top: 4px;
+  opacity: 0.55;
+  transition: opacity 200ms ease;
+}
+
+.ait-orb-eq span {
+  width: 3.5px;
+  height: 4px;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
 }
 
 .ait-live-orb-ring {
   position: absolute;
-  inset: 6px;
+  inset: 10px;
   border-radius: 50%;
   border: 1.5px solid rgba(229, 9, 20, 0.45);
+  pointer-events: none;
 }
 
 .ait-live-orb-ring-outer {
-  inset: -6px;
-  border: 1px dashed rgba(255, 255, 255, 0.16);
-  animation: aitOrbSpin 18s linear infinite;
+  inset: -4px;
+  border: 1.5px dashed rgba(255, 255, 255, 0.18);
+  animation: aitOrbSpin 16s linear infinite;
 }
 
 @keyframes aitOrbSpin {
@@ -17207,14 +17288,97 @@ body.has-yt-mini-bar #gallery-view {
   to { transform: rotate(360deg); }
 }
 
+/* Muse / Grok Listening State: Radar Sonar Waves + Attentive Lean + Live Eq */
 .ait-live-orb.is-listening .ait-live-orb-core {
-  box-shadow: 0 0 72px rgba(239, 68, 68, 0.92), inset 0 2px 6px rgba(255, 255, 255, 0.4);
-  animation: aiOrbPulse 1s infinite ease-in-out;
+  transform: scale(1.05);
+  box-shadow: 0 0 74px rgba(255, 68, 78, 0.92), 0 0 28px rgba(255, 255, 255, 0.25), inset 0 2px 8px rgba(255, 255, 255, 0.45);
 }
 
+.ait-live-orb.is-listening .ait-live-orb-wave.ait-wave-1 {
+  animation: aitSonarWave 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.ait-live-orb.is-listening .ait-live-orb-wave.ait-wave-2 {
+  animation: aitSonarWave 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.8s infinite;
+}
+
+@keyframes aitSonarWave {
+  0% { transform: scale(0.86); opacity: 0.85; border-color: rgba(255, 92, 102, 0.8); }
+  100% { transform: scale(1.38); opacity: 0; border-color: rgba(255, 255, 255, 0.05); }
+}
+
+.ait-live-orb.is-listening .ait-orb-mascot {
+  animation: aitBotListen 1.5s ease-in-out infinite;
+}
+
+@keyframes aitBotListen {
+  0%, 100% { transform: translateY(-2px) scale(1.06) rotate(-2deg); }
+  50% { transform: translateY(-5px) scale(1.1) rotate(2deg); }
+}
+
+.ait-live-orb.is-listening .ait-orb-eq {
+  opacity: 1;
+}
+
+.ait-live-orb.is-listening .ait-orb-eq span {
+  animation: aitEqWave 0.65s ease-in-out infinite alternate;
+}
+
+/* Grok Thinking State: Fast Orbital Sweep + Pondering Head Tilt */
+.ait-live-orb.is-thinking .ait-orb-sweep {
+  opacity: 0.72;
+  animation: aitOrbSpin 0.95s linear infinite;
+}
+
+.ait-live-orb.is-thinking .ait-live-orb-ring-outer {
+  border-color: rgba(255, 110, 118, 0.65);
+  animation: aitOrbSpin 1.8s linear infinite reverse;
+}
+
+.ait-live-orb.is-thinking .ait-orb-mascot {
+  animation: aitBotThink 1.4s ease-in-out infinite;
+}
+
+@keyframes aitBotThink {
+  0%, 100% { transform: rotate(-6deg) scale(1.02); }
+  50% { transform: rotate(6deg) translateY(-2px) scale(1.05); }
+}
+
+/* Muse AI / Jessica Speaking State: Energetic Voice Bounce + Rapid Eq */
 .ait-live-orb.is-speaking .ait-live-orb-core {
-  box-shadow: 0 0 78px rgba(255, 56, 68, 0.95), inset 0 2px 6px rgba(255, 255, 255, 0.42);
-  animation: aiOrbPulse 0.65s infinite ease-in-out;
+  box-shadow: 0 0 84px rgba(255, 56, 68, 0.96), inset 0 2px 8px rgba(255, 255, 255, 0.45);
+  animation: aiOrbPulse 0.62s infinite ease-in-out;
+}
+
+.ait-live-orb.is-speaking .ait-live-orb-wave.ait-wave-1 {
+  animation: aitSonarWave 1.1s ease-out infinite;
+}
+
+.ait-live-orb.is-speaking .ait-orb-mascot {
+  animation: aitBotSpeakBounce 0.48s ease-in-out infinite alternate;
+}
+
+@keyframes aitBotSpeakBounce {
+  0% { transform: translateY(0px) scale(1.02) rotate(-3deg); }
+  100% { transform: translateY(-6px) scale(1.1) rotate(3deg); }
+}
+
+.ait-live-orb.is-speaking .ait-orb-eq {
+  opacity: 1;
+}
+
+.ait-live-orb.is-speaking .ait-orb-eq span {
+  animation: aitEqWave 0.34s ease-in-out infinite alternate;
+}
+
+.ait-orb-eq span:nth-child(2) { animation-delay: 0.1s; }
+.ait-orb-eq span:nth-child(3) { animation-delay: 0.22s; }
+.ait-orb-eq span:nth-child(4) { animation-delay: 0.08s; }
+.ait-orb-eq span:nth-child(5) { animation-delay: 0.18s; }
+
+@keyframes aitEqWave {
+  0% { height: 4px; opacity: 0.65; }
+  100% { height: 15px; opacity: 1; }
 }
 
 .ait-live-status {

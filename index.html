@@ -27,7 +27,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/android-chrome-192x192.png?v=3">
   <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/android-chrome-512x512.png?v=3">
 
-  <link rel="stylesheet" href="css/style.css?v=20261203_aitalk_redesign_v5">
+  <link rel="stylesheet" href="css/style.css?v=20261203_aitalk_bot_v6">
 
   <!-- Exact Netflix Desktop Pill Search Capsule Styling (1:1 Replica of Netflix Desktop Reference) -->
 
@@ -1339,8 +1339,6 @@
           <button type="button" class="ait-mode-btn" id="aitModeVoiceBtn" onclick="switchAiTalkPageMode('voice')">Live Voice</button>
         </div>
         <input type="hidden" id="aitVoiceSelect" value="cgSgspJ2msm6clMCkdW9">
-        <span class="sandflix-ai-pill ait-voice-badge active" title="Active AI Voice">Jessica Voice</span>
-        <button type="button" class="sandflix-ai-pill" onclick="previewSelectedAiVoice()" title="Hear Jessica voice sample">Preview</button>
         <button type="button" class="sandflix-ai-pill" onclick="resetAiTalkPageChat()">New Chat</button>
       </div>
     </div>
@@ -1384,10 +1382,16 @@
       <div class="ait-voice-panel" id="aitVoicePanel">
         <div class="ait-voice-stage">
           <div class="ait-live-orb" id="aitLiveOrb" onclick="toggleAiTalkLiveCall()">
+            <div class="ait-live-orb-wave ait-wave-1"></div>
+            <div class="ait-live-orb-wave ait-wave-2"></div>
             <div class="ait-live-orb-ring"></div>
             <div class="ait-live-orb-ring ait-live-orb-ring-outer"></div>
             <div class="ait-live-orb-core">
+              <div class="ait-orb-sweep" aria-hidden="true"></div>
               <img src="assets/images/sandflix_ai_buddy.png?v=2" alt="Jessica" class="ait-orb-mascot">
+              <div class="ait-orb-eq" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
             </div>
           </div>
           <h2 class="ait-live-status" id="aitLiveStatus">Tap the orb to start Live Voice</h2>
