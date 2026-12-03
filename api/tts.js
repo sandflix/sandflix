@@ -19,9 +19,8 @@ export default async function handler(req, res) {
     const clean = String(text || '').replace(/[*_#`~<>]/g, '').trim().slice(0, 800);
     if (!clean) return res.status(400).json({ error: 'Missing text' });
 
-    // Permanent ElevenLabs Voice ID: f1abxvIEijusskcPWE5x (with Free-Plan premade fallback EXAVITQu4vr4xnSDxMaL)
-    const primaryVoice = process.env.ELEVENLABS_VOICE_ID || 'f1abxvIEijusskcPWE5x';
-    const callEleven = (vId) => fetch(`https://api.elevenlabs.io/v1/text-to-speech/${vId}`, {
+    // Permanent ElevenLabs Voice: Jessica (cgSgspJ2msm6clMCkdW9)
+    const upstream = await fetch('https://api.elevenlabs.io/v1/text-to-speech/cgSgspJ2msm6clMCkdW9', {
       method: 'POST',
       signal: AbortSignal.timeout(10000),
       headers: {
@@ -32,13 +31,9 @@ export default async function handler(req, res) {
       body: JSON.stringify({
         text: clean,
         model_id: 'eleven_multilingual_v2',
-        voice_settings: { stability: 0.45, similarity_boost: 0.8 }
+        voice_settings: { stability: 0.35, similarity_boost: 0.85, style: 0.55 }
       })
     });
-    let upstream = await callEleven(primaryVoice);
-    if (upstream.status === 402 && primaryVoice !== 'EXAVITQu4vr4xnSDxMaL') {
-      upstream = await callEleven('EXAVITQu4vr4xnSDxMaL');
-    }
 
     if (!upstream.ok) {
       return res.status(upstream.status).json({ error: 'ElevenLabs TTS failed' });

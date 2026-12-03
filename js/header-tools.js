@@ -601,7 +601,7 @@
       return;
     }
 
-    var voiceChoice = (document.getElementById('aitVoiceSelect') || {}).value || 'f1abxvIEijusskcPWE5x';
+    var voiceChoice = 'cgSgspJ2msm6clMCkdW9';
     var ttsCtrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     var ttsTimer = ttsCtrl ? setTimeout(function () { ttsCtrl.abort(); }, 8000) : null;
 
