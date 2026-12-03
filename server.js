@@ -46,6 +46,77 @@ async function synthesizeFastEdgeNodeTts(text) {
   }
   return res;
 }
+function wrapPcm24kToWav(pcmBuf) {
+  const header = Buffer.alloc(44);
+  header.write('RIFF', 0);
+  header.writeUInt32LE(36 + pcmBuf.length, 4);
+  header.write('WAVE', 8);
+  header.write('fmt ', 12);
+  header.writeUInt32LE(16, 16);
+  header.writeUInt16LE(1, 20);
+  header.writeUInt16LE(1, 22);
+  header.writeUInt32LE(24000, 24);
+  header.writeUInt32LE(24000 * 2, 28);
+  header.writeUInt16LE(2, 32);
+  header.writeUInt16LE(16, 34);
+  header.write('data', 36);
+  header.writeUInt32LE(pcmBuf.length, 40);
+  return Buffer.concat([header, pcmBuf]);
+}
+
+async function synthesizeSweetTts(text) {
+  const clean = String(text || '').replace(/[*_#`~<>]/g, '').replace(/\n+/g, ' ').trim().slice(0, 320);
+  if (!clean) return null;
+  global.__ttsCache = global.__ttsCache || new Map();
+  const ck = 'cgSgspJ2msm6clMCkdW9|' + clean;
+  if (global.__ttsCache.has(ck)) return global.__ttsCache.get(ck);
+
+  // 1. Unlimited fast msedge-tts (AvaMultilingual / Swara)
+  const edgeRes = await synthesizeFastEdgeNodeTts(clean);
+  if (edgeRes && edgeRes.buf) {
+    if (global.__ttsCache.size >= 200) global.__ttsCache.delete(global.__ttsCache.keys().next().value);
+    global.__ttsCache.set(ck, edgeRes);
+    return edgeRes;
+  }
+
+  // 2. Soft, sweet, lovely Gemini Leda human voice fallback
+  const gemKey = (process.env.GEMINI_API_KEY || '').trim();
+  const gemBlocked = global.__gemTtsBlockedUntil && Date.now() < global.__gemTtsBlockedUntil;
+  if (gemKey && !gemBlocked) {
+    try {
+      const gRes = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${encodeURIComponent(gemKey)}`,
+        {
+          method: 'POST',
+          signal: AbortSignal.timeout(8000),
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: 'Speak softly, sweetly, and gently like a caring best friend reading this verbatim: "' + clean + '"' }] }],
+            generationConfig: {
+              responseModalities: ['AUDIO'],
+              speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Leda' } } }
+            }
+          })
+        }
+      );
+      if (gRes.ok) {
+        const gJson = await gRes.json();
+        const inline = gJson?.candidates?.[0]?.content?.parts?.[0]?.inlineData;
+        if (inline && inline.data) {
+          const wavBuf = wrapPcm24kToWav(Buffer.from(inline.data, 'base64'));
+          const out = { buf: wavBuf, mime: 'audio/wav' };
+          if (global.__ttsCache.size >= 200) global.__ttsCache.delete(global.__ttsCache.keys().next().value);
+          global.__ttsCache.set(ck, out);
+          return out;
+        }
+      } else if (gRes.status === 429) {
+        global.__gemTtsBlockedUntil = Date.now() + 60 * 1000;
+      }
+    } catch (e) {}
+  }
+  return null;
+}
+
 const PORT = 3000;
 const ROOT_DIR = __dirname;
 
@@ -191,66 +262,37 @@ const server = http.createServer((req, res) => {
           .replace(/\b(youtube|tmdb|spotify)\b/gi, 'Sandflix')
           .trim();
 
-        // Pre-warm TTS cache in background immediately so /api/tts hits warm cache or in-flight promise
+        // Bundled first-sentence audio for 0ms gap between AI text and Jessica voice
+        let audioBase64 = '';
+        let audioMime = '';
+        let audioText = '';
         try {
           const cleanTts = reply.replace(/[*_#`~<>]/g, '').replace(/\n+/g, ' ').trim().slice(0, 280);
-          const gemTtsKey = (process.env.GEMINI_API_KEY || '').trim();
-          if (cleanTts && gemTtsKey) {
+          if (cleanTts) {
             const firstMatch = cleanTts.match(/^(.{18,135}?[.!?।])\s+(.+)$/);
-            const snippets = firstMatch ? [firstMatch[1].trim(), firstMatch[2].trim()] : [cleanTts];
-            global.__ttsCache = global.__ttsCache || new Map();
-            global.__ttsInFlight = global.__ttsInFlight || new Map();
-            snippets.forEach(sn => {
-              const ck = 'cgSgspJ2msm6clMCkdW9|' + sn;
+            const firstSnip = firstMatch ? firstMatch[1].trim() : cleanTts;
+            const secondSnip = firstMatch ? firstMatch[2].trim() : '';
+
+            if (parsed.includeAudio) {
+              const ttsOut = await synthesizeSweetTts(firstSnip);
+              if (ttsOut && ttsOut.buf) {
+                audioBase64 = ttsOut.buf.toString('base64');
+                audioMime = ttsOut.mime || 'audio/mpeg';
+                audioText = firstSnip;
+              }
+            }
+
+            // Pre-warm remaining sentence (or full reply if not bundled) in background
+            const warmTarget = parsed.includeAudio ? secondSnip : cleanTts;
+            if (warmTarget) {
+              global.__ttsCache = global.__ttsCache || new Map();
+              global.__ttsInFlight = global.__ttsInFlight || new Map();
+              const ck = 'cgSgspJ2msm6clMCkdW9|' + warmTarget;
               if (!global.__ttsCache.has(ck) && !global.__ttsInFlight.has(ck)) {
-                const p = (async () => {
-                  try {
-                    const edgeRes = await synthesizeFastEdgeNodeTts(sn);
-                    if (edgeRes && edgeRes.buf) {
-                      if (global.__ttsCache.size >= 200) global.__ttsCache.delete(global.__ttsCache.keys().next().value);
-                      global.__ttsCache.set(ck, edgeRes);
-                      return edgeRes;
-                    }
-                    const gRes = await fetch(
-                      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${encodeURIComponent(gemTtsKey)}`,
-                      {
-                        method: 'POST',
-                        signal: AbortSignal.timeout(10000),
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                          contents: [{ parts: [{ text: 'Read this sentence aloud verbatim in a warm friendly female voice: "' + sn + '"' }] }],
-                          generationConfig: {
-                            responseModalities: ['AUDIO'],
-                            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Aoede' } } }
-                          }
-                        })
-                      }
-                    );
-                    if (gRes.ok) {
-                      const gJson = await gRes.json();
-                      const inline = gJson?.candidates?.[0]?.content?.parts?.[0]?.inlineData;
-                      if (inline && inline.data) {
-                        const pcm = Buffer.from(inline.data, 'base64');
-                        const hdr = Buffer.alloc(44);
-                        hdr.write('RIFF', 0); hdr.writeUInt32LE(36 + pcm.length, 4); hdr.write('WAVE', 8);
-                        hdr.write('fmt ', 12); hdr.writeUInt32LE(16, 16); hdr.writeUInt16LE(1, 20);
-                        hdr.writeUInt16LE(1, 22); hdr.writeUInt32LE(24000, 24); hdr.writeUInt32LE(48000, 28);
-                        hdr.writeUInt16LE(2, 32); hdr.writeUInt16LE(16, 34); hdr.write('data', 36);
-                        hdr.writeUInt32LE(pcm.length, 40);
-                        const wavBuf = Buffer.concat([hdr, pcm]);
-                        if (global.__ttsCache.size >= 200) global.__ttsCache.delete(global.__ttsCache.keys().next().value);
-                        global.__ttsCache.set(ck, { buf: wavBuf, mime: 'audio/wav' });
-                        return { buf: wavBuf, mime: 'audio/wav' };
-                      }
-                    }
-                  } catch (e) {} finally {
-                    global.__ttsInFlight.delete(ck);
-                  }
-                  return null;
-                })();
+                const p = synthesizeSweetTts(warmTarget).finally(() => global.__ttsInFlight.delete(ck));
                 global.__ttsInFlight.set(ck, p);
               }
-            });
+            }
           }
         } catch (e) {}
 
@@ -258,7 +300,7 @@ const server = http.createServer((req, res) => {
           'Content-Type': 'application/json',
           'Access-Control-Allow-Origin': '*'
         });
-        return res.end(JSON.stringify({ reply }));
+        return res.end(JSON.stringify({ reply, audioBase64, audioMime, audioText }));
       } catch (err) {
         res.writeHead(500, { 'Content-Type': 'application/json' });
         return res.end(JSON.stringify({ error: 'OpenRouter request failed' }));
