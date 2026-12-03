@@ -16212,54 +16212,62 @@ body.has-yt-mini-bar #gallery-view {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: 58px;
+  height: 58px;
   padding: 4px;
   border-radius: 50%;
-  border: 1px solid rgba(229, 9, 20, 0.38);
-  background: radial-gradient(circle at 50% 42%, rgba(229, 9, 20, 0.2) 0%, rgba(16, 16, 22, 0.88) 74%);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55), 0 0 14px rgba(229, 9, 20, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  border: 1.5px solid rgba(229, 9, 20, 0.52);
+  background: radial-gradient(circle at 50% 40%, rgba(229, 9, 20, 0.24) 0%, rgba(18, 18, 25, 0.92) 74%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6), 0 0 18px rgba(229, 9, 20, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.2);
   cursor: pointer;
   overflow: visible;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
 }
 
 .btn-header-ai-talk.btn-sandflix-talk-ai.btn-sandflix-ai-mascot:hover {
   transform: translateY(-2px) scale(1.08);
-  border-color: rgba(229, 9, 20, 0.78);
-  box-shadow: 0 8px 22px rgba(229, 9, 20, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 59, 71, 0.9);
+  box-shadow: 0 10px 26px rgba(229, 9, 20, 0.48), 0 0 24px rgba(229, 9, 20, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.28);
 }
 
 .stai-mascot-img {
-  width: 38px;
-  height: 38px;
+  width: 48px;
+  height: 48px;
   object-fit: contain;
   display: block;
-  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.55));
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
   pointer-events: none;
+  animation: staiBuddyFloat 3.4s ease-in-out infinite;
   transition: transform 0.25s ease;
 }
 
 .btn-header-ai-talk.btn-sandflix-talk-ai.btn-sandflix-ai-mascot:hover .stai-mascot-img {
-  transform: scale(1.06) rotate(-3deg);
+  transform: scale(1.07) rotate(-4deg);
+}
+
+@keyframes staiBuddyFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-2px); }
 }
 
 .stai-online-dot {
   position: absolute;
-  right: 1px;
-  bottom: 1px;
-  width: 11px;
-  height: 11px;
+  right: 2px;
+  top: 2px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  background: #e50914;
+  background: #ff2e3b;
   border: 2px solid #0d0d10;
-  box-shadow: 0 0 8px rgba(229, 9, 20, 0.9);
+  box-shadow: 0 0 8px rgba(255, 46, 59, 0.95);
   animation: staiDotPulse 2.2s ease-in-out infinite;
 }
 
 @keyframes staiDotPulse {
   0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.18); opacity: 0.85; }
+  50% { transform: scale(1.22); opacity: 0.85; }
 }
 
 @media (max-width: 768px) {
@@ -16275,21 +16283,21 @@ body.has-yt-mini-bar #gallery-view {
   }
 
   .btn-header-ai-talk.btn-sandflix-talk-ai.btn-sandflix-ai-mascot {
-    width: 40px;
-    height: 40px;
+    width: 48px;
+    height: 48px;
     padding: 3px;
   }
 
   .stai-mascot-img {
-    width: 32px;
-    height: 32px;
+    width: 40px;
+    height: 40px;
   }
 
   .stai-online-dot {
-    width: 9px;
-    height: 9px;
-    right: 0;
-    bottom: 0;
+    width: 8px;
+    height: 8px;
+    right: 1px;
+    top: 1px;
   }
 
   .stai-label {
