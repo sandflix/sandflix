@@ -27,7 +27,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/android-chrome-192x192.png?v=3">
   <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/android-chrome-512x512.png?v=3">
 
-  <link rel="stylesheet" href="css/style.css?v=20261203_aitalk_bot_v6">
+  <link rel="stylesheet" href="css/style.css?v=20261203_scanner_redesign_v7">
 
   <!-- Exact Netflix Desktop Pill Search Capsule Styling (1:1 Replica of Netflix Desktop Reference) -->
 
@@ -1199,7 +1199,7 @@
        PAGE: SCANNER & ALL SERVICES VIEW
        ========================================================================= -->
   <section class="page-view" id="scanner-view">
-    <div class="netflix-genre-header">
+    <div class="netflix-genre-header scanner-topbar">
       <div class="netflix-genre-left">
         <button class="page-title-back-btn" onclick="handlePageBack('home')" aria-label="Back" title="Back">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -1207,15 +1207,26 @@
             <polyline points="12 19 5 12 12 5"></polyline>
           </svg>
         </button>
-        <h1 class="netflix-genre-title">Scanner &amp; Services</h1>
+        <div class="scanner-brand-text">
+          <h1 class="netflix-genre-title">Scanner &amp; Services</h1>
+          <span class="scanner-brand-subtitle">Instant Mobile Handoff &bull; All Sandflix Channels</span>
+        </div>
       </div>
+      <span class="scanner-live-chip"><span class="scanner-live-dot" aria-hidden="true"></span>QR Portal Active</span>
     </div>
 
     <!-- Top Scanner Hero Card -->
     <div class="scanner-page-hero-wrap">
       <div class="scanner-page-hero-card">
         <div class="scanner-page-qr-box">
-          <img src="assets/images/sandflix_qr_scanner.jpg" alt="Sandflix Scan To Enter QR Code" class="scanner-page-qr-img">
+          <div class="scanner-qr-stage">
+            <span class="scanner-reticle tl" aria-hidden="true"></span>
+            <span class="scanner-reticle tr" aria-hidden="true"></span>
+            <span class="scanner-reticle bl" aria-hidden="true"></span>
+            <span class="scanner-reticle br" aria-hidden="true"></span>
+            <div class="scanner-laser-beam" aria-hidden="true"></div>
+            <img src="assets/images/sandflix_qr_scanner.jpg" alt="Sandflix Scan To Enter QR Code" class="scanner-page-qr-img">
+          </div>
           <div class="scanner-page-qr-actions">
             <a href="assets/images/sandflix_qr_scanner.jpg" download="Sandflix-QR-Scanner.jpg" class="sandflix-scanner-btn primary">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
@@ -1229,7 +1240,7 @@
         </div>
 
         <div class="scanner-page-info-box">
-          <span class="scanner-page-eyebrow">SANDFLIX OFFICIAL SCANNER</span>
+          <span class="scanner-page-eyebrow"><span class="scanner-eyebrow-dot" aria-hidden="true"></span>SANDFLIX OFFICIAL SCANNER</span>
           <h2 class="scanner-page-heading">Scan to Enter Your Entertainment Universe</h2>
           <p class="scanner-page-desc">
             Is QR code ko scan karke kisi bhi mobile ya device par seedha <strong>SANDFLIX</strong> open karein. Neeche hamari website par available sabhi services ke trending cards diye gaye hain:
