@@ -27,7 +27,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/android-chrome-192x192.png?v=3">
   <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/android-chrome-512x512.png?v=3">
 
-  <link rel="stylesheet" href="css/style.css?v=20261203_glass_pill_v4">
+  <link rel="stylesheet" href="css/style.css?v=20261203_aitalk_redesign_v5">
 
   <!-- Exact Netflix Desktop Pill Search Capsule Styling (1:1 Replica of Netflix Desktop Reference) -->
 
@@ -1314,14 +1314,23 @@
        ========================================================================= -->
   <section class="page-view" id="ai-talk-view">
     <div class="netflix-genre-header ait-topbar">
-      <div class="netflix-genre-left">
+      <div class="netflix-genre-left ait-brand-left">
         <button class="page-title-back-btn" onclick="handlePageBack('home')" aria-label="Back" title="Back">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <line x1="19" y1="12" x2="5" y2="12"></line>
             <polyline points="12 19 5 12 12 5"></polyline>
           </svg>
         </button>
-        <h1 class="netflix-genre-title">Sandflix AI Talk</h1>
+        <div class="ait-brand-identity">
+          <div class="ait-brand-avatar-wrap">
+            <img src="assets/images/sandflix_ai_buddy.png?v=2" alt="Jessica" class="ait-brand-avatar">
+            <span class="ait-brand-live-dot" aria-hidden="true"></span>
+          </div>
+          <div class="ait-brand-text">
+            <h1 class="netflix-genre-title ait-brand-title">Jessica &bull; Sandflix AI</h1>
+            <span class="ait-brand-subtitle">Movies &bull; Shows &bull; Music &bull; Podcasts &bull; Audiobooks</span>
+          </div>
+        </div>
       </div>
 
       <div class="ait-topbar-controls">
@@ -1330,8 +1339,8 @@
           <button type="button" class="ait-mode-btn" id="aitModeVoiceBtn" onclick="switchAiTalkPageMode('voice')">Live Voice</button>
         </div>
         <input type="hidden" id="aitVoiceSelect" value="cgSgspJ2msm6clMCkdW9">
-        <span class="sandflix-ai-pill active" title="Active AI Voice">Voice: Jessica</span>
-        <button type="button" class="sandflix-ai-pill" onclick="previewSelectedAiVoice()" title="Hear Jessica voice sample">Preview Voice</button>
+        <span class="sandflix-ai-pill ait-voice-badge active" title="Active AI Voice">Jessica Voice</span>
+        <button type="button" class="sandflix-ai-pill" onclick="previewSelectedAiVoice()" title="Hear Jessica voice sample">Preview</button>
         <button type="button" class="sandflix-ai-pill" onclick="resetAiTalkPageChat()">New Chat</button>
       </div>
     </div>
@@ -1341,40 +1350,45 @@
       <div class="ait-chat-panel active" id="aitChatPanel">
         <div class="ait-messages" id="aitPageMessages"></div>
 
-        <div class="ait-suggestions">
-          <button type="button" class="sandflix-ai-chip" onclick="sendAiTalkPagePrompt('Recommend a thriller show on Sandflix')">Best Thriller Shows</button>
-          <button type="button" class="sandflix-ai-chip" onclick="sendAiTalkPagePrompt('Sandflix par kaunse podcasts available hain?')">Podcasts</button>
-          <button type="button" class="sandflix-ai-chip" onclick="sendAiTalkPagePrompt('Sandflix par kaunse audiobooks hain?')">Audiobooks</button>
-          <button type="button" class="sandflix-ai-chip" onclick="sendAiTalkPagePrompt('Tell me about Ramayana Part One')">About Ramayana</button>
-          <button type="button" class="sandflix-ai-chip" onclick="sendAiTalkPagePrompt('Play Arijit Singh or Hanuman Chalisa')">Music</button>
-          <button type="button" class="sandflix-ai-chip" onclick="sendAiTalkPagePrompt('Surprise me with something great on Sandflix!')">Surprise Me!</button>
-        </div>
+        <div class="ait-composer-dock">
+          <div class="ait-suggestions">
+            <button type="button" class="sandflix-ai-chip" onclick="sendAiTalkPagePrompt('Recommend a thriller show on Sandflix')">Best Thriller Shows</button>
+            <button type="button" class="sandflix-ai-chip" onclick="sendAiTalkPagePrompt('Sandflix par kaunse podcasts available hain?')">Podcasts</button>
+            <button type="button" class="sandflix-ai-chip" onclick="sendAiTalkPagePrompt('Sandflix par kaunse audiobooks hain?')">Audiobooks</button>
+            <button type="button" class="sandflix-ai-chip" onclick="sendAiTalkPagePrompt('Tell me about Ramayana Part One')">About Ramayana</button>
+            <button type="button" class="sandflix-ai-chip" onclick="sendAiTalkPagePrompt('Play Arijit Singh or Hanuman Chalisa')">Music</button>
+            <button type="button" class="sandflix-ai-chip" onclick="sendAiTalkPagePrompt('Surprise me with something great on Sandflix!')">Surprise Me!</button>
+          </div>
 
-        <form class="ait-inputbar" onsubmit="handleAiTalkPageSubmit(event)">
-          <button type="button" class="sandflix-ai-mic-btn" id="aitPageMicBtn" onclick="toggleAiTalkPageMic()" title="Speak to AI" aria-label="Speak">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
-              <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
-              <line x1="12" y1="19" x2="12" y2="22"></line>
-            </svg>
-          </button>
-          <input type="text" id="aitPageInput" class="sandflix-ai-input" placeholder="Message Sandflix AI or tap mic to talk..." autocomplete="off" />
-          <button type="button" class="ait-live-cta" onclick="switchAiTalkPageMode('voice')" title="Switch to Live Voice Call">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v20M6 7v10M18 7v10M2 10v4M22 10v4"></path></svg>
-            <span>Live</span>
-          </button>
-          <button type="submit" class="sandflix-ai-send-btn" title="Send" aria-label="Send">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-          </button>
-        </form>
+          <form class="ait-inputbar" onsubmit="handleAiTalkPageSubmit(event)">
+            <button type="button" class="sandflix-ai-mic-btn" id="aitPageMicBtn" onclick="toggleAiTalkPageMic()" title="Speak to AI" aria-label="Speak">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="22"></line>
+              </svg>
+            </button>
+            <input type="text" id="aitPageInput" class="sandflix-ai-input" placeholder="Ask Jessica to play a movie, show, song, podcast, or audiobook..." autocomplete="off" />
+            <button type="button" class="ait-live-cta" onclick="switchAiTalkPageMode('voice')" title="Switch to Live Voice Call">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v20M6 7v10M18 7v10M2 10v4M22 10v4"></path></svg>
+              <span>Live</span>
+            </button>
+            <button type="submit" class="sandflix-ai-send-btn" title="Send" aria-label="Send">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </button>
+          </form>
+        </div>
       </div>
 
-      <!-- Live Voice Mode Panel (ChatGPT Voice / Gemini Live Style) -->
+      <!-- Live Voice Mode Panel (StageShow + 3D Sonic Orb) -->
       <div class="ait-voice-panel" id="aitVoicePanel">
         <div class="ait-voice-stage">
           <div class="ait-live-orb" id="aitLiveOrb" onclick="toggleAiTalkLiveCall()">
             <div class="ait-live-orb-ring"></div>
-            <div class="ait-live-orb-core"></div>
+            <div class="ait-live-orb-ring ait-live-orb-ring-outer"></div>
+            <div class="ait-live-orb-core">
+              <img src="assets/images/sandflix_ai_buddy.png?v=2" alt="Jessica" class="ait-orb-mascot">
+            </div>
           </div>
           <h2 class="ait-live-status" id="aitLiveStatus">Tap the orb to start Live Voice</h2>
           <p class="ait-live-caption" id="aitLiveCaption">Speak naturally in Hindi, Hinglish, or English</p>
