@@ -30,12 +30,17 @@ export default async function handler(req, res) {
 
     // Priority 1: Live Colab T4 GPU / Dedicated Voice-Clone Endpoint (uses jessica_girl_ref.wav)
     const cloneEndpoint = process.env.VOICE_CLONE_ENDPOINT_URL || 'https://known-unknown-precious-operational.trycloudflare.com';
+    let cloneErr = '';
     if (cloneEndpoint) {
       try {
         const cloneRes = await fetch(cloneEndpoint, {
           method: 'POST',
-          signal: AbortSignal.timeout(18000),
-          headers: { 'Content-Type': 'application/json' },
+          signal: AbortSignal.timeout(9000),
+          headers: {
+            'Content-Type': 'application/json',
+            'User-Agent': 'Mozilla/5.0 (compatible; SandflixTTS/1.0)',
+            Accept: 'audio/wav, */*'
+          },
           body: JSON.stringify({
             text: clean,
             api_key: process.env.VOICE_CLONE_API_KEY || undefined
@@ -45,9 +50,13 @@ export default async function handler(req, res) {
           const cloneBuf = Buffer.from(await cloneRes.arrayBuffer());
           res.setHeader('Content-Type', cloneRes.headers.get('content-type') || 'audio/wav');
           res.setHeader('Content-Length', cloneBuf.length);
+          res.setHeader('X-TTS-Source', 'colab-clone');
           return res.status(200).send(cloneBuf);
         }
-      } catch (_) {}
+        cloneErr = 'http_' + cloneRes.status;
+      } catch (e) {
+        cloneErr = e && e.message ? e.message.slice(0, 60) : 'fetch_err';
+      }
     }
 
     const elevenKey = process.env.ELEVENLABS_API_KEY;
@@ -71,6 +80,8 @@ export default async function handler(req, res) {
           const buf = Buffer.from(await upstream.arrayBuffer());
           res.setHeader('Content-Type', 'audio/mpeg');
           res.setHeader('Content-Length', buf.length);
+          res.setHeader('X-TTS-Source', 'elevenlabs');
+          if (cloneErr) res.setHeader('X-Clone-Err', cloneErr);
           return res.status(200).send(buf);
         }
         if (upstream.status === 401 || upstream.status === 403) {
@@ -82,6 +93,8 @@ export default async function handler(req, res) {
     const edgeBuf = await synthesizeEdgeTts(clean);
     res.setHeader('Content-Type', 'audio/mpeg');
     res.setHeader('Content-Length', edgeBuf.length);
+    res.setHeader('X-TTS-Source', 'edge-tts');
+    if (cloneErr) res.setHeader('X-Clone-Err', cloneErr);
     return res.status(200).send(edgeBuf);
   } catch (err) {
     return res.status(500).json({ error: 'TTS upstream error' });
