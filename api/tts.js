@@ -1,5 +1,19 @@
-// Vercel Serverless Function for Sandflix AI Talk TTS (ElevenLabs Multilingual v2)
-// Set ELEVENLABS_API_KEY in Vercel Environment Variables for studio-grade human female voice.
+// Vercel Serverless Function for Sandflix AI Talk TTS
+// Fast Neural Female Voice via msedge-tts (300-500ms) with optional ElevenLabs support.
+import { MsEdgeTTS, OUTPUT_FORMAT } from 'msedge-tts';
+
+async function synthesizeEdgeTts(text) {
+  const hasDevanagari = /[\u0900-\u097F]/.test(text);
+  const voiceName = hasDevanagari ? 'hi-IN-SwaraNeural' : 'en-US-AvaMultilingualNeural';
+  const tts = new MsEdgeTTS();
+  await tts.setMetadata(voiceName, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);
+  const { audioStream } = tts.toStream(text, { rate: '+6%', pitch: '+3Hz' });
+  const chunks = [];
+  for await (const chunk of audioStream) {
+    chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+  }
+  return Buffer.concat(chunks);
+}
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -9,40 +23,41 @@ export default async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
-  const elevenKey = process.env.ELEVENLABS_API_KEY;
-  if (!elevenKey) {
-    return res.status(503).json({ error: 'ELEVENLABS_API_KEY not configured' });
-  }
-
   try {
     const { text } = req.body || {};
     const clean = String(text || '').replace(/[*_#`~<>]/g, '').trim().slice(0, 800);
     if (!clean) return res.status(400).json({ error: 'Missing text' });
 
-    // Permanent ElevenLabs Voice: Jessica (cgSgspJ2msm6clMCkdW9)
-    const upstream = await fetch('https://api.elevenlabs.io/v1/text-to-speech/cgSgspJ2msm6clMCkdW9?optimize_streaming_latency=3', {
-      method: 'POST',
-      signal: AbortSignal.timeout(10000),
-      headers: {
-        'xi-api-key': elevenKey,
-        'Content-Type': 'application/json',
-        Accept: 'audio/mpeg'
-      },
-      body: JSON.stringify({
-        text: clean,
-        model_id: 'eleven_multilingual_v2',
-        voice_settings: { stability: 0.35, similarity_boost: 0.85, style: 0.55 }
-      })
-    });
-
-    if (!upstream.ok) {
-      return res.status(upstream.status).json({ error: 'ElevenLabs TTS failed' });
+    const elevenKey = process.env.ELEVENLABS_API_KEY;
+    if (elevenKey) {
+      try {
+        const upstream = await fetch('https://api.elevenlabs.io/v1/text-to-speech/cgSgspJ2msm6clMCkdW9?optimize_streaming_latency=3', {
+          method: 'POST',
+          signal: AbortSignal.timeout(5000),
+          headers: {
+            'xi-api-key': elevenKey,
+            'Content-Type': 'application/json',
+            Accept: 'audio/mpeg'
+          },
+          body: JSON.stringify({
+            text: clean,
+            model_id: 'eleven_multilingual_v2',
+            voice_settings: { stability: 0.35, similarity_boost: 0.85, style: 0.55 }
+          })
+        });
+        if (upstream.ok) {
+          const buf = Buffer.from(await upstream.arrayBuffer());
+          res.setHeader('Content-Type', 'audio/mpeg');
+          res.setHeader('Content-Length', buf.length);
+          return res.status(200).send(buf);
+        }
+      } catch (_) {}
     }
 
-    const buf = Buffer.from(await upstream.arrayBuffer());
+    const edgeBuf = await synthesizeEdgeTts(clean);
     res.setHeader('Content-Type', 'audio/mpeg');
-    res.setHeader('Content-Length', buf.length);
-    return res.status(200).send(buf);
+    res.setHeader('Content-Length', edgeBuf.length);
+    return res.status(200).send(edgeBuf);
   } catch (err) {
     return res.status(500).json({ error: 'TTS upstream error' });
   }
