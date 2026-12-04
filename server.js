@@ -393,6 +393,7 @@ const server = http.createServer((req, res) => {
         const elBlocked = global.__elQuotaExhaustedUntil && Date.now() < global.__elQuotaExhaustedUntil;
         if (cloneEndpoint || MsEdgeTTS || elevenKey || geminiTtsKey) {
           (async () => {
+            let cloneErr = '';
             if (cloneEndpoint) {
               try {
                 const cloneRes = await fetch(cloneEndpoint, {
@@ -400,7 +401,7 @@ const server = http.createServer((req, res) => {
                   signal: AbortSignal.timeout(9000),
                   headers: {
                     'Content-Type': 'application/json',
-                    'User-Agent': 'Mozilla/5.0 (compatible; SandflixTTS/1.0)',
+                    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
                     Accept: 'audio/wav, */*'
                   },
                   body: JSON.stringify({ text: text.slice(0, 400) })
@@ -420,7 +421,10 @@ const server = http.createServer((req, res) => {
                   });
                   return res.end(cloneBuf);
                 }
-              } catch (_) {}
+                cloneErr = 'http_' + cloneRes.status;
+              } catch (e) {
+                cloneErr = e && e.message ? e.message.slice(0, 60) : 'fetch_err';
+              }
             }
             const edgeRes = await synthesizeFastEdgeNodeTts(text);
             if (edgeRes && edgeRes.buf) {
@@ -432,6 +436,7 @@ const server = http.createServer((req, res) => {
                 'Content-Type': edgeRes.mime,
                 'Content-Length': edgeRes.buf.length,
                 'X-TTS-Source': 'edge-tts',
+                'X-Clone-Err': cloneErr || 'none',
                 'Access-Control-Allow-Origin': '*'
               });
               return res.end(edgeRes.buf);
