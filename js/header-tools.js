@@ -792,7 +792,7 @@
     function fetchTtsBlobOnce(snippet) {
       var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
       var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 20000) : null;
-      return fetch(getSandflixApiBase() + '/api/tts', {
+      return fetch(getSandflixApiBase() + '/api/jessica-voice', {
         method: 'POST',
         signal: ctrl ? ctrl.signal : undefined,
         headers: { 'Content-Type': 'application/json' },
