@@ -60,7 +60,7 @@
       url: shareUrl
     };
     if (navigator.share) {
-      navigator.share(shareData).catch(function () {});
+      navigator.share(shareData).catch(function () { });
       return;
     }
     var pop = document.getElementById('scannerSharePopover');
@@ -104,20 +104,20 @@
   function buildServiceCard(item) {
     return (
       '<article class="n-card compact official-master-card" onclick="' + item.action + '" title="' + item.title + '">' +
-        '<div class="n-card-thumb">' +
-          '<img src="' + item.img + '" alt="' + item.title + '" loading="lazy" decoding="async">' +
-          '<div class="n-card-overlay">' +
-            '<div class="n-card-actions">' +
-              '<button class="n-btn-circle play" onclick="event.stopPropagation(); ' + item.action + '" title="' + item.title + '">' +
-                '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>' +
-              '</button>' +
-            '</div>' +
-            '<div class="n-card-info">' +
-              '<h4 class="n-movie-name">' + item.title + '</h4>' +
-              '<p class="n-card-genres">' + item.meta + '</p>' +
-            '</div>' +
-          '</div>' +
-        '</div>' +
+      '<div class="n-card-thumb">' +
+      '<img src="' + item.img + '" alt="' + item.title + '" loading="lazy" decoding="async">' +
+      '<div class="n-card-overlay">' +
+      '<div class="n-card-actions">' +
+      '<button class="n-btn-circle play" onclick="event.stopPropagation(); ' + item.action + '" title="' + item.title + '">' +
+      '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>' +
+      '</button>' +
+      '</div>' +
+      '<div class="n-card-info">' +
+      '<h4 class="n-movie-name">' + item.title + '</h4>' +
+      '<p class="n-card-genres">' + item.meta + '</p>' +
+      '</div>' +
+      '</div>' +
+      '</div>' +
       '</article>'
     );
   }
@@ -225,7 +225,7 @@
   function saveAiChatHistory() {
     try {
       localStorage.setItem(AIT_STORAGE_KEY, JSON.stringify(aitChatHistory.slice(-20)));
-    } catch (e) {}
+    } catch (e) { }
   }
 
   function initAiTalkPageGreeting() {
@@ -240,7 +240,7 @@
         });
         return;
       }
-    } catch (e) {}
+    } catch (e) { }
     appendAiTalkPageMessage(
       'assistant',
       'हे दोस्त! मैं **Jessica** हूँ — तुम्हारी Sandflix buddy! आज मूड क्या है? यहाँ **Movies**, **Shows & Series**, **Music**, **Podcasts** और **Audiobooks** सब कुछ है — बस बोलो या लिखो, हम साथ में enjoy करते हैं!',
@@ -309,8 +309,8 @@
       }
       var utilsHtml =
         '<div class="ai-msg-utils">' +
-          '<button type="button" class="ai-util-btn" onclick="replayAiMsgAudio(this)" title="Listen">Listen</button>' +
-          '<button type="button" class="ai-util-btn" onclick="copyAiMsgText(this)" title="Copy">Copy</button>' +
+        '<button type="button" class="ai-util-btn" onclick="replayAiMsgAudio(this)" title="Listen">Listen</button>' +
+        '<button type="button" class="ai-util-btn" onclick="copyAiMsgText(this)" title="Copy">Copy</button>' +
         '</div>';
       row.innerHTML =
         '<div class="ai-msg-avatar">AI</div>' +
@@ -342,7 +342,7 @@
 
   function resetAiTalkPageChat() {
     aitChatHistory = [];
-    try { localStorage.removeItem(AIT_STORAGE_KEY); } catch (e) {}
+    try { localStorage.removeItem(AIT_STORAGE_KEY); } catch (e) { }
     var list = document.getElementById('aitPageMessages');
     if (list) list.innerHTML = '';
     stopAllAiSpeech();
@@ -470,7 +470,7 @@
     var items = buildSandflixCatalogIndex();
     var item = items[idx];
     if (item && typeof item.playFn === 'function') {
-      try { item.playFn(); } catch (e) {}
+      try { item.playFn(); } catch (e) { }
     }
   }
   window.playSandflixCatalogIndex = playSandflixCatalogIndex;
@@ -479,7 +479,7 @@
     var items = buildSandflixCatalogIndex();
     var item = items[idx];
     if (item && typeof item.openFn === 'function') {
-      try { item.openFn(); } catch (e) {}
+      try { item.openFn(); } catch (e) { }
     }
   }
   window.openSandflixCatalogIndex = openSandflixCatalogIndex;
@@ -492,13 +492,13 @@
       if (!Array.isArray(list)) list = [];
       list.push({ timestamp: new Date().toISOString(), query: cleanQ, category: category || 'General' });
       localStorage.setItem('sandflix_demand_log_v1', JSON.stringify(list.slice(-100)));
-    } catch (e) {}
+    } catch (e) { }
     if (location.protocol.indexOf('http') === 0) {
       fetch(getSandflixApiBase() + '/api/demand', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ query: cleanQ, category: category || 'General', source: 'AI Talk' })
-      }).catch(function () {});
+      }).catch(function () { });
     }
   }
 
@@ -623,7 +623,7 @@
       window.speechSynthesis.onvoiceschanged = function () {
         aitCachedVoices = window.speechSynthesis.getVoices() || [];
       };
-    } catch (e) {}
+    } catch (e) { }
   }
 
   function unlockMobileAudio() {
@@ -633,11 +633,11 @@
       try {
         aitPersistentAudio.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
         var p = aitPersistentAudio.play();
-        if (p && p.catch) p.catch(function () {});
-      } catch (e) {}
+        if (p && p.catch) p.catch(function () { });
+      } catch (e) { }
     }
     if ('speechSynthesis' in window) {
-      try { aitCachedVoices = window.speechSynthesis.getVoices() || aitCachedVoices; } catch (e) {}
+      try { aitCachedVoices = window.speechSynthesis.getVoices() || aitCachedVoices; } catch (e) { }
     }
   }
 
@@ -651,11 +651,11 @@
         activeTtsAudio.pause();
         activeTtsAudio.onended = null;
         activeTtsAudio.onerror = null;
-      } catch (e) {}
+      } catch (e) { }
       activeTtsAudio = null;
     }
     if (window.speechSynthesis) {
-      try { window.speechSynthesis.cancel(); } catch (e) {}
+      try { window.speechSynthesis.cancel(); } catch (e) { }
     }
   }
 
@@ -721,7 +721,7 @@
 
       var estMs = Math.min(28000, Math.max(5000, clean.length * 95));
       aitTtsWatchdog = setTimeout(function () {
-        try { window.speechSynthesis.cancel(); } catch (e) {}
+        try { window.speechSynthesis.cancel(); } catch (e) { }
         safeDone();
       }, estMs);
 
@@ -791,7 +791,7 @@
 
     function fetchTtsBlobOnce(snippet) {
       var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 20000) : null;
       return fetch(getSandflixApiBase() + '/api/tts', {
         method: 'POST',
         signal: ctrl ? ctrl.signal : undefined,
@@ -898,7 +898,7 @@
           });
         })
         .catch(function () {
-          safeDone();
+          speakWithBrowserFallback(clean, safeDone);
         });
       return;
     }
@@ -908,7 +908,7 @@
         playTtsBlob(blob, clean, safeDone);
       })
       .catch(function () {
-        safeDone();
+        speakWithBrowserFallback(clean, safeDone);
       });
   }
 
@@ -928,7 +928,7 @@
     if (aitPendingPlayItem && /^(yes|yeah|yep|haan|ha|hanji|ji|ok|okay|sure|kar do|kardo|chalao|chala do|play|play it|sunao|dikhao|baja do|bilkul|zaroor)\b/i.test(cleanText)) {
       var itemToPlay = aitPendingPlayItem;
       aitPendingPlayItem = null;
-      try { itemToPlay.playFn(); } catch (e) {}
+      try { itemToPlay.playFn(); } catch (e) { }
       var yesReply = 'Yay! Abhi play kar rahi hoon — **' + itemToPlay.title + '** enjoy karo dost!';
       var yesActions = [
         { label: '▶ Play Again', action: 'playSandflixCatalogIndex(' + itemToPlay.idx + ')' }
@@ -961,7 +961,7 @@
       ];
       if (wantsPlay) {
         aitPendingPlayItem = null;
-        try { matchedItem.playFn(); } catch (e) {}
+        try { matchedItem.playFn(); } catch (e) { }
         finishAiTalkTurn(cleanText, 'Bilkul dost! Abhi Sandflix par **' + matchedItem.title + '** play kar rahi hoon!', itemActions, isVoiceMode);
         return;
       }
@@ -1099,7 +1099,7 @@
       return;
     }
     if (aitWhisperRecorder && aitWhisperRecorder.state === 'recording') {
-      try { aitWhisperRecorder.stop(); } catch (e) {}
+      try { aitWhisperRecorder.stop(); } catch (e) { }
       return;
     }
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
@@ -1128,14 +1128,14 @@
             .then(function (data) {
               if (data && data.text) sendAiTalkPagePrompt(data.text);
             })
-            .catch(function () {});
+            .catch(function () { });
         };
         reader.readAsDataURL(blob);
       };
       rec.start();
       setTimeout(function () {
         if (rec.state === 'recording') {
-          try { rec.stop(); } catch (e) {}
+          try { rec.stop(); } catch (e) { }
         }
       }, 7000);
     }).catch(function () {
@@ -1151,7 +1151,7 @@
       return;
     }
     if (aitPageListening && aitPageRec) {
-      try { aitPageRec.stop(); } catch (e) {}
+      try { aitPageRec.stop(); } catch (e) { }
       aitPageListening = false;
       var btn = document.getElementById('aitPageMicBtn');
       if (btn) btn.classList.remove('listening');
@@ -1205,7 +1205,7 @@
         aitPageRec.onerror = null;
         aitPageRec.onend = null;
         aitPageRec.abort();
-      } catch (e) {}
+      } catch (e) { }
       aitPageRec = null;
     }
 
@@ -1253,12 +1253,12 @@
           aitSilenceTimer = null;
         }
         if (isFinal && latestTranscript) {
-          try { rec.stop(); } catch (err) {}
+          try { rec.stop(); } catch (err) { }
           submitTranscript(latestTranscript);
         } else if (latestTranscript) {
           aitSilenceTimer = setTimeout(function () {
             if (!submitted && aitLiveActive && latestTranscript) {
-              try { rec.stop(); } catch (err) {}
+              try { rec.stop(); } catch (err) { }
               submitTranscript(latestTranscript);
             }
           }, 450);
@@ -1310,7 +1310,7 @@
 
   function stopGeminiLivePlayback() {
     for (var i = 0; i < aitGeminiActiveSources.length; i++) {
-      try { aitGeminiActiveSources[i].stop(); } catch (e) {}
+      try { aitGeminiActiveSources[i].stop(); } catch (e) { }
     }
     aitGeminiActiveSources = [];
     if (aitGeminiAudioCtx) {
@@ -1324,26 +1324,26 @@
     aitGeminiActive = false;
     stopGeminiLivePlayback();
     if (aitGeminiProcessor) {
-      try { aitGeminiProcessor.disconnect(); } catch (e) {}
+      try { aitGeminiProcessor.disconnect(); } catch (e) { }
       aitGeminiProcessor.onaudioprocess = null;
       aitGeminiProcessor = null;
     }
     if (aitGeminiSource) {
-      try { aitGeminiSource.disconnect(); } catch (e) {}
+      try { aitGeminiSource.disconnect(); } catch (e) { }
       aitGeminiSource = null;
     }
     if (aitGeminiMicStream) {
       try {
         aitGeminiMicStream.getTracks().forEach(function (t) { t.stop(); });
-      } catch (e) {}
+      } catch (e) { }
       aitGeminiMicStream = null;
     }
     if (aitGeminiWs) {
-      try { aitGeminiWs.close(); } catch (e) {}
+      try { aitGeminiWs.close(); } catch (e) { }
       aitGeminiWs = null;
     }
     if (aitGeminiAudioCtx) {
-      try { aitGeminiAudioCtx.close(); } catch (e) {}
+      try { aitGeminiAudioCtx.close(); } catch (e) { }
       aitGeminiAudioCtx = null;
     }
     aitGeminiUserTranscript = '';
@@ -1533,7 +1533,7 @@
             if (captionEl) captionEl.textContent = 'You: "' + aitGeminiUserTranscript.trim() + '"';
             var uTrim = aitGeminiUserTranscript.trim();
             if (aitPendingPlayItem && /^(yes|yeah|yep|haan|ha|hanji|ji|ok|okay|sure|kar do|kardo|chalao|play)\b/i.test(uTrim)) {
-              try { aitPendingPlayItem.playFn(); } catch (e) {}
+              try { aitPendingPlayItem.playFn(); } catch (e) { }
               aitPendingPlayItem = null;
             }
           }
@@ -1569,7 +1569,7 @@
             appendAiTalkPageMessage('assistant', aiClean, actions);
             aitGeminiAiTranscript = '';
           }
-        } catch (err) {}
+        } catch (err) { }
       };
 
       ws.onerror = function () {
@@ -1615,7 +1615,7 @@
         aitPageRec.onerror = null;
         aitPageRec.onend = null;
         aitPageRec.abort();
-      } catch (e) {}
+      } catch (e) { }
       aitPageRec = null;
     }
     stopAllAiSpeech();
@@ -1702,7 +1702,7 @@
     }
     stopAiTalkMic();
     if (window.speechSynthesis) {
-      try { window.speechSynthesis.cancel(); } catch (e) {}
+      try { window.speechSynthesis.cancel(); } catch (e) { }
     }
     document.body.style.overflow = '';
   }
@@ -1712,7 +1712,7 @@
     var list = document.getElementById('aiTalkMessages');
     if (list) list.innerHTML = '';
     if (window.speechSynthesis) {
-      try { window.speechSynthesis.cancel(); } catch (e) {}
+      try { window.speechSynthesis.cancel(); } catch (e) { }
     }
     appendAiMessage(
       'Naya chat shuru ho gaya hai! Boliye, aaj aapko kya dekhna ya sunna hai?',
@@ -1728,7 +1728,7 @@
     if (btn) btn.classList.toggle('active', isAutoSpeakEnabled);
     if (label) label.textContent = isAutoSpeakEnabled ? 'Voice On' : 'Voice Off';
     if (!isAutoSpeakEnabled && window.speechSynthesis) {
-      try { window.speechSynthesis.cancel(); } catch (e) {}
+      try { window.speechSynthesis.cancel(); } catch (e) { }
     }
   }
   window.toggleAiTalkAutoSpeak = toggleAiTalkAutoSpeak;
@@ -1742,7 +1742,7 @@
       utter.rate = 1.02;
       utter.pitch = 1.0;
       window.speechSynthesis.speak(utter);
-    } catch (e) {}
+    } catch (e) { }
   }
 
   function escapeHtml(str) {
@@ -1781,8 +1781,8 @@
     row.innerHTML =
       '<div class="ai-msg-avatar">AI</div>' +
       '<div class="ai-msg-bubble assistant">' +
-        '<div>' + formatAiText(text) + '</div>' +
-        actionsHtml +
+      '<div>' + formatAiText(text) + '</div>' +
+      actionsHtml +
       '</div>';
     list.appendChild(row);
     list.scrollTop = list.scrollHeight;
@@ -1970,7 +1970,7 @@
     if (orb) orb.classList.remove('is-listening');
     if (statusEl) statusEl.textContent = 'Chat & Voice Assistant';
     if (recognition) {
-      try { recognition.stop(); } catch (e) {}
+      try { recognition.stop(); } catch (e) { }
     }
   }
 
