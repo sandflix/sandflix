@@ -757,6 +757,87 @@
     return '';
   }
 
+  var chatterboxRefPathPromise = null;
+  function ensureClonedGirlRefPath() {
+    if (chatterboxRefPathPromise) return chatterboxRefPathPromise;
+    chatterboxRefPathPromise = fetch('assets/audio/jessica_girl_ref.wav')
+      .then(function (r) {
+        if (!r.ok) throw new Error('Ref WAV HTTP ' + r.status);
+        return r.blob();
+      })
+      .then(function (wavBlob) {
+        var fd = new FormData();
+        fd.append('files', wavBlob, 'jessica_girl_ref.wav');
+        return fetch('https://resembleai-chatterbox.hf.space/gradio_api/upload', {
+          method: 'POST',
+          body: fd
+        });
+      })
+      .then(function (r) {
+        if (!r.ok) throw new Error('Upload HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (arr) {
+        if (!arr || !arr[0]) throw new Error('Missing uploaded ref path');
+        return arr[0];
+      })
+      .catch(function (err) {
+        chatterboxRefPathPromise = null;
+        throw err;
+      });
+    return chatterboxRefPathPromise;
+  }
+
+  function fetchClonedGirlVoiceBlob(snippet) {
+    var cleanSnippet = String(snippet || '').trim().slice(0, 280);
+    if (!cleanSnippet) return Promise.reject(new Error('Empty snippet'));
+    return ensureClonedGirlRefPath().then(function (remotePath) {
+      return fetch('https://resembleai-chatterbox.hf.space/gradio_api/call/generate_tts_audio', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          data: [
+            cleanSnippet,
+            { path: remotePath, meta: { _type: 'gradio.FileData' } },
+            0.5,
+            0.8,
+            0,
+            0.5,
+            false
+          ]
+        })
+      })
+        .then(function (r) {
+          if (!r.ok) throw new Error('Chatterbox call HTTP ' + r.status);
+          return r.json();
+        })
+        .then(function (resJson) {
+          if (!resJson || !resJson.event_id) throw new Error('Missing event_id');
+          var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 45000) : null;
+          return fetch('https://resembleai-chatterbox.hf.space/gradio_api/call/generate_tts_audio/' + resJson.event_id, {
+            signal: ctrl ? ctrl.signal : undefined
+          }).then(function (sseRes) {
+            if (timer) clearTimeout(timer);
+            if (!sseRes.ok) throw new Error('Chatterbox SSE HTTP ' + sseRes.status);
+            return sseRes.text();
+          });
+        })
+        .then(function (sseText) {
+          var m = sseText.match(/event:\s*complete[\s\S]*?data:\s*(\[[\s\S]*?\])/);
+          if (!m) throw new Error('Chatterbox incomplete');
+          var arr = JSON.parse(m[1]);
+          var audioUrl = arr && arr[0] && arr[0].url;
+          if (!audioUrl) throw new Error('Chatterbox missing audio URL');
+          return fetch(audioUrl);
+        })
+        .then(function (audioRes) {
+          if (!audioRes.ok) throw new Error('Audio fetch HTTP ' + audioRes.status);
+          return audioRes.blob();
+        });
+    });
+  }
+
   function speakAiTalkPage(text, onDone, bundledAudio) {
     stopAllAiSpeech();
     var doneCalled = false;
@@ -790,17 +871,19 @@
     var voiceChoice = 'cgSgspJ2msm6clMCkdW9';
 
     function fetchTtsBlob(snippet) {
-      var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
-      return fetch(getSandflixApiBase() + '/api/tts', {
-        method: 'POST',
-        signal: ctrl ? ctrl.signal : undefined,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: snippet, voice: voiceChoice })
-      }).then(function (r) {
-        if (timer) clearTimeout(timer);
-        if (!r.ok) throw new Error('TTS HTTP ' + r.status);
-        return r.blob();
+      return fetchClonedGirlVoiceBlob(snippet).catch(function () {
+        var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
+        return fetch(getSandflixApiBase() + '/api/tts', {
+          method: 'POST',
+          signal: ctrl ? ctrl.signal : undefined,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: snippet, voice: voiceChoice })
+        }).then(function (r) {
+          if (timer) clearTimeout(timer);
+          if (!r.ok) throw new Error('TTS HTTP ' + r.status);
+          return r.blob();
+        });
       });
     }
 
@@ -818,7 +901,7 @@
       audio.volume = 1.0;
       audio.src = url;
       activeTtsAudio = audio;
-      var estMs = Math.min(28000, Math.max(4000, fallbackText.length * 95));
+      var estMs = Math.min(35000, Math.max(4000, fallbackText.length * 105));
       aitTtsWatchdog = setTimeout(onComplete, estMs);
 
       audio.onended = function () {
@@ -840,30 +923,6 @@
           speakWithBrowserFallback(fallbackText, onComplete);
         });
       }
-    }
-
-    // 0ms-gap instant playback when /api/ai-talk bundled the audio
-    if (bundledAudio && bundledAudio.audioBase64) {
-      var firstBlob = base64ToBlob(bundledAudio.audioBase64, bundledAudio.audioMime);
-      var firstTxt = bundledAudio.audioText || clean;
-      var remainingTxt = '';
-      if (clean.length > firstTxt.length + 3 && clean.indexOf(firstTxt) === 0) {
-        remainingTxt = clean.slice(firstTxt.length).trim();
-      }
-      if (remainingTxt) {
-        var nextPromise = fetchTtsBlob(remainingTxt).catch(function () { return null; });
-        playTtsBlob(firstBlob, firstTxt, function () {
-          if (doneCalled) return;
-          nextPromise.then(function (b2) {
-            if (doneCalled) return;
-            if (b2) playTtsBlob(b2, remainingTxt, safeDone);
-            else speakWithBrowserFallback(remainingTxt, safeDone);
-          });
-        });
-      } else {
-        playTtsBlob(firstBlob, firstTxt, safeDone);
-      }
-      return;
     }
 
     // Sentence-pipelined TTS: fetch & play sentence 1 immediately while pre-fetching sentence 2 in parallel
