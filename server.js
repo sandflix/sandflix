@@ -338,7 +338,8 @@ const server = http.createServer((req, res) => {
         }
         global.__ttsCache = global.__ttsCache || new Map();
         global.__ttsInFlight = global.__ttsInFlight || new Map();
-        const cacheKey = (parsed.voice || voice) + '|' + text.slice(0, 800);
+        const cloneEndpoint = (process.env.VOICE_CLONE_ENDPOINT_URL || 'https://monkey-terrorists-studios-cottage.trycloudflare.com').trim();
+        const cacheKey = 'clone:' + cloneEndpoint + '|' + (parsed.voice || voice) + '|' + text.slice(0, 800);
         if (global.__ttsCache.has(cacheKey)) {
           const cached = global.__ttsCache.get(cacheKey);
           const cachedBuf = Buffer.isBuffer(cached) ? cached : cached.buf;
@@ -386,12 +387,41 @@ const server = http.createServer((req, res) => {
           return Buffer.concat([header, pcmBuf]);
         }
 
-        // Permanent Unlimited Voice: msedge-tts (AvaMultilingual / Swara) -> ElevenLabs -> Gemini Aoede -> python edge-tts
+        // Priority 1: Live Colab T4 GPU Voice-Clone Endpoint -> fallback to msedge-tts
         const elevenKey = (process.env.ELEVENLABS_API_KEY || '').trim();
         const geminiTtsKey = (process.env.GEMINI_API_KEY || '').trim();
         const elBlocked = global.__elQuotaExhaustedUntil && Date.now() < global.__elQuotaExhaustedUntil;
-        if (MsEdgeTTS || elevenKey || geminiTtsKey) {
+        if (cloneEndpoint || MsEdgeTTS || elevenKey || geminiTtsKey) {
           (async () => {
+            if (cloneEndpoint) {
+              try {
+                const cloneRes = await fetch(cloneEndpoint, {
+                  method: 'POST',
+                  signal: AbortSignal.timeout(9000),
+                  headers: {
+                    'Content-Type': 'application/json',
+                    'User-Agent': 'Mozilla/5.0 (compatible; SandflixTTS/1.0)',
+                    Accept: 'audio/wav, */*'
+                  },
+                  body: JSON.stringify({ text: text.slice(0, 400) })
+                });
+                if (cloneRes.ok) {
+                  const cloneBuf = Buffer.from(await cloneRes.arrayBuffer());
+                  const cloneMime = cloneRes.headers.get('content-type') || 'audio/wav';
+                  if (global.__ttsCache.size >= 200) {
+                    global.__ttsCache.delete(global.__ttsCache.keys().next().value);
+                  }
+                  global.__ttsCache.set(cacheKey, { buf: cloneBuf, mime: cloneMime });
+                  res.writeHead(200, {
+                    'Content-Type': cloneMime,
+                    'Content-Length': cloneBuf.length,
+                    'X-TTS-Source': 'colab-clone',
+                    'Access-Control-Allow-Origin': '*'
+                  });
+                  return res.end(cloneBuf);
+                }
+              } catch (_) {}
+            }
             const edgeRes = await synthesizeFastEdgeNodeTts(text);
             if (edgeRes && edgeRes.buf) {
               if (global.__ttsCache.size >= 200) {
@@ -401,6 +431,7 @@ const server = http.createServer((req, res) => {
               res.writeHead(200, {
                 'Content-Type': edgeRes.mime,
                 'Content-Length': edgeRes.buf.length,
+                'X-TTS-Source': 'edge-tts',
                 'Access-Control-Allow-Origin': '*'
               });
               return res.end(edgeRes.buf);

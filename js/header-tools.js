@@ -790,31 +790,17 @@
     var voiceChoice = 'cgSgspJ2msm6clMCkdW9';
 
     function fetchTtsBlobOnce(snippet) {
-      var colabUrl = window.SANDFLIX_COLAB_VOICE_URL || 'https://known-unknown-precious-operational.trycloudflare.com';
-      var tryColab = colabUrl
-        ? fetch(colabUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ text: snippet })
-          }).then(function (r) {
-            if (!r.ok) throw new Error('Colab HTTP ' + r.status);
-            return r.blob();
-          })
-        : Promise.reject(new Error('No Colab URL'));
-
-      return tryColab.catch(function () {
-        var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
-        return fetch(getSandflixApiBase() + '/api/tts', {
-          method: 'POST',
-          signal: ctrl ? ctrl.signal : undefined,
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ text: snippet, voice: voiceChoice })
-        }).then(function (r) {
-          if (timer) clearTimeout(timer);
-          if (!r.ok) throw new Error('TTS HTTP ' + r.status);
-          return r.blob();
-        });
+      var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 18000) : null;
+      return fetch(getSandflixApiBase() + '/api/tts', {
+        method: 'POST',
+        signal: ctrl ? ctrl.signal : undefined,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: snippet, voice: voiceChoice })
+      }).then(function (r) {
+        if (timer) clearTimeout(timer);
+        if (!r.ok) throw new Error('TTS HTTP ' + r.status);
+        return r.blob();
       });
     }
 
