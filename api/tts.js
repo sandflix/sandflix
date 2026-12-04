@@ -28,25 +28,26 @@ export default async function handler(req, res) {
     const clean = String(text || '').replace(/[*_#`~<>]/g, '').trim().slice(0, 800);
     if (!clean) return res.status(400).json({ error: 'Missing text' });
 
-    // Option 2 (Priority): Dedicated GPU Voice-Clone Endpoint (uses baked jessica_girl_ref.wav)
-    const cloneEndpoint = process.env.VOICE_CLONE_ENDPOINT_URL;
+    // Priority 1: Live Colab T4 GPU / Dedicated Voice-Clone Endpoint (uses jessica_girl_ref.wav)
+    const cloneEndpoint = process.env.VOICE_CLONE_ENDPOINT_URL || 'https://known-unknown-precious-operational.trycloudflare.com';
     if (cloneEndpoint) {
-      const cloneRes = await fetch(cloneEndpoint, {
-        method: 'POST',
-        signal: AbortSignal.timeout(9000),
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          text: clean,
-          api_key: process.env.VOICE_CLONE_API_KEY || undefined
-        })
-      });
-      if (!cloneRes.ok) {
-        return res.status(cloneRes.status).json({ error: 'Voice clone GPU endpoint failed' });
-      }
-      const cloneBuf = Buffer.from(await cloneRes.arrayBuffer());
-      res.setHeader('Content-Type', cloneRes.headers.get('content-type') || 'audio/wav');
-      res.setHeader('Content-Length', cloneBuf.length);
-      return res.status(200).send(cloneBuf);
+      try {
+        const cloneRes = await fetch(cloneEndpoint, {
+          method: 'POST',
+          signal: AbortSignal.timeout(18000),
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            text: clean,
+            api_key: process.env.VOICE_CLONE_API_KEY || undefined
+          })
+        });
+        if (cloneRes.ok) {
+          const cloneBuf = Buffer.from(await cloneRes.arrayBuffer());
+          res.setHeader('Content-Type', cloneRes.headers.get('content-type') || 'audio/wav');
+          res.setHeader('Content-Length', cloneBuf.length);
+          return res.status(200).send(cloneBuf);
+        }
+      } catch (_) {}
     }
 
     const elevenKey = process.env.ELEVENLABS_API_KEY;
