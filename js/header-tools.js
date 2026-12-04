@@ -789,9 +789,9 @@
 
     var voiceChoice = 'cgSgspJ2msm6clMCkdW9';
 
-    function fetchTtsBlob(snippet) {
+    function fetchTtsBlobOnce(snippet) {
       var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 10000) : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
       return fetch(getSandflixApiBase() + '/api/tts', {
         method: 'POST',
         signal: ctrl ? ctrl.signal : undefined,
@@ -801,6 +801,12 @@
         if (timer) clearTimeout(timer);
         if (!r.ok) throw new Error('TTS HTTP ' + r.status);
         return r.blob();
+      });
+    }
+
+    function fetchTtsBlob(snippet) {
+      return fetchTtsBlobOnce(snippet).catch(function () {
+        return fetchTtsBlobOnce(snippet);
       });
     }
 
@@ -831,13 +837,13 @@
         if (aitTtsWatchdog) { clearTimeout(aitTtsWatchdog); aitTtsWatchdog = null; }
         URL.revokeObjectURL(url);
         if (activeTtsAudio === audio) activeTtsAudio = null;
-        speakWithBrowserFallback(fallbackText, onComplete);
+        onComplete();
       };
       var playPromise = audio.play();
       if (playPromise && playPromise.catch) {
         playPromise.catch(function () {
           URL.revokeObjectURL(url);
-          speakWithBrowserFallback(fallbackText, onComplete);
+          onComplete();
         });
       }
     }
@@ -886,7 +892,7 @@
               if (blob2) {
                 playTtsBlob(blob2, parts[1], safeDone);
               } else {
-                speakWithBrowserFallback(parts[1], safeDone);
+                safeDone();
               }
             });
           });
