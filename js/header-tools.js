@@ -898,7 +898,7 @@
           });
         })
         .catch(function () {
-          speakWithBrowserFallback(clean, safeDone);
+          safeDone();
         });
       return;
     }
@@ -908,7 +908,7 @@
         playTtsBlob(blob, clean, safeDone);
       })
       .catch(function () {
-        speakWithBrowserFallback(clean, safeDone);
+        safeDone();
       });
   }
 
