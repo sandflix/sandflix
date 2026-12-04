@@ -1,12 +1,12 @@
 // Vercel Serverless Function for Sandflix AI Talk TTS
-// Fast Neural Female Voice via msedge-tts (300-500ms) with optional ElevenLabs support.
+// Single consistent natural female voice (en-US-AvaMultilingualNeural) for Hindi, Hinglish & English.
 import { MsEdgeTTS, OUTPUT_FORMAT } from 'msedge-tts';
 
+let elevenAuthFailed = false;
+
 async function synthesizeEdgeTts(text) {
-  const hasDevanagari = /[\u0900-\u097F]/.test(text);
-  const voiceName = hasDevanagari ? 'hi-IN-SwaraNeural' : 'en-US-AvaMultilingualNeural';
   const tts = new MsEdgeTTS();
-  await tts.setMetadata(voiceName, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);
+  await tts.setMetadata('en-US-AvaMultilingualNeural', OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);
   const { audioStream } = tts.toStream(text, { rate: '+6%', pitch: '+3Hz' });
   const chunks = [];
   for await (const chunk of audioStream) {
@@ -29,11 +29,11 @@ export default async function handler(req, res) {
     if (!clean) return res.status(400).json({ error: 'Missing text' });
 
     const elevenKey = process.env.ELEVENLABS_API_KEY;
-    if (elevenKey) {
+    if (elevenKey && !elevenAuthFailed) {
       try {
         const upstream = await fetch('https://api.elevenlabs.io/v1/text-to-speech/cgSgspJ2msm6clMCkdW9?optimize_streaming_latency=3', {
           method: 'POST',
-          signal: AbortSignal.timeout(5000),
+          signal: AbortSignal.timeout(4500),
           headers: {
             'xi-api-key': elevenKey,
             'Content-Type': 'application/json',
@@ -50,6 +50,9 @@ export default async function handler(req, res) {
           res.setHeader('Content-Type', 'audio/mpeg');
           res.setHeader('Content-Length', buf.length);
           return res.status(200).send(buf);
+        }
+        if (upstream.status === 401 || upstream.status === 403) {
+          elevenAuthFailed = true;
         }
       } catch (_) {}
     }
