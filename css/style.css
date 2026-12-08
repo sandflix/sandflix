@@ -6368,54 +6368,63 @@ body.ott-platform {
 .n-card-top-tag.n-card-top10-ribbon {
   top: 0;
   left: 0;
-  width: 30px;
-  padding: 5px 3px 8px;
-  background: linear-gradient(180deg, #e50914 0%, #c80812 100%);
-  color: #ffffff;
+  width: 24px;
+  padding: 3px 2px 5px;
+  background: #e50914 !important;
+  color: #ffffff !important;
   border-radius: 0;
   border-top-left-radius: inherit;
   display: inline-flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  line-height: 0.92;
+  line-height: 0.9;
   letter-spacing: 0;
   text-align: center;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 85%);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
   z-index: 3;
   pointer-events: none;
 }
 
 .n-card-top-tag.n-card-top10-ribbon .top10-word {
   display: block;
-  font-size: 8.5px;
+  background: transparent !important;
+  color: #ffffff !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  font-size: 7px;
   font-weight: 800;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.3px;
   line-height: 1;
 }
 
 .n-card-top-tag.n-card-top10-ribbon .top10-num {
   display: block;
-  font-size: 13.5px;
+  background: transparent !important;
+  color: #ffffff !important;
+  padding: 0 !important;
+  margin: 1px 0 0 0 !important;
+  border: none !important;
+  font-size: 11.5px;
   font-weight: 900;
   letter-spacing: -0.3px;
-  line-height: 1;
-  margin-top: 1px;
+  line-height: 0.95;
 }
 
 @media (max-width: 768px) {
   .n-card-top-tag.n-card-top10-ribbon {
-    width: 24px;
-    padding: 3px 2px 6px;
+    width: 20px;
+    padding: 2px 2px 4px;
   }
 
   .n-card-top-tag.n-card-top10-ribbon .top10-word {
-    font-size: 7px;
+    font-size: 6px;
   }
 
   .n-card-top-tag.n-card-top10-ribbon .top10-num {
-    font-size: 11px;
+    font-size: 9.5px;
   }
 }
 
