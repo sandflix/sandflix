@@ -27,7 +27,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/android-chrome-192x192.png?v=3">
   <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/android-chrome-512x512.png?v=3">
 
-  <link rel="stylesheet" href="css/style.css?v=20261208_card_radius_v1">
+  <link rel="stylesheet" href="css/style.css?v=20261208_anime_page_v1">
 
   <!-- Exact Netflix Desktop Pill Search Capsule Styling (1:1 Replica of Netflix Desktop Reference) -->
 
@@ -63,6 +63,7 @@
         <button class="tab-link active" data-target="home-view" onclick="switchPage('home')">Home</button>
         <button class="tab-link" data-target="movies-view" onclick="switchPage('movies')">Movies</button>
         <button class="tab-link" data-target="shows-view" onclick="switchPage('shows')">Shows</button>
+        <button class="tab-link" data-target="anime-view" onclick="switchPage('anime')">Anime</button>
         <button class="tab-link" data-target="gallery-view" onclick="switchPage('gallery')">Sandify Tracks</button>
       </nav>
 
@@ -122,10 +123,11 @@
        ========================================================================= -->
   <main class="page-view active" id="home-view">
 
-    <!-- Mobile-Only Netflix Top Browse Bar (Movies & Shows) -->
-    <div class="mobile-top-browse-bar" aria-label="Browse Movies and Shows">
+    <!-- Mobile-Only Netflix Top Browse Bar (Movies, Shows & Anime) -->
+    <div class="mobile-top-browse-bar" aria-label="Browse Movies, Shows and Anime">
       <button class="mobile-browse-pill" onclick="switchPage('movies')">Movies</button>
       <button class="mobile-browse-pill" onclick="switchPage('shows')">Shows</button>
+      <button class="mobile-browse-pill" onclick="switchPage('anime')">Anime</button>
     </div>
 
     <!-- Netflix-Style Full-Bleed Rounded Hero Billboard (Drishyam: The Conclusion) -->
@@ -1223,6 +1225,156 @@
         </div>
       </section>
 
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       PAGE: ANIME VIEW (Dedicated Anime Hub with Hero Banner & Anime Rows)
+       ========================================================================= -->
+  <section class="page-view" id="anime-view">
+
+    <!-- Netflix Style Sub-Header / Genre Filter Bar -->
+    <div class="netflix-genre-header">
+      <div class="netflix-genre-left">
+        <button class="page-title-back-btn" onclick="handlePageBack('home')" aria-label="Back" title="Back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
+        <h1 class="netflix-genre-title">Anime</h1>
+        <div class="netflix-genre-dropdown">
+          <button class="genre-select-btn" id="animeGenreDropdownBtn" onclick="toggleAnimeGenreDropdown()">
+            <span id="currentAnimeGenreLabel">Genres</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="7 10 12 15 17 10"></polygon></svg>
+          </button>
+          <div class="genre-dropdown-menu" id="animeGenreDropdownMenu">
+            <a href="javascript:void(0)" class="genre-all-link" onclick="selectAnimeGenre('all', 'All Anime')">All Anime</a>
+            <a href="javascript:void(0)" onclick="selectAnimeGenre('trending', 'Trending Anime')">Trending Anime</a>
+            <a href="javascript:void(0)" onclick="selectAnimeGenre('action', 'Action &amp; Dark Fantasy')">Action &amp; Dark Fantasy</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Netflix-Style Full-Bleed Rounded Hero Billboard for Anime Page -->
+    <div class="netflix-billboard home-billboard home-billboard-netflix-card" id="animeHeroBillboard" onclick="openNetflixBlackPlayer('demon_slayer')" title="Click anywhere on Billboard to Play Demon Slayer: Infinity Castle">
+      <div class="billboard-backdrop" id="animeBillboardBackdrop" style="background-image: url('assets/images/demon_slayer_landscape.jpg');"></div>
+      <div class="netflix-bb-scrim"></div>
+
+      <div class="netflix-bb-bottom-left">
+        <div class="netflix-movie-logo-wrap" aria-label="Demon Slayer: Infinity Castle">
+          <svg class="netflix-movie-crest-logo" viewBox="0 0 500 120" role="img" aria-label="Demon Slayer: Infinity Castle">
+            <defs>
+              <linearGradient id="animeHeroMetallic" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="50%" stop-color="#e5e7eb"/>
+                <stop offset="100%" stop-color="#9ca3af"/>
+              </linearGradient>
+              <radialGradient id="animeHeroGlow" cx="42%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#dc2626" stop-opacity="0.72"/>
+                <stop offset="58%" stop-color="#7f1d1d" stop-opacity="0.25"/>
+                <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="210" cy="54" rx="195" ry="42" fill="url(#animeHeroGlow)"/>
+            <text x="2" y="74" text-anchor="start" font-family="'Cinzel', Georgia, serif" font-weight="900" font-size="54" letter-spacing="4" fill="url(#animeHeroMetallic)" stroke="#fca5a5" stroke-width="0.8">DEMON SLAYER</text>
+            <text x="6" y="104" text-anchor="start" font-family="'Inter', sans-serif" font-weight="700" font-size="16" letter-spacing="6" fill="#f87171">INFINITY CASTLE</text>
+          </svg>
+        </div>
+
+        <div class="netflix-bb-meta-line">
+          <span>Anime</span>
+          <span class="nbb-dot">&bull;</span>
+          <span>Dark Fantasy</span>
+          <span class="nbb-dot">&bull;</span>
+          <span>2025</span>
+          <span class="nbb-dot">&bull;</span>
+          <span>4K UHD</span>
+          <span class="nbb-dot">&bull;</span>
+          <span class="nbb-rating">U/A 16+</span>
+        </div>
+
+        <div class="billboard-actions" onclick="event.stopPropagation()">
+          <button class="btn-n-play" onclick="openNetflixBlackPlayer('demon_slayer')" title="Play Demon Slayer: Infinity Castle">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <span>Play</span>
+          </button>
+          <button class="btn-n-info" onclick="openMovieDetailsModal('demon_slayer')" title="More Info">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <span>More Info</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="netflix-bb-bottom-right" aria-hidden="true">
+        <span class="netflix-bb-tag-pill">
+          <span class="nbb-pill-badge-top">TOP<br>10</span>
+          <span>Top 10</span>
+        </span>
+        <span class="netflix-bb-tag-pill">
+          <svg class="nbb-pill-icon-gold" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+          <span>Anime, Action &amp; Dark Fantasy</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Anime Category Rows Section (Cards List) -->
+    <div class="netflix-rows-container">
+      <section class="netflix-row" id="animeRowTrending" data-anime-category="trending">
+        <div class="row-header">
+          <h2 class="row-title">
+            <span>Trending Anime on SANDFLIX</span>
+          </h2>
+        </div>
+
+        <div class="n-carousel-wrap">
+          <button class="n-slider-btn prev" onclick="slideNetflixRow('animeRowTrackTrending', -1)" aria-label="Previous anime">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <div class="netflix-slider-track single-movie-track" id="animeRowTrackTrending">
+            <article class="n-card compact official-master-card" onclick="openNetflixBlackPlayer('demon_slayer')" title="Play Demon Slayer: Infinity Castle">
+              <div class="n-card-thumb">
+                <img src="assets/images/demon_slayer_landscape.jpg" data-poster="assets/images/demon_slayer_poster.jpg" alt="Demon Slayer: Kimetsu no Yaiba – Infinity Castle" loading="lazy" decoding="async">
+                <span class="n-card-top-tag n-card-top10-ribbon" aria-label="Top 10"><span class="top10-word">TOP</span><span class="top10-num">10</span></span>
+                <span class="n-card-quality-tag">4K UHD</span>
+
+                <div class="n-card-overlay">
+                  <div class="n-card-actions">
+                    <button class="n-btn-circle play" onclick="event.stopPropagation(); openNetflixBlackPlayer('demon_slayer');" title="Play Anime">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+                    </button>
+                    <button class="n-btn-circle" onclick="event.stopPropagation(); toggleMyList(this);" title="My List">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    </button>
+                    <button class="n-btn-circle" onclick="event.stopPropagation(); alert('Added to Liked list!');" title="Like">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
+                    </button>
+                    <button class="n-btn-circle chevron" onclick="event.stopPropagation(); openMovieDetailsModal('demon_slayer');" title="More Info">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                  </div>
+                  <div class="n-card-info">
+                    <h4 class="n-movie-name">Demon Slayer: Infinity Castle</h4>
+                    <p class="n-card-genres">Anime &bull; Dark Fantasy &bull; Action Epic</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+          <button class="n-slider-btn next" onclick="slideNetflixRow('animeRowTrackTrending', 1)" aria-label="Next anime">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+      </section>
     </div>
   </section>
 
@@ -3240,7 +3392,7 @@
   <script src="js/header-tools.js?v=20261204_smart_chatbot_v23"></script>
   <script src="js/tracks-data.js?v=20261201_v221_top10_50_cards_loop"></script>
   <script src="js/podcasts-categories-data.js?v=20261201_v221_top10_50_cards_loop"></script>
-  <script src="js/app.js?v=20261208_7banner_v7"></script>
+  <script src="js/app.js?v=20261208_anime_page_v1"></script>
 </body>
 
 </html>
