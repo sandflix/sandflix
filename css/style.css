@@ -6365,12 +6365,73 @@ body.ott-platform {
   color: #ffb703;
 }
 
-/* Explicitly remove red top tags on Movie Cards in Rows 2, 3, 4, 5 */
-#rowAcclaimed .n-card-top-tag,
-#rowAction .n-card-top-tag,
-#rowSciFi .n-card-top-tag,
-#rowAnime .n-card-top-tag {
+.n-card-top-tag.n-card-top10-ribbon {
+  top: 0;
+  left: 0;
+  width: 30px;
+  padding: 5px 3px 8px;
+  background: linear-gradient(180deg, #e50914 0%, #c80812 100%);
+  color: #ffffff;
+  border-radius: 0;
+  border-top-left-radius: inherit;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 0.92;
+  letter-spacing: 0;
+  text-align: center;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 85%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.n-card-top-tag.n-card-top10-ribbon .top10-word {
+  display: block;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  line-height: 1;
+}
+
+.n-card-top-tag.n-card-top10-ribbon .top10-num {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 900;
+  letter-spacing: -0.3px;
+  line-height: 1;
+  margin-top: 1px;
+}
+
+@media (max-width: 768px) {
+  .n-card-top-tag.n-card-top10-ribbon {
+    width: 24px;
+    padding: 3px 2px 6px;
+  }
+
+  .n-card-top-tag.n-card-top10-ribbon .top10-word {
+    font-size: 7px;
+  }
+
+  .n-card-top-tag.n-card-top10-ribbon .top10-num {
+    font-size: 11px;
+  }
+}
+
+/* Explicitly remove non-Top10 red top tags on Movie Cards in Rows 2, 3, 4, 5 */
+#rowAcclaimed .n-card-top-tag:not(.n-card-top10-ribbon),
+#rowAction .n-card-top-tag:not(.n-card-top10-ribbon),
+#rowSciFi .n-card-top-tag:not(.n-card-top10-ribbon),
+#rowAnime .n-card-top-tag:not(.n-card-top10-ribbon) {
   display: none !important;
+}
+
+#rowAcclaimed .n-card-top-tag.n-card-top10-ribbon,
+#rowAction .n-card-top-tag.n-card-top10-ribbon,
+#rowSciFi .n-card-top-tag.n-card-top10-ribbon,
+#rowAnime .n-card-top-tag.n-card-top10-ribbon {
+  display: inline-flex !important;
 }
 
 /* Card Hover Overlay (Netflix Expand info style) */
