@@ -9478,6 +9478,213 @@ window.toggleNbpFullscreen = toggleNbpFullscreen;
 
 let isHomeBillboardAudioEnabled = false;
 
+const SANDFLIX_BANNER_MOVIES = [
+  {
+    key: 'drishyam_the_conclusion',
+    tmdb: '1269325',
+    title: 'DRISHYAM',
+    subtitle: 'THE CONCLUSION',
+    fontSize: 66,
+    letterSpacing: 5,
+    landscape: 'assets/images/drishyam_landscape.jpg',
+    poster: 'assets/images/drishyam_poster.jpg',
+    video: 'assets/videos/drishyam_trailer_hd.mp4',
+    meta: ['Film', 'Crime Thriller', '2026', '2h 38m', 'U/A 16+'],
+    pillText: 'Crime, Mystery & Thriller',
+    pillIcon: 'crime'
+  },
+  {
+    key: 'ak47',
+    tmdb: '1496785',
+    title: 'AK47',
+    subtitle: 'AADARSHA KUTUMBAM HOUSE NO: 47',
+    fontSize: 78,
+    letterSpacing: 6,
+    landscape: 'assets/images/ak47_landscape.jpg',
+    poster: 'assets/images/ak47_poster.jpg',
+    video: 'assets/videos/ak47_preview_hd.mp4',
+    meta: ['Film', 'Action Comedy', '2026', '2h 28m', 'U/A 13+'],
+    pillText: 'Action, Family & Comedy',
+    pillIcon: 'action'
+  },
+  {
+    key: 'daayra',
+    tmdb: '1215889',
+    title: 'DAAYRA',
+    subtitle: 'KAREENA KAPOOR • PRITHVIRAJ',
+    fontSize: 72,
+    letterSpacing: 6,
+    landscape: 'assets/images/daayra_landscape.jpg',
+    poster: 'assets/images/daayra_poster.jpg',
+    video: 'assets/videos/daayra_preview_hd.mp4',
+    meta: ['Film', 'Crime Drama', '2026', '2h 18m', 'U/A 16+'],
+    pillText: 'Gritty Crime & Drama',
+    pillIcon: 'crime'
+  },
+  {
+    key: 'spiderman_brand_new_day',
+    tmdb: '969681',
+    title: 'SPIDER-MAN',
+    subtitle: 'BRAND NEW DAY',
+    fontSize: 58,
+    letterSpacing: 4,
+    landscape: 'assets/images/spiderman_brand_new_day_landscape.jpg',
+    poster: 'assets/images/spiderman_brand_new_day_poster.jpg',
+    video: 'assets/videos/spiderman_preview_hd.mp4',
+    meta: ['Film', 'Sci-Fi Action', '2026', '2h 29m', 'U/A 13+'],
+    pillText: 'Superhero, Action & Sci-Fi',
+    pillIcon: 'scifi'
+  },
+  {
+    key: 'ranabaali',
+    tmdb: '1389379',
+    title: 'RANABAALI',
+    subtitle: 'VIJAY DEVERAKONDA • RASHMIKA',
+    fontSize: 64,
+    letterSpacing: 4,
+    landscape: 'assets/images/ranabaali_landscape.jpg',
+    poster: 'assets/images/ranabaali_poster.jpg',
+    video: 'assets/videos/banner_preview_hd.mp4',
+    meta: ['Film', 'Period Action', '2026', '2h 59m', 'U/A 16+'],
+    pillText: 'Epic Action & Period Drama',
+    pillIcon: 'action',
+    useLocalPlayer: true
+  },
+  {
+    key: 'movie_418',
+    tmdb: '1606527',
+    title: '418',
+    subtitle: 'MYSTERY HORROR THRILLER',
+    fontSize: 88,
+    letterSpacing: 8,
+    landscape: 'assets/images/movie_418_landscape.jpg',
+    poster: 'assets/images/movie_418_poster.jpg',
+    video: 'assets/videos/movie_418_preview_hd.mp4',
+    meta: ['Film', 'Horror Thriller', '2026', '2h 05m', 'A 18+'],
+    pillText: 'Horror, Mystery & Thriller',
+    pillIcon: 'horror',
+    useLocalPlayer: true
+  },
+  {
+    key: 'haiku',
+    tmdb: '1593350',
+    title: 'HAIKU',
+    subtitle: 'ROMANCE • COMEDY • DRAMA',
+    fontSize: 76,
+    letterSpacing: 7,
+    landscape: 'assets/images/haiku_landscape.jpg',
+    poster: 'assets/images/haiku_poster.jpg',
+    video: 'assets/videos/haiku_preview_hd.mp4',
+    meta: ['Film', 'Rom-Com', '2026', '2h 14m', 'U/A 13+'],
+    pillText: 'Heartfelt Romance & Comedy',
+    pillIcon: 'romance'
+  }
+];
+
+function getBannerGenreIconSvg(iconType) {
+  if (iconType === 'horror') {
+    return '<path d="M9 18h6v3H9z"></path><path d="M12 3a7 7 0 0 0-7 7c0 2.5 1.3 4.6 3 5.8V18h8v-2.2c1.7-1.2 3-3.3 3-5.8a7 7 0 0 0-7-7z"></path><circle cx="9.5" cy="11" r="1.2" fill="currentColor" stroke="none"></circle><circle cx="14.5" cy="11" r="1.2" fill="currentColor" stroke="none"></circle>';
+  }
+  if (iconType === 'scifi') {
+    return '<ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(35 12 12)"></ellipse><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-35 12 12)"></ellipse><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"></circle>';
+  }
+  if (iconType === 'action') {
+    return '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>';
+  }
+  if (iconType === 'romance') {
+    return '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>';
+  }
+  return '<circle cx="11" cy="11" r="7"></circle><circle cx="11" cy="11" r="2.2" fill="currentColor" stroke="none"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line>';
+}
+
+let sessionHomeBannerIdx = null;
+let sessionMoviesBannerIdx = null;
+
+function pickBannerMovieIndex(storageKey, excludeIdx) {
+  const n = SANDFLIX_BANNER_MOVIES.length;
+  let last = -1;
+  try {
+    const raw = localStorage.getItem(storageKey);
+    if (raw !== null) last = parseInt(raw, 10);
+  } catch (e) {}
+  let next = (isFinite(last) && last >= 0) ? (last + 1) % n : Math.floor(Math.random() * n);
+  if (typeof excludeIdx === 'number' && next === excludeIdx) {
+    next = (next + 1) % n;
+  }
+  try { localStorage.setItem(storageKey, String(next)); } catch (e) {}
+  return next;
+}
+
+function applyBillboardMovie(billboard, movie, isHome) {
+  if (!billboard || !movie) return;
+  const playAction = movie.useLocalPlayer
+    ? () => { if (typeof openNetflixBlackPlayer === 'function') openNetflixBlackPlayer(movie.key); }
+    : () => { if (typeof openEmbedPlayer === 'function') openEmbedPlayer(movie.tmdb, movie.title + ' (2026)', 1, movie.key); };
+
+  billboard.onclick = playAction;
+  billboard.title = 'Click anywhere on Billboard to Play ' + movie.title;
+
+  const backdrop = billboard.querySelector('.billboard-backdrop');
+  if (backdrop) {
+    backdrop.style.backgroundImage = `url('${movie.landscape}')`;
+  }
+  billboard.style.setProperty(isHome ? '--home-bb-mobile-poster' : '--movies-bb-mobile-poster', `url('../${movie.poster}')`);
+
+  const logoWrap = billboard.querySelector('.netflix-movie-logo-wrap');
+  if (logoWrap) {
+    logoWrap.setAttribute('aria-label', movie.title);
+    const svg = logoWrap.querySelector('svg');
+    if (svg) {
+      svg.setAttribute('viewBox', '0 0 500 120');
+      svg.setAttribute('aria-label', movie.title);
+      const gradId = (isHome ? 'bbHomeGrad_' : 'bbMovGrad_') + movie.key;
+      const glowId = (isHome ? 'bbHomeGlow_' : 'bbMovGlow_') + movie.key;
+      svg.innerHTML =
+        `<defs>` +
+          `<linearGradient id="${gradId}" x1="0%" y1="0%" x2="0%" y2="100%">` +
+            `<stop offset="0%" stop-color="#ffffff"/><stop offset="50%" stop-color="#e5e7eb"/><stop offset="100%" stop-color="#9ca3af"/>` +
+          `</linearGradient>` +
+          `<radialGradient id="${glowId}" cx="42%" cy="50%" r="55%">` +
+            `<stop offset="0%" stop-color="#dc2626" stop-opacity="0.72"/><stop offset="58%" stop-color="#7f1d1d" stop-opacity="0.25"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/>` +
+          `</radialGradient>` +
+        `</defs>` +
+        `<ellipse cx="210" cy="54" rx="195" ry="42" fill="url(#${glowId})"/>` +
+        `<text x="2" y="78" text-anchor="start" font-family="'Cinzel', Georgia, serif" font-weight="900" font-size="${movie.fontSize}" letter-spacing="${movie.letterSpacing}" fill="url(#${gradId})" stroke="#fca5a5" stroke-width="0.8">${movie.title}</text>` +
+        `<text x="6" y="106" text-anchor="start" font-family="'Inter', sans-serif" font-weight="700" font-size="16" letter-spacing="6" fill="#f87171">${movie.subtitle}</text>`;
+    }
+  }
+
+  const metaLine = billboard.querySelector('.netflix-bb-meta-line');
+  if (metaLine && Array.isArray(movie.meta)) {
+    metaLine.innerHTML = movie.meta.map((m, idx) =>
+      idx === movie.meta.length - 1 ? `<span class="nbb-rating">${m}</span>` : `<span>${m}</span>`
+    ).join('<span class="nbb-dot">&bull;</span>');
+  }
+
+  const playBtn = billboard.querySelector('.btn-n-play');
+  if (playBtn) {
+    playBtn.onclick = (e) => { if (e) e.stopPropagation(); playAction(); };
+    playBtn.title = 'Play ' + movie.title;
+  }
+
+  const infoBtn = billboard.querySelector('.btn-n-info');
+  if (infoBtn) {
+    infoBtn.onclick = (e) => {
+      if (e) e.stopPropagation();
+      if (typeof openMovieDetailsModal === 'function') openMovieDetailsModal(movie.key);
+    };
+  }
+
+  const pills = billboard.querySelectorAll('.netflix-bb-bottom-right .netflix-bb-tag-pill');
+  if (pills.length >= 2) {
+    const genrePill = pills[1];
+    const svgIcon = genrePill.querySelector('svg');
+    const txtSpan = genrePill.querySelector('span');
+    if (svgIcon) svgIcon.innerHTML = getBannerGenreIconSvg(movie.pillIcon);
+    if (txtSpan) txtSpan.textContent = movie.pillText;
+  }
+}
+
 function initHomeBillboard() {
   const billboard = document.getElementById('homeHeroBillboard');
   const videoA = document.getElementById('homeBillboardVideo');
@@ -9486,22 +9693,23 @@ function initHomeBillboard() {
 
   if (!billboard || !videoA || !videoWrap) return;
 
-  if (window.innerWidth <= 768) {
-    videoA.setAttribute('poster', 'assets/images/drishyam_poster.jpg');
+  if (sessionHomeBannerIdx === null) {
+    sessionHomeBannerIdx = pickBannerMovieIndex('sandflix_home_bb_idx_v1');
   }
+  const movie = SANDFLIX_BANNER_MOVIES[sessionHomeBannerIdx];
+  applyBillboardMovie(billboard, movie, true);
 
-  // Multi-scene playlist cycling through Drishyam: The Conclusion scenes seamlessly (zero poster flash)
-  const billboardScenes = [
-    { src: 'assets/videos/drishyam_preview_hd.mp4', start: 0, durationMs: 12000 },
-    { src: 'assets/videos/drishyam_trailer_hd.mp4', start: 12, durationMs: 12000 },
-    { src: 'assets/videos/drishyam_trailer_hd.mp4', start: 28, durationMs: 12000 },
-    { src: 'assets/videos/drishyam_trailer_hd.mp4', start: 44, durationMs: 12000 },
-    { src: 'assets/videos/drishyam_trailer_hd.mp4', start: 58, durationMs: 12000 }
-  ];
-  let sceneIdx = 0;
-  let sceneTimer = null;
-  let activeVid = videoA;
-  let standbyVid = videoB || null;
+  const posterSrc = window.innerWidth <= 768 ? movie.poster : movie.landscape;
+  videoA.setAttribute('poster', posterSrc);
+  videoA.loop = true;
+  videoA.playsInline = true;
+  videoA.setAttribute('playsinline', '');
+  videoA.setAttribute('webkit-playsinline', '');
+  videoA.preload = 'auto';
+  if (videoB) {
+    try { videoB.pause(); } catch (e) {}
+    videoB.classList.remove('is-front');
+  }
 
   function setBillboardBtnMode(mode) {
     const btn = document.getElementById('homeBillboardAudioBtn');
@@ -9528,143 +9736,37 @@ function initHomeBillboard() {
     }
   }
 
-  function finishBillboardPlayback() {
-    if (sceneTimer) clearTimeout(sceneTimer);
-    try { if (videoA && !videoA.paused) videoA.pause(); } catch (e) {}
-    try { if (videoB && !videoB.paused) videoB.pause(); } catch (e) {}
-    videoWrap.classList.remove('playing');
-    if (videoA) videoA.classList.remove('is-front');
-    if (videoB) videoB.classList.remove('is-front');
-    setBillboardBtnMode('reload');
-  }
-
   function playActiveVideo() {
     setBillboardBtnMode('audio');
-    activeVid.muted = !isHomeBillboardAudioEnabled;
-    activeVid.volume = 1.0;
-    const playPromise = activeVid.play();
+    videoA.muted = !isHomeBillboardAudioEnabled;
+    videoA.volume = 1.0;
+    const playPromise = videoA.play();
     if (playPromise !== undefined) {
       playPromise.then(() => {
         videoWrap.classList.add('playing');
-        activeVid.classList.add('is-front');
+        videoA.classList.add('is-front');
       }).catch(err => {
         console.log('Billboard preview waiting for user interaction:', err);
       });
     }
   }
 
-  function transitionToNextScene() {
-    const homeView = document.getElementById('home-view');
-    if (!homeView || !homeView.classList.contains('active')) {
-      scheduleNextScene();
-      return;
-    }
-
-    // Play once through all scenes, then stop & switch volume button to Reload
-    if (sceneIdx + 1 >= billboardScenes.length) {
-      finishBillboardPlayback();
-      return;
-    }
-
-    sceneIdx += 1;
-    const nextScene = billboardScenes[sceneIdx];
-
-    if (!standbyVid) {
-      // Single-video fallback without hiding videoWrap
-      activeVid.src = nextScene.src;
-      activeVid.addEventListener('loadedmetadata', () => {
-        try {
-          if (isFinite(activeVid.duration) && activeVid.duration > 2) {
-            activeVid.currentTime = Math.min(nextScene.start, Math.max(0, activeVid.duration - 4));
-          }
-        } catch (e) {}
-        playActiveVideo();
-      }, { once: true });
-      scheduleNextScene();
-      return;
-    }
-
-    // Prepare standby video invisibly while active video keeps playing
-    const standbySrc = standbyVid.getAttribute('src') || '';
-    const needsLoad = !standbySrc.endsWith(nextScene.src);
-    if (needsLoad) {
-      standbyVid.src = nextScene.src;
-      standbyVid.load();
-    }
-
-    const startStandbyAndSwap = () => {
-      try {
-        if (isFinite(standbyVid.duration) && standbyVid.duration > 2) {
-          standbyVid.currentTime = Math.min(nextScene.start, Math.max(0, standbyVid.duration - 4));
-        }
-      } catch (e) {}
-
-      const onReady = () => {
-        standbyVid.muted = !isHomeBillboardAudioEnabled;
-        standbyVid.volume = 1.0;
-        const p = standbyVid.play();
-        const finalizeSwap = () => {
-          standbyVid.classList.add('is-front');
-          activeVid.classList.remove('is-front');
-          videoWrap.classList.add('playing');
-          const prev = activeVid;
-          activeVid = standbyVid;
-          standbyVid = prev;
-          setTimeout(() => {
-            try { if (standbyVid && !standbyVid.paused) standbyVid.pause(); } catch (e) {}
-          }, 700);
-          scheduleNextScene();
-        };
-        if (p !== undefined) {
-          p.then(finalizeSwap).catch(() => scheduleNextScene());
-        } else {
-          finalizeSwap();
-        }
-      };
-
-      if (standbyVid.seeking) {
-        standbyVid.addEventListener('seeked', onReady, { once: true });
-      } else {
-        onReady();
-      }
-    };
-
-    if (needsLoad || standbyVid.readyState < 2) {
-      standbyVid.addEventListener('canplay', startStandbyAndSwap, { once: true });
-    } else {
-      startStandbyAndSwap();
-    }
-  }
-
-  function scheduleNextScene() {
-    if (sceneTimer) clearTimeout(sceneTimer);
-    sceneTimer = setTimeout(transitionToNextScene, billboardScenes[sceneIdx].durationMs);
-  }
-
   if (!billboard.dataset.scenesInitialized) {
     billboard.dataset.scenesInitialized = 'true';
-    videoA.src = billboardScenes[0].src;
-    videoA.addEventListener('ended', transitionToNextScene);
-    if (videoB) videoB.addEventListener('ended', transitionToNextScene);
+    videoA.src = movie.video;
+    videoA.load();
     billboard.addEventListener('mouseenter', () => {
       const btn = document.getElementById('homeBillboardAudioBtn');
-      if (btn && btn.getAttribute('data-mode') !== 'reload') playActiveVideo();
+      if (btn && btn.getAttribute('data-mode') !== 'reload' && videoA.paused) playActiveVideo();
     });
   }
 
   window.replayHomeBillboard = function () {
-    sceneIdx = 0;
-    activeVid = videoA;
-    standbyVid = videoB || null;
-    if (videoB) videoB.classList.remove('is-front');
-    videoA.src = billboardScenes[0].src;
     videoA.currentTime = 0;
     playActiveVideo();
-    scheduleNextScene();
   };
 
   playActiveVideo();
-  scheduleNextScene();
 }
 
 function toggleBillboardAudio(event) {
@@ -10646,6 +10748,23 @@ function initMoviesBillboard() {
 
   if (!billboard || !video || !videoWrap) return;
 
+  if (sessionMoviesBannerIdx === null) {
+    if (sessionHomeBannerIdx === null) {
+      sessionHomeBannerIdx = pickBannerMovieIndex('sandflix_home_bb_idx_v1');
+    }
+    sessionMoviesBannerIdx = pickBannerMovieIndex('sandflix_movies_bb_idx_v1', sessionHomeBannerIdx);
+  }
+  const movie = SANDFLIX_BANNER_MOVIES[sessionMoviesBannerIdx];
+  applyBillboardMovie(billboard, movie, false);
+
+  const posterSrc = window.innerWidth <= 768 ? movie.poster : movie.landscape;
+  video.setAttribute('poster', posterSrc);
+  video.loop = true;
+  video.playsInline = true;
+  video.setAttribute('playsinline', '');
+  video.setAttribute('webkit-playsinline', '');
+  video.preload = 'auto';
+
   function setMoviesBtnMode(mode) {
     const btn = document.getElementById('moviesBillboardAudioBtn');
     const muteIcon = document.getElementById('moviesBBAudioMute');
@@ -10688,14 +10807,11 @@ function initMoviesBillboard() {
 
   if (!billboard.dataset.moviesInitialized) {
     billboard.dataset.moviesInitialized = 'true';
-    video.addEventListener('ended', () => {
-      videoWrap.classList.remove('playing');
-      video.classList.remove('is-front');
-      setMoviesBtnMode('reload');
-    });
+    video.src = movie.video;
+    video.load();
     billboard.addEventListener('mouseenter', () => {
       const btn = document.getElementById('moviesBillboardAudioBtn');
-      if (btn && btn.getAttribute('data-mode') !== 'reload') playMoviesBillboardPreview();
+      if (btn && btn.getAttribute('data-mode') !== 'reload' && video.paused) playMoviesBillboardPreview();
     });
   }
 
