@@ -14323,9 +14323,9 @@ video {
     object-position: center center !important;
   }
 
-  /* Mobile-only Home banner: new Ramayana movie backdrop & crop baked-in trailer letterbox bars */
+  /* Mobile-only Home banner: Drishyam: The Conclusion poster backdrop */
   #homeHeroBillboard.home-billboard-netflix-card .billboard-backdrop {
-    background-image: url('../assets/images/movie_poster_hd.jpg') !important;
+    background-image: url('../assets/images/drishyam_poster.jpg') !important;
     background-position: center center !important;
     background-size: cover !important;
   }
