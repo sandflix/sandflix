@@ -9487,16 +9487,16 @@ function initHomeBillboard() {
   if (!billboard || !videoA || !videoWrap) return;
 
   if (window.innerWidth <= 768) {
-    videoA.setAttribute('poster', 'assets/images/movie_poster_hd.jpg');
+    videoA.setAttribute('poster', 'assets/images/drishyam_poster.jpg');
   }
 
-  // Multi-scene playlist cycling through distinct epic movie scenes seamlessly (zero poster flash)
+  // Multi-scene playlist cycling through Drishyam: The Conclusion scenes seamlessly (zero poster flash)
   const billboardScenes = [
-    { src: 'assets/videos/banner_preview_hd.mp4', start: 0, durationMs: 12000 },
-    { src: 'assets/videos/move_trailer_hd.mp4', start: 10, durationMs: 12000 },
-    { src: 'assets/videos/move_trailer_hd.mp4', start: 34, durationMs: 12000 },
-    { src: 'assets/videos/move_trailer_hd.mp4', start: 62, durationMs: 12000 },
-    { src: 'assets/videos/move_trailer_hd.mp4', start: 92, durationMs: 12000 }
+    { src: 'assets/videos/drishyam_preview_hd.mp4', start: 0, durationMs: 12000 },
+    { src: 'assets/videos/drishyam_trailer_hd.mp4', start: 12, durationMs: 12000 },
+    { src: 'assets/videos/drishyam_trailer_hd.mp4', start: 28, durationMs: 12000 },
+    { src: 'assets/videos/drishyam_trailer_hd.mp4', start: 44, durationMs: 12000 },
+    { src: 'assets/videos/drishyam_trailer_hd.mp4', start: 58, durationMs: 12000 }
   ];
   let sceneIdx = 0;
   let sceneTimer = null;
