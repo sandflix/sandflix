@@ -9615,6 +9615,13 @@ function pickBannerMovieIndex(storageKey, excludeIdx) {
   return next;
 }
 
+function escapeSvgText(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
 function applyBillboardMovie(billboard, movie, isHome) {
   if (!billboard || !movie) return;
   const playAction = movie.useLocalPlayer
@@ -9639,6 +9646,9 @@ function applyBillboardMovie(billboard, movie, isHome) {
       svg.setAttribute('aria-label', movie.title);
       const gradId = (isHome ? 'bbHomeGrad_' : 'bbMovGrad_') + movie.key;
       const glowId = (isHome ? 'bbHomeGlow_' : 'bbMovGlow_') + movie.key;
+      const subText = String(movie.subtitle || '');
+      const subFontSize = subText.length > 24 ? 13 : 16;
+      const subLetterSpacing = subText.length > 24 ? 3.2 : 6;
       svg.innerHTML =
         `<defs>` +
           `<linearGradient id="${gradId}" x1="0%" y1="0%" x2="0%" y2="100%">` +
@@ -9649,8 +9659,8 @@ function applyBillboardMovie(billboard, movie, isHome) {
           `</radialGradient>` +
         `</defs>` +
         `<ellipse cx="210" cy="54" rx="195" ry="42" fill="url(#${glowId})"/>` +
-        `<text x="2" y="78" text-anchor="start" font-family="'Cinzel', Georgia, serif" font-weight="900" font-size="${movie.fontSize}" letter-spacing="${movie.letterSpacing}" fill="url(#${gradId})" stroke="#fca5a5" stroke-width="0.8">${movie.title}</text>` +
-        `<text x="6" y="106" text-anchor="start" font-family="'Inter', sans-serif" font-weight="700" font-size="16" letter-spacing="6" fill="#f87171">${movie.subtitle}</text>`;
+        `<text x="2" y="78" text-anchor="start" font-family="'Cinzel', Georgia, serif" font-weight="900" font-size="${movie.fontSize}" letter-spacing="${movie.letterSpacing}" fill="url(#${gradId})" stroke="#fca5a5" stroke-width="0.8">${escapeSvgText(movie.title)}</text>` +
+        `<text x="6" y="106" text-anchor="start" font-family="'Inter', sans-serif" font-weight="700" font-size="${subFontSize}" letter-spacing="${subLetterSpacing}" fill="#f87171">${escapeSvgText(subText)}</text>`;
     }
   }
 
@@ -9685,7 +9695,84 @@ function applyBillboardMovie(billboard, movie, isHome) {
   }
 }
 
-function initHomeBillboard() {
+function updateBillboardAudioUI(ids, isAudioEnabled, mode) {
+  const btn = document.getElementById(ids.btn);
+  const muteIcon = document.getElementById(ids.mute);
+  const unmuteIcon = document.getElementById(ids.unmute);
+  const reloadIcon = document.getElementById(ids.reload);
+  if (!btn) return;
+
+  if (mode) btn.setAttribute('data-mode', mode);
+  if (mode === 'reload') {
+    btn.title = 'Replay Preview';
+    if (muteIcon) muteIcon.style.display = 'none';
+    if (unmuteIcon) unmuteIcon.style.display = 'none';
+    if (reloadIcon) reloadIcon.style.display = 'block';
+    return;
+  }
+
+  btn.title = 'Mute/Unmute Audio Preview';
+  if (reloadIcon) reloadIcon.style.display = 'none';
+  if (muteIcon) muteIcon.style.display = isAudioEnabled ? 'none' : 'block';
+  if (unmuteIcon) unmuteIcon.style.display = isAudioEnabled ? 'block' : 'none';
+}
+
+function playBillboardVideo(video, videoWrap, ids, isAudioEnabled) {
+  if (!video || !videoWrap) return;
+  updateBillboardAudioUI(ids, isAudioEnabled, 'audio');
+  video.muted = !isAudioEnabled;
+  video.volume = 1.0;
+
+  if (video.dataset.bbSrcLoaded !== 'true' && video.dataset.bbSrc) {
+    video.src = video.dataset.bbSrc;
+    video.preload = 'auto';
+    video.dataset.bbSrcLoaded = 'true';
+    video.load();
+  }
+
+  const playPromise = video.play();
+  if (playPromise !== undefined) {
+    playPromise.then(() => {
+      videoWrap.classList.add('playing');
+      video.classList.add('is-front');
+    }).catch(() => {});
+  }
+}
+
+function setupBillboardVideoEvents(billboard, video, videoWrap, ids, getAudioEnabled) {
+  if (!billboard || !video || !videoWrap || video.dataset.bbEventsBound === 'true') return;
+  video.dataset.bbEventsBound = 'true';
+
+  video.addEventListener('playing', () => {
+    videoWrap.classList.add('playing');
+    video.classList.add('is-front');
+  });
+
+  video.addEventListener('error', () => {
+    videoWrap.classList.remove('playing');
+  });
+
+  video.addEventListener('ended', () => {
+    video.currentTime = 0;
+    video.play().catch(() => {});
+  });
+
+  billboard.addEventListener('mouseenter', () => {
+    const btn = document.getElementById(ids.btn);
+    if (btn && btn.getAttribute('data-mode') !== 'reload' && video.paused) {
+      playBillboardVideo(video, videoWrap, ids, getAudioEnabled());
+    }
+  });
+}
+
+const HOME_BB_IDS = {
+  btn: 'homeBillboardAudioBtn',
+  mute: 'homeBBAudioMute',
+  unmute: 'homeBBAudioUnmute',
+  reload: 'homeBBReloadIcon'
+};
+
+function initHomeBillboard(options) {
   const billboard = document.getElementById('homeHeroBillboard');
   const videoA = document.getElementById('homeBillboardVideo');
   const videoB = document.getElementById('homeBillboardVideoNext');
@@ -9705,73 +9792,32 @@ function initHomeBillboard() {
   videoA.playsInline = true;
   videoA.setAttribute('playsinline', '');
   videoA.setAttribute('webkit-playsinline', '');
-  videoA.preload = 'auto';
+  videoA.dataset.bbSrc = movie.video;
+
   if (videoB) {
     try { videoB.pause(); } catch (e) {}
     videoB.classList.remove('is-front');
   }
 
-  function setBillboardBtnMode(mode) {
-    const btn = document.getElementById('homeBillboardAudioBtn');
-    const muteIcon = document.getElementById('homeBBAudioMute');
-    const unmuteIcon = document.getElementById('homeBBAudioUnmute');
-    const reloadIcon = document.getElementById('homeBBReloadIcon');
-    if (!btn) return;
-    btn.setAttribute('data-mode', mode);
-    if (mode === 'reload') {
-      btn.title = 'Replay Preview';
-      if (muteIcon) muteIcon.style.display = 'none';
-      if (unmuteIcon) unmuteIcon.style.display = 'none';
-      if (reloadIcon) reloadIcon.style.display = 'block';
-    } else {
-      btn.title = 'Mute/Unmute Audio Preview';
-      if (reloadIcon) reloadIcon.style.display = 'none';
-      if (isHomeBillboardAudioEnabled) {
-        if (muteIcon) muteIcon.style.display = 'none';
-        if (unmuteIcon) unmuteIcon.style.display = 'block';
-      } else {
-        if (muteIcon) muteIcon.style.display = 'block';
-        if (unmuteIcon) unmuteIcon.style.display = 'none';
-      }
-    }
-  }
-
-  function playActiveVideo() {
-    setBillboardBtnMode('audio');
-    videoA.muted = !isHomeBillboardAudioEnabled;
-    videoA.volume = 1.0;
-    const playPromise = videoA.play();
-    if (playPromise !== undefined) {
-      playPromise.then(() => {
-        videoWrap.classList.add('playing');
-        videoA.classList.add('is-front');
-      }).catch(err => {
-        console.log('Billboard preview waiting for user interaction:', err);
-      });
-    }
-  }
-
-  if (!billboard.dataset.scenesInitialized) {
-    billboard.dataset.scenesInitialized = 'true';
-    videoA.src = movie.video;
-    videoA.load();
-    billboard.addEventListener('mouseenter', () => {
-      const btn = document.getElementById('homeBillboardAudioBtn');
-      if (btn && btn.getAttribute('data-mode') !== 'reload' && videoA.paused) playActiveVideo();
-    });
-  }
+  setupBillboardVideoEvents(billboard, videoA, videoWrap, HOME_BB_IDS, () => isHomeBillboardAudioEnabled);
 
   window.replayHomeBillboard = function () {
     videoA.currentTime = 0;
-    playActiveVideo();
+    playBillboardVideo(videoA, videoWrap, HOME_BB_IDS, isHomeBillboardAudioEnabled);
   };
 
-  playActiveVideo();
+  if (options && options.deferVideoLoad) {
+    videoA.preload = 'none';
+    updateBillboardAudioUI(HOME_BB_IDS, isHomeBillboardAudioEnabled, 'audio');
+    return;
+  }
+
+  playBillboardVideo(videoA, videoWrap, HOME_BB_IDS, isHomeBillboardAudioEnabled);
 }
 
 function toggleBillboardAudio(event) {
   if (event) event.stopPropagation();
-  const btn = document.getElementById('homeBillboardAudioBtn');
+  const btn = document.getElementById(HOME_BB_IDS.btn);
   if (btn && btn.getAttribute('data-mode') === 'reload') {
     if (typeof window.replayHomeBillboard === 'function') window.replayHomeBillboard();
     return;
@@ -9779,36 +9825,19 @@ function toggleBillboardAudio(event) {
 
   const videoA = document.getElementById('homeBillboardVideo');
   const videoB = document.getElementById('homeBillboardVideoNext');
-  const video = document.querySelector('#homeBillboardVideoWrap video.is-front') || videoA;
-  const muteIcon = document.getElementById('homeBBAudioMute');
-  const unmuteIcon = document.getElementById('homeBBAudioUnmute');
-  const reloadIcon = document.getElementById('homeBBReloadIcon');
   const videoWrap = document.getElementById('homeBillboardVideoWrap');
-
-  if (!video) return;
-  if (reloadIcon) reloadIcon.style.display = 'none';
+  if (!videoA) return;
 
   isHomeBillboardAudioEnabled = !isHomeBillboardAudioEnabled;
-  if (videoA) { videoA.muted = !isHomeBillboardAudioEnabled; videoA.volume = 1.0; }
+  videoA.muted = !isHomeBillboardAudioEnabled;
+  videoA.volume = 1.0;
   if (videoB) { videoB.muted = !isHomeBillboardAudioEnabled; videoB.volume = 1.0; }
 
-  if (video.paused) {
-    const playPromise = video.play();
-    if (playPromise !== undefined) {
-      playPromise.then(() => {
-        if (videoWrap) videoWrap.classList.add('playing');
-      }).catch(err => console.log('Home billboard play error:', err));
-    }
+  if (videoA.paused) {
+    playBillboardVideo(videoA, videoWrap, HOME_BB_IDS, isHomeBillboardAudioEnabled);
   } else {
     if (videoWrap) videoWrap.classList.add('playing');
-  }
-
-  if (video.muted) {
-    if (muteIcon) muteIcon.style.display = 'block';
-    if (unmuteIcon) unmuteIcon.style.display = 'none';
-  } else {
-    if (muteIcon) muteIcon.style.display = 'none';
-    if (unmuteIcon) unmuteIcon.style.display = 'block';
+    updateBillboardAudioUI(HOME_BB_IDS, isHomeBillboardAudioEnabled, 'audio');
   }
 }
 
@@ -10741,7 +10770,14 @@ window.toggleBillboardAudio = toggleBillboardAudio;
 // ============================================================================
 let isMoviesBillboardAudioEnabled = false;
 
-function initMoviesBillboard() {
+const MOVIES_BB_IDS = {
+  btn: 'moviesBillboardAudioBtn',
+  mute: 'moviesBBAudioMute',
+  unmute: 'moviesBBAudioUnmute',
+  reload: 'moviesBBReloadIcon'
+};
+
+function initMoviesBillboard(options) {
   const billboard = document.getElementById('moviesHeroBillboard');
   const video = document.getElementById('moviesBillboardVideo');
   const videoWrap = document.getElementById('moviesBillboardVideoWrap');
@@ -10763,107 +10799,47 @@ function initMoviesBillboard() {
   video.playsInline = true;
   video.setAttribute('playsinline', '');
   video.setAttribute('webkit-playsinline', '');
-  video.preload = 'auto';
+  video.dataset.bbSrc = movie.video;
 
-  function setMoviesBtnMode(mode) {
-    const btn = document.getElementById('moviesBillboardAudioBtn');
-    const muteIcon = document.getElementById('moviesBBAudioMute');
-    const unmuteIcon = document.getElementById('moviesBBAudioUnmute');
-    const reloadIcon = document.getElementById('moviesBBReloadIcon');
-    if (!btn) return;
-    btn.setAttribute('data-mode', mode);
-    if (mode === 'reload') {
-      btn.title = 'Replay Preview';
-      if (muteIcon) muteIcon.style.display = 'none';
-      if (unmuteIcon) unmuteIcon.style.display = 'none';
-      if (reloadIcon) reloadIcon.style.display = 'block';
-    } else {
-      btn.title = 'Mute/Unmute Audio Preview';
-      if (reloadIcon) reloadIcon.style.display = 'none';
-      if (isMoviesBillboardAudioEnabled) {
-        if (muteIcon) muteIcon.style.display = 'none';
-        if (unmuteIcon) unmuteIcon.style.display = 'block';
-      } else {
-        if (muteIcon) muteIcon.style.display = 'block';
-        if (unmuteIcon) unmuteIcon.style.display = 'none';
-      }
-    }
-  }
-
-  function playMoviesBillboardPreview() {
-    setMoviesBtnMode('audio');
-    video.muted = !isMoviesBillboardAudioEnabled;
-    video.volume = 1.0;
-    const playPromise = video.play();
-    if (playPromise !== undefined) {
-      playPromise.then(() => {
-        videoWrap.classList.add('playing');
-        video.classList.add('is-front');
-      }).catch(err => {
-        console.log('Movies billboard preview waiting for interaction:', err);
-      });
-    }
-  }
-
-  if (!billboard.dataset.moviesInitialized) {
-    billboard.dataset.moviesInitialized = 'true';
-    video.src = movie.video;
-    video.load();
-    billboard.addEventListener('mouseenter', () => {
-      const btn = document.getElementById('moviesBillboardAudioBtn');
-      if (btn && btn.getAttribute('data-mode') !== 'reload' && video.paused) playMoviesBillboardPreview();
-    });
-  }
+  setupBillboardVideoEvents(billboard, video, videoWrap, MOVIES_BB_IDS, () => isMoviesBillboardAudioEnabled);
 
   window.replayMoviesBillboard = function () {
     video.currentTime = 0;
-    playMoviesBillboardPreview();
+    playBillboardVideo(video, videoWrap, MOVIES_BB_IDS, isMoviesBillboardAudioEnabled);
   };
 
-  playMoviesBillboardPreview();
+  if (options && options.deferVideoLoad) {
+    video.preload = 'none';
+    updateBillboardAudioUI(MOVIES_BB_IDS, isMoviesBillboardAudioEnabled, 'audio');
+    return;
+  }
+
+  playBillboardVideo(video, videoWrap, MOVIES_BB_IDS, isMoviesBillboardAudioEnabled);
 }
 window.initMoviesBillboard = initMoviesBillboard;
 
 function toggleMoviesBillboardAudio(event) {
   if (event) event.stopPropagation();
-  const btn = document.getElementById('moviesBillboardAudioBtn');
+  const btn = document.getElementById(MOVIES_BB_IDS.btn);
   if (btn && btn.getAttribute('data-mode') === 'reload') {
     if (typeof window.replayMoviesBillboard === 'function') window.replayMoviesBillboard();
     return;
   }
 
   const video = document.getElementById('moviesBillboardVideo');
-  const muteIcon = document.getElementById('moviesBBAudioMute');
-  const unmuteIcon = document.getElementById('moviesBBAudioUnmute');
-  const reloadIcon = document.getElementById('moviesBBReloadIcon');
   const videoWrap = document.getElementById('moviesBillboardVideoWrap');
-
   if (!video) return;
-  if (reloadIcon) reloadIcon.style.display = 'none';
 
   isMoviesBillboardAudioEnabled = !isMoviesBillboardAudioEnabled;
   video.muted = !isMoviesBillboardAudioEnabled;
   video.volume = 1.0;
 
   if (video.paused) {
-    const playPromise = video.play();
-    if (playPromise !== undefined) {
-      playPromise.then(() => {
-        if (videoWrap) videoWrap.classList.add('playing');
-        video.classList.add('is-front');
-      }).catch(err => console.log('Movies billboard play error:', err));
-    }
+    playBillboardVideo(video, videoWrap, MOVIES_BB_IDS, isMoviesBillboardAudioEnabled);
   } else {
     if (videoWrap) videoWrap.classList.add('playing');
     video.classList.add('is-front');
-  }
-
-  if (video.muted) {
-    if (muteIcon) muteIcon.style.display = 'block';
-    if (unmuteIcon) unmuteIcon.style.display = 'none';
-  } else {
-    if (muteIcon) muteIcon.style.display = 'none';
-    if (unmuteIcon) unmuteIcon.style.display = 'block';
+    updateBillboardAudioUI(MOVIES_BB_IDS, isMoviesBillboardAudioEnabled, 'audio');
   }
 }
 window.toggleMoviesBillboardAudio = toggleMoviesBillboardAudio;
@@ -10873,11 +10849,24 @@ window.toggleMyList = toggleMyList;
 window.openMovieDetailsModal = openMovieDetailsModal;
 window.closeMovieDetailsModal = closeMovieDetailsModal;
 
-// Auto-initialize on load
+// Auto-initialize on load (defer hidden Movies video so Home plays smoothly on mobile)
 function initAllBillboards() {
-  initHomeBillboard();
-  initMoviesBillboard();
+  const moviesView = document.getElementById('movies-view');
+  const isMoviesActive = !!(moviesView && moviesView.classList.contains('active'));
+  initHomeBillboard({ deferVideoLoad: isMoviesActive });
+  initMoviesBillboard({ deferVideoLoad: !isMoviesActive });
 }
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) return;
+  const moviesView = document.getElementById('movies-view');
+  const homeView = document.getElementById('home-view');
+  if (moviesView && moviesView.classList.contains('active')) {
+    initMoviesBillboard();
+  } else if (!homeView || homeView.classList.contains('active')) {
+    initHomeBillboard();
+  }
+});
 
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initAllBillboards);
