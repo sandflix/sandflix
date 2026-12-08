@@ -14325,20 +14325,26 @@ video {
 
   /* Mobile-only Home & Movies banner: dynamic portrait poster per featured movie */
   #homeHeroBillboard.home-billboard-netflix-card .billboard-backdrop {
-    background-image: var(--home-bb-mobile-poster, url('../assets/images/drishyam_poster.jpg')) !important;
+    background-image: var(--home-bb-mobile-poster, none) !important;
     background-position: center center !important;
     background-size: cover !important;
+    background-repeat: no-repeat !important;
   }
 
   #moviesHeroBillboard.home-billboard-netflix-card .billboard-backdrop {
-    background-image: var(--movies-bb-mobile-poster, url('../assets/images/movie_418_poster.jpg')) !important;
+    background-image: var(--movies-bb-mobile-poster, none) !important;
     background-position: center center !important;
     background-size: cover !important;
+    background-repeat: no-repeat !important;
   }
 
-  #homeHeroBillboard.home-billboard-netflix-card .billboard-video-wrap video {
-    transform: scale(1.18) !important;
-    transform-origin: center center !important;
+  #homeHeroBillboard.home-billboard-netflix-card .billboard-video-wrap video,
+  #moviesHeroBillboard.home-billboard-netflix-card .billboard-video-wrap video {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+    transform: none !important;
   }
 
   .netflix-bb-top-audio {

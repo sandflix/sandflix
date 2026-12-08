@@ -9544,7 +9544,7 @@ const SANDFLIX_BANNER_MOVIES = [
     letterSpacing: 4,
     landscape: 'assets/images/ranabaali_landscape.jpg',
     poster: 'assets/images/ranabaali_poster.jpg',
-    video: 'assets/videos/banner_preview_hd.mp4',
+    video: 'assets/videos/ranabaali_preview_hd.mp4',
     meta: ['Film', 'Period Action', '2026', '2h 59m', 'U/A 16+'],
     pillText: 'Epic Action & Period Drama',
     pillIcon: 'action',
