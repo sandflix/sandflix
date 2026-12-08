@@ -18353,3 +18353,17 @@ body.has-yt-mini-bar #gallery-view {
     padding: 10px;
   }
 }
+
+/* Netflix-style smooth rounded card corners across Home, Movies & Shows */
+#home-view .n-card,
+#home-view .n-card .n-card-thumb,
+#movies-view .n-card,
+#movies-view .n-card .n-card-thumb,
+#shows-view .n-card,
+#shows-view .n-card .n-card-thumb,
+.single-movie-track .n-card.official-master-card,
+.single-movie-track .n-card-thumb,
+.n-card.compact,
+.n-card.compact .n-card-thumb {
+  border-radius: 10px !important;
+}
