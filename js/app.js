@@ -8560,7 +8560,14 @@ const SANDFLIX_EMBED_MOVIES = {
   'hoppers': { title: 'Hoppers (2026) (Disney & Pixar Animation)', tmdb: '1327819' },
   'michael': { title: 'Michael (2026) (Antoine Fuqua / Lionsgate)', tmdb: '936075' },
   'scene': { title: 'Scene (2026)', tmdb: '1402181' },
-  'mission_impossible_final_reckoning': { title: 'Mission: Impossible – The Final Reckoning (2025)', tmdb: '575265' }
+  'mission_impossible_final_reckoning': { title: 'Mission: Impossible – The Final Reckoning (2025)', tmdb: '575265' },
+  'chainsaw_reze_arc': { title: 'Chainsaw Man: Reze Arc', tmdb: '1218925' },
+  'scarlet_anime': { title: 'Scarlet', tmdb: '1406657' },
+  'doraemon_undersea_devil': { title: 'Doraemon: Nobita and the New Castle of the Undersea Devil', tmdb: '1542261' },
+  'naruto_blood_prison': { title: 'Naruto Shippuden: Blood Prison', tmdb: '75624' },
+  'naruto_road_to_ninja': { title: 'Road to Ninja: Naruto the Movie', tmdb: '118406' },
+  'mononoke_curse_of_serpent': { title: 'Mononoke: The Curse of the Serpent', tmdb: '1322562' },
+  'the_ribbon_hero': { title: 'The Ribbon Hero', tmdb: '1679730' }
 };
 window.SANDFLIX_EMBED_MOVIES = SANDFLIX_EMBED_MOVIES;
 
@@ -10618,6 +10625,55 @@ function openMovieDetailsModal(movieKey, fromHistory) {
       cast: 'Tom Cruise, Hayley Atwell, Ving Rhames, Simon Pegg, Esai Morales, Vanessa Kirby',
       director: 'Christopher McQuarrie',
       genres: 'Action, Spy Thriller, Adventure'
+    },
+    'chainsaw_reze_arc': {
+      title: 'CHAINSAW MAN: REZE ARC',
+      hero: 'assets/images/anime/chainsaw_reze_arc_landscape.jpg',
+      year: '2025', age: 'A 18+', dur: '1h 45m',
+      desc: 'Denji meets the mysterious café worker Reze, sparking an unexpected bond that soon erupts into explosive devil-hunter chaos.',
+      genres: 'Anime, Dark Fantasy, Action'
+    },
+    'scarlet_anime': {
+      title: 'SCARLET',
+      hero: 'assets/images/anime/scarlet_landscape.jpg',
+      year: '2026', age: 'U/A 13+', dur: '2h 00m',
+      desc: 'From acclaimed director Mamoru Hosoda, a timeless fantasy anime following a princess who transcends time and space.',
+      genres: 'Anime, Fantasy, Adventure'
+    },
+    'doraemon_undersea_devil': {
+      title: 'DORAEMON: NOBITA AND THE NEW CASTLE OF THE UNDERSEA DEVIL',
+      hero: 'assets/images/anime/doraemon_undersea_devil_landscape.jpg',
+      year: '2026', age: 'U', dur: '1h 50m',
+      desc: 'Doraemon, Nobita, and friends dive deep into the ocean for an epic underwater adventure against a mysterious sunken empire.',
+      genres: 'Anime, Adventure, Family'
+    },
+    'naruto_blood_prison': {
+      title: 'NARUTO SHIPPUDEN: BLOOD PRISON',
+      hero: 'assets/images/anime/naruto_blood_prison_landscape.jpg',
+      year: '2011', age: 'U/A 13+', dur: '1h 42m',
+      desc: 'Wrongfully imprisoned at Hozuki Castle, Naruto Uzumaki must uncover a deadly conspiracy while fighting to survive without his chakra.',
+      genres: 'Anime, Action, Martial Arts'
+    },
+    'naruto_road_to_ninja': {
+      title: 'ROAD TO NINJA: NARUTO THE MOVIE',
+      hero: 'assets/images/anime/naruto_road_to_ninja_landscape.jpg',
+      year: '2012', age: 'U/A 13+', dur: '1h 49m',
+      desc: 'Naruto and Sakura are pulled into an alternate reality by Tobi’s genjutsu, where everything they know about Konoha is reversed.',
+      genres: 'Anime, Action, Adventure'
+    },
+    'mononoke_curse_of_serpent': {
+      title: 'MONONOKE: THE CURSE OF THE SERPENT',
+      hero: 'assets/images/anime/mononoke_curse_of_serpent_landscape.jpg',
+      year: '2026', age: 'U/A 16+', dur: '1h 35m',
+      desc: 'The Medicine Seller returns for the final chapter in the Ooku palace to confront the vengeful spirit behind the Curse of the Serpent.',
+      genres: 'Anime, Horror, Mystery'
+    },
+    'the_ribbon_hero': {
+      title: 'THE RIBBON HERO',
+      hero: 'assets/images/anime/the_ribbon_hero_landscape.jpg',
+      year: '2026', age: 'U/A 13+', dur: '1h 45m',
+      desc: 'An inspiring anime feature about courage, sacrifice, and rising against overwhelming odds.',
+      genres: 'Anime, Action, Drama'
     },
     'ak47': {
       title: 'AADARSHA KUTUMBAM HOUSE NO: 47 – AK47',
