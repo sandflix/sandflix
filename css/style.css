@@ -12270,8 +12270,9 @@ video {
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
   }
 }
-/* Shared Shows Page (PC, Laptop, Tablet & Mobile) */
-#shows-view {
+/* Shared Shows & Anime Pages (PC, Laptop, Tablet & Mobile) */
+#shows-view,
+#anime-view {
   background: #141414;
   min-height: 100vh;
   padding-top: 76px !important;
@@ -12279,13 +12280,15 @@ video {
 }
 
 @media (max-width: 1024px) {
-  #shows-view {
+  #shows-view,
+  #anime-view {
     padding-top: 68px !important;
   }
 }
 
 @media (max-width: 768px) {
-  #shows-view {
+  #shows-view,
+  #anime-view {
     padding-top: 58px !important;
   }
 }
@@ -16088,10 +16091,10 @@ body.has-yt-mini-bar #gallery-view {
 }
 
 /* =========================================================================
-   SHOWS HERO BILLBOARD (Scoped Strictly to #showsHeroBillboard - Matches
-   #moviesHeroBillboard Size & Parameters Without Touching Other Pages)
+   SHOWS & ANIME HERO BILLBOARDS
    ========================================================================= */
-#showsHeroBillboard.home-billboard-netflix-card {
+#showsHeroBillboard.home-billboard-netflix-card,
+#animeHeroBillboard.home-billboard-netflix-card {
   position: relative !important;
   display: block !important;
   max-width: 1380px !important;
@@ -16109,12 +16112,15 @@ body.has-yt-mini-bar #gallery-view {
 }
 
 #showsHeroBillboard.home-billboard-netflix-card::before,
-#showsHeroBillboard.home-billboard-netflix-card::after {
+#showsHeroBillboard.home-billboard-netflix-card::after,
+#animeHeroBillboard.home-billboard-netflix-card::before,
+#animeHeroBillboard.home-billboard-netflix-card::after {
   display: none !important;
   content: none !important;
 }
 
-#showsHeroBillboard.home-billboard-netflix-card .billboard-backdrop {
+#showsHeroBillboard.home-billboard-netflix-card .billboard-backdrop,
+#animeHeroBillboard.home-billboard-netflix-card .billboard-backdrop {
   position: absolute;
   inset: 0;
   background-size: cover;
@@ -16124,7 +16130,8 @@ body.has-yt-mini-bar #gallery-view {
 }
 
 @media (max-width: 1024px) {
-  #showsHeroBillboard.home-billboard-netflix-card {
+  #showsHeroBillboard.home-billboard-netflix-card,
+  #animeHeroBillboard.home-billboard-netflix-card {
     width: calc(100% - 32px) !important;
     height: clamp(540px, calc(100vh - 70px), 700px) !important;
     min-height: 540px !important;
@@ -16133,7 +16140,8 @@ body.has-yt-mini-bar #gallery-view {
 }
 
 @media (max-width: 768px) {
-  #showsHeroBillboard.home-billboard-netflix-card {
+  #showsHeroBillboard.home-billboard-netflix-card,
+  #animeHeroBillboard.home-billboard-netflix-card {
     width: auto !important;
     margin: 10px 12px 20px !important;
     height: clamp(600px, 74vh, 720px) !important;
@@ -16143,34 +16151,44 @@ body.has-yt-mini-bar #gallery-view {
     border-radius: 14px !important;
   }
 
-  #showsHeroBillboard.home-billboard-netflix-card .billboard-backdrop {
+  #showsHeroBillboard.home-billboard-netflix-card .billboard-backdrop,
+  #animeHeroBillboard.home-billboard-netflix-card .billboard-backdrop {
     width: 100% !important;
     height: 100% !important;
     border-radius: inherit !important;
     overflow: hidden !important;
   }
 
-  #shows-view {
+  #animeHeroBillboard.home-billboard-netflix-card .billboard-backdrop {
+    background-image: url('../assets/images/demon_slayer_poster.jpg') !important;
+  }
+
+  #shows-view,
+  #anime-view {
     min-height: auto !important;
     height: auto !important;
     padding-bottom: 68px !important;
   }
 
-  body.has-yt-mini-bar #shows-view {
+  body.has-yt-mini-bar #shows-view,
+  body.has-yt-mini-bar #anime-view {
     padding-bottom: 120px !important;
   }
 
-  #shows-view .netflix-rows-container {
+  #shows-view .netflix-rows-container,
+  #anime-view .netflix-rows-container {
     padding-bottom: 0 !important;
   }
 
-  #shows-view .netflix-row:last-child {
+  #shows-view .netflix-row:last-child,
+  #anime-view .netflix-row:last-child {
     margin-bottom: 0 !important;
   }
 }
 
 @media (max-width: 480px) {
-  #showsHeroBillboard.home-billboard-netflix-card {
+  #showsHeroBillboard.home-billboard-netflix-card,
+  #animeHeroBillboard.home-billboard-netflix-card {
     height: clamp(560px, 72vh, 660px) !important;
     min-height: 560px !important;
     max-height: 660px !important;
@@ -18361,6 +18379,8 @@ body.has-yt-mini-bar #gallery-view {
 #movies-view .n-card .n-card-thumb,
 #shows-view .n-card,
 #shows-view .n-card .n-card-thumb,
+#anime-view .n-card,
+#anime-view .n-card .n-card-thumb,
 .single-movie-track .n-card.official-master-card,
 .single-movie-track .n-card-thumb,
 .n-card.compact,

@@ -83,6 +83,8 @@ function getCurrentActivePage() {
   const activeView = document.querySelector('.page-view.active');
   if (!activeView) return 'home';
   if (activeView.id === 'movies-view') return 'movies';
+  if (activeView.id === 'shows-view') return 'shows';
+  if (activeView.id === 'anime-view') return 'anime';
   if (activeView.id === 'gallery-view') return 'gallery';
   if (activeView.id === 'search-view') return 'search';
   return 'home';
@@ -102,6 +104,7 @@ function switchPage(pageKey, fromHistory) {
     'home': 'home-view',
     'movies': 'movies-view',
     'shows': 'shows-view',
+    'anime': 'anime-view',
     'scanner': 'scanner-view',
     'ai-talk': 'ai-talk-view',
     'gallery': 'gallery-view',
@@ -10839,6 +10842,24 @@ function initMoviesBillboard(options) {
   playBillboardVideo(video, videoWrap, MOVIES_BB_IDS, isMoviesBillboardAudioEnabled);
 }
 window.initMoviesBillboard = initMoviesBillboard;
+
+function toggleAnimeGenreDropdown() {
+  const menu = document.getElementById('animeGenreDropdownMenu');
+  if (menu) menu.classList.toggle('open');
+}
+window.toggleAnimeGenreDropdown = toggleAnimeGenreDropdown;
+
+function selectAnimeGenre(category, label) {
+  const labelEl = document.getElementById('currentAnimeGenreLabel');
+  if (labelEl) labelEl.textContent = label || 'Genres';
+  const menu = document.getElementById('animeGenreDropdownMenu');
+  if (menu) menu.classList.remove('open');
+  document.querySelectorAll('#anime-view .netflix-row').forEach(row => {
+    const cat = row.getAttribute('data-anime-category');
+    row.style.display = (category === 'all' || !cat || cat === category) ? '' : 'none';
+  });
+}
+window.selectAnimeGenre = selectAnimeGenre;
 
 function toggleMoviesBillboardAudio(event) {
   if (event) event.stopPropagation();
