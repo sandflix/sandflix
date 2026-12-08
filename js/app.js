@@ -10767,7 +10767,7 @@ function openMovieDetailsModal(movieKey, fromHistory) {
         },
   };
 
-  let item = data[movieKey];
+  let item = data[movieKey] || (window.SANDFLIX_EXTRA_DETAILS && window.SANDFLIX_EXTRA_DETAILS[movieKey]);
   if (!item && typeof sandflixCatalog !== 'undefined') {
     const cat = sandflixCatalog.find(c => c.key === movieKey || c.key === String(movieKey).toLowerCase());
     if (cat) {
