@@ -8555,7 +8555,9 @@ const SANDFLIX_EMBED_MOVIES = {
   'ikkis': { title: 'Ikkis (2026)', tmdb: '1196946' },
   'guarding_stars': { title: 'Guarding Stars (2026)', tmdb: '1551025' },
   'hoppers': { title: 'Hoppers (2026) (Disney & Pixar Animation)', tmdb: '1327819' },
-  'michael': { title: 'Michael (2026) (Antoine Fuqua / Lionsgate)', tmdb: '936075' }
+  'michael': { title: 'Michael (2026) (Antoine Fuqua / Lionsgate)', tmdb: '936075' },
+  'scene': { title: 'Scene (2026)', tmdb: '1402181' },
+  'mission_impossible_final_reckoning': { title: 'Mission: Impossible – The Final Reckoning (2025)', tmdb: '575265' }
 };
 window.SANDFLIX_EMBED_MOVIES = SANDFLIX_EMBED_MOVIES;
 
@@ -10594,6 +10596,26 @@ function openMovieDetailsModal(movieKey, fromHistory) {
       director: 'Abhishek Pathak',
       genres: 'Crime, Thriller, Drama'
     },
+    'scene': {
+      title: 'SCENE',
+      hero: 'assets/images/movies/scene_landscape.jpg',
+      poster: 'assets/images/movies/scene_poster.jpg',
+      year: '2026', age: 'U/A 16+', dur: '2h 25m',
+      desc: 'Inbaraj, a retired police officer, is forced back into duty when a chilling new case mirrors one he closed years ago. Teamed up with a chaotic and unpredictable squad, the investigation spirals into high-stakes twists and dark secrets.',
+      cast: 'Suriya, Nazriya Nazim, Naslen, Anandaraj, Lal',
+      director: 'Jithu Madhavan',
+      genres: 'Crime, Mystery, Thriller'
+    },
+    'mission_impossible_final_reckoning': {
+      title: 'MISSION: IMPOSSIBLE – THE FINAL RECKONING',
+      hero: 'assets/images/movies/mission_impossible_final_reckoning_landscape.jpg',
+      poster: 'assets/images/movies/mission_impossible_final_reckoning_poster.jpg',
+      year: '2025', age: 'U/A 13+', dur: '2h 49m',
+      desc: 'Ethan Hunt (Tom Cruise) and the IMF team race against time across the globe in an explosive final showdown against a rogue artificial intelligence known as The Entity, where every choice carries ultimate consequences.',
+      cast: 'Tom Cruise, Hayley Atwell, Ving Rhames, Simon Pegg, Esai Morales, Vanessa Kirby',
+      director: 'Christopher McQuarrie',
+      genres: 'Action, Spy Thriller, Adventure'
+    },
     'ak47': {
       title: 'AADARSHA KUTUMBAM HOUSE NO: 47 – AK47',
       hero: 'assets/images/ak47_landscape.jpg',
@@ -12204,6 +12226,32 @@ const sandflixCatalog = [
     "Drama"
   ],
   "industry": "Indian Cinema",
+  "quality": "4K UHD"
+},
+{
+  "key": "scene",
+  "title": "Scene",
+  "year": "2026",
+  "age": "U/A 16+",
+  "dur": "2h 25m",
+  "desc": "Inbaraj, a retired police officer, is forced back into duty when a chilling new case mirrors one he closed years ago. Teamed up with a chaotic and unpredictable squad, the investigation spirals into high-stakes twists and dark secrets. Starring Suriya, Nazriya Nazim & Naslen.",
+  "hero": "assets/images/movies/scene_landscape.jpg",
+  "poster": "assets/images/movies/scene_poster.jpg",
+  "genres": ["Crime", "Mystery", "Thriller"],
+  "industry": "Indian Cinema",
+  "quality": "4K UHD"
+},
+{
+  "key": "mission_impossible_final_reckoning",
+  "title": "Mission: Impossible – The Final Reckoning",
+  "year": "2025",
+  "age": "U/A 13+",
+  "dur": "2h 49m",
+  "desc": "Ethan Hunt (Tom Cruise) and the IMF team race against time across the globe in an explosive final showdown against The Entity, where every choice carries ultimate consequences.",
+  "hero": "assets/images/movies/mission_impossible_final_reckoning_landscape.jpg",
+  "poster": "assets/images/movies/mission_impossible_final_reckoning_poster.jpg",
+  "genres": ["Action", "Spy Thriller", "Adventure"],
+  "industry": "Hollywood Cinema",
   "quality": "4K UHD"
 },
 {
