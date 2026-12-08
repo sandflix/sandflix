@@ -27,7 +27,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/android-chrome-192x192.png?v=3">
   <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/android-chrome-512x512.png?v=3">
 
-  <link rel="stylesheet" href="css/style.css?v=20261208_7banner_v13">
+  <link rel="stylesheet" href="css/style.css?v=20261208_7banner_v14">
 
   <!-- Exact Netflix Desktop Pill Search Capsule Styling (1:1 Replica of Netflix Desktop Reference) -->
 
@@ -131,15 +131,13 @@
     <!-- Netflix-Style Full-Bleed Rounded Hero Billboard (Drishyam: The Conclusion) -->
     <div class="netflix-billboard home-billboard home-billboard-netflix-card" id="homeHeroBillboard" onclick="openEmbedPlayer('1269325', 'Drishyam: The Conclusion (2026)', 1, 'drishyam_the_conclusion')" title="Click anywhere on Billboard to Play Drishyam: The Conclusion">
       
-      <!-- Backdrop Image (Crisp fallback & initial display) -->
-      <div class="billboard-backdrop" id="homeBillboardBackdrop" style="background-image: url('assets/images/drishyam_landscape.jpg');"></div>
+      <!-- Backdrop Image (Set dynamically to match selected movie) -->
+      <div class="billboard-backdrop" id="homeBillboardBackdrop"></div>
       
-      <!-- Full-Bleed Multi-Scene HD Video Preview Layer (Dual-Buffer Seamless Crossfade) -->
+      <!-- Full-Bleed HD Video Preview Layer -->
       <div class="billboard-video-wrap" id="homeBillboardVideoWrap">
-        <video id="homeBillboardVideo" class="bb-video-layer is-front" preload="auto" autoplay muted playsinline poster="assets/images/drishyam_landscape.jpg">
-          <source src="assets/videos/drishyam_preview_hd.mp4" type="video/mp4">
-        </video>
-        <video id="homeBillboardVideoNext" class="bb-video-layer" preload="auto" muted playsinline></video>
+        <video id="homeBillboardVideo" class="bb-video-layer is-front" preload="auto" autoplay muted playsinline></video>
+        <video id="homeBillboardVideoNext" class="bb-video-layer" preload="none" muted playsinline></video>
       </div>
 
       <!-- Cinematic Vignettes -->
@@ -668,14 +666,12 @@
     <!-- Netflix-Style Full-Bleed Rounded Hero Billboard for Movies Page (Movie: 418) -->
     <div class="netflix-billboard home-billboard home-billboard-netflix-card" id="moviesHeroBillboard" onclick="openNetflixBlackPlayer('movie_418')" title="Click anywhere on Billboard to Play 418">
       
-      <!-- Backdrop Image (418 Landscape) -->
-      <div class="billboard-backdrop" id="moviesBillboardBackdrop" style="background-image: url('assets/images/movie_418_landscape.jpg?v=20261122_v112_new_trending');"></div>
+      <!-- Backdrop Image (Set dynamically to match selected movie) -->
+      <div class="billboard-backdrop" id="moviesBillboardBackdrop"></div>
       
-      <!-- Full-Bleed HD Video Preview Layer (418 Official Trailer) -->
+      <!-- Full-Bleed HD Video Preview Layer -->
       <div class="billboard-video-wrap" id="moviesBillboardVideoWrap">
-        <video id="moviesBillboardVideo" class="bb-video-layer is-front" preload="auto" muted playsinline poster="assets/images/movie_418_landscape.jpg?v=20261122_v112_new_trending">
-          <source src="assets/videos/movie_418_preview_hd.mp4" type="video/mp4">
-        </video>
+        <video id="moviesBillboardVideo" class="bb-video-layer is-front" preload="none" muted playsinline></video>
       </div>
 
       <!-- Cinematic Vignettes -->
@@ -3244,7 +3240,7 @@
   <script src="js/header-tools.js?v=20261204_smart_chatbot_v23"></script>
   <script src="js/tracks-data.js?v=20261201_v221_top10_50_cards_loop"></script>
   <script src="js/podcasts-categories-data.js?v=20261201_v221_top10_50_cards_loop"></script>
-  <script src="js/app.js?v=20261208_7banner_v5"></script>
+  <script src="js/app.js?v=20261208_7banner_v6"></script>
 </body>
 
 </html>
