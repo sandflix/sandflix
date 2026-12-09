@@ -27,7 +27,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/android-chrome-192x192.png?v=3">
   <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/android-chrome-512x512.png?v=3">
 
-  <link rel="stylesheet" href="css/style.css?v=20261209_sandflix_cuts_v9">
+  <link rel="stylesheet" href="css/style.css?v=20261209_sandflix_cuts_v10">
 
   <!-- Exact Netflix Desktop Pill Search Capsule Styling (1:1 Replica of Netflix Desktop Reference) -->
 
@@ -2353,21 +2353,6 @@
               <span>Shuffle Mix</span>
             </button>
 
-            <button class="sandify-cta-glass sf-feat-btn" id="sfFeatLikedOpenBtn" onclick="openMusicQueueModal('liked')" title="Open Liked Songs">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-              <span id="sfFeatLikeLabel">Liked (0)</span>
-            </button>
-
-            <button class="sandify-cta-glass sf-feat-btn" onclick="openMusicQueueModal('queue')" title="Up Next Queue">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><circle cx="4" cy="6" r="1"></circle><circle cx="4" cy="12" r="1"></circle><circle cx="4" cy="18" r="1"></circle></svg>
-              <span>Queue</span>
-            </button>
-
-            <button class="sandify-cta-glass sf-feat-btn" onclick="openMusicQueueModal('recent')" title="Recently Played">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
-              <span>Recent</span>
-            </button>
-
             <button class="sandify-cta-glass sandify-share-btn" id="sandifyMusicShareBtn" onclick="shareSandifyMusic()" title="Share Music">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="18" cy="5" r="3"></circle>
@@ -2378,84 +2363,6 @@
               </svg>
               <span>Share</span>
             </button>
-          </div>
-
-          <!-- Organized Row 2: Spotify Studio Tools Strip -->
-          <div class="sf-studio-tools-row">
-            <button class="sandify-cta-glass sf-feat-btn" id="sfFeatLikeBtn" onclick="toggleLikeCurrentOST()" title="Save Current Song to Liked">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-              <span id="sfFeatSaveText">Save Song</span>
-            </button>
-
-            <button class="sandify-cta-glass sf-feat-btn" id="sfFeatTimerBtn" onclick="cycleMusicSleepTimer()" title="Sleep Timer">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>
-              <span id="sfFeatTimerLabel">Sleep: Off</span>
-            </button>
-
-            <button class="sandify-cta-glass sf-feat-btn" id="sfFeatSpeedBtn" onclick="cycleMusicPlaybackSpeed()" title="Playback Speed &amp; Lo-Fi Slowed">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-              <span id="sfFeatSpeedLabel">Speed: 1.0x</span>
-            </button>
-
-            <button class="sandify-cta-glass sf-feat-btn" id="sfFeatLoopBtn" onclick="toggleMusicBannerLoop()" title="Repeat Current Track">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
-              <span id="sfFeatLoopLabel">Repeat: Off</span>
-            </button>
-
-            <button class="sandify-cta-glass sf-feat-btn is-active" id="sfFeatAutoplayBtn" onclick="toggleMusicAutoplay()" title="Autoplay Next Track">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
-              <span id="sfFeatAutoplayLabel">Autoplay: ON</span>
-            </button>
-
-            <button class="sandify-cta-glass sf-feat-btn" onclick="playRandomMusicTrack()" title="Surprise Me (Random Track)">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-              <span>Surprise Me</span>
-            </button>
-
-            <button class="sandify-cta-glass sf-feat-btn" onclick="openMusicSongInfoModal()" title="Now Playing Song &amp; Artist Info">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-              <span>Song Info</span>
-            </button>
-
-            <button class="sandify-cta-glass sf-feat-btn" onclick="toggleMusicZenMode()" title="Zen Focus Player Mode">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
-              <span>Zen Mode</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Shared Glass Modal for Liked / Queue / Recently Played -->
-      <div class="sf-music-modal" id="sfMusicFeatureModal" style="display:none;" onclick="closeMusicFeatureModal()">
-        <div class="sf-music-modal-card" onclick="event.stopPropagation()">
-          <div class="sf-music-modal-head">
-            <h3 id="sfMusicModalTitle">Queue</h3>
-            <div style="display:flex;gap:8px;align-items:center;">
-              <button class="sandify-cta-glass sf-feat-btn" id="sfModalTabLiked" onclick="openMusicQueueModal('liked')">Liked</button>
-              <button class="sandify-cta-glass sf-feat-btn" id="sfModalTabRecent" onclick="openMusicQueueModal('recent')">Recent</button>
-              <button class="sandify-cta-glass sf-feat-btn" id="sfModalTabQueue" onclick="openMusicQueueModal('queue')">Queue</button>
-              <button class="sf-music-modal-close" onclick="closeMusicFeatureModal()" aria-label="Close">&times;</button>
-            </div>
-          </div>
-          <div class="sf-music-modal-list" id="sfMusicModalList"></div>
-        </div>
-      </div>
-
-      <!-- Zen Focus Player Overlay -->
-      <div class="sf-zen-overlay" id="sfZenOverlay" style="display:none;" onclick="toggleMusicZenMode()">
-        <div class="sf-zen-card" onclick="event.stopPropagation()">
-          <button class="sf-music-modal-close sf-zen-close" onclick="toggleMusicZenMode()" aria-label="Close Zen Mode">&times;</button>
-          <img id="sfZenArt" src="assets/images/movie_poster_hd.jpg" alt="Now Playing" class="sf-zen-art">
-          <div class="sf-zen-badge">SANDFLIX STUDIO ZEN MODE</div>
-          <h2 id="sfZenTitle" class="sf-zen-title">Select any track</h2>
-          <p id="sfZenArtist" class="sf-zen-artist">Tap Play or Surprise Me to start</p>
-          <div class="sf-zen-controls">
-            <button class="sandify-cta-glass" onclick="prevOSTTrack()">&#9198; Prev</button>
-            <button class="spotify-btn-play" onclick="togglePlayAllOST()" title="Play / Pause">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-            </button>
-            <button class="sandify-cta-glass" onclick="nextOSTTrack()">Next &#9197;</button>
-            <button class="sandify-cta-glass" onclick="toggleLikeCurrentOST()">&#9829; Like</button>
           </div>
         </div>
       </div>
@@ -3901,7 +3808,7 @@
   <script src="js/regional-india-albums-data.js?v=20261209_regional11_v1"></script>
   <script src="js/world-artists-albums-data.js?v=20261209_world141_v1"></script>
   <script src="js/sanatan-albums-data.js?v=20261209_sanatan50_v1"></script>
-  <script src="js/app.js?v=20261209_sandflix_cuts_v9"></script>
+  <script src="js/app.js?v=20261209_sandflix_cuts_v10"></script>
 </body>
 
 </html>
