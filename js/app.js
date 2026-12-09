@@ -8732,17 +8732,181 @@ function openNetflixBlackPlayer(targetTime, fromHistory) {
 }
 window.openNetflixBlackPlayer = openNetflixBlackPlayer;
 
+let nbpIsYtMode = false;
+let nbpYtPlayer = null;
+let nbpYtTimer = null;
+
+function ensureYouTubeIframeApi(cb) {
+  if (window.YT && window.YT.Player) {
+    cb();
+    return;
+  }
+  window.__onNbpYtApiReadyQueue = window.__onNbpYtApiReadyQueue || [];
+  window.__onNbpYtApiReadyQueue.push(cb);
+  if (!document.getElementById('yt-iframe-api-script')) {
+    const s = document.createElement('script');
+    s.id = 'yt-iframe-api-script';
+    s.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(s);
+  }
+  const prevReady = window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady = function () {
+    if (typeof prevReady === 'function') {
+      try { prevReady(); } catch (e) {}
+    }
+    const q = window.__onNbpYtApiReadyQueue || [];
+    window.__onNbpYtApiReadyQueue = [];
+    q.forEach(fn => { try { fn(); } catch (e) {} });
+  };
+}
+
+function updateNbpYtProgress() {
+  if (!nbpIsYtMode || !nbpYtPlayer || typeof nbpYtPlayer.getCurrentTime !== 'function') return;
+  try {
+    const cur = nbpYtPlayer.getCurrentTime() || 0;
+    const dur = nbpYtPlayer.getDuration() || 0;
+    if (dur > 0) {
+      const pct = Math.max(0, Math.min(100, (cur / dur) * 100));
+      const fill = document.getElementById('nbpProgressFill');
+      const thumb = document.getElementById('nbpScrubberThumb');
+      const rem = document.getElementById('nbpTimeRemaining');
+      if (fill) fill.style.width = pct + '%';
+      if (thumb) thumb.style.left = pct + '%';
+      if (rem) {
+        const left = Math.max(0, Math.floor(dur - cur));
+        const h = Math.floor(left / 3600);
+        const m = Math.floor((left % 3600) / 60);
+        const s = left % 60;
+        rem.textContent = (h > 0 ? String(h).padStart(2, '0') + ':' : '') + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      }
+    }
+  } catch (e) {}
+}
+
+function openCleanYouTubeAnimePlayer(entry, title, historyKey) {
+  if (!entry) return;
+  const modal = document.getElementById('netflixBlackPlayerModal');
+  const video = document.getElementById('nbpVideo');
+  const embedIframe = document.getElementById('nbpEmbedIframe');
+  const ytMount = document.getElementById('nbpYtMount');
+  const titleDisplay = document.getElementById('nbpCenterTitle');
+  const spinner = document.getElementById('nbpSpinner');
+
+  nbpIsEmbedMode = false;
+  nbpIsYtMode = true;
+
+  if (modal) {
+    modal.classList.remove('is-embed-active');
+    modal.classList.add('is-yt-clean');
+    modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
+  }
+  document.body.style.overflow = 'hidden';
+
+  if (video) {
+    try { video.pause(); video.currentTime = 0; } catch (e) {}
+    video.style.display = 'none';
+  }
+  if (embedIframe) {
+    embedIframe.style.display = 'none';
+    embedIframe.removeAttribute('src');
+  }
+  if (ytMount) {
+    ytMount.style.display = 'block';
+    ytMount.innerHTML = '<div id="nbpYtPlayerInner"></div>';
+  }
+  if (titleDisplay) titleDisplay.textContent = title || 'Anime Feature';
+  if (spinner) spinner.classList.add('active');
+  updateNbpPlayButton(true);
+
+  if (nbpYtTimer) { clearInterval(nbpYtTimer); nbpYtTimer = null; }
+  if (nbpYtPlayer && typeof nbpYtPlayer.destroy === 'function') {
+    try { nbpYtPlayer.destroy(); } catch (e) {}
+    nbpYtPlayer = null;
+  }
+
+  ensureYouTubeIframeApi(() => {
+    if (!nbpIsYtMode) return;
+    const playerVars = {
+      autoplay: 1,
+      controls: 0,
+      modestbranding: 1,
+      rel: 0,
+      iv_load_policy: 3,
+      fs: 0,
+      playsinline: 1,
+      disablekb: 1,
+      origin: window.location.origin
+    };
+    const cfg = {
+      width: '100%',
+      height: '100%',
+      playerVars: playerVars,
+      events: {
+        onReady: (ev) => {
+          if (spinner) spinner.classList.remove('active');
+          try { ev.target.playVideo(); } catch (e) {}
+          nbpYtTimer = setInterval(updateNbpYtProgress, 500);
+          resetNbpIdleTimer();
+        },
+        onStateChange: (ev) => {
+          if (ev.data === 1) {
+            if (spinner) spinner.classList.remove('active');
+            updateNbpPlayButton(true);
+          } else if (ev.data === 2) {
+            updateNbpPlayButton(false);
+          }
+        }
+      }
+    };
+
+    if (entry.type === 'playlist' && entry.id) {
+      playerVars.listType = 'playlist';
+      playerVars.list = entry.id;
+    } else if (entry.type === 'videos' && Array.isArray(entry.ids) && entry.ids.length > 0) {
+      cfg.videoId = entry.ids[0];
+      if (entry.ids.length > 1) {
+        playerVars.playlist = entry.ids.slice(1).join(',');
+      }
+    } else if (entry.id) {
+      cfg.videoId = entry.id;
+    }
+
+    nbpYtPlayer = new window.YT.Player('nbpYtPlayerInner', cfg);
+  });
+
+  try {
+    if (window.history && window.history.pushState) {
+      window.history.pushState({ type: 'netflix-player', targetTime: historyKey || 'yt_anime' }, null, '#player');
+    }
+  } catch (e) {}
+}
+window.openCleanYouTubeAnimePlayer = openCleanYouTubeAnimePlayer;
+
 function closeNetflixBlackPlayer(fromHistory) {
   const modal = document.getElementById('netflixBlackPlayerModal');
   const video = document.getElementById('nbpVideo');
   const embedIframe = document.getElementById('nbpEmbedIframe');
+  const ytMount = document.getElementById('nbpYtMount');
 
   // 1. Immediately close modal and hide elements to guarantee ZERO white flash or blank screen
   if (modal) {
     modal.classList.remove('is-embed-active');
+    modal.classList.remove('is-yt-clean');
     modal.classList.remove('active');
     modal.setAttribute('aria-hidden', 'true');
   }
+
+  if (nbpYtTimer) { clearInterval(nbpYtTimer); nbpYtTimer = null; }
+  if (nbpYtPlayer && typeof nbpYtPlayer.destroy === 'function') {
+    try { nbpYtPlayer.destroy(); } catch (e) {}
+    nbpYtPlayer = null;
+  }
+  if (ytMount) {
+    ytMount.style.display = 'none';
+    ytMount.innerHTML = '';
+  }
+  nbpIsYtMode = false;
 
   if (embedIframe) {
     embedIframe.style.display = 'none';
@@ -8967,6 +9131,20 @@ function flashNbpRipple(side) {
 }
 
 function toggleNbpPlayPause() {
+  if (nbpIsYtMode && nbpYtPlayer && typeof nbpYtPlayer.getPlayerState === 'function') {
+    const st = nbpYtPlayer.getPlayerState();
+    if (st === 1) {
+      nbpYtPlayer.pauseVideo();
+      flashNbpIcon('pause');
+      updateNbpPlayButton(false);
+    } else {
+      nbpYtPlayer.playVideo();
+      flashNbpIcon('play');
+      updateNbpPlayButton(true);
+    }
+    resetNbpIdleTimer();
+    return;
+  }
   const video = document.getElementById('nbpVideo');
   if (!video) return;
   if (video.paused) {
@@ -9007,6 +9185,9 @@ function flashNbpIcon(type) {
 }
 
 function getCurrentGlobalTime() {
+  if (nbpIsYtMode && nbpYtPlayer && typeof nbpYtPlayer.getCurrentTime === 'function') {
+    return nbpYtPlayer.getCurrentTime() || 0;
+  }
   const video = document.getElementById('nbpVideo');
   if (!video) return 0;
   if (nbpIsTrailerMode) {
@@ -9016,6 +9197,14 @@ function getCurrentGlobalTime() {
 }
 
 function nbpSeekRelative(seconds) {
+  if (nbpIsYtMode && nbpYtPlayer && typeof nbpYtPlayer.getCurrentTime === 'function') {
+    const cur = nbpYtPlayer.getCurrentTime() || 0;
+    const maxDur = nbpYtPlayer.getDuration() || (cur + 3600);
+    nbpYtPlayer.seekTo(Math.max(0, Math.min(maxDur, cur + seconds)), true);
+    updateNbpYtProgress();
+    resetNbpIdleTimer();
+    return;
+  }
   const video = document.getElementById('nbpVideo');
   if (nbpIsTrailerMode && video) {
     const cur = video.currentTime || 0;
@@ -9031,6 +9220,13 @@ function nbpSeekRelative(seconds) {
 }
 
 function seekGlobal(targetSec) {
+  if (nbpIsYtMode && nbpYtPlayer && typeof nbpYtPlayer.seekTo === 'function') {
+    const maxDur = nbpYtPlayer.getDuration() || targetSec;
+    nbpYtPlayer.seekTo(Math.max(0, Math.min(maxDur, targetSec)), true);
+    updateNbpYtProgress();
+    resetNbpIdleTimer();
+    return;
+  }
   const video = document.getElementById('nbpVideo');
   const spinner = document.getElementById('nbpSpinner');
   if (!video) return;
@@ -9060,10 +9256,20 @@ function seekGlobal(targetSec) {
 }
 
 function toggleNbpMute() {
-  const video = document.getElementById('nbpVideo');
   const volHigh = document.getElementById('nbpVolHigh');
   const volMute = document.getElementById('nbpVolMute');
   const slider = document.getElementById('nbpVolumeSlider');
+  if (nbpIsYtMode && nbpYtPlayer && typeof nbpYtPlayer.isMuted === 'function') {
+    const muted = !nbpYtPlayer.isMuted();
+    if (muted) nbpYtPlayer.mute(); else nbpYtPlayer.unMute();
+    if (volHigh && volMute) {
+      volHigh.style.display = muted ? 'none' : 'block';
+      volMute.style.display = muted ? 'block' : 'none';
+    }
+    if (slider) slider.value = muted ? 0 : 1;
+    return;
+  }
+  const video = document.getElementById('nbpVideo');
   if (!video) return;
   video.muted = !video.muted;
   if (volHigh && volMute) {
