@@ -14036,3 +14036,261 @@ function clearUnifiedSearch(src) { clearNetflixSearch(src); }
 function filterSearchCategory(cat, el) { filterMobileSearchCategory(cat, el); }
 function initUnifiedSearchEngine() { initDualSearchEngines(); }
 function initNetflixSearch() { initDualSearchEngines(); }
+
+/* ==========================================================================
+   MUSIC BANNER 10 PRO STUDIO FEATURES (Liked, Sleep Timer, Speed, EQ, 8D, Loop, Surprise Me, Queue, Recent, Zen Mode)
+   ========================================================================== */
+(function initSandflixMusicProFeatures() {
+  const LIKED_KEY = 'sandflix_liked_tracks';
+  const RECENT_KEY = 'sandflix_recent_tracks';
+  const SPEED_STEPS = [1.0, 1.25, 1.5, 0.85];
+  const EQ_MODES = ['Flat', 'Bass Boost', 'Vocal', 'Lo-Fi Warm', 'Concert'];
+  const SLEEP_MINS = [0, 15, 30, 45, 60];
+
+  let speedIdx = 0;
+  let eqIdx = 0;
+  let sleepIdx = 0;
+  let sleepInterval = null;
+  let sleepRemainSec = 0;
+  let spatial8DOn = false;
+  let spatialTimer = null;
+  let audioCtx = null;
+  let bassFilter = null;
+  let trebleFilter = null;
+  let pannerNode = null;
+
+  function loadIds(key) {
+    try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; }
+  }
+  function saveIds(key, arr) {
+    try { localStorage.setItem(key, JSON.stringify(arr)); } catch {}
+  }
+
+  function updateLikedBadge() {
+    const liked = loadIds(LIKED_KEY);
+    const lbl = document.getElementById('sfFeatLikeLabel');
+    const btn = document.getElementById('sfFeatLikeBtn');
+    if (lbl) lbl.textContent = `Liked (${liked.length})`;
+    const cur = (typeof OST_TRACKS !== 'undefined' && typeof currentOSTIndex === 'number') ? OST_TRACKS[currentOSTIndex] : null;
+    if (btn) btn.classList.toggle('is-active', !!(cur && liked.includes(cur.id)));
+  }
+
+  function ensureAudioNodes() {
+    if (audioCtx || typeof ostAudio === 'undefined' || !ostAudio) return;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      audioCtx = new Ctx();
+      const src = audioCtx.createMediaElementSource(ostAudio);
+      bassFilter = audioCtx.createBiquadFilter();
+      bassFilter.type = 'lowshelf';
+      bassFilter.frequency.value = 180;
+      trebleFilter = audioCtx.createBiquadFilter();
+      trebleFilter.type = 'highshelf';
+      trebleFilter.frequency.value = 3200;
+      pannerNode = audioCtx.createStereoPanner ? audioCtx.createStereoPanner() : null;
+      if (pannerNode) {
+        src.connect(bassFilter).connect(trebleFilter).connect(pannerNode).connect(audioCtx.destination);
+      } else {
+        src.connect(bassFilter).connect(trebleFilter).connect(audioCtx.destination);
+      }
+    } catch {}
+  }
+
+  window.toggleLikeCurrentOST = function() {
+    const cur = (typeof OST_TRACKS !== 'undefined' && typeof currentOSTIndex === 'number') ? OST_TRACKS[currentOSTIndex] : null;
+    if (!cur) {
+      openMusicQueueModal('liked');
+      return;
+    }
+    const liked = loadIds(LIKED_KEY);
+    const pos = liked.indexOf(cur.id);
+    if (pos === -1) liked.unshift(cur.id);
+    else liked.splice(pos, 1);
+    saveIds(LIKED_KEY, liked);
+    updateLikedBadge();
+  };
+
+  window.cycleMusicSleepTimer = function() {
+    sleepIdx = (sleepIdx + 1) % SLEEP_MINS.length;
+    const mins = SLEEP_MINS[sleepIdx];
+    clearInterval(sleepInterval);
+    const lbl = document.getElementById('sfFeatTimerLabel');
+    const btn = document.getElementById('sfFeatTimerBtn');
+    if (!mins) {
+      sleepRemainSec = 0;
+      if (lbl) lbl.textContent = 'Sleep: Off';
+      if (btn) btn.classList.remove('is-active');
+      return;
+    }
+    sleepRemainSec = mins * 60;
+    if (btn) btn.classList.add('is-active');
+    const render = () => {
+      const m = Math.floor(sleepRemainSec / 60);
+      const s = sleepRemainSec % 60;
+      if (lbl) lbl.textContent = `Sleep: ${m}:${s < 10 ? '0' : ''}${s}`;
+    };
+    render();
+    sleepInterval = setInterval(() => {
+      sleepRemainSec--;
+      if (sleepRemainSec <= 0) {
+        clearInterval(sleepInterval);
+        sleepIdx = 0;
+        if (typeof ostAudio !== 'undefined' && ostAudio && !ostAudio.paused) ostAudio.pause();
+        if (lbl) lbl.textContent = 'Sleep: Off';
+        if (btn) btn.classList.remove('is-active');
+      } else {
+        render();
+      }
+    }, 1000);
+  };
+
+  window.cycleMusicPlaybackSpeed = function() {
+    speedIdx = (speedIdx + 1) % SPEED_STEPS.length;
+    const rate = SPEED_STEPS[speedIdx];
+    if (typeof ostAudio !== 'undefined' && ostAudio) {
+      try { ostAudio.playbackRate = rate; } catch {}
+    }
+    const lbl = document.getElementById('sfFeatSpeedLabel');
+    const btn = document.getElementById('sfFeatSpeedBtn');
+    if (lbl) lbl.textContent = rate === 0.85 ? '0.85x Lo-Fi' : `${rate}x`;
+    if (btn) btn.classList.toggle('is-active', rate !== 1.0);
+  };
+
+  window.cycleMusicEqualizer = function() {
+    eqIdx = (eqIdx + 1) % EQ_MODES.length;
+    const mode = EQ_MODES[eqIdx];
+    ensureAudioNodes();
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    if (bassFilter && trebleFilter) {
+      if (mode === 'Flat') { bassFilter.gain.value = 0; trebleFilter.gain.value = 0; }
+      else if (mode === 'Bass Boost') { bassFilter.gain.value = 8; trebleFilter.gain.value = 1; }
+      else if (mode === 'Vocal') { bassFilter.gain.value = -2; trebleFilter.gain.value = 5; }
+      else if (mode === 'Lo-Fi Warm') { bassFilter.gain.value = 5; trebleFilter.gain.value = -6; }
+      else if (mode === 'Concert') { bassFilter.gain.value = 6; trebleFilter.gain.value = 4; }
+    }
+    const lbl = document.getElementById('sfFeatEqLabel');
+    const btn = document.getElementById('sfFeatEqBtn');
+    if (lbl) lbl.textContent = `EQ: ${mode}`;
+    if (btn) btn.classList.toggle('is-active', mode !== 'Flat');
+  };
+
+  window.toggleMusicSpatial8D = function() {
+    spatial8DOn = !spatial8DOn;
+    ensureAudioNodes();
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    clearInterval(spatialTimer);
+    if (spatial8DOn && pannerNode) {
+      let phase = 0;
+      spatialTimer = setInterval(() => {
+        phase += 0.08;
+        try { pannerNode.pan.value = Math.sin(phase) * 0.85; } catch {}
+      }, 60);
+    } else if (pannerNode) {
+      try { pannerNode.pan.value = 0; } catch {}
+    }
+    const lbl = document.getElementById('sfFeat8DLabel');
+    const btn = document.getElementById('sfFeat8DBtn');
+    if (lbl) lbl.textContent = spatial8DOn ? '8D: ON' : '8D Audio';
+    if (btn) btn.classList.toggle('is-active', spatial8DOn);
+  };
+
+  window.toggleMusicBannerLoop = function() {
+    if (typeof toggleOSTLoop === 'function') toggleOSTLoop();
+    const on = typeof isOSTLoop !== 'undefined' && isOSTLoop;
+    const lbl = document.getElementById('sfFeatLoopLabel');
+    const btn = document.getElementById('sfFeatLoopBtn');
+    if (lbl) lbl.textContent = on ? 'Loop: One' : 'Loop: Off';
+    if (btn) btn.classList.toggle('is-active', on);
+  };
+
+  window.playRandomMusicTrack = function() {
+    if (typeof OST_TRACKS === 'undefined' || !OST_TRACKS.length) return;
+    const rand = OST_TRACKS[Math.floor(Math.random() * OST_TRACKS.length)];
+    if (rand && typeof playOSTTrack === 'function') playOSTTrack(rand.id);
+  };
+
+  window.openMusicQueueModal = function(tab) {
+    const modal = document.getElementById('sfMusicFeatureModal');
+    const listEl = document.getElementById('sfMusicModalList');
+    const titleEl = document.getElementById('sfMusicModalTitle');
+    if (!modal || !listEl || typeof OST_TRACKS === 'undefined') return;
+    modal.style.display = 'flex';
+    ['Liked', 'Recent', 'Queue'].forEach(k => {
+      const b = document.getElementById(`sfModalTab${k}`);
+      if (b) b.classList.toggle('is-active', k.toLowerCase() === tab);
+    });
+
+    let tracks = [];
+    if (tab === 'liked') {
+      if (titleEl) titleEl.textContent = 'Liked Songs';
+      const ids = loadIds(LIKED_KEY);
+      tracks = ids.map(id => OST_TRACKS.find(t => t.id === id)).filter(Boolean);
+    } else if (tab === 'recent') {
+      if (titleEl) titleEl.textContent = 'Recently Played';
+      const ids = loadIds(RECENT_KEY);
+      tracks = ids.map(id => OST_TRACKS.find(t => t.id === id)).filter(Boolean);
+    } else {
+      if (titleEl) titleEl.textContent = 'Up Next Queue';
+      const start = (typeof currentOSTIndex === 'number' && currentOSTIndex >= 0) ? currentOSTIndex : 0;
+      tracks = OST_TRACKS.slice(start, start + 30);
+    }
+
+    if (!tracks.length) {
+      listEl.innerHTML = `<p style="color:#94a3b8;text-align:center;padding:28px 10px;">No tracks here yet. Play or Like any song to see it here!</p>`;
+      return;
+    }
+
+    const esc = s => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    listEl.innerHTML = tracks.map(t => `
+      <div class="sf-modal-track-row" onclick="playOSTTrack(${t.id}); closeMusicFeatureModal();">
+        <img src="${esc(t.banner || t.cover || 'assets/images/movie_poster_hd.jpg')}" alt="${esc(t.title)}" loading="lazy">
+        <div class="sf-modal-track-meta">
+          <h4>${esc(t.title)}</h4>
+          <p>${esc(t.artist)} &bull; ${esc(t.duration || '3:30')}</p>
+        </div>
+      </div>
+    `).join('');
+  };
+
+  window.closeMusicFeatureModal = function() {
+    const modal = document.getElementById('sfMusicFeatureModal');
+    if (modal) modal.style.display = 'none';
+  };
+
+  function syncZenUI() {
+    const cur = (typeof OST_TRACKS !== 'undefined' && typeof currentOSTIndex === 'number') ? OST_TRACKS[currentOSTIndex] : null;
+    if (!cur) return;
+    const art = document.getElementById('sfZenArt');
+    const ttl = document.getElementById('sfZenTitle');
+    const artName = document.getElementById('sfZenArtist');
+    if (art) art.src = cur.banner || cur.cover || 'assets/images/movie_poster_hd.jpg';
+    if (ttl) ttl.textContent = cur.title || 'Now Playing';
+    if (artName) artName.innerHTML = cur.artist || 'Sandflix Music';
+  }
+
+  window.toggleMusicZenMode = function() {
+    const ov = document.getElementById('sfZenOverlay');
+    if (!ov) return;
+    const opening = ov.style.display === 'none';
+    ov.style.display = opening ? 'flex' : 'none';
+    if (opening) syncZenUI();
+  };
+
+  if (typeof window.playOSTTrack === 'function') {
+    const origPlay = window.playOSTTrack;
+    window.playOSTTrack = function(trackId) {
+      origPlay(trackId);
+      const recent = loadIds(RECENT_KEY).filter(id => id !== trackId);
+      recent.unshift(trackId);
+      saveIds(RECENT_KEY, recent.slice(0, 30));
+      if (typeof ostAudio !== 'undefined' && ostAudio && SPEED_STEPS[speedIdx] !== 1.0) {
+        try { ostAudio.playbackRate = SPEED_STEPS[speedIdx]; } catch {}
+      }
+      updateLikedBadge();
+      syncZenUI();
+    };
+  }
+
+  document.addEventListener('DOMContentLoaded', updateLikedBadge);
+})();
