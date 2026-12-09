@@ -8751,17 +8751,23 @@ function getActiveNbpDuration() {
 }
 
 function updateNbpNowPlayingEpCard() {
-  const thumbEl = document.getElementById('nbpNowPlayingEpThumb');
-  const badgeEl = document.getElementById('nbpNowPlayingEpBadge');
   const vids = (nbpYtEntry && Array.isArray(nbpYtEntry.videos)) ? nbpYtEntry.videos : [];
   const ep = vids[nbpYtCurrentIndex];
-  if (ep && ep.id && thumbEl) {
-    thumbEl.src = `https://i.ytimg.com/vi/${ep.id}/hqdefault.jpg`;
-    thumbEl.alt = ep.title || `Episode ${nbpYtCurrentIndex + 1}`;
-  }
-  if (badgeEl) {
-    badgeEl.textContent = `EP ${nbpYtCurrentIndex + 1}`;
-  }
+  const thumbSrc = (ep && ep.id) ? `https://i.ytimg.com/vi/${ep.id}/hqdefault.jpg` : '';
+  const altTxt = (ep && ep.title) ? ep.title : `Episode ${nbpYtCurrentIndex + 1}`;
+  const badgeTxt = `EP ${nbpYtCurrentIndex + 1}`;
+
+  ['nbpNowPlayingEpThumb', 'nbpRightEpThumb'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el && thumbSrc) {
+      el.src = thumbSrc;
+      el.alt = altTxt;
+    }
+  });
+  ['nbpNowPlayingEpBadge', 'nbpRightEpBadge'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = badgeTxt;
+  });
 }
 
 function formatNbpYtDur(sec) {
