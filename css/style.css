@@ -18513,6 +18513,11 @@ body.has-yt-mini-bar #gallery-view {
   display: inline-flex;
 }
 
+.nbp-right-ep-card {
+  margin-right: 0;
+  margin-left: 8px;
+}
+
 #netflixBlackPlayerModal .nbp-ctrl-center {
   display: inline-flex;
   align-items: center;
