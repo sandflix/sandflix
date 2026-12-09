@@ -8735,6 +8735,78 @@ window.openNetflixBlackPlayer = openNetflixBlackPlayer;
 let nbpIsYtMode = false;
 let nbpYtPlayer = null;
 let nbpYtTimer = null;
+let nbpYtEntry = null;
+let nbpYtBaseTitle = '';
+let nbpYtCurrentIndex = 0;
+
+function formatNbpYtDur(sec) {
+  const s = Math.max(0, Math.floor(Number(sec) || 0));
+  if (!s) return '';
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const rem = s % 60;
+  return h > 0
+    ? `${h}:${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`
+    : `${m}:${String(rem).padStart(2, '0')}`;
+}
+
+function renderNbpEpisodesDrawer() {
+  const listEl = document.getElementById('nbpEpisodesList');
+  const headTitle = document.getElementById('nbpEpisodesDrawerTitle');
+  if (!listEl) return;
+  const vids = (nbpYtEntry && Array.isArray(nbpYtEntry.videos)) ? nbpYtEntry.videos : [];
+  if (headTitle) headTitle.textContent = `${nbpYtBaseTitle || 'Anime'} (${vids.length} Episodes)`;
+  listEl.innerHTML = vids.map((v, idx) => {
+    const activeCls = idx === nbpYtCurrentIndex ? ' active' : '';
+    const durStr = formatNbpYtDur(v.dur);
+    const safeT = String(v.title || ('Episode ' + (idx + 1))).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return `<button type="button" class="nbp-ep-row${activeCls}" onclick="playNbpYtEpisodeAt(${idx})">
+      <span class="nbp-ep-num">${idx + 1}</span>
+      <span class="nbp-ep-title">${safeT}</span>
+      ${durStr ? `<span class="nbp-ep-dur">${durStr}</span>` : ''}
+    </button>`;
+  }).join('');
+}
+
+function toggleNbpEpisodesDrawer(forceState) {
+  const drawer = document.getElementById('nbpEpisodesDrawer');
+  if (!drawer) return;
+  const open = typeof forceState === 'boolean' ? forceState : !drawer.classList.contains('open');
+  drawer.classList.toggle('open', open);
+  if (open) renderNbpEpisodesDrawer();
+  resetNbpIdleTimer();
+}
+window.toggleNbpEpisodesDrawer = toggleNbpEpisodesDrawer;
+
+function playNbpYtEpisodeAt(idx) {
+  if (!nbpYtEntry || !Array.isArray(nbpYtEntry.videos) || !nbpYtEntry.videos.length) return;
+  const n = nbpYtEntry.videos.length;
+  nbpYtCurrentIndex = ((idx % n) + n) % n;
+  const ep = nbpYtEntry.videos[nbpYtCurrentIndex];
+  const titleDisplay = document.getElementById('nbpCenterTitle');
+  if (titleDisplay) {
+    titleDisplay.textContent = `${nbpYtBaseTitle} • Ep ${nbpYtCurrentIndex + 1}/${n}`;
+  }
+  renderNbpEpisodesDrawer();
+  if (nbpYtPlayer && typeof nbpYtPlayer.loadVideoById === 'function' && ep && ep.id) {
+    nbpYtPlayer.loadVideoById(ep.id);
+    updateNbpPlayButton(true);
+  }
+  resetNbpIdleTimer();
+}
+window.playNbpYtEpisodeAt = playNbpYtEpisodeAt;
+
+function playNextNbpYtVideo() {
+  if (!nbpIsYtMode || !nbpYtEntry || !Array.isArray(nbpYtEntry.videos) || !nbpYtEntry.videos.length) return;
+  playNbpYtEpisodeAt(nbpYtCurrentIndex + 1);
+}
+window.playNextNbpYtVideo = playNextNbpYtVideo;
+
+function playPrevNbpYtVideo() {
+  if (!nbpIsYtMode || !nbpYtEntry || !Array.isArray(nbpYtEntry.videos) || !nbpYtEntry.videos.length) return;
+  playNbpYtEpisodeAt(nbpYtCurrentIndex - 1);
+}
+window.playPrevNbpYtVideo = playPrevNbpYtVideo;
 
 function ensureYouTubeIframeApi(cb) {
   if (window.YT && window.YT.Player) {
@@ -8791,16 +8863,24 @@ function openCleanYouTubeAnimePlayer(entry, title, historyKey) {
   const ytMount = document.getElementById('nbpYtMount');
   const titleDisplay = document.getElementById('nbpCenterTitle');
   const spinner = document.getElementById('nbpSpinner');
+  const drawer = document.getElementById('nbpEpisodesDrawer');
 
   nbpIsEmbedMode = false;
   nbpIsYtMode = true;
+  nbpYtEntry = entry;
+  nbpYtBaseTitle = title || entry.title || 'Anime Feature';
+  nbpYtCurrentIndex = 0;
+
+  const hasPlaylist = Array.isArray(entry.videos) && entry.videos.length > 0;
 
   if (modal) {
     modal.classList.remove('is-embed-active');
     modal.classList.add('is-yt-clean');
+    modal.classList.toggle('has-yt-playlist', hasPlaylist);
     modal.classList.add('active');
     modal.setAttribute('aria-hidden', 'false');
   }
+  if (drawer) drawer.classList.remove('open');
   document.body.style.overflow = 'hidden';
 
   if (video) {
@@ -8815,7 +8895,12 @@ function openCleanYouTubeAnimePlayer(entry, title, historyKey) {
     ytMount.style.display = 'block';
     ytMount.innerHTML = '<div id="nbpYtPlayerInner"></div>';
   }
-  if (titleDisplay) titleDisplay.textContent = title || 'Anime Feature';
+  if (titleDisplay) {
+    titleDisplay.textContent = hasPlaylist
+      ? `${nbpYtBaseTitle} • Ep 1/${entry.videos.length}`
+      : nbpYtBaseTitle;
+  }
+  if (hasPlaylist) renderNbpEpisodesDrawer();
   if (spinner) spinner.classList.add('active');
   updateNbpPlayButton(true);
 
@@ -8855,14 +8940,18 @@ function openCleanYouTubeAnimePlayer(entry, title, historyKey) {
             updateNbpPlayButton(true);
           } else if (ev.data === 2) {
             updateNbpPlayButton(false);
+          } else if (ev.data === 0 && hasPlaylist && nbpYtCurrentIndex + 1 < entry.videos.length) {
+            playNbpYtEpisodeAt(nbpYtCurrentIndex + 1);
           }
         }
       }
     };
 
-    if (entry.type === 'playlist' && entry.id) {
+    if (hasPlaylist) {
+      cfg.videoId = entry.videos[0].id;
+    } else if (entry.type === 'playlist' && (entry.playlistId || entry.id)) {
       playerVars.listType = 'playlist';
-      playerVars.list = entry.id;
+      playerVars.list = entry.playlistId || entry.id;
     } else if (entry.type === 'videos' && Array.isArray(entry.ids) && entry.ids.length > 0) {
       cfg.videoId = entry.ids[0];
       if (entry.ids.length > 1) {
@@ -8888,14 +8977,18 @@ function closeNetflixBlackPlayer(fromHistory) {
   const video = document.getElementById('nbpVideo');
   const embedIframe = document.getElementById('nbpEmbedIframe');
   const ytMount = document.getElementById('nbpYtMount');
+  const drawer = document.getElementById('nbpEpisodesDrawer');
 
   // 1. Immediately close modal and hide elements to guarantee ZERO white flash or blank screen
   if (modal) {
     modal.classList.remove('is-embed-active');
     modal.classList.remove('is-yt-clean');
+    modal.classList.remove('has-yt-playlist');
     modal.classList.remove('active');
     modal.setAttribute('aria-hidden', 'true');
   }
+  if (drawer) drawer.classList.remove('open');
+  nbpYtEntry = null;
 
   if (nbpYtTimer) { clearInterval(nbpYtTimer); nbpYtTimer = null; }
   if (nbpYtPlayer && typeof nbpYtPlayer.destroy === 'function') {
