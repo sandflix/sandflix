@@ -8486,7 +8486,20 @@ window.selectMusicCategory = selectMusicCategory;
   applyCurrentMusicCategoryFilter();
 })();
 
+let lastSandifyTabBeforeSubpage = 'music';
+
 function openSandifySubpage(albumKey, fromHistory) {
+  if (!fromHistory) {
+    const mainEl = document.getElementById('sandifyMainView');
+    const homeElCheck = document.getElementById('sandifyHomeView');
+    if (mainEl && mainEl.style.display !== 'none') {
+      lastSandifyTabBeforeSubpage = 'music';
+    } else if (homeElCheck && homeElCheck.style.display !== 'none') {
+      lastSandifyTabBeforeSubpage = 'home';
+    } else {
+      lastSandifyTabBeforeSubpage = currentSandifyTab || 'music';
+    }
+  }
   albumKey = albumKey || 'divine-symphony';
   currentActiveAlbumKey = albumKey;
   const album = SANDIFY_ALBUMS[albumKey] || SANDIFY_ALBUMS['divine-symphony'];
@@ -8566,22 +8579,20 @@ function closeSandifySubpage(fromHistory) {
     return;
   }
 
-  const mainView = document.getElementById('sandifyMainView');
+  const targetTab = lastSandifyTabBeforeSubpage || 'music';
   const subpageView = document.getElementById('sandifySubpageView');
-  if (mainView && subpageView) {
+  if (subpageView) {
     subpageView.style.display = 'none';
     subpageView.classList.remove('fade-in-active');
-    mainView.style.display = 'block';
-    const cardSec = document.querySelector('.sandify-cards-section');
-    if (cardSec) {
-      cardSec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
   }
+  switchPage('gallery', true);
+  switchSandifyTab(targetTab, true);
 
   if (!fromHistory && window.location.hash === '#sandify-tracks') {
-    replaceAppState({ type: 'page', page: 'gallery' }, '#gallery');
+    replaceAppState(
+      targetTab === 'home' ? { type: 'page', page: 'gallery' } : { type: 'sandify-tab', page: 'gallery', tab: targetTab },
+      targetTab === 'home' ? '#gallery' : `#sandify-${targetTab}`
+    );
   }
 }
 
@@ -11826,13 +11837,11 @@ window.addEventListener('popstate', function (event) {
     if (!state || state.type !== 'sandify-subpage') {
       sandifySubpage.style.display = 'none';
       sandifySubpage.classList.remove('fade-in-active');
-      if (state && state.type === 'sandify-tab') {
-        switchPage('gallery', true);
-        switchSandifyTab(state.tab || 'music', true);
-      } else {
-        switchPage('gallery', true);
-        switchSandifyTab('home', true);
-      }
+      const targetTab = (state && state.type === 'sandify-tab')
+        ? (state.tab || 'music')
+        : (lastSandifyTabBeforeSubpage || 'music');
+      switchPage('gallery', true);
+      switchSandifyTab(targetTab, true);
       return;
     }
   }
