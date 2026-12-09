@@ -264,9 +264,13 @@
       }
       document.body.style.overflow = 'hidden';
       if (video) {
-        try { video.pause(); video.currentTime = 0; } catch(e){}
+        try { video.pause(); video.currentTime = 0; video.muted = true; } catch(e){}
         video.style.display = 'none';
       }
+      ['homeBillboardVideo', 'moviesBillboardVideo', 'trailerVideo'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el && !el.paused) { try { el.pause(); } catch(e){} }
+      });
       if (titleDisplay) titleDisplay.textContent = title;
       if (serverBar) serverBar.style.display = 'none';
       if (embedIframe) embedIframe.style.display = 'block';
@@ -302,9 +306,13 @@
       }
       document.body.style.overflow = 'hidden';
       if (video) {
-        try { video.pause(); video.currentTime = 0; } catch(e){}
+        try { video.pause(); video.currentTime = 0; video.muted = true; } catch(e){}
         video.style.display = 'none';
       }
+      ['homeBillboardVideo', 'moviesBillboardVideo', 'trailerVideo'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el && !el.paused) { try { el.pause(); } catch(e){} }
+      });
       if (titleDisplay) titleDisplay.textContent = title;
       if (serverBar) serverBar.style.display = 'none';
       if (embedIframe) embedIframe.style.display = 'block';
