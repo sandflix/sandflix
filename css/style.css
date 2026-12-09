@@ -19006,7 +19006,17 @@ body.has-yt-mini-bar #gallery-view {
 /* 10 Pro Music Banner Feature Buttons, Modal & Zen Mode */
 .sandify-music-actions {
   flex-wrap: wrap;
-  gap: 8px !important;
+  gap: 10px !important;
+}
+
+.sf-studio-tools-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .sf-feat-btn {
