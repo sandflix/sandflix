@@ -18387,3 +18387,46 @@ body.has-yt-mini-bar #gallery-view {
 .n-card.compact .n-card-thumb {
   border-radius: 10px !important;
 }
+
+/* Clean Watermark-Free YouTube Anime Player Mode (#netflixBlackPlayerModal.is-yt-clean) */
+.nbp-yt-corner-logo {
+  display: none;
+}
+
+#netflixBlackPlayerModal.is-yt-clean .nbp-video-container {
+  position: relative;
+  overflow: hidden !important;
+}
+
+#netflixBlackPlayerModal.is-yt-clean #nbpYtMount,
+#netflixBlackPlayerModal.is-yt-clean #nbpYtMount iframe {
+  position: absolute !important;
+  left: 0 !important;
+  top: -64px !important;
+  width: 100% !important;
+  height: calc(100% + 128px) !important;
+  border: 0 !important;
+  pointer-events: none !important;
+}
+
+#netflixBlackPlayerModal.is-yt-clean .nbp-yt-corner-logo {
+  display: block;
+  position: absolute;
+  top: 18px;
+  left: 68px;
+  height: 30px;
+  width: auto;
+  z-index: 26;
+  pointer-events: none;
+  opacity: 0.94;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.8));
+  user-select: none;
+}
+
+@media (max-width: 768px) {
+  #netflixBlackPlayerModal.is-yt-clean .nbp-yt-corner-logo {
+    top: 14px;
+    left: 56px;
+    height: 22px;
+  }
+}

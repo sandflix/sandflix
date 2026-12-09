@@ -241,6 +241,10 @@
     window.switchEmbedServer = switchEmbedServer;
 
     function openEmbedPlayer(tmdbId, title, defaultServer, historyKey) {
+      if (window.SANDFLIX_ANIME_YT_FALLBACKS && window.SANDFLIX_ANIME_YT_FALLBACKS[String(tmdbId)] && typeof window.openCleanYouTubeAnimePlayer === 'function') {
+        window.openCleanYouTubeAnimePlayer(window.SANDFLIX_ANIME_YT_FALLBACKS[String(tmdbId)], title, historyKey || ('embed_' + tmdbId));
+        return;
+      }
       defaultServer = defaultServer || 1;
       currentEmbedType = 'movie';
       currentEmbedSeason = 1;

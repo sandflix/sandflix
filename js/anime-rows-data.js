@@ -113,6 +113,36 @@
 
   window.SANDFLIX_EXTRA_DETAILS = window.SANDFLIX_EXTRA_DETAILS || {};
 
+  // Flexible YouTube fallback map for anime titles without TMDB embed streams.
+  // Supports:
+  //   { type: 'video', id: 'YT_VIDEO_ID' }
+  //   { type: 'playlist', id: 'YT_PLAYLIST_ID' }       (1 to 100+ videos)
+  //   { type: 'videos', ids: ['ID1', 'ID2', ...] }     (1 to 100 videos)
+  window.SANDFLIX_ANIME_YT_FALLBACKS = {
+    '1397163': { type: 'video', id: 'vutHQseCBl8' }, // Mobile Suit Gundam GQuuuuuuX (59m)
+    '1566920': { type: 'video', id: 'CnlnWgbma0c' }, // The Apothecary Diaries (3h 59m)
+    '1310387': { type: 'video', id: 'Um0J7vbvv9c' }, // Irregular at Magic High School (1h 41m)
+    '920167':  { type: 'video', id: 'U8a1vlV8bkw' }, // Witch on the Holy Night (3h 07m)
+    '1418666': { type: 'video', id: 'CTb-EZPAckw' }, // Peleliu: Guernica of Paradise (2h 58m)
+    '1396965': { type: 'video', id: 'D6bcSsaRDEQ' }, // Detective Conan: One-Eyed Flashback (1h 47m)
+    '1545621': { type: 'video', id: '8ojnkuQFb4o' }, // Detective Conan: Fallen Angel of the Highway (1h 35m)
+    '1526917': { type: 'video', id: 'rY9w7P5M_cw' }, // Made in Abyss: Mezameru Shinpi (2h 18m)
+    '1438229': { type: 'video', id: '-uSXlxZYQZ0' }, // Princess Principal: Crown Handler Ch 4 (2h 10m)
+    '1492347': { type: 'video', id: 'ze6AMqDq7II' }, // Whoever Steals This Book (1h 02m)
+    '1484833': { type: 'video', id: 'mV_PLP_Anlo' }, // The Obsessed (35m)
+    '1542261': { type: 'video', id: 'L99NUdWw_kE' }, // Doraemon: Castle of the Undersea Devil (1h 40m)
+    '1418665': { type: 'video', id: 'qfRAL0AgzGs' }, // Alice in Wonderland: Dive in Wonderland (45m)
+    '1586876': { type: 'video', id: 'DyH_wb6hHb4' }, // Chiikawa: Secret of the Mermaid Island (1h 13m)
+    '1325332': { type: 'video', id: 'dNQQ7SoTfOE' }, // Odekake Kozame Movie (1h 05m)
+    '1467486': { type: 'video', id: 'xt5rx7eHlDM' }, // You and Idol Precure the Movie (1h 10m)
+    '1362429': { type: 'video', id: 'flHdy3jvnls' }, // Senpai Is an Otokonoko Movie (42m)
+    '1622621': { type: 'video', id: 'TpqrWOwgjVo' }, // Kimi to Hanabi to Yakusoku to (4h 44m)
+    '1592548': { type: 'video', id: 'UFWhMp4kzUs' }, // Girls und Panzer das Finale Part 5 (37m)
+    '1591447': { type: 'video', id: 'DsscJ811E4I' }, // Girls und Panzer: Motto Act 1 (47m)
+    '1609620': { type: 'video', id: '64ha0_2Lzss' }, // Girls und Panzer: Motto Act 2 (45m)
+    '1406243': { type: 'video', id: 'D0izsE8pMnk' }  // Cute High Earth Defense Club Eternal Love! (4h 50m)
+  };
+
   function renderAnimeRows() {
     Object.keys(ANIME_ROWS).forEach(function (trackId) {
       const items = ANIME_ROWS[trackId];
