@@ -8276,7 +8276,7 @@ const MUSIC_ALBUM_CATEGORIES_MAP = {
   'hanuman-divine': 'sanatan motivational ost',
   'moosetape': 'punjabi hiphop workout',
   'sidhu-classics': 'punjabi hiphop motivational',
-  'arijit-singh': 'romance bollywood sad pop',
+  'arijit-singh': 'hindi romance bollywood sad pop',
   'nusrat-fateh-ali-khan': 'sufi classical romance',
   'no-name': 'punjabi hiphop',
   'pbx-1': 'punjabi hiphop party',
@@ -8441,6 +8441,7 @@ window.selectMusicCategory = selectMusicCategory;
   registerExternalMusicAlbums(window.SANDFLIX_RAJASTHANI_ALBUMS);
   registerExternalMusicAlbums(window.SANDFLIX_GLOBAL_TOP100_ALBUMS);
   registerExternalMusicAlbums(window.SANDFLIX_HARYANVI_ALBUMS);
+  registerExternalMusicAlbums(window.SANDFLIX_REGIONAL_INDIA_ALBUMS);
   applyCurrentMusicCategoryFilter();
 })();
 
