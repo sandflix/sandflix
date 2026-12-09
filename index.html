@@ -27,7 +27,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/android-chrome-192x192.png?v=3">
   <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/android-chrome-512x512.png?v=3">
 
-  <link rel="stylesheet" href="css/style.css?v=20261209_anime_yt_clean_v1">
+  <link rel="stylesheet" href="css/style.css?v=20261209_anime_episodes_v1">
 
   <!-- Exact Netflix Desktop Pill Search Capsule Styling (1:1 Replica of Netflix Desktop Reference) -->
 
@@ -3485,6 +3485,15 @@
       </div>
     </div>
 
+    <!-- Episodes Playlist Drawer (YouTube Anime Playlists) -->
+    <div class="nbp-episodes-drawer" id="nbpEpisodesDrawer" onclick="event.stopPropagation()">
+      <div class="nbp-episodes-drawer-head">
+        <h4 id="nbpEpisodesDrawerTitle">Episodes</h4>
+        <button class="nbp-ep-close-btn" onclick="toggleNbpEpisodesDrawer(false)" aria-label="Close Episodes">&times;</button>
+      </div>
+      <div class="nbp-episodes-list" id="nbpEpisodesList"></div>
+    </div>
+
     <!-- Bottom Controls Overlay (Netflix 1:1 Layout) -->
     <div class="nbp-controls-bar" id="nbpControlsBar">
       <!-- Full-Width Scrubber Track with Floating Scene Tooltip & Time at right -->
@@ -3522,6 +3531,14 @@
               <rect x="5" y="3" width="4.5" height="18" rx="1"></rect>
               <rect x="14.5" y="3" width="4.5" height="18" rx="1"></rect>
             </svg>
+          </button>
+
+          <!-- Previous / Next Episode (Shown for YouTube Anime Playlists) -->
+          <button class="nbp-ctrl-btn nbp-ep-nav-btn" id="nbpBtnPrevEp" onclick="playPrevNbpYtVideo()" title="Previous Episode">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="#ffffff"><rect x="4" y="5" width="2.5" height="14"></rect><polygon points="19 4 9 12 19 20 19 4"></polygon></svg>
+          </button>
+          <button class="nbp-ctrl-btn nbp-ep-nav-btn" id="nbpBtnNextEp" onclick="playNextNbpYtVideo()" title="Next Episode">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="#ffffff"><polygon points="5 4 15 12 5 20 5 4"></polygon><rect x="17.5" y="5" width="2.5" height="14"></rect></svg>
           </button>
 
           <!-- Rewind 10s (Netflix Circular Arrow) -->
@@ -3565,6 +3582,15 @@
 
         <!-- Right Controls -->
         <div class="nbp-ctrl-right">
+          <!-- Episodes List Drawer Toggle (Shown for YouTube Anime Playlists) -->
+          <button class="nbp-ctrl-btn nbp-ep-nav-btn nbp-episodes-btn" id="nbpBtnEpisodes" onclick="toggleNbpEpisodesDrawer()" title="Episodes List">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line>
+              <line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line>
+            </svg>
+            <span>Episodes</span>
+          </button>
+
           <!-- Audio & Subtitles Popover Toggle (Dialog Bubble with text lines) -->
           <div class="nbp-popover-anchor">
             <button class="nbp-ctrl-btn" id="nbpBtnAudioSubs" onclick="toggleNbpAudioPopover()" title="Audio &amp; Subtitles">
@@ -3650,8 +3676,9 @@
   <script src="js/header-tools.js?v=20261204_smart_chatbot_v23"></script>
   <script src="js/tracks-data.js?v=20261201_v221_top10_50_cards_loop"></script>
   <script src="js/podcasts-categories-data.js?v=20261201_v221_top10_50_cards_loop"></script>
-  <script src="js/anime-rows-data.js?v=20261209_anime_yt_clean_v1"></script>
-  <script src="js/app.js?v=20261209_anime_yt_clean_v1"></script>
+  <script src="js/anime-rows-data.js?v=20261209_anime_episodes_v1"></script>
+  <script src="js/anime-playlists-data.js?v=20261209_anime_episodes_v1"></script>
+  <script src="js/app.js?v=20261209_anime_episodes_v1"></script>
 </body>
 
 </html>
