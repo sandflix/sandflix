@@ -8739,7 +8739,6 @@ let nbpYtEntry = null;
 let nbpYtBaseTitle = '';
 let nbpYtCurrentIndex = 0;
 let nbpYtLastSeekAt = 0;
-let nbpYtAdUnlockTimer = null;
 
 function getActiveNbpDuration() {
   if (nbpIsYtMode && nbpYtPlayer && typeof nbpYtPlayer.getDuration === 'function') {
@@ -8751,29 +8750,19 @@ function getActiveNbpDuration() {
   return NBP_TOTAL_DUR;
 }
 
-function skipNbpYtAd() {
-  if (!nbpIsYtMode || !nbpYtPlayer) return;
-  const modal = document.getElementById('netflixBlackPlayerModal');
-  if (modal) {
-    modal.classList.add('is-yt-ad-interactive');
-    if (nbpYtAdUnlockTimer) clearTimeout(nbpYtAdUnlockTimer);
-    nbpYtAdUnlockTimer = setTimeout(() => {
-      modal.classList.remove('is-yt-ad-interactive');
-    }, 6000);
+function updateNbpNowPlayingEpCard() {
+  const thumbEl = document.getElementById('nbpNowPlayingEpThumb');
+  const badgeEl = document.getElementById('nbpNowPlayingEpBadge');
+  const vids = (nbpYtEntry && Array.isArray(nbpYtEntry.videos)) ? nbpYtEntry.videos : [];
+  const ep = vids[nbpYtCurrentIndex];
+  if (ep && ep.id && thumbEl) {
+    thumbEl.src = `https://i.ytimg.com/vi/${ep.id}/hqdefault.jpg`;
+    thumbEl.alt = ep.title || `Episode ${nbpYtCurrentIndex + 1}`;
   }
-  try {
-    const cur = (typeof nbpYtPlayer.getCurrentTime === 'function') ? Math.floor(nbpYtPlayer.getCurrentTime() || 0) : 0;
-    const ep = (nbpYtEntry && Array.isArray(nbpYtEntry.videos)) ? nbpYtEntry.videos[nbpYtCurrentIndex] : null;
-    const vidId = (ep && ep.id) || (nbpYtEntry && nbpYtEntry.id);
-    if (vidId && typeof nbpYtPlayer.loadVideoById === 'function') {
-      nbpYtLastSeekAt = Date.now();
-      nbpYtPlayer.loadVideoById({ videoId: vidId, startSeconds: Math.max(0, cur) });
-      updateNbpPlayButton(true);
-    }
-  } catch (e) {}
-  resetNbpIdleTimer();
+  if (badgeEl) {
+    badgeEl.textContent = `EP ${nbpYtCurrentIndex + 1}`;
+  }
 }
-window.skipNbpYtAd = skipNbpYtAd;
 
 function formatNbpYtDur(sec) {
   const s = Math.max(0, Math.floor(Number(sec) || 0));
@@ -8830,6 +8819,7 @@ function playNbpYtEpisodeAt(idx, startSec) {
   if (titleDisplay) {
     titleDisplay.textContent = `${nbpYtBaseTitle} • Ep ${nbpYtCurrentIndex + 1}/${n}`;
   }
+  updateNbpNowPlayingEpCard();
   renderNbpEpisodesDrawer();
   if (nbpYtPlayer && typeof nbpYtPlayer.loadVideoById === 'function' && ep && ep.id) {
     nbpYtLastSeekAt = Date.now();
@@ -8950,7 +8940,10 @@ function openCleanYouTubeAnimePlayer(entry, title, historyKey, startEpIdx) {
       ? `${nbpYtBaseTitle} • Ep ${nbpYtCurrentIndex + 1}/${entry.videos.length}`
       : nbpYtBaseTitle;
   }
-  if (hasPlaylist) renderNbpEpisodesDrawer();
+  if (hasPlaylist) {
+    updateNbpNowPlayingEpCard();
+    renderNbpEpisodesDrawer();
+  }
   if (spinner) spinner.classList.add('active');
   updateNbpPlayButton(true);
 
@@ -8976,6 +8969,7 @@ function openCleanYouTubeAnimePlayer(entry, title, historyKey, startEpIdx) {
     const cfg = {
       width: '100%',
       height: '100%',
+      host: 'https://www.youtube-nocookie.com',
       playerVars: playerVars,
       events: {
         onReady: (ev) => {
@@ -8990,9 +8984,8 @@ function openCleanYouTubeAnimePlayer(entry, title, historyKey, startEpIdx) {
             updateNbpPlayButton(true);
           } else if (ev.data === 2) {
             updateNbpPlayButton(false);
-          } else if (ev.data === 0) {
-            // Only pause/stop at end without auto-skipping when user is seeking
-            updateNbpPlayButton(false);
+          } else if (ev.data === 0 && hasPlaylist && (Date.now() - nbpYtLastSeekAt > 3000) && nbpYtCurrentIndex + 1 < entry.videos.length) {
+            playNbpYtEpisodeAt(nbpYtCurrentIndex + 1);
           }
         }
       }
