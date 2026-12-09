@@ -228,6 +228,36 @@
     } catch (e) { }
   }
 
+  function renderSunnyWelcomeScreen(list) {
+    if (!list) return;
+    list.innerHTML =
+      '<div class="sunny-welcome-wrap" id="aitWelcomeScreen">' +
+        '<div class="sunny-welcome-logo-ring">' +
+          '<img src="assets/images/sandflix_ai_buddy.png?v=2" alt="Sunny AI" class="sunny-welcome-logo">' +
+        '</div>' +
+        '<h2 class="sunny-welcome-title">Hey, I\'m Sunny</h2>' +
+        '<p class="sunny-welcome-sub">Your Sandflix AI Assistant &bull; Ask anything or tap a prompt to start</p>' +
+        '<div class="sunny-starter-grid">' +
+          '<button type="button" class="sunny-starter-btn" onclick="sendAiTalkPagePrompt(\'Play Ramayana: The Divine Symphony\')">' +
+            '<span class="sunny-st-title">Play Ramayana Music</span>' +
+            '<span class="sunny-st-desc">Stream divine soundtracks &amp; bhajans</span>' +
+          '</button>' +
+          '<button type="button" class="sunny-starter-btn" onclick="sendAiTalkPagePrompt(\'Recommend a top thriller movie or show on Sandflix\')">' +
+            '<span class="sunny-st-title">Top Thriller Movies &amp; Shows</span>' +
+            '<span class="sunny-st-desc">Discover trending 4K titles</span>' +
+          '</button>' +
+          '<button type="button" class="sunny-starter-btn" onclick="sendAiTalkPagePrompt(\'Play Arijit Singh or Punjabi hits\')">' +
+            '<span class="sunny-st-title">Play Trending Songs</span>' +
+            '<span class="sunny-st-desc">Hindi, Punjabi &amp; Global hits</span>' +
+          '</button>' +
+          '<button type="button" class="sunny-starter-btn" onclick="sendAiTalkPagePrompt(\'Sandflix par kaunse podcasts aur audiobooks available hain?\')">' +
+            '<span class="sunny-st-title">Explore Podcasts &amp; Audiobooks</span>' +
+            '<span class="sunny-st-desc">Browse curated audio series</span>' +
+          '</button>' +
+        '</div>' +
+      '</div>';
+  }
+
   function initAiTalkPageGreeting() {
     var list = document.getElementById('aitPageMessages');
     if (!list || list.children.length > 0) return;
@@ -241,15 +271,7 @@
         return;
       }
     } catch (e) { }
-    appendAiTalkPageMessage(
-      'assistant',
-      'हे दोस्त! मैं **Jessica** हूँ — तुम्हारी Sandflix buddy! आज मूड क्या है? यहाँ **Movies**, **Shows & Series**, **Music**, **Podcasts** और **Audiobooks** सब कुछ है — बस बोलो या लिखो, हम साथ में enjoy करते हैं!',
-      [
-        { label: 'Start Live Voice', action: "switchAiTalkPageMode('voice'); toggleAiTalkLiveCall();" },
-        { label: 'Explore Podcasts', action: "sendAiTalkPagePrompt('Sandflix par kaunse podcasts available hain?')" },
-        { label: 'Browse Shows', action: "switchPage('shows');" }
-      ]
-    );
+    renderSunnyWelcomeScreen(list);
   }
 
   function showAiTypingIndicator() {
@@ -294,6 +316,8 @@
 
   function appendAiTalkPageMessage(role, text, actions) {
     hideAiTypingIndicator();
+    var welcomeEl = document.getElementById('aitWelcomeScreen');
+    if (welcomeEl && welcomeEl.parentNode) welcomeEl.parentNode.removeChild(welcomeEl);
     var list = document.getElementById('aitPageMessages');
     if (!list) return;
     var row = document.createElement('div');
@@ -1517,7 +1541,7 @@
       orbEl.classList.remove('is-listening', 'is-thinking');
       orbEl.classList.add('is-speaking');
     }
-    if (statusEl) statusEl.textContent = 'Jessica is speaking...';
+    if (statusEl) statusEl.textContent = 'Sunny is speaking...';
 
     src.onended = function () {
       var idx = aitGeminiActiveSources.indexOf(src);
@@ -1588,7 +1612,7 @@
             },
             systemInstruction: {
               parts: [{
-                text: 'You are Jessica, a super natural, soft, sweet, lovely Maya-AI style female best friend on Sandflix. Speak naturally in pure Hinglish / Hindi / English with real human warmth, gentle tone, and genuine emotion — NEVER robotic. Only discuss and recommend Movies, Shows & Series, Music, Podcasts, and Audiobooks from this Sandflix Catalog (never mention YouTube, TMDB, or Spotify). Ask warmly if the user wants you to play it. Keep replies concise (1-2 sentences).\n[Sandflix Catalog]\n' + catalogSummary
+                text: 'You are Sunny, a super natural, soft, sweet, lovely Maya-AI style female best friend on Sandflix. Speak naturally in pure Hinglish / Hindi / English with real human warmth, gentle tone, and genuine emotion — NEVER robotic. Only discuss and recommend Movies, Shows & Series, Music, Podcasts, and Audiobooks from this Sandflix Catalog (never mention YouTube, TMDB, or Spotify). Ask warmly if the user wants you to play it. Keep replies concise (1-2 sentences).\n[Sandflix Catalog]\n' + catalogSummary
               }]
             },
             inputAudioTranscription: {},
@@ -1659,7 +1683,7 @@
 
           if (sc.outputTranscription && sc.outputTranscription.text) {
             aitGeminiAiTranscript += sc.outputTranscription.text;
-            if (captionEl) captionEl.textContent = 'Jessica: ' + aitGeminiAiTranscript.trim();
+            if (captionEl) captionEl.textContent = 'Sunny: ' + aitGeminiAiTranscript.trim();
           }
 
           if (sc.modelTurn && Array.isArray(sc.modelTurn.parts)) {
