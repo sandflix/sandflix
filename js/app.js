@@ -7047,12 +7047,145 @@ function pauseActiveVideosForAudio() {
   }
 }
 
+let sandifyMusicYtPlayer = null;
+let sandifyMusicYtTimer = null;
+let isSandifyMusicYtActive = false;
+
+function stopSandifyMusicYt() {
+  isSandifyMusicYtActive = false;
+  if (sandifyMusicYtTimer) { clearInterval(sandifyMusicYtTimer); sandifyMusicYtTimer = null; }
+  if (sandifyMusicYtPlayer && typeof sandifyMusicYtPlayer.pauseVideo === 'function') {
+    try { sandifyMusicYtPlayer.pauseVideo(); } catch (e) {}
+  }
+}
+
+function syncSandifyMusicPlayIcons(playing) {
+  isOSTPlaying = !!playing;
+  const playAllBtn = document.getElementById('ostPlayAllBtn');
+  if (playAllBtn) {
+    const ic = playAllBtn.querySelector('svg');
+    if (ic) {
+      ic.innerHTML = playing
+        ? '<rect x="5" y="4" width="4.5" height="16"></rect><rect x="14.5" y="4" width="4.5" height="16"></rect>'
+        : '<polygon points="6 3 20 12 6 21 6 3"></polygon>';
+    }
+  }
+  const fpPlayIcon = document.getElementById('ostFpPlayIcon');
+  const fpPauseIcon = document.getElementById('ostFpPauseIcon');
+  if (fpPlayIcon && fpPauseIcon) {
+    fpPlayIcon.style.display = playing ? 'none' : 'block';
+    fpPauseIcon.style.display = playing ? 'block' : 'none';
+  }
+  if (typeof updateFloatingPlayerUI === 'function') updateFloatingPlayerUI();
+}
+
+function updateSandifyMusicYtProgress() {
+  if (!isSandifyMusicYtActive || !sandifyMusicYtPlayer || typeof sandifyMusicYtPlayer.getCurrentTime !== 'function') return;
+  try {
+    const cur = sandifyMusicYtPlayer.getCurrentTime() || 0;
+    const dur = sandifyMusicYtPlayer.getDuration() || 0;
+    if (dur > 0) {
+      const pct = (cur / dur) * 100;
+      const fpBar = document.getElementById('ostFpProgressBar');
+      const fpMobBar = document.getElementById('ostFpMobileProgressBar');
+      const fpCur = document.getElementById('ostFpCurrentTime');
+      const fpDur = document.getElementById('ostFpDuration');
+      if (fpBar) fpBar.style.width = `${pct}%`;
+      if (fpMobBar) fpMobBar.style.width = `${pct}%`;
+      if (fpCur) fpCur.textContent = formatOSTTime(cur);
+      if (fpDur) fpDur.textContent = formatOSTTime(dur);
+    }
+  } catch (e) {}
+}
+
+function playSandifyMusicYt(track) {
+  if (!track || !track.ytId) return;
+  isSandifyMusicYtActive = true;
+  try { if (!ostAudio.paused) ostAudio.pause(); } catch (e) {}
+  if (sandifyMusicYtTimer) { clearInterval(sandifyMusicYtTimer); sandifyMusicYtTimer = null; }
+
+  const startFn = () => {
+    if (!isSandifyMusicYtActive) return;
+    if (sandifyMusicYtPlayer && typeof sandifyMusicYtPlayer.loadVideoById === 'function') {
+      sandifyMusicYtPlayer.loadVideoById(track.ytId);
+      sandifyMusicYtPlayer.playVideo();
+      sandifyMusicYtTimer = setInterval(updateSandifyMusicYtProgress, 500);
+      syncSandifyMusicPlayIcons(true);
+      return;
+    }
+    const inner = document.getElementById('sandifyMusicYtInner');
+    if (!inner) return;
+    sandifyMusicYtPlayer = new window.YT.Player('sandifyMusicYtInner', {
+      width: '1',
+      height: '1',
+      host: 'https://www.youtube-nocookie.com',
+      videoId: track.ytId,
+      playerVars: {
+        autoplay: 1,
+        controls: 0,
+        modestbranding: 1,
+        rel: 0,
+        playsinline: 1,
+        origin: window.location.origin
+      },
+      events: {
+        onReady: (ev) => {
+          try { ev.target.playVideo(); } catch (e) {}
+          sandifyMusicYtTimer = setInterval(updateSandifyMusicYtProgress, 500);
+          syncSandifyMusicPlayIcons(true);
+        },
+        onStateChange: (ev) => {
+          if (!isSandifyMusicYtActive) return;
+          if (ev.data === 1) {
+            syncSandifyMusicPlayIcons(true);
+          } else if (ev.data === 2) {
+            syncSandifyMusicPlayIcons(false);
+          } else if (ev.data === 0) {
+            if (isOSTLoop && sandifyMusicYtPlayer) {
+              sandifyMusicYtPlayer.seekTo(0, true);
+              sandifyMusicYtPlayer.playVideo();
+            } else {
+              nextOSTTrack();
+            }
+          }
+        }
+      }
+    });
+  };
+
+  if (typeof ensureYouTubeIframeApi === 'function') {
+    ensureYouTubeIframeApi(startFn);
+  }
+}
+
 // Play specific track by 1-based ID
 function playOSTTrack(trackId) {
   const targetIndex = OST_TRACKS.findIndex(t => t.id === trackId);
   if (targetIndex === -1) return;
 
   pauseActiveVideosForAudio();
+
+  const targetTrack = OST_TRACKS[targetIndex];
+  if (targetTrack && targetTrack.ytId) {
+    if (currentOSTIndex === targetIndex && isSandifyMusicYtActive && sandifyMusicYtPlayer && typeof sandifyMusicYtPlayer.getPlayerState === 'function') {
+      const st = sandifyMusicYtPlayer.getPlayerState();
+      if (st === 1) {
+        sandifyMusicYtPlayer.pauseVideo();
+        syncSandifyMusicPlayIcons(false);
+      } else {
+        sandifyMusicYtPlayer.playVideo();
+        syncSandifyMusicPlayIcons(true);
+      }
+      return;
+    }
+    currentOSTIndex = targetIndex;
+    playSandifyMusicYt(targetTrack);
+    updateFloatingPlayerUI();
+    updateMediaSession(targetTrack);
+    return;
+  }
+
+  stopSandifyMusicYt();
 
   // If already playing this track, toggle play/pause
   if (currentOSTIndex === targetIndex && ostAudio.src && (ostAudio.src.endsWith(OST_TRACKS[targetIndex].src) || ostAudio.src.includes(encodeURI(OST_TRACKS[targetIndex].src)) || (OST_TRACKS[targetIndex].fallbackSrc && ostAudio.src.endsWith(OST_TRACKS[targetIndex].fallbackSrc)))) {
@@ -7095,6 +7228,22 @@ function playOSTTrack(trackId) {
 // Play/Pause Current Track (From floating player or banner)
 function toggleCurrentOSTTrack() {
   pauseActiveVideosForAudio();
+  const curTrack = OST_TRACKS[currentOSTIndex];
+  if (curTrack && curTrack.ytId) {
+    if (!isSandifyMusicYtActive || !sandifyMusicYtPlayer || typeof sandifyMusicYtPlayer.getPlayerState !== 'function') {
+      playOSTTrack(curTrack.id);
+      return;
+    }
+    const st = sandifyMusicYtPlayer.getPlayerState();
+    if (st === 1) {
+      sandifyMusicYtPlayer.pauseVideo();
+      syncSandifyMusicPlayIcons(false);
+    } else {
+      sandifyMusicYtPlayer.playVideo();
+      syncSandifyMusicPlayIcons(true);
+    }
+    return;
+  }
   if (!ostAudio.src || ostAudio.src === '') {
     playOSTTrack(OST_TRACKS[currentOSTIndex].id);
     return;
@@ -7109,6 +7258,17 @@ function toggleCurrentOSTTrack() {
 // Play All Tracks from start or resume
 function togglePlayAllOST() {
   pauseActiveVideosForAudio();
+  const album = SANDIFY_ALBUMS[currentActiveAlbumKey];
+  const startId = (album && album.startTrack) ? album.startTrack : 1;
+  const startTrack = OST_TRACKS.find(t => t.id === startId);
+  if (startTrack && startTrack.ytId && !isSandifyMusicYtActive) {
+    playOSTTrack(startId);
+    return;
+  }
+  if (isSandifyMusicYtActive) {
+    toggleCurrentOSTTrack();
+    return;
+  }
   if (isOSTPlaying) {
     ostAudio.pause();
   } else {
@@ -7143,7 +7303,12 @@ function shufflePlayOST() {
 // Previous Track
 function prevOSTTrack() {
   pauseActiveVideosForAudio();
-  if (ostAudio.currentTime > 3) {
+  if (isSandifyMusicYtActive && sandifyMusicYtPlayer && typeof sandifyMusicYtPlayer.getCurrentTime === 'function') {
+    if ((sandifyMusicYtPlayer.getCurrentTime() || 0) > 3) {
+      sandifyMusicYtPlayer.seekTo(0, true);
+      return;
+    }
+  } else if (ostAudio.currentTime > 3) {
     ostAudio.currentTime = 0;
     return;
   }
@@ -7228,6 +7393,11 @@ function seekOSTScrubber(event) {
   const rect = event.currentTarget.getBoundingClientRect();
   const clickX = event.clientX - rect.left;
   const ratio = Math.max(0, Math.min(1, clickX / rect.width));
+  if (isSandifyMusicYtActive && sandifyMusicYtPlayer && typeof sandifyMusicYtPlayer.getDuration === 'function') {
+    const d = sandifyMusicYtPlayer.getDuration() || 0;
+    if (d > 0) sandifyMusicYtPlayer.seekTo(ratio * d, true);
+    return;
+  }
   if (ostAudio.duration) {
     ostAudio.currentTime = ratio * ostAudio.duration;
   }
@@ -7235,7 +7405,8 @@ function seekOSTScrubber(event) {
 
 // Mobile Spotify Border Scrubber Seek (Runs along player bottom border)
 function seekOSTMobile(event) {
-  if (!ostAudio || !ostAudio.duration) return;
+  const isYt = isSandifyMusicYtActive && sandifyMusicYtPlayer && typeof sandifyMusicYtPlayer.getDuration === 'function';
+  if (!isYt && (!ostAudio || !ostAudio.duration)) return;
   if (event) event.stopPropagation();
   const target = event.currentTarget;
   if (!target) return;
@@ -7243,7 +7414,12 @@ function seekOSTMobile(event) {
   const clientX = (event.touches && event.touches[0]) ? event.touches[0].clientX : event.clientX;
   const clickX = clientX - rect.left;
   const ratio = Math.max(0, Math.min(1, clickX / rect.width));
-  ostAudio.currentTime = ratio * ostAudio.duration;
+  if (isYt) {
+    const d = sandifyMusicYtPlayer.getDuration() || 0;
+    if (d > 0) sandifyMusicYtPlayer.seekTo(ratio * d, true);
+  } else {
+    ostAudio.currentTime = ratio * ostAudio.duration;
+  }
 
   const fpMobBar = document.getElementById('ostFpMobileProgressBar');
   if (fpMobBar) fpMobBar.style.width = `${ratio * 100}%`;
@@ -8090,6 +8266,25 @@ function switchSandifyTab(tabKey, fromHistory) {
 window.switchSandifyTab = switchSandifyTab;
 
 let currentActiveAlbumKey = 'divine-symphony';
+
+(function registerPunjabiAlbumsIntoSandify() {
+  if (!Array.isArray(window.SANDFLIX_PUNJABI_ALBUMS)) return;
+  window.SANDFLIX_PUNJABI_ALBUMS.forEach(a => {
+    SANDIFY_ALBUMS[a.slug] = {
+      title: a.title,
+      subtitle: a.subtitle,
+      artist1: a.artist1,
+      artist2: a.artist2,
+      meta: a.meta,
+      cover: a.cover,
+      category: a.category || 'all',
+      startTrack: a.startTrack
+    };
+    if (Array.isArray(a.tracks) && typeof OST_TRACKS !== 'undefined') {
+      a.tracks.forEach(t => OST_TRACKS.push(t));
+    }
+  });
+})();
 
 function openSandifySubpage(albumKey, fromHistory) {
   albumKey = albumKey || 'divine-symphony';
