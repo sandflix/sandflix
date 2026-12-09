@@ -8738,6 +8738,42 @@ let nbpYtTimer = null;
 let nbpYtEntry = null;
 let nbpYtBaseTitle = '';
 let nbpYtCurrentIndex = 0;
+let nbpYtLastSeekAt = 0;
+let nbpYtAdUnlockTimer = null;
+
+function getActiveNbpDuration() {
+  if (nbpIsYtMode && nbpYtPlayer && typeof nbpYtPlayer.getDuration === 'function') {
+    const d = nbpYtPlayer.getDuration();
+    if (d && isFinite(d) && d > 0) return d;
+  }
+  const video = document.getElementById('nbpVideo');
+  if (nbpIsTrailerMode && video) return video.duration || 241;
+  return NBP_TOTAL_DUR;
+}
+
+function skipNbpYtAd() {
+  if (!nbpIsYtMode || !nbpYtPlayer) return;
+  const modal = document.getElementById('netflixBlackPlayerModal');
+  if (modal) {
+    modal.classList.add('is-yt-ad-interactive');
+    if (nbpYtAdUnlockTimer) clearTimeout(nbpYtAdUnlockTimer);
+    nbpYtAdUnlockTimer = setTimeout(() => {
+      modal.classList.remove('is-yt-ad-interactive');
+    }, 6000);
+  }
+  try {
+    const cur = (typeof nbpYtPlayer.getCurrentTime === 'function') ? Math.floor(nbpYtPlayer.getCurrentTime() || 0) : 0;
+    const ep = (nbpYtEntry && Array.isArray(nbpYtEntry.videos)) ? nbpYtEntry.videos[nbpYtCurrentIndex] : null;
+    const vidId = (ep && ep.id) || (nbpYtEntry && nbpYtEntry.id);
+    if (vidId && typeof nbpYtPlayer.loadVideoById === 'function') {
+      nbpYtLastSeekAt = Date.now();
+      nbpYtPlayer.loadVideoById({ videoId: vidId, startSeconds: Math.max(0, cur) });
+      updateNbpPlayButton(true);
+    }
+  } catch (e) {}
+  resetNbpIdleTimer();
+}
+window.skipNbpYtAd = skipNbpYtAd;
 
 function formatNbpYtDur(sec) {
   const s = Math.max(0, Math.floor(Number(sec) || 0));
@@ -8760,10 +8796,17 @@ function renderNbpEpisodesDrawer() {
     const activeCls = idx === nbpYtCurrentIndex ? ' active' : '';
     const durStr = formatNbpYtDur(v.dur);
     const safeT = String(v.title || ('Episode ' + (idx + 1))).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    return `<button type="button" class="nbp-ep-row${activeCls}" onclick="playNbpYtEpisodeAt(${idx})">
-      <span class="nbp-ep-num">${idx + 1}</span>
-      <span class="nbp-ep-title">${safeT}</span>
-      ${durStr ? `<span class="nbp-ep-dur">${durStr}</span>` : ''}
+    const thumb = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
+    return `<button type="button" class="nbp-ep-card${activeCls}" onclick="playNbpYtEpisodeAt(${idx})">
+      <div class="nbp-ep-thumb-wrap">
+        <img src="${thumb}" alt="${safeT}" loading="lazy" decoding="async">
+        <span class="nbp-ep-thumb-badge">EP ${idx + 1}</span>
+        ${durStr ? `<span class="nbp-ep-thumb-dur">${durStr}</span>` : ''}
+      </div>
+      <div class="nbp-ep-card-meta">
+        <span class="nbp-ep-card-status">${idx === nbpYtCurrentIndex ? 'Now Playing' : 'Play Episode'}</span>
+        <span class="nbp-ep-title">${safeT}</span>
+      </div>
     </button>`;
   }).join('');
 }
@@ -8778,7 +8821,7 @@ function toggleNbpEpisodesDrawer(forceState) {
 }
 window.toggleNbpEpisodesDrawer = toggleNbpEpisodesDrawer;
 
-function playNbpYtEpisodeAt(idx) {
+function playNbpYtEpisodeAt(idx, startSec) {
   if (!nbpYtEntry || !Array.isArray(nbpYtEntry.videos) || !nbpYtEntry.videos.length) return;
   const n = nbpYtEntry.videos.length;
   nbpYtCurrentIndex = ((idx % n) + n) % n;
@@ -8789,7 +8832,8 @@ function playNbpYtEpisodeAt(idx) {
   }
   renderNbpEpisodesDrawer();
   if (nbpYtPlayer && typeof nbpYtPlayer.loadVideoById === 'function' && ep && ep.id) {
-    nbpYtPlayer.loadVideoById(ep.id);
+    nbpYtLastSeekAt = Date.now();
+    nbpYtPlayer.loadVideoById({ videoId: ep.id, startSeconds: Math.max(0, Math.floor(startSec || 0)) });
     updateNbpPlayButton(true);
   }
   resetNbpIdleTimer();
@@ -8855,7 +8899,7 @@ function updateNbpYtProgress() {
   } catch (e) {}
 }
 
-function openCleanYouTubeAnimePlayer(entry, title, historyKey) {
+function openCleanYouTubeAnimePlayer(entry, title, historyKey, startEpIdx) {
   if (!entry) return;
   const modal = document.getElementById('netflixBlackPlayerModal');
   const video = document.getElementById('nbpVideo');
@@ -8869,12 +8913,14 @@ function openCleanYouTubeAnimePlayer(entry, title, historyKey) {
   nbpIsYtMode = true;
   nbpYtEntry = entry;
   nbpYtBaseTitle = title || entry.title || 'Anime Feature';
-  nbpYtCurrentIndex = 0;
-
   const hasPlaylist = Array.isArray(entry.videos) && entry.videos.length > 0;
+  nbpYtCurrentIndex = (hasPlaylist && typeof startEpIdx === 'number')
+    ? Math.max(0, Math.min(entry.videos.length - 1, startEpIdx))
+    : 0;
 
   if (modal) {
     modal.classList.remove('is-embed-active');
+    modal.classList.remove('is-yt-ad-interactive');
     modal.classList.add('is-yt-clean');
     modal.classList.toggle('has-yt-playlist', hasPlaylist);
     modal.classList.add('active');
@@ -8901,7 +8947,7 @@ function openCleanYouTubeAnimePlayer(entry, title, historyKey) {
   }
   if (titleDisplay) {
     titleDisplay.textContent = hasPlaylist
-      ? `${nbpYtBaseTitle} • Ep 1/${entry.videos.length}`
+      ? `${nbpYtBaseTitle} • Ep ${nbpYtCurrentIndex + 1}/${entry.videos.length}`
       : nbpYtBaseTitle;
   }
   if (hasPlaylist) renderNbpEpisodesDrawer();
@@ -8944,15 +8990,16 @@ function openCleanYouTubeAnimePlayer(entry, title, historyKey) {
             updateNbpPlayButton(true);
           } else if (ev.data === 2) {
             updateNbpPlayButton(false);
-          } else if (ev.data === 0 && hasPlaylist && nbpYtCurrentIndex + 1 < entry.videos.length) {
-            playNbpYtEpisodeAt(nbpYtCurrentIndex + 1);
+          } else if (ev.data === 0) {
+            // Only pause/stop at end without auto-skipping when user is seeking
+            updateNbpPlayButton(false);
           }
         }
       }
     };
 
     if (hasPlaylist) {
-      cfg.videoId = entry.videos[0].id;
+      cfg.videoId = entry.videos[nbpYtCurrentIndex].id;
     } else if (entry.type === 'playlist' && (entry.playlistId || entry.id)) {
       playerVars.listType = 'playlist';
       playerVars.list = entry.playlistId || entry.id;
@@ -9306,7 +9353,9 @@ function nbpSeekRelative(seconds) {
   if (nbpIsYtMode || nbpIsEmbedMode || (modal && (modal.classList.contains('is-yt-clean') || modal.classList.contains('is-embed-active')))) {
     if (nbpIsYtMode && nbpYtPlayer && typeof nbpYtPlayer.getCurrentTime === 'function') {
       const cur = nbpYtPlayer.getCurrentTime() || 0;
-      const maxDur = nbpYtPlayer.getDuration() || (cur + 3600);
+      const rawDur = nbpYtPlayer.getDuration() || 0;
+      const maxDur = rawDur > 3 ? rawDur - 2 : (cur + 3600);
+      nbpYtLastSeekAt = Date.now();
       nbpYtPlayer.seekTo(Math.max(0, Math.min(maxDur, cur + seconds)), true);
       updateNbpYtProgress();
       resetNbpIdleTimer();
@@ -9331,7 +9380,9 @@ function seekGlobal(targetSec) {
   const modal = document.getElementById('netflixBlackPlayerModal');
   if (nbpIsYtMode || nbpIsEmbedMode || (modal && (modal.classList.contains('is-yt-clean') || modal.classList.contains('is-embed-active')))) {
     if (nbpIsYtMode && nbpYtPlayer && typeof nbpYtPlayer.seekTo === 'function') {
-      const maxDur = nbpYtPlayer.getDuration() || targetSec;
+      const rawDur = nbpYtPlayer.getDuration() || 0;
+      const maxDur = rawDur > 3 ? rawDur - 2 : targetSec;
+      nbpYtLastSeekAt = Date.now();
       nbpYtPlayer.seekTo(Math.max(0, Math.min(maxDur, targetSec)), true);
       updateNbpYtProgress();
       resetNbpIdleTimer();
@@ -9679,7 +9730,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const rect = scrubWrap.getBoundingClientRect();
     const clientX = getEventClientX(e);
     const pos = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-    const targetGlobalSec = pos * NBP_TOTAL_DUR;
+    const targetGlobalSec = pos * getActiveNbpDuration();
     seekGlobal(targetGlobalSec);
     if (progFill) progFill.style.width = (pos * 100) + '%';
     if (thumb) thumb.style.left = (pos * 100) + '%';
@@ -9703,7 +9754,7 @@ document.addEventListener('DOMContentLoaded', () => {
     scrubWrap.addEventListener('mousemove', (e) => {
       const rect = scrubWrap.getBoundingClientRect();
       const pos = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-      const targetSec = pos * NBP_TOTAL_DUR;
+      const targetSec = pos * getActiveNbpDuration();
       if (tooltip) {
         tooltip.style.left = (pos * 100) + '%';
       }
@@ -9736,13 +9787,19 @@ document.addEventListener('DOMContentLoaded', () => {
   // Volume Slider
   if (volSlider) {
     volSlider.addEventListener('input', (e) => {
-      video.volume = parseFloat(e.target.value);
-      video.muted = (video.volume === 0);
+      const v = parseFloat(e.target.value);
+      if (nbpIsYtMode && nbpYtPlayer && typeof nbpYtPlayer.setVolume === 'function') {
+        nbpYtPlayer.setVolume(Math.round(v * 100));
+        if (v === 0) nbpYtPlayer.mute(); else nbpYtPlayer.unMute();
+      } else {
+        video.volume = v;
+        video.muted = (v === 0);
+      }
       const volHigh = document.getElementById('nbpVolHigh');
       const volMute = document.getElementById('nbpVolMute');
       if (volHigh && volMute) {
-        volHigh.style.display = video.muted ? 'none' : 'block';
-        volMute.style.display = video.muted ? 'block' : 'none';
+        volHigh.style.display = (v === 0) ? 'none' : 'block';
+        volMute.style.display = (v === 0) ? 'block' : 'none';
       }
     });
   }
@@ -11131,6 +11188,38 @@ function openMovieDetailsModal(movieKey, fromHistory) {
   if (dirEl) dirEl.textContent = item.director || (item.title === 'RAMAYANA: PART ONE' ? 'Nitesh Tiwari' : 'Acclaimed Director');
   if (musicEl) musicEl.textContent = item.music || (item.title === 'RAMAYANA: PART ONE' ? 'Hans Zimmer & A. R. Rahman' : 'Original Motion Picture Score');
   if (genEl) genEl.textContent = item.genres || (item.title === 'RAMAYANA: PART ONE' ? 'Mythology, Action & Adventure, Period Drama' : 'Cinema, Drama');
+
+  const epWrap = document.getElementById('nModalEpisodesWrap');
+  const epGrid = document.getElementById('nModalEpisodesGrid');
+  const epCount = document.getElementById('nModalEpisodesCount');
+  if (epWrap && epGrid) {
+    const embedInfo = (typeof SANDFLIX_EMBED_MOVIES !== 'undefined' && SANDFLIX_EMBED_MOVIES[movieKey]) || null;
+    const tmdbKey = embedInfo ? String(embedInfo.tmdb) : '';
+    const ytEntry = (tmdbKey && window.SANDFLIX_ANIME_YT_FALLBACKS && window.SANDFLIX_ANIME_YT_FALLBACKS[tmdbKey]) || null;
+    const vids = (ytEntry && Array.isArray(ytEntry.videos)) ? ytEntry.videos : [];
+    if (vids.length > 0) {
+      epWrap.style.display = 'block';
+      if (epCount) epCount.textContent = vids.length + ' Videos';
+      epGrid.innerHTML = vids.map((v, idx) => {
+        const safeT = String(v.title || ('Episode ' + (idx + 1))).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const durStr = formatNbpYtDur(v.dur);
+        const thumb = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
+        return `<button type="button" class="n-modal-ep-card" onclick="closeMovieDetailsModal(true); openCleanYouTubeAnimePlayer(window.SANDFLIX_ANIME_YT_FALLBACKS['${tmdbKey}'], '${String(item.title || '').replace(/'/g, "\\'")}', '${String(movieKey).replace(/'/g, "\\'")}', ${idx});">
+          <div class="nbp-ep-thumb-wrap">
+            <img src="${thumb}" alt="${safeT}" loading="lazy" decoding="async">
+            <span class="nbp-ep-thumb-badge">EP ${idx + 1}</span>
+            ${durStr ? `<span class="nbp-ep-thumb-dur">${durStr}</span>` : ''}
+          </div>
+          <div class="n-modal-ep-card-body">
+            <div class="n-modal-ep-card-title">${safeT}</div>
+          </div>
+        </button>`;
+      }).join('');
+    } else {
+      epWrap.style.display = 'none';
+      epGrid.innerHTML = '';
+    }
+  }
 
   modal.classList.add('active');
   modal.setAttribute('aria-hidden', 'false');
