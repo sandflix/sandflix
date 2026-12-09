@@ -27,7 +27,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/android-chrome-192x192.png?v=3">
   <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/android-chrome-512x512.png?v=3">
 
-  <link rel="stylesheet" href="css/style.css?v=20261209_anime_ep_cards_v1">
+  <link rel="stylesheet" href="css/style.css?v=20261209_anime_ep_autonext_v1">
 
   <!-- Exact Netflix Desktop Pill Search Capsule Styling (1:1 Replica of Netflix Desktop Reference) -->
 
@@ -3450,7 +3450,7 @@
       <video id="nbpVideo" preload="none" playsinline webkit-playsinline x-webkit-airplay="allow">
         <source src="https://github.com/86parm-hub/ramayana/releases/download/v1.0/Ramayana.Part1.Act1.mp4#t=3" type="video/mp4">
       </video>
-      <iframe id="nbpEmbedIframe" class="nbp-embed-iframe" src="" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation allow-popups allow-popups-to-escape-sandbox allow-downloads" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="display:none;"></iframe>
+      <iframe id="nbpEmbedIframe" class="nbp-embed-iframe" src="" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="display:none;"></iframe>
       <div id="nbpYtMount" style="display:none;"></div>
       <img src="assets/images/sandflix_logo.png?v=5" alt="SANDFLIX" class="nbp-yt-corner-logo" aria-hidden="true">
       <div class="nbp-ambient-vignette"></div>
@@ -3529,12 +3529,6 @@
       </div>
       <div class="nbp-episodes-list" id="nbpEpisodesList"></div>
     </div>
-
-    <!-- Skip Ad Now Button (Shown in Clean YouTube Anime Player) -->
-    <button type="button" class="nbp-skip-ad-btn" id="nbpSkipAdBtn" onclick="skipNbpYtAd()" title="Skip Ad Now">
-      <span>Skip Ad Now</span>
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="4 5 14 12 4 19 4 5"></polygon><rect x="16" y="5" width="3" height="14"></rect></svg>
-    </button>
 
     <!-- Bottom Controls Overlay (Netflix 1:1 Layout) -->
     <div class="nbp-controls-bar" id="nbpControlsBar">
@@ -3617,8 +3611,12 @@
           </div>
         </div>
 
-        <!-- Center Movie Title (Netflix Style) -->
+        <!-- Center Movie Title + Live Episode Thumbnail Card -->
         <div class="nbp-ctrl-center">
+          <button type="button" class="nbp-now-playing-ep-card" id="nbpNowPlayingEpCard" onclick="toggleNbpEpisodesDrawer()" title="Click to view all Episodes">
+            <img id="nbpNowPlayingEpThumb" src="" alt="Current Episode" decoding="async">
+            <span class="nbp-np-ep-badge" id="nbpNowPlayingEpBadge">EP 1</span>
+          </button>
           <span class="nbp-center-title" id="nbpCenterTitle">Ramayana: Part One</span>
         </div>
 
@@ -3729,7 +3727,7 @@
   <script src="js/podcasts-categories-data.js?v=20261201_v221_top10_50_cards_loop"></script>
   <script src="js/anime-rows-data.js?v=20261209_anime_episodes_v1"></script>
   <script src="js/anime-playlists-data.js?v=20261209_anime_episodes_v2"></script>
-  <script src="js/app.js?v=20261209_anime_ep_cards_v1"></script>
+  <script src="js/app.js?v=20261209_anime_ep_autonext_v1"></script>
 </body>
 
 </html>
