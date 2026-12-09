@@ -7514,7 +7514,7 @@ function updateFloatingPlayerUI() {
   const artist = document.getElementById('ostFpArtist');
   const dur = document.getElementById('ostFpDuration');
   
-  if (thumb) thumb.src = track.banner;
+  if (thumb) thumb.src = track.banner || track.cover || '';
   if (title) title.textContent = track.title;
   if (tag) tag.textContent = track.tag || '';
   if (artist) artist.innerHTML = track.artist;
