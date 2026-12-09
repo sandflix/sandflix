@@ -8438,6 +8438,7 @@ window.selectMusicCategory = selectMusicCategory;
 (function registerPunjabiAlbumsIntoSandify() {
   registerExternalMusicAlbums(window.SANDFLIX_PUNJABI_ALBUMS);
   registerExternalMusicAlbums(window.SANDFLIX_CATEGORY_ALBUMS);
+  registerExternalMusicAlbums(window.SANDFLIX_RAJASTHANI_ALBUMS);
   applyCurrentMusicCategoryFilter();
 })();
 
