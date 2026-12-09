@@ -237,24 +237,131 @@
   var sunnyCurX = 0;
   var sunnyCurY = 0;
   var sunnyLastPointerAt = 0;
+  var sunnyActivityIdx = 0;
+  var sunnyActivityLock = false;
+  var sunnyAudioCtx = null;
 
-  function triggerSunnyBlink(doubleChance) {
+  function getSunnyAudioCtx() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!sunnyAudioCtx) {
+      sunnyAudioCtx = new AC();
+    }
+    if (sunnyAudioCtx.state === 'suspended') {
+      try { sunnyAudioCtx.resume(); } catch (e) {}
+    }
+    return sunnyAudioCtx;
+  }
+
+  function playSunnyTone(ctx, freq, startOffset, duration, type, gainPeak, endFreq) {
+    try {
+      var now = ctx.currentTime + startOffset;
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      if (endFreq) {
+        osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
+      }
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(gainPeak || 0.14, now + 0.018);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    } catch (e) {}
+  }
+
+  function playSunnyActivitySfx(idx) {
+    var ctx = getSunnyAudioCtx();
+    if (!ctx) return;
+    if (idx === 0) {
+      // Happy Jump: cheerful ascending chime
+      playSunnyTone(ctx, 523.25, 0.00, 0.16, 'triangle', 0.15);
+      playSunnyTone(ctx, 659.25, 0.08, 0.18, 'triangle', 0.15);
+      playSunnyTone(ctx, 783.99, 0.16, 0.28, 'sine', 0.16, 880);
+    } else if (idx === 1) {
+      // Playful Wink: bright sparkle bell
+      playSunnyTone(ctx, 880.00, 0.00, 0.15, 'sine', 0.13);
+      playSunnyTone(ctx, 1318.51, 0.07, 0.30, 'sine', 0.15);
+    } else if (idx === 2) {
+      // 360 Twirl: whoosh + pop
+      playSunnyTone(ctx, 330.00, 0.00, 0.32, 'sine', 0.12, 990);
+      playSunnyTone(ctx, 1046.50, 0.28, 0.22, 'triangle', 0.14);
+    } else if (idx === 3) {
+      // Cute Groove: bouncy 4-note riff
+      playSunnyTone(ctx, 392.00, 0.00, 0.13, 'triangle', 0.14);
+      playSunnyTone(ctx, 493.88, 0.11, 0.13, 'triangle', 0.14);
+      playSunnyTone(ctx, 587.33, 0.22, 0.13, 'triangle', 0.14);
+      playSunnyTone(ctx, 783.99, 0.33, 0.26, 'sine', 0.15);
+    } else {
+      // Peekaboo Pop: dip into fanfare chord
+      playSunnyTone(ctx, 440.00, 0.00, 0.14, 'sine', 0.11, 310);
+      playSunnyTone(ctx, 523.25, 0.22, 0.32, 'triangle', 0.13);
+      playSunnyTone(ctx, 659.25, 0.24, 0.32, 'sine', 0.12);
+      playSunnyTone(ctx, 1046.50, 0.26, 0.34, 'sine', 0.12);
+    }
+  }
+
+  var SUNNY_ACTIVITIES = [
+    { cls: 'sunny-act-jump', badge: 'Yay! \u2728', duration: 850 },
+    { cls: 'sunny-act-wink', badge: 'Hehe~ \uD83D\uDE09', duration: 900 },
+    { cls: 'sunny-act-spin', badge: 'Wheee! \uD83D\uDCAB', duration: 920 },
+    { cls: 'sunny-act-dance', badge: 'Groove~ \uD83C\uDFB5', duration: 980 },
+    { cls: 'sunny-act-peekaboo', badge: 'Ta-da! \uD83C\uDF89', duration: 950 }
+  ];
+
+  function triggerSunnyActivity() {
     var stage = document.getElementById('sunnyMascotStage');
-    if (!stage) return;
-    stage.classList.add('is-blinking');
+    if (!stage || sunnyActivityLock) return;
+    sunnyActivityLock = true;
+
+    var act = SUNNY_ACTIVITIES[sunnyActivityIdx % SUNNY_ACTIVITIES.length];
+    var usedIdx = sunnyActivityIdx % SUNNY_ACTIVITIES.length;
+    sunnyActivityIdx = (sunnyActivityIdx + 1) % SUNNY_ACTIVITIES.length;
+
+    SUNNY_ACTIVITIES.forEach(function (a) { stage.classList.remove(a.cls); });
+    void stage.offsetWidth;
+    stage.classList.add(act.cls);
+
+    var badgeEl = document.getElementById('sunnyActivityBadge');
+    if (badgeEl) {
+      badgeEl.textContent = act.badge;
+      badgeEl.classList.remove('is-visible');
+      void badgeEl.offsetWidth;
+      badgeEl.classList.add('is-visible');
+    }
+
+    playSunnyActivitySfx(usedIdx);
+
     setTimeout(function () {
       var st = document.getElementById('sunnyMascotStage');
-      if (st) st.classList.remove('is-blinking');
-      if (doubleChance && Math.random() < 0.22) {
+      if (st) st.classList.remove(act.cls);
+      if (badgeEl) badgeEl.classList.remove('is-visible');
+      sunnyActivityLock = false;
+    }, act.duration);
+  }
+
+  function triggerSunnyBlink(doubleChance) {
+    var stages = document.querySelectorAll('.sunny-mascot-stage');
+    if (!stages.length) return;
+    stages.forEach(function (st) { st.classList.add('is-blinking'); });
+    setTimeout(function () {
+      document.querySelectorAll('.sunny-mascot-stage').forEach(function (st) {
+        st.classList.remove('is-blinking');
+      });
+      if (doubleChance && Math.random() < 0.24) {
         setTimeout(function () {
-          var st2 = document.getElementById('sunnyMascotStage');
-          if (!st2) return;
-          st2.classList.add('is-blinking');
+          document.querySelectorAll('.sunny-mascot-stage').forEach(function (st) {
+            st.classList.add('is-blinking');
+          });
           setTimeout(function () {
-            var st3 = document.getElementById('sunnyMascotStage');
-            if (st3) st3.classList.remove('is-blinking');
+            document.querySelectorAll('.sunny-mascot-stage').forEach(function (st) {
+              st.classList.remove('is-blinking');
+            });
           }, 115);
-        }, 140);
+        }, 145);
       }
     }, 125);
   }
@@ -263,7 +370,7 @@
     if (sunnyBlinkTimer) clearTimeout(sunnyBlinkTimer);
     var delay = 2200 + Math.random() * 3200;
     sunnyBlinkTimer = setTimeout(function () {
-      if (document.getElementById('sunnyMascotStage')) {
+      if (document.querySelector('.sunny-mascot-stage')) {
         triggerSunnyBlink(true);
       }
       scheduleNextSunnyBlink();
@@ -274,7 +381,7 @@
     if (sunnyIdleTimer) clearTimeout(sunnyIdleTimer);
     sunnyIdleTimer = setTimeout(function () {
       var now = Date.now();
-      if (now - sunnyLastPointerAt >= 2600 && document.getElementById('sunnyMascotStage')) {
+      if (now - sunnyLastPointerAt >= 2600 && document.querySelector('.sunny-mascot-stage')) {
         var angle = Math.random() * Math.PI * 2;
         var mag = Math.random() < 0.25 ? 0 : (0.35 + Math.random() * 0.45);
         sunnyTargetX = Math.cos(angle) * mag;
@@ -286,11 +393,14 @@
 
   function updateSunnyTargetFromPointer(clientX, clientY) {
     var stage = document.getElementById('sunnyMascotStage');
+    if (!stage || !stage.offsetParent) {
+      stage = document.querySelector('.sunny-orb-stage');
+    }
     if (!stage) return;
     var rect = stage.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
-    var cx = rect.left + rect.width * 0.51;
-    var cy = rect.top + rect.height * 0.45;
+    var cx = rect.left + rect.width * 0.5;
+    var cy = rect.top + rect.height * 0.46;
     var dx = clientX - cx;
     var dy = clientY - cy;
     var dist = Math.hypot(dx, dy);
@@ -299,34 +409,79 @@
       sunnyTargetY = 0;
       return;
     }
-    // Smoothly saturate gaze over ~180px radius so nearby & far cursor both feel natural
-    var norm = Math.min(1, dist / 180);
+    var norm = Math.min(1, dist / 200);
     sunnyTargetX = (dx / dist) * norm;
     sunnyTargetY = (dy / dist) * norm;
     sunnyLastPointerAt = Date.now();
   }
 
   function runSunnyEyeLoop() {
-    var leftP = document.getElementById('sunnyPupilLeft');
-    var rightP = document.getElementById('sunnyPupilRight');
-    if (leftP && rightP) {
-      sunnyCurX += (sunnyTargetX - sunnyCurX) * 0.16;
-      sunnyCurY += (sunnyTargetY - sunnyCurY) * 0.16;
-      var maxPx = 4.2;
-      var tx = (sunnyCurX * maxPx).toFixed(2);
-      var ty = (sunnyCurY * maxPx * 0.85).toFixed(2);
-      var tf = 'translate3d(' + tx + 'px,' + ty + 'px,0)';
-      leftP.style.transform = tf;
-      rightP.style.transform = tf;
+    var stages = document.querySelectorAll('.sunny-mascot-stage');
+    if (stages.length) {
+      sunnyCurX += (sunnyTargetX - sunnyCurX) * 0.14;
+      sunnyCurY += (sunnyTargetY - sunnyCurY) * 0.14;
+
+      var eyePxX = (sunnyCurX * 1.65).toFixed(2);
+      var eyePxY = (sunnyCurY * 1.35).toFixed(2);
+      var eyeTf = 'translate3d(' + eyePxX + 'px,' + eyePxY + 'px,0)';
+
+      var rotY = (sunnyCurX * 11.5).toFixed(2);
+      var rotX = (-sunnyCurY * 9.0).toFixed(2);
+      var shiftX = (sunnyCurX * 3.8).toFixed(2);
+      var shiftY = (sunnyCurY * 2.8).toFixed(2);
+      var headTf = 'perspective(360px) translate3d(' + shiftX + 'px,' + shiftY + 'px,0) rotateY(' + rotY + 'deg) rotateX(' + rotX + 'deg)';
+
+      stages.forEach(function (st) {
+        var head = st.querySelector('.sunny-mascot-head-tilt');
+        if (head) head.style.transform = headTf;
+        var pupils = st.querySelectorAll('.sunny-pupil');
+        for (var i = 0; i < pupils.length; i++) {
+          pupils[i].style.transform = eyeTf;
+        }
+      });
     }
     sunnyRafId = requestAnimationFrame(runSunnyEyeLoop);
   }
 
+  function buildSunnyMascotInnerHTML() {
+    return (
+      '<div class="sunny-mascot-head-tilt">' +
+        '<img src="assets/images/sandflix_ai_buddy_base.png?v=1" alt="Sunny AI" class="sunny-welcome-logo">' +
+        '<img src="assets/images/sandflix_ai_ribbon.png?v=1" alt="" class="sunny-mascot-ribbon" aria-hidden="true">' +
+        '<div class="sunny-eye sunny-eye-left" aria-hidden="true">' +
+          '<div class="sunny-eye-socket">' +
+            '<div class="sunny-pupil">' +
+              '<span class="sunny-catchlight sunny-catchlight-lg"></span>' +
+              '<span class="sunny-catchlight sunny-catchlight-sm"></span>' +
+            '</div>' +
+            '<div class="sunny-eyelid sunny-eyelid-top"></div>' +
+            '<div class="sunny-eyelid sunny-eyelid-bottom"></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="sunny-eye sunny-eye-right" aria-hidden="true">' +
+          '<div class="sunny-eye-socket">' +
+            '<div class="sunny-pupil">' +
+              '<span class="sunny-catchlight sunny-catchlight-lg"></span>' +
+              '<span class="sunny-catchlight sunny-catchlight-sm"></span>' +
+            '</div>' +
+            '<div class="sunny-eyelid sunny-eyelid-top"></div>' +
+            '<div class="sunny-eyelid sunny-eyelid-bottom"></div>' +
+          '</div>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
   function initSunnyMascotLife() {
     var stage = document.getElementById('sunnyMascotStage');
-    if (stage && !stage.dataset.blinkBound) {
-      stage.dataset.blinkBound = '1';
-      stage.addEventListener('click', function () { triggerSunnyBlink(false); });
+    if (stage && !stage.dataset.activityBound) {
+      stage.dataset.activityBound = '1';
+      stage.addEventListener('click', function () { triggerSunnyActivity(); });
+    }
+    var orbStage = document.getElementById('sunnyOrbMascotStage');
+    if (orbStage && !orbStage.dataset.hydrated) {
+      orbStage.dataset.hydrated = '1';
+      orbStage.innerHTML = buildSunnyMascotInnerHTML();
     }
     if (sunnyMascotControllerInit) return;
     sunnyMascotControllerInit = true;
@@ -358,30 +513,10 @@
     list.innerHTML =
       '<div class="sunny-welcome-wrap" id="aitWelcomeScreen">' +
         '<div class="sunny-welcome-logo-ring">' +
-          '<div class="sunny-mascot-stage" id="sunnyMascotStage">' +
-            '<img src="assets/images/sandflix_ai_buddy_base.png?v=1" alt="Sunny AI" class="sunny-welcome-logo">' +
-            '<img src="assets/images/sandflix_ai_ribbon.png?v=1" alt="" class="sunny-mascot-ribbon" aria-hidden="true">' +
-            '<div class="sunny-eye sunny-eye-left" aria-hidden="true">' +
-              '<div class="sunny-eye-socket">' +
-                '<div class="sunny-pupil" id="sunnyPupilLeft">' +
-                  '<span class="sunny-catchlight sunny-catchlight-lg"></span>' +
-                  '<span class="sunny-catchlight sunny-catchlight-sm"></span>' +
-                '</div>' +
-                '<div class="sunny-eyelid sunny-eyelid-top"></div>' +
-                '<div class="sunny-eyelid sunny-eyelid-bottom"></div>' +
-              '</div>' +
-            '</div>' +
-            '<div class="sunny-eye sunny-eye-right" aria-hidden="true">' +
-              '<div class="sunny-eye-socket">' +
-                '<div class="sunny-pupil" id="sunnyPupilRight">' +
-                  '<span class="sunny-catchlight sunny-catchlight-lg"></span>' +
-                  '<span class="sunny-catchlight sunny-catchlight-sm"></span>' +
-                '</div>' +
-                '<div class="sunny-eyelid sunny-eyelid-top"></div>' +
-                '<div class="sunny-eyelid sunny-eyelid-bottom"></div>' +
-              '</div>' +
-            '</div>' +
+          '<div class="sunny-mascot-stage" id="sunnyMascotStage" title="Click Sunny for a fun surprise!">' +
+            buildSunnyMascotInnerHTML() +
           '</div>' +
+          '<span class="sunny-activity-badge" id="sunnyActivityBadge" aria-live="polite"></span>' +
         '</div>' +
         '<h2 class="sunny-welcome-title">Hey, I\'m Sunny</h2>' +
         '<p class="sunny-welcome-sub">Your Sandflix AI Assistant &bull; Ask anything or tap a prompt to start</p>' +
@@ -503,6 +638,7 @@
       if (voicePanel) voicePanel.classList.add('active');
       if (chatBtn) chatBtn.classList.remove('active');
       if (voiceBtn) voiceBtn.classList.add('active');
+      initSunnyMascotLife();
     } else {
       stopAiTalkLiveCall();
       if (voicePanel) voicePanel.classList.remove('active');
