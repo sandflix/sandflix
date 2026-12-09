@@ -18509,13 +18509,27 @@ body.has-yt-mini-bar #gallery-view {
   border-radius: 3px;
 }
 
+#netflixBlackPlayerModal.has-yt-playlist .nbp-ctrl-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#netflixBlackPlayerModal.has-yt-playlist #nbpBtnEpisodes {
+  margin-right: 2px;
+  flex: 0 0 auto;
+}
+
 #netflixBlackPlayerModal.has-yt-playlist .nbp-now-playing-ep-card {
   display: inline-flex;
+  flex: 0 0 auto;
 }
 
 .nbp-right-ep-card {
-  margin-right: 0;
-  margin-left: 8px;
+  margin-right: 4px;
+  margin-left: 0;
+  width: 64px;
+  height: 36px;
 }
 
 #netflixBlackPlayerModal .nbp-ctrl-center {
