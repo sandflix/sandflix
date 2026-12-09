@@ -7571,6 +7571,7 @@ function handleSandifySearchInput(val) {
   const resultsEl = document.getElementById('sandifySearchResults');
   const albumsHeader = document.getElementById('sandifyAlbumsHeader');
   const albumsGrid = document.getElementById('sandifyAlbumsGrid');
+  const musicChipsEl = document.getElementById('musicFilterChips');
 
   if (clearBtn) clearBtn.style.display = sandifySearchQuery.length > 0 ? 'flex' : 'none';
 
@@ -7580,12 +7581,15 @@ function handleSandifySearchInput(val) {
       resultsEl.style.display = 'none';
       resultsEl.innerHTML = '';
     }
+    if (musicChipsEl) musicChipsEl.style.display = '';
     if (albumsHeader) albumsHeader.style.display = '';
     if (albumsGrid) albumsGrid.style.display = '';
+    if (typeof applyCurrentMusicCategoryFilter === 'function') applyCurrentMusicCategoryFilter();
     return;
   }
 
   if (chipsEl) chipsEl.style.display = 'flex';
+  if (musicChipsEl) musicChipsEl.style.display = 'none';
   if (albumsHeader) albumsHeader.style.display = 'none';
   if (albumsGrid) albumsGrid.style.display = 'none';
   if (resultsEl) resultsEl.style.display = 'block';
@@ -8267,9 +8271,49 @@ window.switchSandifyTab = switchSandifyTab;
 
 let currentActiveAlbumKey = 'divine-symphony';
 
-(function registerPunjabiAlbumsIntoSandify() {
-  if (!Array.isArray(window.SANDFLIX_PUNJABI_ALBUMS)) return;
-  window.SANDFLIX_PUNJABI_ALBUMS.forEach(a => {
+const MUSIC_ALBUM_CATEGORIES_MAP = {
+  'divine-symphony': 'sanatan ost classical',
+  'hanuman-divine': 'sanatan motivational ost',
+  'moosetape': 'punjabi hiphop workout',
+  'sidhu-classics': 'punjabi hiphop motivational',
+  'arijit-singh': 'romance bollywood sad pop',
+  'nusrat-fateh-ali-khan': 'sufi classical romance',
+  'no-name': 'punjabi hiphop',
+  'pbx-1': 'punjabi hiphop party',
+  'sidhu-singles': 'punjabi hiphop workout',
+  'stronger-soul': 'motivational workout',
+  'sidhu-moose-wala': 'punjabi hiphop workout',
+  'diljit-dosanjh': 'punjabi pop party romance',
+  'karan-aujla': 'punjabi hiphop pop party',
+  'shubh': 'punjabi hiphop workout',
+  'ap-dhillon': 'punjabi pop hiphop romance',
+  'parmish-verma': 'punjabi hiphop motivational',
+  'amrinder-gill': 'punjabi romance sad sufi',
+  'gurdas-maan': 'punjabi sufi classical',
+  'jass-manak': 'punjabi romance pop',
+  'guru-randhawa': 'punjabi pop party romance',
+  'garry-sandhu': 'punjabi pop romance',
+  'harrdy-sandhu': 'punjabi pop party romance',
+  'b-praak': 'punjabi sad romance bollywood',
+  'mankirt-aulakh': 'punjabi party sad',
+  'ranjit-bawa': 'punjabi classical motivational',
+  'satinder-sartaaj': 'punjabi sufi classical romance',
+  'jazzy-b': 'punjabi party classical',
+  'gippy-grewal': 'punjabi party pop',
+  'sunanda-sharma': 'punjabi pop party romance',
+  'nimrat-khaira': 'punjabi romance pop classical',
+  'gurlez-akhtar': 'punjabi party pop',
+  'asees-kaur': 'punjabi romance bollywood pop',
+  'miss-pooja': 'punjabi party classical',
+  'jasmine-sandlas': 'punjabi pop party hiphop',
+  'kaur-b': 'punjabi pop party'
+};
+
+let currentMusicCategory = 'all';
+
+function registerExternalMusicAlbums(albumList) {
+  if (!Array.isArray(albumList)) return;
+  albumList.forEach(a => {
     SANDIFY_ALBUMS[a.slug] = {
       title: a.title,
       subtitle: a.subtitle,
@@ -8278,12 +8322,123 @@ let currentActiveAlbumKey = 'divine-symphony';
       meta: a.meta,
       cover: a.cover,
       category: a.category || 'all',
+      categories: a.categories || MUSIC_ALBUM_CATEGORIES_MAP[a.slug] || a.category || 'all',
       startTrack: a.startTrack
     };
     if (Array.isArray(a.tracks) && typeof OST_TRACKS !== 'undefined') {
-      a.tracks.forEach(t => OST_TRACKS.push(t));
+      a.tracks.forEach(t => {
+        if (!OST_TRACKS.some(x => x.id === t.id)) {
+          OST_TRACKS.push(t);
+        }
+      });
     }
   });
+  tagAllMusicAlbumCards();
+}
+window.registerExternalMusicAlbums = registerExternalMusicAlbums;
+
+function tagAllMusicAlbumCards() {
+  const grid = document.getElementById('sandifyAlbumsGrid');
+  if (!grid) return;
+  grid.querySelectorAll('.spotify-music-card').forEach(card => {
+    if (card.getAttribute('data-categories')) return;
+    const onclickAttr = card.getAttribute('onclick') || '';
+    const m = onclickAttr.match(/openSandifySubpage\(['"]([^'"]+)['"]/);
+    const slug = card.getAttribute('data-album-slug') || (m ? m[1] : '');
+    if (slug) {
+      card.setAttribute('data-album-slug', slug);
+      const mapped = MUSIC_ALBUM_CATEGORIES_MAP[slug] || (SANDIFY_ALBUMS[slug] && SANDIFY_ALBUMS[slug].categories) || 'all';
+      card.setAttribute('data-categories', mapped);
+    }
+  });
+}
+
+function applyCurrentMusicCategoryFilter() {
+  tagAllMusicAlbumCards();
+  const grid = document.getElementById('sandifyAlbumsGrid');
+  if (!grid) return;
+  const cards = grid.querySelectorAll('.spotify-music-card');
+  let visibleCount = 0;
+  cards.forEach(card => {
+    const cats = (card.getAttribute('data-categories') || 'all').split(/\s+/);
+    const match = currentMusicCategory === 'all' || cats.includes(currentMusicCategory);
+    card.style.display = match ? '' : 'none';
+    if (match) visibleCount++;
+  });
+  const badge = document.querySelector('#sandifyAlbumsHeader .sandify-badge-count');
+  if (badge) {
+    badge.textContent = currentMusicCategory === 'all'
+      ? `${visibleCount} Albums`
+      : `${visibleCount} ${visibleCount === 1 ? 'Album' : 'Albums'}`;
+  }
+}
+window.applyCurrentMusicCategoryFilter = applyCurrentMusicCategoryFilter;
+
+function toggleMusicCategoryDropdown(event) {
+  if (event) event.stopPropagation();
+  const menu = document.getElementById('musicCatDropdownMenu');
+  const btn = document.getElementById('musicCatDropdownBtn');
+  if (!menu) return;
+  const open = menu.classList.toggle('show');
+  if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+
+function selectMusicCategory(filterKey, label, el) {
+  currentMusicCategory = filterKey || 'all';
+  const menu = document.getElementById('musicCatDropdownMenu');
+  const allBtn = document.getElementById('musicAllChip');
+  const catBtn = document.getElementById('musicCatDropdownBtn');
+  const lblEl = document.getElementById('currentMusicCatLabel');
+
+  if (menu) menu.classList.remove('show');
+  if (catBtn) catBtn.setAttribute('aria-expanded', 'false');
+
+  document.querySelectorAll('#musicFilterChips .sandify-s-chip[data-music-cat]').forEach(chip => {
+    chip.classList.toggle('active', chip.getAttribute('data-music-cat') === currentMusicCategory);
+  });
+
+  if (currentMusicCategory === 'all') {
+    if (allBtn) allBtn.classList.add('active');
+    if (catBtn) catBtn.classList.remove('active');
+    if (lblEl) lblEl.textContent = 'Categories';
+  } else {
+    if (allBtn) allBtn.classList.remove('active');
+    if (catBtn) catBtn.classList.add('active');
+    if (lblEl) lblEl.textContent = label || 'Categories';
+  }
+
+  if (menu) {
+    menu.querySelectorAll('a').forEach(a => a.classList.remove('active'));
+    if (el && el.tagName === 'A') {
+      el.classList.add('active');
+    } else {
+      const targetLink = Array.from(menu.querySelectorAll('a')).find(a =>
+        (a.getAttribute('onclick') || '').includes(`'${currentMusicCategory}'`)
+      );
+      if (targetLink) targetLink.classList.add('active');
+    }
+  }
+
+  applyCurrentMusicCategoryFilter();
+}
+
+document.addEventListener('click', (e) => {
+  const dd = document.getElementById('musicCatDropdown');
+  const menu = document.getElementById('musicCatDropdownMenu');
+  const btn = document.getElementById('musicCatDropdownBtn');
+  if (menu && dd && !dd.contains(e.target)) {
+    menu.classList.remove('show');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+});
+
+window.toggleMusicCategoryDropdown = toggleMusicCategoryDropdown;
+window.selectMusicCategory = selectMusicCategory;
+
+(function registerPunjabiAlbumsIntoSandify() {
+  registerExternalMusicAlbums(window.SANDFLIX_PUNJABI_ALBUMS);
+  registerExternalMusicAlbums(window.SANDFLIX_CATEGORY_ALBUMS);
+  applyCurrentMusicCategoryFilter();
 })();
 
 function openSandifySubpage(albumKey, fromHistory) {

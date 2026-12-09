@@ -2397,6 +2397,42 @@
         <!-- Live Spotify Search Results Container -->
         <div class="sandify-search-results" id="sandifySearchResults" style="display: none;"></div>
 
+        <div class="sandify-hub-chips podcast-chips-with-dropdown" id="musicFilterChips" style="margin-bottom: 18px;">
+          <button class="sandify-s-chip active" id="musicAllChip" onclick="selectMusicCategory('all', 'Categories', this)">All Music</button>
+          <div class="netflix-genre-dropdown podcast-cat-dropdown" id="musicCatDropdown">
+            <button class="sandify-s-chip podcast-cat-btn" id="musicCatDropdownBtn" onclick="toggleMusicCategoryDropdown(event)" aria-haspopup="true" aria-expanded="false">
+              <span id="currentMusicCatLabel">Categories</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><polygon points="7 10 12 15 17 10"></polygon></svg>
+            </button>
+            <div class="genre-dropdown-menu" id="musicCatDropdownMenu">
+              <a href="javascript:void(0)" class="genre-all-link active" onclick="selectMusicCategory('all', 'Categories', this)">All Categories</a>
+              <a href="javascript:void(0)" onclick="selectMusicCategory('punjabi', 'Punjabi', this)">Punjabi</a>
+              <a href="javascript:void(0)" onclick="selectMusicCategory('rajasthani', 'Rajasthani', this)">Rajasthani</a>
+              <a href="javascript:void(0)" onclick="selectMusicCategory('romance', 'Romance &amp; Love', this)">Romance &amp; Love</a>
+              <a href="javascript:void(0)" onclick="selectMusicCategory('hiphop', 'Hip-Hop &amp; Rap', this)">Hip-Hop &amp; Rap</a>
+              <a href="javascript:void(0)" onclick="selectMusicCategory('pop', 'Pop', this)">Pop</a>
+              <a href="javascript:void(0)" onclick="selectMusicCategory('sanatan', 'Sanatan &amp; Devotional', this)">Sanatan &amp; Devotional</a>
+              <a href="javascript:void(0)" onclick="selectMusicCategory('motivational', 'Motivational', this)">Motivational</a>
+              <a href="javascript:void(0)" onclick="selectMusicCategory('bollywood', 'Bollywood &amp; Hindi', this)">Bollywood &amp; Hindi</a>
+              <a href="javascript:void(0)" onclick="selectMusicCategory('sufi', 'Sufi &amp; Qawwali', this)">Sufi &amp; Qawwali</a>
+              <a href="javascript:void(0)" onclick="selectMusicCategory('lofi', 'Lo-Fi &amp; Chill', this)">Lo-Fi &amp; Chill</a>
+              <a href="javascript:void(0)" onclick="selectMusicCategory('sad', 'Sad &amp; Heartbreak', this)">Sad &amp; Heartbreak</a>
+              <a href="javascript:void(0)" onclick="selectMusicCategory('party', 'Party &amp; Dance', this)">Party &amp; Dance</a>
+              <a href="javascript:void(0)" onclick="selectMusicCategory('classical', 'Classical &amp; Folk', this)">Classical &amp; Folk</a>
+              <a href="javascript:void(0)" onclick="selectMusicCategory('workout', 'Workout &amp; Gym', this)">Workout &amp; Gym</a>
+              <a href="javascript:void(0)" onclick="selectMusicCategory('english', 'English &amp; Global', this)">English &amp; Global</a>
+              <a href="javascript:void(0)" onclick="selectMusicCategory('ost', 'Soundtrack &amp; Epic OST', this)">Soundtrack &amp; Epic OST</a>
+            </div>
+          </div>
+          <button class="sandify-s-chip" data-music-cat="punjabi" onclick="selectMusicCategory('punjabi', 'Punjabi', this)">Punjabi</button>
+          <button class="sandify-s-chip" data-music-cat="rajasthani" onclick="selectMusicCategory('rajasthani', 'Rajasthani', this)">Rajasthani</button>
+          <button class="sandify-s-chip" data-music-cat="romance" onclick="selectMusicCategory('romance', 'Romance &amp; Love', this)">Romance</button>
+          <button class="sandify-s-chip" data-music-cat="hiphop" onclick="selectMusicCategory('hiphop', 'Hip-Hop &amp; Rap', this)">Hip-Hop</button>
+          <button class="sandify-s-chip" data-music-cat="pop" onclick="selectMusicCategory('pop', 'Pop', this)">Pop</button>
+          <button class="sandify-s-chip" data-music-cat="sanatan" onclick="selectMusicCategory('sanatan', 'Sanatan &amp; Devotional', this)">Sanatan</button>
+          <button class="sandify-s-chip" data-music-cat="motivational" onclick="selectMusicCategory('motivational', 'Motivational', this)">Motivational</button>
+        </div>
+
         <div class="sandify-cards-header" id="sandifyAlbumsHeader">
           <div class="sandify-header-left">
             <h2 class="sandify-section-title">Albums &amp; Soundtracks</h2>
@@ -3739,7 +3775,8 @@
   <script src="js/anime-rows-data.js?v=20261209_anime_episodes_v1"></script>
   <script src="js/anime-playlists-data.js?v=20261209_anime_episodes_v2"></script>
   <script src="js/punjabi-albums-data.js?v=20261209_punjabi_female_v4"></script>
-  <script src="js/app.js?v=20261209_punjabi_adfree_v3"></script>
+  <script src="js/music-categories-data.js?v=20261209_music_cats_v1"></script>
+  <script src="js/app.js?v=20261209_music_cats_v1"></script>
 </body>
 
 </html>
