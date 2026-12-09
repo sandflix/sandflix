@@ -8310,7 +8310,44 @@ const MUSIC_ALBUM_CATEGORIES_MAP = {
   'asees-kaur': 'punjabi romance bollywood pop',
   'miss-pooja': 'punjabi party classical',
   'jasmine-sandlas': 'punjabi pop party hiphop',
-  'kaur-b': 'punjabi pop party'
+  'kaur-b': 'punjabi pop party',
+  'top100-001-bruno-mars': 'english pop party romance american',
+  'top100-002-justin-bieber': 'english pop romance american',
+  'top100-004-rihanna': 'english pop party american',
+  'top100-005-ariana-grande': 'english pop romance american',
+  'top100-006-taylor-swift': 'english pop romance sad american',
+  'top100-007-drake': 'english hiphop party american',
+  'top100-008-lady-gaga': 'english pop party american',
+  'top100-009-bad-bunny': 'english party hiphop latin spanish',
+  'top100-010-coldplay': 'english pop motivational lofi british',
+  'top100-011-ed-sheeran': 'english pop romance lofi british',
+  'top100-015-shakira': 'english pop party latin spanish',
+  'top100-017-david-guetta': 'english party pop workout french',
+  'top100-018-billie-eilish': 'english pop lofi sad american',
+  'top100-022-eminem': 'english hiphop workout motivational american',
+  'top100-024-dua-lipa': 'english pop party workout british',
+  'top100-025-karol-g': 'english pop party latin spanish',
+  'top100-026-j-balvin': 'english party hiphop latin spanish',
+  'top100-027-kanye-west': 'english hiphop workout american',
+  'top100-030-kendrick-lamar': 'english hiphop workout american',
+  'top100-032-daddy-yankee': 'english party hiphop latin spanish',
+  'top100-033-travis-scott': 'english hiphop party workout american',
+  'top100-035-harry-styles': 'english pop romance british',
+  'top100-037-beyonce': 'english pop party american',
+  'top100-039-elton-john': 'english pop classical british',
+  'top100-040-adele': 'english pop sad romance british',
+  'top100-052-rauw-alejandro': 'english party pop latin spanish',
+  'top100-054-sam-smith': 'english pop sad romance british',
+  'top100-061-ozuna': 'english party hiphop latin spanish',
+  'top100-062-future': 'english hiphop workout american',
+  'top100-070-anuel-aa': 'english hiphop party latin spanish',
+  'top100-077-jennie': 'english pop party korean',
+  'top100-079-maluma': 'english pop party latin spanish',
+  'top100-080-lil-wayne': 'english hiphop workout american',
+  'top100-093-dj-snake': 'english party workout french',
+  'top100-096-nicki-minaj': 'english hiphop party pop american',
+  'top100-097-peso-pluma': 'english hiphop party latin spanish',
+  'top100-101-bts': 'english pop party workout korean'
 };
 
 let currentMusicCategory = 'all';
@@ -8345,13 +8382,12 @@ function tagAllMusicAlbumCards() {
   const grid = document.getElementById('sandifyAlbumsGrid');
   if (!grid) return;
   grid.querySelectorAll('.spotify-music-card').forEach(card => {
-    if (card.getAttribute('data-categories')) return;
     const onclickAttr = card.getAttribute('onclick') || '';
     const m = onclickAttr.match(/openSandifySubpage\(['"]([^'"]+)['"]/);
     const slug = card.getAttribute('data-album-slug') || (m ? m[1] : '');
     if (slug) {
       card.setAttribute('data-album-slug', slug);
-      const mapped = MUSIC_ALBUM_CATEGORIES_MAP[slug] || (SANDIFY_ALBUMS[slug] && SANDIFY_ALBUMS[slug].categories) || 'all';
+      const mapped = MUSIC_ALBUM_CATEGORIES_MAP[slug] || card.getAttribute('data-categories') || (SANDIFY_ALBUMS[slug] && SANDIFY_ALBUMS[slug].categories) || 'all';
       card.setAttribute('data-categories', mapped);
     }
   });
@@ -8446,6 +8482,7 @@ window.selectMusicCategory = selectMusicCategory;
   registerExternalMusicAlbums(window.SANDFLIX_GLOBAL_TOP100_ALBUMS);
   registerExternalMusicAlbums(window.SANDFLIX_HARYANVI_ALBUMS);
   registerExternalMusicAlbums(window.SANDFLIX_REGIONAL_INDIA_ALBUMS);
+  registerExternalMusicAlbums(window.SANDFLIX_WORLD_ARTISTS_ALBUMS);
   applyCurrentMusicCategoryFilter();
 })();
 
