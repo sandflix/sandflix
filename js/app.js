@@ -8483,6 +8483,7 @@ window.selectMusicCategory = selectMusicCategory;
   registerExternalMusicAlbums(window.SANDFLIX_HARYANVI_ALBUMS);
   registerExternalMusicAlbums(window.SANDFLIX_REGIONAL_INDIA_ALBUMS);
   registerExternalMusicAlbums(window.SANDFLIX_WORLD_ARTISTS_ALBUMS);
+  registerExternalMusicAlbums(window.SANDFLIX_SANATAN_ALBUMS);
   applyCurrentMusicCategoryFilter();
 })();
 
