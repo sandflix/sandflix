@@ -27,7 +27,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/android-chrome-192x192.png?v=3">
   <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/android-chrome-512x512.png?v=3">
 
-  <link rel="stylesheet" href="css/style.css?v=20261209_anime_episodes_v1">
+  <link rel="stylesheet" href="css/style.css?v=20261209_anime_ep_cards_v1">
 
   <!-- Exact Netflix Desktop Pill Search Capsule Styling (1:1 Replica of Netflix Desktop Reference) -->
 
@@ -2854,6 +2854,15 @@
           </button>
         </div>
       </div>
+
+      <!-- Anime Playlist Thumbnail Episode Cards (Shown when title has playlist episodes) -->
+      <div class="n-modal-episodes-wrap" id="nModalEpisodesWrap" style="display:none;">
+        <div class="n-modal-episodes-head">
+          <h3>Episodes</h3>
+          <span class="n-modal-ep-count" id="nModalEpisodesCount"></span>
+        </div>
+        <div class="n-modal-episodes-grid" id="nModalEpisodesGrid"></div>
+      </div>
     </div>
   </div>
 
@@ -2921,6 +2930,15 @@
             <span class="val" id="nModalAudio">Hindi [Original] (Dolby Atmos 5.1), English, Tamil, Telugu</span>
           </div>
         </div>
+      </div>
+
+      <!-- Anime Playlist Thumbnail Episode Cards (Shown when title has playlist episodes) -->
+      <div class="n-modal-episodes-wrap" id="nModalEpisodesWrap" style="display:none;">
+        <div class="n-modal-episodes-head">
+          <h3>Episodes</h3>
+          <span class="n-modal-ep-count" id="nModalEpisodesCount"></span>
+        </div>
+        <div class="n-modal-episodes-grid" id="nModalEpisodesGrid"></div>
       </div>
     </div>
   </div>
@@ -2990,6 +3008,15 @@
           <!-- Rendered dynamically via js/shows-rows-data.js -->
         </div>
       </div>
+
+      <!-- Anime Playlist Thumbnail Episode Cards (Shown when title has playlist episodes) -->
+      <div class="n-modal-episodes-wrap" id="nModalEpisodesWrap" style="display:none;">
+        <div class="n-modal-episodes-head">
+          <h3>Episodes</h3>
+          <span class="n-modal-ep-count" id="nModalEpisodesCount"></span>
+        </div>
+        <div class="n-modal-episodes-grid" id="nModalEpisodesGrid"></div>
+      </div>
     </div>
   </div>
 
@@ -3011,6 +3038,15 @@
             <span id="copySiteLinkLabel">Copy Site Link</span>
           </button>
         </div>
+      </div>
+
+      <!-- Anime Playlist Thumbnail Episode Cards (Shown when title has playlist episodes) -->
+      <div class="n-modal-episodes-wrap" id="nModalEpisodesWrap" style="display:none;">
+        <div class="n-modal-episodes-head">
+          <h3>Episodes</h3>
+          <span class="n-modal-ep-count" id="nModalEpisodesCount"></span>
+        </div>
+        <div class="n-modal-episodes-grid" id="nModalEpisodesGrid"></div>
       </div>
     </div>
   </div>
@@ -3494,6 +3530,12 @@
       <div class="nbp-episodes-list" id="nbpEpisodesList"></div>
     </div>
 
+    <!-- Skip Ad Now Button (Shown in Clean YouTube Anime Player) -->
+    <button type="button" class="nbp-skip-ad-btn" id="nbpSkipAdBtn" onclick="skipNbpYtAd()" title="Skip Ad Now">
+      <span>Skip Ad Now</span>
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="4 5 14 12 4 19 4 5"></polygon><rect x="16" y="5" width="3" height="14"></rect></svg>
+    </button>
+
     <!-- Bottom Controls Overlay (Netflix 1:1 Layout) -->
     <div class="nbp-controls-bar" id="nbpControlsBar">
       <!-- Full-Width Scrubber Track with Floating Scene Tooltip & Time at right -->
@@ -3667,6 +3709,15 @@
           </button>
         </div>
       </div>
+
+      <!-- Anime Playlist Thumbnail Episode Cards (Shown when title has playlist episodes) -->
+      <div class="n-modal-episodes-wrap" id="nModalEpisodesWrap" style="display:none;">
+        <div class="n-modal-episodes-head">
+          <h3>Episodes</h3>
+          <span class="n-modal-ep-count" id="nModalEpisodesCount"></span>
+        </div>
+        <div class="n-modal-episodes-grid" id="nModalEpisodesGrid"></div>
+      </div>
     </div>
   </div>
 
@@ -3678,7 +3729,7 @@
   <script src="js/podcasts-categories-data.js?v=20261201_v221_top10_50_cards_loop"></script>
   <script src="js/anime-rows-data.js?v=20261209_anime_episodes_v1"></script>
   <script src="js/anime-playlists-data.js?v=20261209_anime_episodes_v2"></script>
-  <script src="js/app.js?v=20261209_fix_ramayana_bg_v1"></script>
+  <script src="js/app.js?v=20261209_anime_ep_cards_v1"></script>
 </body>
 
 </html>
