@@ -1,3 +1,12 @@
+.git
+.github
+.agents
+.agent
+.gemini
+.gsd
+node_modules
+scratch
+scripts
 AudioBookss
 Poadcasts
 arijit_singh_tracks
@@ -6,22 +15,14 @@ audio
 audio2
 sidhu moose wala songs
 Stronger Soul Motivation
-scratch
-assets
-top10
-scripts
-.qodo
-*.mp4
-*.m4a
-*.mp3
-*.wav
-*.jpg
-*.png
+server.js
+package.json
+package-lock.json
 *.mkv
-*.mov
+*.m4a
+*.mp4
+*.wav
 *.avi
 *.webm
 *.zip
 *.log
-.git
-node_modules
