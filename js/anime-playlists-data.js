@@ -146,11 +146,6 @@ window.SANDFLIX_ANIME_YT_FALLBACKS = {
         "dur": 7165
       },
       {
-        "id": "nmc67qUQ7r0",
-        "title": "Witch on the Holy Night - Part 27: [Ending] A Tale of the Star",
-        "dur": 6805
-      },
-      {
         "id": "MU0441sxrqY",
         "title": "Witch on the Holy Night | The Honey Adventure",
         "dur": 6332
@@ -160,152 +155,157 @@ window.SANDFLIX_ANIME_YT_FALLBACKS = {
   "1310387": {
     "title": "The Irregular at Magic High School: Yotsuba Succession Arc",
     "type": "playlist",
-    "playlistId": "PLwK_l4xX9gRK9rCKhB8I9WBqQWitFjyn2",
+    "playlistId": "PL1xw3Qmt-H1uUF7lYEOXdObc-1yF9Q76K",
     "videos": [
       {
-        "id": "O8aPW3Rv5Uo",
-        "title": "First Time Reacting to \"The Irregular at Magic High School Openings (1-3)\" | Opening Reaction",
-        "dur": 604
+        "id": "tI-0pGl9wak",
+        "title": "The Irregular at Magic High School | Magician Company Vol 6",
+        "dur": 17888
       },
       {
-        "id": "MRvpAIQZTaA",
-        "title": "THIS SHOW IS 🔥🔥 | The Irregular at Magic High School Episode 1 REACTION",
-        "dur": 1388
+        "id": "kJN3mNrKHFQ",
+        "title": "The Irregular at Magic High School | Magician Company Vol 5",
+        "dur": 18286
       },
       {
-        "id": "R27Z3aq7xi8",
-        "title": "TATSUYA IS OP! | The Irregular at Magic High School Episode 2 REACTION",
-        "dur": 1140
+        "id": "Ferh3A9fHxA",
+        "title": "The Irregular at Magic High School | Magician Company Vol 4",
+        "dur": 18683
       },
       {
-        "id": "-5vdcYDQ_8w",
-        "title": "UMM.... | The Irregular at Magic High School Episode 3 REACTION",
-        "dur": 1201
+        "id": "dpChX2Oz19I",
+        "title": "The Irregular at Magic High School | Magician Company Vol 3",
+        "dur": 17455
       },
       {
-        "id": "uR3UwE3oclY",
-        "title": "The Irregular at Magic High School Episode 4 REACTION",
-        "dur": 1181
+        "id": "IsFxyjZkLQU",
+        "title": "The Irregular at Magic High School | Magician Company Vol 2",
+        "dur": 22287
       },
       {
-        "id": "DI0cpPnBbUk",
-        "title": "The Irregular at Magic High School Episode 5 REACTION",
-        "dur": 1017
+        "id": "qBeHDJHL2rA",
+        "title": "The Irregular at Magic High School | Magician Company Vol 1",
+        "dur": 18445
       },
       {
-        "id": "QBAeJDO-Das",
-        "title": "The Irregular at Magic High School Episode 6 REACTION",
-        "dur": 1057
+        "id": "rK-H372Y-UA",
+        "title": "The Irregular at Magic High School Vol 32",
+        "dur": 17738
       },
       {
-        "id": "0Hkj7ZVz47U",
-        "title": "TATSUYA'S POWER IS CRAZY! | The Irregular at Magic High School Episode 7 REACTION",
-        "dur": 1024
+        "id": "VlgzYaWjl6A",
+        "title": "The Irregular at Magic High School Vol 31",
+        "dur": 17292
       },
       {
-        "id": "lzwCtWQPKvA",
-        "title": "TATSUYA DID THE IMPOSSIBLE! | The Irregular at Magic High School Episode 8 REACTION",
-        "dur": 1258
+        "id": "Ofj_rk-TR5A",
+        "title": "The Irregular at Magic High School Vol 30",
+        "dur": 23056
       },
       {
-        "id": "txQkl5-gy-U",
-        "title": "The Irregular at Magic High School Episode 9 REACTION",
-        "dur": 1243
+        "id": "ftgqpAz8gZU",
+        "title": "The Irregular at Magic High School Vol 29",
+        "dur": 17998
       },
       {
-        "id": "NhFp-1dtR7s",
-        "title": "TATSUYA SAVES EVERYONE! | The Irregular at Magic High School Episode 10 REACTION",
-        "dur": 1120
+        "id": "aD1T5Iy_bZk",
+        "title": "The Irregular at Magic High School Vol 28",
+        "dur": 19222
       },
       {
-        "id": "YRpXCsEgcVg",
-        "title": "TATSUYA THE RIZZ GOD! | The Irregular at Magic High School Episode 11 REACTION",
-        "dur": 1033
+        "id": "gm7MwDWSHpA",
+        "title": "The Irregular at Magic High School Vol 27",
+        "dur": 19937
       },
       {
-        "id": "truNfhcpaTU",
-        "title": "TATSUYA'S NEW WEAPON! | The Irregular at Magic High School Episode 12 REACTION",
-        "dur": 1116
+        "id": "Cfx26mjWgQg",
+        "title": "The Irregular at Magic High School Vol 26",
+        "dur": 19350
       },
       {
-        "id": "H8UVPGIVipk",
-        "title": "TATSUYA MEETS MASAKI! | The Irregular at Magic High School Episode 13 REACTION",
-        "dur": 1243
+        "id": "fOOuALZbCgY",
+        "title": "The Irregular at Magic High School Vol 25",
+        "dur": 16890
       },
       {
-        "id": "6TxkPLh7aTA",
-        "title": "TATSUYA JOINS THE FIGHT! | The Irregular at Magic High School Episode 14 REACTION",
-        "dur": 1104
+        "id": "N4PwJ4Jb8Q0",
+        "title": "The Irregular at Magic High School Vol 24",
+        "dur": 19001
       },
       {
-        "id": "T4f0Y5E9x0w",
-        "title": "TATSUYA DESTROYS EVERYONE! | The Irregular at Magic High School Episode 15 REACTION",
-        "dur": 1109
+        "id": "jAGBa1i1nn0",
+        "title": "The Irregular at Magic High School Vol 23",
+        "dur": 16890
       },
       {
-        "id": "VzkIlfk6rT0",
-        "title": "TATSUYA VS CRIMSON PRINCE! | The Irregular at Magic High School Episode 16 REACTION",
-        "dur": 1226
+        "id": "a06FejZIuWI",
+        "title": "The Irregular at Magic High School Vol 22",
+        "dur": 18882
       },
       {
-        "id": "KtLI4ogwvC8",
-        "title": "TATSUYA GETS MAD! | The Irregular at Magic High School Episode 17 REACTION",
-        "dur": 1179
+        "id": "vFKHUT5Kuiw",
+        "title": "The Irregular at Magic High School Vol 21",
+        "dur": 21863
       },
       {
-        "id": "Gel7JYKCiJI",
-        "title": "TATSUYA VS NO HEAD DRAGON! | The Irregular at Magic High School Episode 18 REACTION",
-        "dur": 1233
+        "id": "ZMyp6VWlxkI",
+        "title": "The Irregular at Magic High School Vol 20",
+        "dur": 17226
       },
       {
-        "id": "SKBSzxSXs1o",
-        "title": "TATSUYA ALMOST DIED!? | The Irregular at Magic High School Episode 19 REACTION",
-        "dur": 1057
+        "id": "slPXSKWzpL8",
+        "title": "The Irregular at Magic High School Vol 19",
+        "dur": 21863
       },
       {
-        "id": "dMldMoN3qd0",
-        "title": "TATSUYA WOULD DO WHAT!? | The Irregular at Magic High School Episode 20 REACTION",
-        "dur": 1047
+        "id": "9D3GlB5ssGI",
+        "title": "The Irregular at Magic High School Vol 18",
+        "dur": 20048
       },
       {
-        "id": "Hq46tfREmGs",
-        "title": "The Irregular at Magic High School Episode 21 REACTION",
-        "dur": 980
+        "id": "HAdynEZpJrM",
+        "title": "The Irregular at Magic High School Vol 17",
+        "dur": 19032
       },
       {
-        "id": "s3NDPOc_200",
-        "title": "TATSUYA DESTROYS LU GONGHU! | The Irregular at Magic High School Episode 22 REACTION",
-        "dur": 1050
+        "id": "Rksn6hdAQq4",
+        "title": "The Irregular at Magic High School Vol 16",
+        "dur": 18321
       },
       {
-        "id": "JfLO8ZjbJ7Y",
-        "title": "THE ATTACK BEGINS! | The Irregular at Magic High School Episode 23 REACTION",
-        "dur": 1009
+        "id": "XvZlvI2U_HQ",
+        "title": "The Irregular at Magic High School Vol 15",
+        "dur": 19531
       },
       {
-        "id": "VMTITGafIbA",
-        "title": "TATSUYA UNLEASHED! | The Irregular at Magic High School Episode 24 REACTION",
-        "dur": 987
+        "id": "j5kSRN8eLvI",
+        "title": "The Irregular at Magic High School Vol 14",
+        "dur": 19270
       },
       {
-        "id": "41JahqIUCFY",
-        "title": "TATSUYA IS PLAYING GOD! | The Irregular at Magic High School Episode 25 REACTION",
-        "dur": 1166
+        "id": "v0u_RCTYERM",
+        "title": "The Irregular at Magic High School Vol 13",
+        "dur": 25118
       },
       {
-        "id": "uhZfxw2L9_I",
-        "title": "TATSUYA'S TRUE POWER!! | The Irregular at Magic High School Episode 26 REACTION",
-        "dur": 1400
+        "id": "BCRFXpZ1_U0",
+        "title": "The Irregular at Magic High School Vol 12",
+        "dur": 34199
       },
       {
-        "id": "71zD_b0G_Yo",
-        "title": "THIS ANIME LOOKS SO GOOD! | Solo Leveling NEW Trailer Reaction | PV 2",
-        "dur": 380
+        "id": "iMD2Zsbo8Sk",
+        "title": "The Irregular at Magic High School Vol 11",
+        "dur": 24765
       },
       {
-        "id": "IPbpL_e_rJQ",
-        "title": "TATSUYA'S WRATH!! | The Irregular at Magic High School Reminiscence Arc REACTION",
-        "dur": 3133
+        "id": "WMFVrNtY658",
+        "title": "The Irregular at Magic High School Vol 10",
+        "dur": 21059
+      },
+      {
+        "id": "EmUv4osHV6U",
+        "title": "The Irregular at Magic High School Vol 9",
+        "dur": 21200
       }
     ]
   },
@@ -469,219 +469,214 @@ window.SANDFLIX_ANIME_YT_FALLBACKS = {
   "1362429": {
     "title": "Senpai Is an Otokonoko Movie: Clear After the Rain",
     "type": "playlist",
-    "playlistId": "PLGP2Tn-KDMkadIlKag_h6gS652iTtlGDX",
+    "playlistId": "PLwLSw1_eDZl1lPiuYljW124AbkxpGY_XH",
     "videos": [
       {
-        "id": "RgA-dKy1y-4",
-        "title": "Best Romance Anime?! | Senpai Is An Otokonoko Episodes 1-3 REACTION",
-        "dur": 5018
+        "id": "2c3YRL2gqZk",
+        "title": "My Senpai is Annoying - Episode 01 [English Sub]",
+        "dur": 1426
       },
       {
-        "id": "PX2wKyB35Lk",
-        "title": "Aoi's & Ryuji's Feelings? | Senpai Is An Otokonoko Episode 4 REACTION",
-        "dur": 1556
+        "id": "cGfUYJ6JvrY",
+        "title": "My Senpai is Annoying - Episode 02 [English Sub]",
+        "dur": 1426
       },
       {
-        "id": "aEfAnfoF-cU",
-        "title": "Aoi Gives Up? | Senpai Is An Otokonoko Episode 5 REACTION",
-        "dur": 1689
+        "id": "eZsDeCK0iWI",
+        "title": "My Senpai is Annoying - Episode 03 [English Sub]",
+        "dur": 1426
       },
       {
-        "id": "gv6Bqw98kpw",
-        "title": "Best Dad EVER? Maid Cafe! | Senpai Is An Otokonoko Episode 6 REACTION",
-        "dur": 1823
+        "id": "S024T9PjJFU",
+        "title": "My Senpai is Annoying - Episode 04 [English Sub]",
+        "dur": 1426
       },
       {
-        "id": "AKyx-3U-fwY",
-        "title": "Is This Actually a DATE?! | Senpai Is An Otokonoko Episode 7 REACTION",
-        "dur": 1710
+        "id": "UN7Aps2nBp8",
+        "title": "My Senpai is Annoying - Episode 05 [English Sub]",
+        "dur": 1425
       },
       {
-        "id": "h8xnqp9qWGA",
-        "title": "Aoi Has a STALKER? | Senpai Is An Otokonoko Episode 8 REACTION",
-        "dur": 1880
+        "id": "b_0ooUZ2kKQ",
+        "title": "My Senpai is Annoying - Episode 06 [English Sub]",
+        "dur": 1426
       },
       {
-        "id": "WZ4_hp_wk5g",
-        "title": "Makoto Playing Both Sides? | Senpai Is An Otokonoko Episode 9 REACTION",
-        "dur": 1636
+        "id": "ZUmQVak644A",
+        "title": "My Senpai is Annoying - Episode 07 [English Sub]",
+        "dur": 1426
       },
       {
-        "id": "7QN61kUVakM",
-        "title": "Makoto & Reiji's Talk and Aoi's Mom? | Senpai Is An Otokonoko Episode 10 REACTION",
-        "dur": 1672
+        "id": "U4CnXajW0s8",
+        "title": "My Senpai is Annoying - Episode 08 [English Sub]",
+        "dur": 1426
       },
       {
-        "id": "oqycl9weJ-k",
-        "title": "School Trip & Confession? | Senpai Is An Otokonoko Episode 11 REACTION",
-        "dur": 1853
+        "id": "MRKw4C-e-cU",
+        "title": "My Senpai is Annoying - Episode 09 [English Sub]",
+        "dur": 1426
       },
       {
-        "id": "KSQhnpjWwiU",
-        "title": "Makoto Makes His Decision! | Senpai Is An Otokonoko Episode 12 REACTION",
-        "dur": 1989
+        "id": "5RQ1MFRWLDE",
+        "title": "My Senpai is Annoying - Episode 10 [English Sub]",
+        "dur": 1425
       },
       {
-        "id": "bDPchTKb0Lk",
-        "title": "The Finale Is Here! | Senpai Is An Otokonoko Movie: Sunshine After the Rain REACTION",
-        "dur": 5554
+        "id": "DX8P7AmNghc",
+        "title": "My Senpai is Annoying - Episode 11 [English Sub]",
+        "dur": 1426
+      },
+      {
+        "id": "1trMWCyT3NU",
+        "title": "My Senpai is Annoying - Episode 12 [English Sub]",
+        "dur": 1426
       }
     ]
   },
   "1396965": {
     "title": "Detective Conan: One-Eyed Flashback",
     "type": "playlist",
-    "playlistId": "PLTqVWra4FROkEI9mVoMeMJbOlwuuDqijf",
+    "playlistId": "PL4-Abf7n62x--2pRmYyqJHdvg79NdYfAG",
     "videos": [
       {
-        "id": "WwzxOZPXFdk",
-        "title": "Detective Conan Train Journey Hindi Dubbed",
-        "dur": 14
+        "id": "H8BeJWsTI0I",
+        "title": "free anime movie ova1 detective conan",
+        "dur": 1414
       },
       {
-        "id": "IcmfnWT2-Sg",
-        "title": "funny moment..hindi dubbed|Detective conan hindi|#hungama #detectiveconan",
-        "dur": 29
+        "id": "lOBXtwpnPnc",
+        "title": "Detective Conan OVA episode 2 [eng sub]",
+        "dur": 1486
       },
       {
-        "id": "pa-rPFBkG7M",
-        "title": "Detective conan / Sinichi kudo menyamar jadi shiragami sama 😱",
-        "dur": 41
+        "id": "DDzBPHqfnNQ",
+        "title": "Detective Conan OVA episode 3 [eng sub]",
+        "dur": 1313
       },
       {
-        "id": "tdch_XFibGA",
-        "title": "Shinichi and Ran's lives (Belated HBD Shinichi!)",
-        "dur": 139
+        "id": "DhJ7DEoCtLU",
+        "title": "Case Closed OVA 4:",
+        "dur": 1502
       },
       {
-        "id": "xewD_ZJU6zY",
-        "title": "Kaito Kid AMV Blue Sapphire",
-        "dur": 206
+        "id": "9t8HDXbMY0U",
+        "title": "Detective Conan OVA episode 5 [eng sub]",
+        "dur": 1283
       },
       {
-        "id": "CVCUr-38jlQ",
-        "title": "Detective Conan Movie 26: Black Iron Submarine New Film (YWPuniPuni Return Event Livestream) Part 1",
-        "dur": 5700
+        "id": "fydmqDmn4h0",
+        "title": "DETEKTIVE CONAN OVA 6",
+        "dur": 1392
       },
       {
-        "id": "XkSL91vlKOw",
-        "title": "detective conan my top 3 hindi dubbed movie #caseclosed #otaku #anime #top #newepisode",
-        "dur": 96
+        "id": "ySxZpkemIlw",
+        "title": "Détective Conan OAV 7: Le défi du Professeur Agasa! Agasa vs Conan et les Détectives Juniors VOSTFR",
+        "dur": 1479
       },
       {
-        "id": "-XO-kpydaw8",
-        "title": "kudo shinichi is famous. hindi dubbed|Detective conan hindi|#detectiveconan#hungama",
-        "dur": 29
+        "id": "EXJTeGVtZeE",
+        "title": "Détective Conan OAV 8: La détective lycéenne, l'affaire de Sonoko Suzuki VOSTFR",
+        "dur": 1535
       },
       {
-        "id": "O64QxiH58zo",
-        "title": "shaitan ke khile mai..|Detective conan|( hindi dubbed)#anime #dccomics #hungama",
-        "dur": 28
+        "id": "a7qzYR3sXek",
+        "title": "Detective Conan Ova 9",
+        "dur": 1332
       },
       {
-        "id": "ayGn0ILCaS0",
-        "title": "Detective Conan ep 1 scene Hindi dubbed..|Detective conan hindi|#detectiveconanhindi#hungama",
-        "dur": 29
+        "id": "UEfzjvsZiHo",
+        "title": "Conan ova 10",
+        "dur": 1192
       },
       {
-        "id": "VFOCTCb_omM",
-        "title": "Detective Conan Edogawa Laser Watch",
-        "dur": 15
+        "id": "tfJObxSijD4",
+        "title": "Detective Conan OVA 11   A Secret Order from London",
+        "dur": 1663
       },
       {
-        "id": "_H60xFPqxtU",
-        "title": "Detective Conan Season 2 Live Action #liveaction #detectiveconan",
-        "dur": 22
+        "id": "_OEDDaFQ0yc",
+        "title": "[Detective conan ova 12]| The Miracle Of Excalibur",
+        "dur": 1678
       },
       {
-        "id": "u0Oq7FR02AY",
-        "title": "Ran Shinichi Sonoko & tmnnya Detektif Conan | \"yg sabar ya Shinichi\" | @mun_iu_you | #detektiveconan",
-        "dur": 30
+        "id": "m5d2hp8hcxg",
+        "title": "Gosho Aoyama's Collection Of Short Stories 7 Extra Making Of Detective Conan",
+        "dur": 468
       },
       {
-        "id": "ysfT8V82y-s",
-        "title": "Sonoko's Dangerous Summer Story! #detectiveconan #meitanteiconan",
-        "dur": 10
+        "id": "7eu9fa3CmcQ",
+        "title": "[Eng subs] Detective Conan Shogakukan OVA 1- Let's Try a Curious Experiment! 不思議実験やってみよう！",
+        "dur": 1019
       },
       {
-        "id": "s8bTf3lhuzM",
-        "title": "Visit the Detective Conan Town in Japan 🇯🇵🗾🧐 #shorts #japan #anime #detectiveconan",
-        "dur": 15
+        "id": "QpovfZweRT4",
+        "title": "[Eng Subs] Detective Conan Shogakukan OVA 2 - The Mysterious Written Invitation  謎の招待場事件",
+        "dur": 2323
       },
       {
-        "id": "LsM39IgMi18",
-        "title": "Detective Conan episode 928 \"The Scarlet School Trip\" in Hindi Part 2 #DetectiveConan#anime#hindidub",
-        "dur": 1798
+        "id": "YAAjedRh3Xg",
+        "title": "[Eng subs] Detective Conan Shogakukan OVA 3 Let's Experience the Jomon Period 縄文体験やってみよう！",
+        "dur": 918
       },
       {
-        "id": "CgBLZcz0CWI",
-        "title": "Detective Conan episode 927 The Scarlet School Trip in Hindi Part 1 #DetectiveConan#anime#hindidub",
-        "dur": 1059
+        "id": "neL5laJKSpw",
+        "title": "Detective Conan Shogakukan OVA 4 The Internet - Mysterious Email Case インターネット謎のメール事件",
+        "dur": 913
       },
       {
-        "id": "PNEEk93yDFA",
-        "title": "Detective Conan Movie 23 Official Hindi Dubbed Trailer",
-        "dur": 93
+        "id": "ry8INdX2YJ8",
+        "title": "Detective Conan Shogakukan OVA 5 - A Written Challenge from the Pyramids! ピラミッドからの挑戦状！",
+        "dur": 1121
       },
       {
-        "id": "2zcC6v5SwFE",
-        "title": "Detective Conan HINDI Dubbed | SPLz",
-        "dur": 26
+        "id": "wWXmEGrfI1M",
+        "title": "Detective Conan Shogakukan OVA 6 - Chase the Mysterious Comet Monster! 謎のすい星怪獣を追え！",
+        "dur": 871
       },
       {
-        "id": "KyR3JxwX5zM",
-        "title": "DetectiveConan is kiss😘💋to haibara but haibara stop this kiss and💞🥰🥰return kissConan why#animeshorts",
-        "dur": 24
+        "id": "Ga43FgiSuZw",
+        "title": "Detective Conan Shogakukan OVA 7 Approaching the Mystery of the Ancient Dinosaurs! 古代恐竜の謎に迫れ！",
+        "dur": 917
       },
       {
-        "id": "ijO_WUMKBJg",
-        "title": "detective conan in hindi full episodes #detective 🕵",
-        "dur": 16
+        "id": "SULXGLHCqeg",
+        "title": "Detective Conan Shogakukan OVA 8 - City Exploration! Get the Animal Mark! 町探検！ 動物マークをゲットせよ！",
+        "dur": 869
       },
       {
-        "id": "9OpPdQyOn_4",
-        "title": "The Hindi Voice Behind Detective Conan's Juzo Megure and Kogoro Mouri #themotormouth #detectiveconan",
-        "dur": 36
+        "id": "IMy-vSGa5fw",
+        "title": "[Eng subs] Detective Conan Otsuka Pharmaceutical Educational OVA - Solve the Mystery of Heatstroke!",
+        "dur": 514
       },
       {
-        "id": "jLBVdtR5yVo",
-        "title": "Detective Conan Hindi Dub on Netflix? 🤯 Here’s What We Know!",
-        "dur": 207
+        "id": "RxzruXlBGw4",
+        "title": "Detective Conan A Large Collection of Surprised Creatures NEO! 名探偵コナン びっくり生き物大集合!",
+        "dur": 1558
       },
       {
-        "id": "1HSAeFbZwsc",
-        "title": "Detective Conan The Culprit Hanzawa Hindi Dubbed Episode 01",
-        "dur": 297
+        "id": "8mf-jNrYrus",
+        "title": "[Eng Subs] Detective Conan - Crime Prevention Guide [2008] 名探偵コナン 防犯ガイド",
+        "dur": 1572
       },
       {
-        "id": "CUxx5BsaOqA",
-        "title": "Sad Ending In Detective Conan Last Episode 😢😭 @detectiveconanhindi2335 @yumeianime7469",
-        "dur": 30
+        "id": "hYwlQGP6BVc",
+        "title": "Detective Conan Magic File 2 Sub Indonesia",
+        "dur": 1649
       },
       {
-        "id": "88Ibq9mCB5Y",
-        "title": "Top 16 Smartest Characters in Detective Conan Ranked!",
-        "dur": 45
+        "id": "LL57Psts0a4",
+        "title": "Detective Conan Magic File 3 Sub Indonesia",
+        "dur": 1204
       },
       {
-        "id": "mEsIXVMuCQg",
-        "title": "Episode 27",
-        "dur": 0
+        "id": "_QVDG7znAW8",
+        "title": "Detective Conan Magic File 4 Sub Indonesia",
+        "dur": 1371
       },
       {
-        "id": "oYaeEr5mfwU",
-        "title": "detective Conan movie 26 the black iron submarine #anime",
-        "dur": 12
-      },
-      {
-        "id": "9COh2DQkc64",
-        "title": "SHINRAN | Detective Conan #shorts #detectiveconan #shinichikudo #shinran #conanedogawa",
-        "dur": 21
-      },
-      {
-        "id": "RWGs2jPyWV8",
-        "title": "kaito kid  Vs heiji hattori 😅🥶 detective conan",
-        "dur": 16
+        "id": "iSSXsyfE8bc",
+        "title": "Detective Conan Magic File 5 Sub Indonesia",
+        "dur": 1225
       }
     ]
   },
@@ -718,11 +713,6 @@ window.SANDFLIX_ANIME_YT_FALLBACKS = {
       {
         "id": "G_iLj8Wp7dk",
         "title": "Mobile Suit Gundam the Witch from Mercury #5 \"Reflection in an Icy Eye\"(EN dub)",
-        "dur": 1509
-      },
-      {
-        "id": "m04x09lXhI0",
-        "title": "Mobile Suit Gundam the Witch from Mercury #6 \"A Gloomy Song\"(EN dub)",
         "dur": 1509
       },
       {
@@ -820,87 +810,17 @@ window.SANDFLIX_ANIME_YT_FALLBACKS = {
   "1406243": {
     "title": "Cute High Earth Defense Club Eternal Love!",
     "type": "playlist",
-    "playlistId": "PLeidK2OAo_f0v155j5xVez0Ma_d9WDDuk",
+    "playlistId": "PLdxz8-IjDlSU",
     "videos": [
       {
-        "id": "wGRx6m8jgWE",
-        "title": "Binan Koukou Chikyuu Bouei bu LOVE! (TRANSFORMATIONS)",
-        "dur": 120
+        "id": "OWodzOxcfsQ",
+        "title": "防衛部 活劇 1",
+        "dur": 891
       },
       {
-        "id": "wJY9vU3d-4w",
-        "title": "Cute High Earth Defense Club LOVE! LOVE! LOVE! - Official Preview",
-        "dur": 103
-      },
-      {
-        "id": "yofgy5liRwU",
-        "title": "Binan Koukou Chikyuu Bouei Bu Love!  Enchantix",
-        "dur": 38
-      },
-      {
-        "id": "JcG8F9-ug3s",
-        "title": "美男高校地球防衛部変身シーン1期と2期と1期4話比較",
-        "dur": 117
-      },
-      {
-        "id": "CiwYst9LlDM",
-        "title": "Cute High Earth Defense Club Haikara!   transformation + special attack -  clip",
-        "dur": 132
-      },
-      {
-        "id": "aXXgHNkRjrU",
-        "title": "TVアニメ「美男高校地球防衛部LOVE!」PV第1弾",
-        "dur": 92
-      },
-      {
-        "id": "L5AiuCQE-BY",
-        "title": "『美男高校地球防衛部ハイカラ！』PV",
-        "dur": 113
-      },
-      {
-        "id": "qUEbPVnMrRg",
-        "title": "Binan Koukou Chikyuu Bouei-bu Love! EP1 [DOPPIAGGIO ITALIANO]",
-        "dur": 136
-      },
-      {
-        "id": "mSBrUjB_GU4",
-        "title": "REACTION - Binan Koukou Chikyuu Bouei-bu Love! Episode 1 美男高校地球防衛部LOVE! Anime Reaction",
-        "dur": 34
-      },
-      {
-        "id": "7hsqVBolA60",
-        "title": "Binan Koukou Chikyuu Bouei-bu Haikara -  Opening || [美男高校地球防衛部ハイカラ！]",
-        "dur": 90
-      },
-      {
-        "id": "0QXu8yUXRZc",
-        "title": "Binan Koukou Chikyuu Bouei-Bu Love! Love! **CRACK** Clip",
-        "dur": 10
-      },
-      {
-        "id": "k8f5OQ8upCc",
-        "title": "♨️ Cute High Earth Defense Club Eternal Love | 🎬 \"Just going now!!\" MUSIC Video | Transform ver. 🇯🇵",
-        "dur": 154
-      },
-      {
-        "id": "IfoWaEodRP8",
-        "title": "Ushio & Siberya - Cute High Earth Defense Club Haikara! - ep.1",
-        "dur": 163
-      },
-      {
-        "id": "EX1zDZpTves",
-        "title": "沸点突破☆LOVE IS POWER☆",
-        "dur": 240
-      },
-      {
-        "id": "_LzAUrbd0FE",
-        "title": "Binan Koukou Chikyuu Bouei-bu LOVE! LOVE! (Season 2) PV",
-        "dur": 82
-      },
-      {
-        "id": "8cY0NbibmKE",
-        "title": "Binan Koukou Chikyuu Bouei-bu HAIKARA! | Official Trailer",
-        "dur": 113
+        "id": "4r2xVXxSp-U",
+        "title": "防衛部 活劇 2",
+        "dur": 900
       },
       {
         "id": "I3BoiH4-2QE",
@@ -908,202 +828,67 @@ window.SANDFLIX_ANIME_YT_FALLBACKS = {
         "dur": 858
       },
       {
-        "id": "QFSkUootBR8",
-        "title": "MMD - Binan Koukou Chikyuu Bouei-bu LOVE! - Gangnam Style",
-        "dur": 219
+        "id": "_clzlHRDhTQ",
+        "title": "News Cute High Earth Defense Club Happy Kiss! Reveals Video, Visual, Cast",
+        "dur": 301
       },
       {
-        "id": "PKh-6Ie2Ssw",
-        "title": "Binan Koukou Chikyuu Bouei bu Love! Season 3 Episode 1 Last Scene",
-        "dur": 25
+        "id": "WsK-lz4kP3s",
+        "title": "【canimess】\"Cute High Earth Defense Club HAPPY KISS\" cast after talk／美男高校地球防衛部HK!成員們的After talk",
+        "dur": 474
       },
       {
-        "id": "7aKEwdpudJg",
-        "title": "Cute High Earth Defense Club LOVE! [HD] | Official Song | Trailer [AMV] 4K",
-        "dur": 29
+        "id": "neDAiwbh1cQ",
+        "title": "美男高校地球防衛部LOVE!ニコ生!～バトルナマァーズ～第8回",
+        "dur": 3899
       },
       {
-        "id": "cKGM95kat5Y",
-        "title": "【MMD】 TOXIC - Zaou Ryuu 【Binan Koukou Chikyuu Bouei bu Love!】",
-        "dur": 78
+        "id": "FGRJqGFBjc4",
+        "title": "HAPPY READY?????／地球防衛部HK　【美男高校地球防衛部HAPPY KISS！LIVE！】",
+        "dur": 307
       },
       {
-        "id": "gQ2hPte53FE",
-        "title": "Binan Koukou Chikyuu Boueibu LOVE! Dub Headcanons",
-        "dur": 283
+        "id": "vq9fkY5OzM4",
+        "title": "5人で鍋パーティー【前編】Part① 『梅原裕一郎・西山宏太朗・増田俊樹・白井悠介・山本和臣』美男高校地球防衛部LOVE!",
+        "dur": 647
       },
       {
-        "id": "bUbXz6s140M",
-        "title": "Binan Koukou Chikyuu Bouei-bu LOVE! LOVE! - D.F.G. (ITALIAN FULL VRS)",
-        "dur": 260
+        "id": "jVmyca09ti4",
+        "title": "5人でサバイバルゲーム【前編】Part①『梅原裕一郎・西山宏太朗・増田俊樹・白井悠介・山本和臣』美男高校地球防衛部LOVE!LOVE!",
+        "dur": 597
       },
       {
-        "id": "i3s6nJd3VhE",
-        "title": "美男高校地球防衛部LOVE！LOVE！LOVE！本予告",
-        "dur": 105
+        "id": "ffbz6B2H3qk",
+        "title": "5人でサバイバルゲーム【前編】Part②『梅原裕一郎・西山宏太朗・増田俊樹・白井悠介・山本和臣』美男高校地球防衛部LOVE!LOVE!",
+        "dur": 706
       },
       {
-        "id": "2d6A1RC-mtg",
-        "title": "TVアニメ「美男高校地球防衛部LOVE!」PV第2弾",
-        "dur": 141
-      },
-      {
-        "id": "QQ39dzOpt3I",
-        "title": "First Impression Review: Binan Koukou Chikyuu Bouei-bu Love!",
-        "dur": 311
-      },
-      {
-        "id": "qGit49CFpCI",
-        "title": "美男高校地球防衛部LOVE! ♥ Caerula Adamas on Crack ♥",
-        "dur": 173
-      },
-      {
-        "id": "e7XZhb9Ilnc",
-        "title": "binan koukou chikyuu bouei-bu love - Crack (Part 1)",
-        "dur": 74
-      },
-      {
-        "id": "gPspxh_ooB4",
-        "title": "Review: I Want You to Watch Cute High Earth Defense Club, Please",
+        "id": "jm48jmtkgyU",
+        "title": "5人でサバイバルゲーム【後編】Part③『梅原裕一郎・西山宏太朗・増田俊樹・白井悠介・山本和臣』美男高校地球防衛部LOVE!LOVE!",
         "dur": 574
       },
       {
-        "id": "EE2ZcLHXRkQ",
-        "title": "(Haruhiko Beppu - Character Song) Sun the Festival",
-        "dur": 235
+        "id": "A7FgTLwqGWQ",
+        "title": "5人でサバイバルゲーム【後編】Part④『梅原裕一郎・西山宏太朗・増田俊樹・白井悠介・山本和臣』美男高校地球防衛部LOVE!LOVE!",
+        "dur": 514
+      },
+      {
+        "id": "3UR3puEDyY4",
+        "title": "いちご狩り｢地球防衛部in鬼怒川｣Part⑤【梅原裕一郎・西山宏太朗・増田俊樹・白井悠介・山本和臣】",
+        "dur": 457
+      },
+      {
+        "id": "mtzgIzkoV3Q",
+        "title": "美男高校地球防衛部HAPPY KISS！生放送　第3回",
+        "dur": 4201
       }
     ]
   },
   "1418665": {
     "title": "Alice in Wonderland: Dive in Wonderland",
     "type": "playlist",
-    "playlistId": "PLM4q69iecPSrgXMJjPmVnkn5dlUNGUKYU",
+    "playlistId": "PLhBC-fzusE1FZBLoZ5kXKm_CZT-d4ct6z",
     "videos": [
-      {
-        "id": "j-3TJrph4j4",
-        "title": "Disney's Alice In Wonderland (1951) Full Movie",
-        "dur": 4517
-      },
-      {
-        "id": "EbO_4oVE3pg",
-        "title": "Alice in Wonderland. All episodes. Animated film based on the story by Lewis Carroll (1981)",
-        "dur": 1702
-      },
-      {
-        "id": "-VkL0FnFe4U",
-        "title": "Alice of Wonderland in Paris (1966) | Full Movie | Luce Ennis | Norma MacMillan | Howard Morris",
-        "dur": 3096
-      },
-      {
-        "id": "VFWzzptHJ58",
-        "title": "Betty Boop - Blunderland - 1934",
-        "dur": 402
-      },
-      {
-        "id": "QjRTXCCvBgY",
-        "title": "Alice in Wonderland - Episode 1 - Alice’s Family",
-        "dur": 1439
-      },
-      {
-        "id": "Vsn5zq4K-ug",
-        "title": "Sekai Meisaku Douwa Series Woooow! Märchen Oukoku: Alice in Wonderland (1995; Toei)",
-        "dur": 1447
-      },
-      {
-        "id": "jg4JtrgV5qs",
-        "title": "Manga Sekai Mukashi Banashi: Alice in Wonderland (1977/1981) English HQ",
-        "dur": 1272
-      },
-      {
-        "id": "3Qlz44w9WX8",
-        "title": "Festival of Family Classics: Alice in Wonderland (1973)",
-        "dur": 1372
-      },
-      {
-        "id": "T_PBJOl8_zk",
-        "title": "Sekai Meisaku Douwa Shuu: Alice in Wonderland (2006)",
-        "dur": 659
-      },
-      {
-        "id": "BKpfPtc9248",
-        "title": "Funky Fables: Alice in Wonderland (1988?) — Highest Quality",
-        "dur": 1540
-      },
-      {
-        "id": "y80PXEA4r0M",
-        "title": "Bideo Anime Ehon: Alice in Wonderland (1988; Walkers Company)",
-        "dur": 811
-      },
-      {
-        "id": "7auePWmhobs",
-        "title": "AIUEO anime sekai no dōwa: Alice in Wonderland (1989) with English Subtitles",
-        "dur": 592
-      },
-      {
-        "id": "bYCf2opt6q4",
-        "title": "Yoiko Anime Video Meisaku Dowa: Alice in Wonderland (2000; Keep)",
-        "dur": 593
-      },
-      {
-        "id": "LddPIJm3ZWU",
-        "title": "Heart no Kuni no Alice Wonderful Wonder World | Anime Movie English Sub",
-        "dur": 5073
-      },
-      {
-        "id": "rP0i7DahP6g",
-        "title": "Pet Shop of Horrors - Daughter.flv",
-        "dur": 1329
-      },
-      {
-        "id": "c3VK6mwOMD8",
-        "title": "Hello Kitty: Alice in Wonderland (1993) — English Dub",
-        "dur": 1561
-      },
-      {
-        "id": "2TDh7wRp1wk",
-        "title": "Charmmy Kitty in Wonderland (full movie)",
-        "dur": 1827
-      },
-      {
-        "id": "KEAtJYxeZGI",
-        "title": "The Care Bears Adventure in Wonderland 1987",
-        "dur": 4520
-      },
-      {
-        "id": "qfRAL0AgzGs",
-        "title": "Alice in Wonderland (1995)",
-        "dur": 2749
-      },
-      {
-        "id": "v2OAfO-S_iY",
-        "title": "Yoi kono bideo meisaku dōwa-shū: Alice in Wonderland",
-        "dur": 1118
-      },
-      {
-        "id": "Kwqu4C-VN9Q",
-        "title": "Alice in Wonderland (Jupingjiejie)",
-        "dur": 1200
-      },
-      {
-        "id": "MKMnAvfDgbc",
-        "title": "Alice In Wonderland (2011; Video Brinquedo)",
-        "dur": 2621
-      },
-      {
-        "id": "we07mAJRxdE",
-        "title": "Alice in Wonderland (2010; Cinematronics)",
-        "dur": 3421
-      },
-      {
-        "id": "VhR-iDzt4ho",
-        "title": "Unbirthday | An Alice in Wonderland Twisted Tale Animation",
-        "dur": 200
-      },
-      {
-        "id": "GsUNpHkDW0o",
-        "title": "Alice's Adventures in Wonderland (1972) | Full Movie",
-        "dur": 5767
-      },
       {
         "id": "AnRAjBVjiDw",
         "title": "Alice in Wonderland (1985, CBS) Part 1",
@@ -1115,419 +900,524 @@ window.SANDFLIX_ANIME_YT_FALLBACKS = {
         "dur": 5423
       },
       {
-        "id": "_DUyhqslE2k",
-        "title": "Fantansy Full Movie | Alice In Wonderland (1949) | Alice Au Pays Des Merveilles | Retrospective",
-        "dur": 4508
-      },
-      {
-        "id": "jH24yRuHfEU",
-        "title": "Alice in Wonderland (1931) Complete",
-        "dur": 3182
+        "id": "GsUNpHkDW0o",
+        "title": "Alice's Adventures in Wonderland (1972) | Full Movie",
+        "dur": 5767
       },
       {
         "id": "qvB260o9EZQ",
         "title": "Children's Theatre Company: Alice in Wonderland (1982) — Highest Quality",
         "dur": 4859
+      },
+      {
+        "id": "LLIw8COJ0Qg",
+        "title": "Alice Through the Looking Glass (1966)",
+        "dur": 4695
+      },
+      {
+        "id": "kafS_Cy4CjE",
+        "title": "Alice in Wonderland (1949) — Phantomwise Reconstruction v1.1",
+        "dur": 5481
+      },
+      {
+        "id": "qfRAL0AgzGs",
+        "title": "Alice in Wonderland (1995)",
+        "dur": 2749
+      },
+      {
+        "id": "C0PYOzl1kSA",
+        "title": "Black Light Theatre of Prague: Alice in Wonderland (1994)",
+        "dur": 4338
+      },
+      {
+        "id": "Vsn5zq4K-ug",
+        "title": "Sekai Meisaku Douwa Series Woooow! Märchen Oukoku: Alice in Wonderland (1995; Toei)",
+        "dur": 1447
+      },
+      {
+        "id": "BKpfPtc9248",
+        "title": "Funky Fables: Alice in Wonderland (1988?) — Highest Quality",
+        "dur": 1540
+      },
+      {
+        "id": "c3VK6mwOMD8",
+        "title": "Hello Kitty: Alice in Wonderland (1993) — English Dub",
+        "dur": 1561
+      },
+      {
+        "id": "7auePWmhobs",
+        "title": "AIUEO anime sekai no dōwa: Alice in Wonderland (1989) with English Subtitles",
+        "dur": 592
+      },
+      {
+        "id": "qNATKYUGO-g",
+        "title": "What a Fantastic Night! Alice in Wonderland (1985)",
+        "dur": 494
+      },
+      {
+        "id": "nUEwyBMP6oo",
+        "title": "Les Aventures d'Alice au pays des merveilles (1970) with English Subtitles",
+        "dur": 7429
+      },
+      {
+        "id": "5Rq4YtcL7Hk",
+        "title": "Hallmark Hall of Fame: Alice in Wonderland (1955)",
+        "dur": 4445
+      },
+      {
+        "id": "bwugRCVjBIo",
+        "title": "Alice in Wonderland (1985, Anglia Television) -- Episode 1",
+        "dur": 1203
+      },
+      {
+        "id": "zs7GgvU-15g",
+        "title": "Alice in Wonderland (1985, Anglia Television) -- Episode 2",
+        "dur": 1202
+      },
+      {
+        "id": "-erJ-2TYJn0",
+        "title": "Alice in Wonderland (1985, Anglia Television) -- Episode 3",
+        "dur": 1198
+      },
+      {
+        "id": "lkvpTLnCv7s",
+        "title": "Alice in Wonderland (1985, Anglia Television) -- Episode 4",
+        "dur": 1218
+      },
+      {
+        "id": "hKG4EJc653A",
+        "title": "Alice in Wonderland (1985, Anglia Television) -- Episode 5",
+        "dur": 1220
+      },
+      {
+        "id": "3Qlz44w9WX8",
+        "title": "Festival of Family Classics: Alice in Wonderland (1973)",
+        "dur": 1372
+      },
+      {
+        "id": "mmgfLTJr4qg",
+        "title": "Great Performances: Alice in Wonderland (1983)",
+        "dur": 5220
+      },
+      {
+        "id": "K1zt9flebLA",
+        "title": "Alice",
+        "dur": 5477
+      },
+      {
+        "id": "3Eu8MDEkqBQ",
+        "title": "alice through the looking glass 1973 5AtRyCB jzQ fmt135",
+        "dur": 4456
+      },
+      {
+        "id": "w-ka4honG5s",
+        "title": "Kraft Television Theatre: Alice in Wonderland (1954)",
+        "dur": 3619
+      },
+      {
+        "id": "ELNW3XWiKUs",
+        "title": "Alice in Wonderland (1915) Most Complete HQ",
+        "dur": 3815
+      },
+      {
+        "id": "6bEAY6r1QK0",
+        "title": "Alice in Wonderland",
+        "dur": 4020
+      },
+      {
+        "id": "jg4JtrgV5qs",
+        "title": "Manga Sekai Mukashi Banashi: Alice in Wonderland (1977/1981) English HQ",
+        "dur": 1272
+      },
+      {
+        "id": "GIFTrbzlpcQ",
+        "title": "TV no Kuni no Alice (1986) Japanese",
+        "dur": 1534
       }
     ]
   },
   "1418666": {
     "title": "Peleliu: Guernica of Paradise",
     "type": "playlist",
-    "playlistId": "PLNypyC3dxjlM",
+    "playlistId": "PL76RlVr0v6Az8DAcUNLKaeNtl1Il4_Xd8",
     "videos": [
       {
-        "id": "aD5B8uljZsw",
-        "title": "Peleliu: Guernica of Paradise - Trailer | IFFR 2026",
-        "dur": 91
+        "id": "BBIL265le6U",
+        "title": "Dead Space Aftermath",
+        "dur": 4279
       },
       {
-        "id": "GY2ZCNmL3zs",
-        "title": "『ペリリュー ー楽園のゲルニカー』本予告／12月5日(金)公開",
-        "dur": 91
+        "id": "hBM2I3mEA2o",
+        "title": "Dead Space Downfall",
+        "dur": 4472
       },
       {
-        "id": "dchXPMGHjog",
-        "title": "\"Peleliu: Guernica of Paradise\" Anime Movie | Official Trailer",
-        "dur": 50
+        "id": "uucjt2EKfe8",
+        "title": "ginga kikoutai majestic prince movie (dub)",
+        "dur": 4776
       },
       {
-        "id": "sZJXZw540Ns",
-        "title": "『ペリリュー ー楽園のゲルニカー』WEBスポット（イマーシブ編）／絶賛上映中",
-        "dur": 65
+        "id": "hW1Snj2HeeQ",
+        "title": "MACROSS {Recut} 720HD 🎧",
+        "dur": 6520
       },
       {
-        "id": "Exgzkb99p34",
-        "title": "Peleliu: Guernica of Paradise (2025) | Trailer",
-        "dur": 91
+        "id": "aZT6UIo1T7M",
+        "title": "ROBOTECH: THE SHADOW CHRONICLES",
+        "dur": 5289
       },
       {
-        "id": "gy527tuvmsg",
-        "title": "Peleliu, Guernica of Paradise   Trailer ｜ IFFR 2026 The Cutest Soldiers Hide the Bloodiest Truth",
-        "dur": 91
+        "id": "P2ZZSTJBMh0",
+        "title": "Space Battleship Yamato (High Definition 1080P) (2010 Movie English Dub)",
+        "dur": 8267
       },
       {
-        "id": "q8TbSWnna18",
-        "title": "『ペリリュー ー楽園のゲルニカー』本編映像 ～田丸の覚悟～／絶賛上映中",
-        "dur": 69
+        "id": "E8KKkc_UmAk",
+        "title": "New Sci fi Movies 2017 Full Movies - Action Movies Full Length English - Best Space Movies",
+        "dur": 7573
       },
       {
-        "id": "Kc7TkgWiWrc",
-        "title": "Kiseki No Younakoto",
-        "dur": 308
+        "id": "cibxTiFuD1Q",
+        "title": "Battle Angel Alita  Full Movie ~ Full Screen English ~ Gunnm OVA ~  Manga",
+        "dur": 3295
       },
       {
-        "id": "C5NhnlcCfcA",
-        "title": "『ペリリュー —楽園のゲルニカ―』主題歌 上白石萌音「奇跡のようなこと」コラボレーションMV",
-        "dur": 299
+        "id": "OLt3_B5I9Fw",
+        "title": "Trigun Badlands Rumble (2010) English Dub 4K",
+        "dur": 5434
       },
       {
-        "id": "RLHaTU0tIJY",
-        "title": "Peleliu: Guernica of Paradise | Official Trailer",
-        "dur": 41
+        "id": "fUoFBt4BTtI",
+        "title": "Black Rock Shooter: The Movie [English ver.]",
+        "dur": 3184
       },
       {
-        "id": "-6o6osQQrV4",
-        "title": "TRAILER OFFICIEL - Peleliu : Guernica of Paradise | AnimOtaku.fr",
-        "dur": 91
+        "id": "5cRKJCHD9V4",
+        "title": "Mazinkaizer Eng Dub(Must Watch)",
+        "dur": 4834
       },
       {
-        "id": "6p3xJ5HZnp8",
-        "title": "『ペリリュー ー楽園のゲルニカー』キャラPV（島田・小杉・泉・片倉）／12月5日(金)公開",
-        "dur": 64
+        "id": "FhTAY9djs1M",
+        "title": "Blade Of The Phantom Master English Dub",
+        "dur": 5168
       },
       {
-        "id": "t4GcXafirFA",
-        "title": "アニメ映画 『ペリリュー －楽園のゲルニカ－ Peleliu Guernica of Paradise 』 主題歌 「奇跡のようなこと」 上白石萌音 【Kan/Rom/English Lyrics】",
-        "dur": 303
+        "id": "z1YyZFolLeE",
+        "title": "Afro Samurai Anime FULL MOVIE......!!!!",
+        "dur": 6033
+      },
+      {
+        "id": "5KpOk6HbMSU",
+        "title": "Afro-samurai(2008",
+        "dur": 5494
+      },
+      {
+        "id": "oKRDjJScNqw",
+        "title": "Best Japanese anime full movie |  English dubbed movie",
+        "dur": 10186
+      },
+      {
+        "id": "9YdEkOpK5Uk",
+        "title": "Hakuoki Demon of the Fleeting Blossom Movie 2 Warrior Spirit of the Blue Sky Movie",
+        "dur": 5303
+      },
+      {
+        "id": "uikaJLRN1ME",
+        "title": "The Legend Of Heroes | Anime Movie English dub",
+        "dur": 4900
+      },
+      {
+        "id": "1ghxR6LSl0U",
+        "title": "Escaflowne: The Movie - A Girl In Gaea - English Dub",
+        "dur": 5866
+      },
+      {
+        "id": "Ywi7-1wZ1uc",
+        "title": "Lady Death",
+        "dur": 4583
+      },
+      {
+        "id": "c_vswdo2_y0",
+        "title": "Origin Spirits Of The Past 2006 720p BluRay",
+        "dur": 5220
+      },
+      {
+        "id": "TPkb20X-7oI",
+        "title": "Gen 13 Full Movie",
+        "dur": 5187
+      },
+      {
+        "id": "EHnSyKX3AYg",
+        "title": "Maquia",
+        "dur": 6889
+      },
+      {
+        "id": "7FgbUzq8tfw",
+        "title": "[VP] Best Anime Action 2019 Full Movie English dub",
+        "dur": 4699
+      },
+      {
+        "id": "mPr5Y6jhO2w",
+        "title": "Mirage Of Blaze - Rebels Of The River Edge (2004) English Dub 4K",
+        "dur": 5611
+      },
+      {
+        "id": "WYY4s_SS5F8",
+        "title": "Shakugan no Shana The Movie Shana Flame Hair Blazing Eye Hunter Vs Friagne The Hunter",
+        "dur": 5180
       }
     ]
   },
   "1438229": {
     "title": "Princess Principal: Crown Handler Chapter 4",
     "type": "playlist",
-    "playlistId": "PLtrxYOb4WewVKK120VNj4a6ABr53r4Z2_",
+    "playlistId": "PLngMl0Mq4drOHvQ_e8kSHc9la1DWlS2Kj",
     "videos": [
       {
-        "id": "QFMU9eRVYKU",
-        "title": "Prince Edward's Funeral & The Team Have A Meeting | Princess Principal Crown Handler 3 プリンセス・プリンシパル",
-        "dur": 149
+        "id": "f0qGGoTsnd4",
+        "title": "Princess Principal Episode 1",
+        "dur": 1450
       },
       {
-        "id": "Zc1WfSbuOyE",
-        "title": "Prince Richard Reveals his true intention to Princess Charlotte | Princess Principal Crown Handler 3",
-        "dur": 88
+        "id": "l0nA_5Kaod0",
+        "title": "Princess Principal 3 Sub Español",
+        "dur": 1452
       },
       {
-        "id": "-sONgo2qzes",
-        "title": "Chise Reports Albion's Situation to Horikawa | Princess Principal Crown Handler 3 プリンセス・プリンシパル 第3章",
-        "dur": 89
+        "id": "OjtjaFMVw20",
+        "title": "Princess Principal 4 Sub Español",
+        "dur": 1453
       },
       {
-        "id": "TTYtw_lwS-g",
-        "title": "Charlotte Gifts Ange's Book to Princess Mary | Princess Principal Crown Handler 3 プリンセス・プリンシパル 第3章",
-        "dur": 156
+        "id": "XXcp3Mcu5dI",
+        "title": "Princess Principal 5 Sub Español",
+        "dur": 1452
       },
       {
-        "id": "JVV6Jf6L50E",
-        "title": "Prince Richard's Conversation with The Mysterious Man | Princess Principal Crown Handler 3",
-        "dur": 41
+        "id": "B9YwD8FBHVg",
+        "title": "プリンセス・プリンシパル 個人的に好きなシーン集",
+        "dur": 600
       },
       {
-        "id": "bkgOUEROCpU",
-        "title": "Richard Defends Duke of Normandy During Meeting | Princess Principal Crown Handler 3 プリンセス・プリンシパル",
-        "dur": 66
-      },
-      {
-        "id": "nDn-fiAPLDM",
-        "title": "The Duke of Normandy confronts Prince Richard | Princess Principal Crown Handler 3 プリンセス・プリンシパル",
-        "dur": 53
-      },
-      {
-        "id": "DkP5rW03DzI",
-        "title": "Prince Richard plots to take over The Kingdom of Albion | Princess Principal Crown Handler 3 Clip",
-        "dur": 81
-      },
-      {
-        "id": "3Tl4aY9fD5Q",
-        "title": "Charlotte aims to know the purpose of Prince Richard's actions | Princess Principal Crown Handler 3",
-        "dur": 119
-      },
-      {
-        "id": "SQaGHLyNzSI",
-        "title": "Ange & Dorothy Infiltrate The Royal Palace disguised as Maids | Princess Principal Crown Handler 3",
-        "dur": 52
-      },
-      {
-        "id": "yusWxw4Fr1w",
-        "title": "Ange's Team Has a Meeting in The Garden | Princess Principal Crown Handler 3 プリンセス・プリンシパル 第3章",
-        "dur": 85
-      },
-      {
-        "id": "D5IbNbNDSlE",
-        "title": "Dorothy saves Mary from falling to her death | Princess Principal Crown Handler 3 プリンセス・プリンシパル",
-        "dur": 59
-      },
-      {
-        "id": "UaXTUjNIUM4",
-        "title": "Team White Pigeon having a Teabreak with Princess Mary | Princess Principal Crown Handler 3 Clip",
-        "dur": 114
-      },
-      {
-        "id": "H1xfo8FMTQc",
-        "title": "Ange wants Charlotte to make a decision regarding Mary | Princess Principal Crown Handler 3 Clip",
-        "dur": 103
-      },
-      {
-        "id": "QS96UQllcjk",
-        "title": "Prince Richard checks on Mary | Princess Principal Crown Handler 3 Clip プリンセス・プリンシパル",
-        "dur": 85
-      },
-      {
-        "id": "CW6AbwPyzBs",
-        "title": "Princess Mary attacked & injured by Richard's subordinates | Princess Principal Crown Handler 3",
-        "dur": 141
-      },
-      {
-        "id": "p_QH8-A0FiY",
-        "title": "Charlotte asks Ange & Dorothy to help Mary escape | Princess Principal Crown Handler 3 プリンセス・プリンシパル",
-        "dur": 129
-      },
-      {
-        "id": "pBayKqh3Ahg",
-        "title": "Ange & Her Team White Pigeon help Mary escape | Princess Principal Crown Handler 3 プリンセス・プリンシパル 第3章",
-        "dur": 96
-      },
-      {
-        "id": "18B_fk-1doA",
-        "title": "Ange apologizes to Charlotte & The Team chats on the Train | Princess Principal Crown Handler 3",
-        "dur": 118
-      },
-      {
-        "id": "6a5uknaZ2zI",
-        "title": "Ange's Team Caught & Arrested by The Kingdom's Duke of Normandy | Princess Principal Crown Handler 3",
-        "dur": 88
-      },
-      {
-        "id": "KeSIFdvGPmU",
-        "title": "Ange's Team White Pigeon caught by Kingdom's Duke of Normandy | Princess Principal Crown Handler 3",
-        "dur": 49
-      },
-      {
-        "id": "9M2dejyQ0QQ",
-        "title": "Duke of Normandy blackmails Princess Charlotte to become a Double Agent | Crown Handler 3 Ending",
-        "dur": 67
+        "id": "PoPQAG_2BXk",
+        "title": "Princess Principal プリンセス・プリンシパル Ange vs Princess negotiating a deal",
+        "dur": 416
       }
     ]
   },
   "1467486": {
     "title": "You and Idol Precure♪ the Movie",
     "type": "playlist",
-    "playlistId": "PLTFx0sshMe9wHg4XHApAXXuZh7e6Ck6Bg",
+    "playlistId": "PLKQdW2GmPA4m8ReuOvH-1hO5yLe_8gLrl",
     "videos": [
       {
-        "id": "Z62bgw9Rdxg",
-        "title": "[1080p] Kimi To Idol Precure♪ Movie OP (Creditless)",
-        "dur": 98
+        "id": "Vat-CkUuljU",
+        "title": "Precure but context isn’t an option",
+        "dur": 385
       },
       {
-        "id": "_BtD1KLT6SQ",
-        "title": "Uta sings Hibiki Au Uta♪ | Kimi To Idol Precure♪ The Movie (Subtitles)",
-        "dur": 129
+        "id": "kohHOUa-rTg",
+        "title": "Precure but context isn’t an option 2",
+        "dur": 370
       },
       {
-        "id": "dU7Qc453aaE",
-        "title": "Cure Idol ~God Idol Style~ Transformation | Kimi To Idol Precure♪ The Movie (Subtitles)",
-        "dur": 149
+        "id": "ZiL-vxKJQAc",
+        "title": "Precure but context isn’t an option 3 ",
+        "dur": 381
       },
       {
-        "id": "2Q94E1MvDrg",
-        "title": "It's hero time! | Kimi To Idol Precure♪ The Movie (Subtitles)",
-        "dur": 95
+        "id": "jTd9OyACm2A",
+        "title": "Precure out of context",
+        "dur": 395
       },
       {
-        "id": "q3DTvpvzgpk",
-        "title": "Hop! Step! Jump! Into An Expanding World! | Kimi To Idol Precure♪ The Movie (Subtitles)",
-        "dur": 147
+        "id": "ybVSnWZu5z8",
+        "title": "Pretty Cure All Of The Characters From The Past Series All Scared",
+        "dur": 425
       },
       {
-        "id": "1ngnEan181w",
-        "title": "Everyone is friends! Wonderful! | Kimi To Idol Precure♪ The Movie (Subtitles)",
-        "dur": 128
+        "id": "0n7X2JNlBrw",
+        "title": "PreCure, but context doesn't exist",
+        "dur": 924
       },
       {
-        "id": "xKbEvMpA3vM",
-        "title": "Kirakkiran For You, Amasu & Tera-chan! | Kimi To Idol Precure♪ The Movie (Subtitles)",
-        "dur": 156
+        "id": "B4vuiK6sEMQ",
+        "title": "Precure out of context",
+        "dur": 527
       },
       {
-        "id": "fmLUukfmr0E",
-        "title": "I'll be fine, Uta | Kimi To Idol Precure♪ The Movie (Subtitles)",
-        "dur": 151
-      },
-      {
-        "id": "L8dxf6z978g",
-        "title": "[1080p] Precure Kirakkiran Eternity (Kimi to Idol Precure Hibiki Au Uta Performance)",
-        "dur": 184
-      },
-      {
-        "id": "aJHaveskGcE",
-        "title": "[1080p] Kimi To Idol Precure♪ Light Up! (with Wonderful & Hirogaru Sky Precure)",
-        "dur": 105
-      },
-      {
-        "id": "RkfWDes6sJs",
-        "title": "[1080p] Kimi to Idol Precure Movie ED (Creditless)",
-        "dur": 151
+        "id": "2WjlosAUJCU",
+        "title": "Precure Out of Context ",
+        "dur": 407
       }
     ]
   },
   "1484833": {
     "title": "The Obsessed",
     "type": "playlist",
-    "playlistId": "PLf4X2e8czKco",
+    "playlistId": "PLpm1VVK4UL15iS_b-3ZAfIt2wDCgiJSzL",
     "videos": [
       {
-        "id": "M0_wzhn58lk",
-        "title": "一口气看完！《当个恶心人的大反派，便能成仙飞升》#动态漫画#漫画#中国漫画#重生 #复仇#系统#玄幻#穿越#末世",
-        "dur": 35202
+        "id": "tC0N80cMdJA",
+        "title": "Junji Ito Collection - Episode 01 [Hindi dub] | Muse IN",
+        "dur": 1426
       },
       {
-        "id": "S3v7viKlB_k",
-        "title": "一口气看完！《当个恶心人的大反派，便能成仙飞升》#动态漫画#漫画#中国漫画#重生 #复仇#系统#玄幻#穿越#末世",
-        "dur": 35202
+        "id": "l1bEVtTLJNo",
+        "title": "Junji Ito Collection - Episode 02 [Hindi dub] | Muse IN",
+        "dur": 1426
       },
       {
-        "id": "rMXqOx4bvhY",
-        "title": "📿【FULL更至最新】EP01-125无拼接一口气《反派大师兄，师妹们不按套路出牌/My Junior Sisters Are Obsessed With Me》#动态漫画 #玄幻 #逆袭 #搞笑",
-        "dur": 34315
+        "id": "ZEovspwLi9c",
+        "title": "Junji Ito Collection - Episode 03 [Hindi dub] | Muse IN",
+        "dur": 1425
       },
       {
-        "id": "3-IB5q__DZw",
-        "title": "✨My Junior Sisters Are Obsessed With Me Episodes 1 to 17 [ENGSUB]",
-        "dur": 6372
+        "id": "xAOoX32NjNU",
+        "title": "Junji Ito Collection - Episode 04 [Hindi dub] | Muse IN",
+        "dur": 1426
       },
       {
-        "id": "q5TIcA_DEng",
-        "title": "My Junior Sisters Are Obsessed With Me Episodes 1 to 17 Subtitles ENGLISH @Cos-Anime",
-        "dur": 4509
+        "id": "zteEoAK3AsI",
+        "title": "Junji Ito Collection - Episode 05 [Hindi dub] | Muse IN",
+        "dur": 1426
       },
       {
-        "id": "7Xu9wgh19Go",
-        "title": "My Junior Sisters Are Obsessed With Me Episodes 1 To 18#anime #animation #Cos-Anime",
-        "dur": 4482
+        "id": "EBBP3bDVOCk",
+        "title": "Junji Ito Collection - Episode 06 [Hindi dub] | Muse IN",
+        "dur": 1426
+      },
+      {
+        "id": "2lxclTlwK-0",
+        "title": "Junji Ito Collection - Episode 07 [Hindi dub] | Muse IN",
+        "dur": 1426
+      },
+      {
+        "id": "rSyU9jWLHPQ",
+        "title": "Junji Ito Collection - Episode 08 [Hindi dub] | Muse IN",
+        "dur": 1426
+      },
+      {
+        "id": "w7Q3zhBEZLw",
+        "title": "Junji Ito Collection - Episode 09 [Hindi dub] | Muse IN",
+        "dur": 1426
+      },
+      {
+        "id": "6I8NgjmDOI4",
+        "title": "Junji Ito Collection - Episode 10 [Hindi dub] | Muse IN",
+        "dur": 1426
+      },
+      {
+        "id": "ZxxmKxxE5VU",
+        "title": "Junji Ito Collection - Episode 11 [Hindi dub] | Muse IN",
+        "dur": 1426
+      },
+      {
+        "id": "riG3AyeSfBY",
+        "title": "Junji Ito Collection - Episode 12 [Hindi dub] | Muse IN",
+        "dur": 1421
+      },
+      {
+        "id": "tdiRAT0fLDM",
+        "title": "Junji Ito Collection - OVA [Hindi dub] | Muse IN",
+        "dur": 1192
       }
     ]
   },
   "1492347": {
     "title": "Whoever Steals This Book",
     "type": "playlist",
-    "playlistId": "PL2sOC2k8nGqRms0wj9WqC8chD0lSKczOK",
+    "playlistId": "PLiVJuuCcIIYyt-cSjZt254AA_vniEuZsD",
     "videos": [
       {
-        "id": "qG2Z0DNBD60",
-        "title": "Assassin's Creed Shadows Gets a Manga Prequel",
-        "dur": 71
+        "id": "5TUaZGxEfyk",
+        "title": "Special A English Dub (All episodes in one video)",
+        "dur": 34085
       },
       {
-        "id": "P6V0MqIqa8o",
-        "title": "Kaiju No  8  Mangá chega ao fim após 4 anos",
-        "dur": 97
+        "id": "Hp-awGxadSE",
+        "title": "New Anime 2025 Episode 1-12 English Dub Part 1",
+        "dur": 7076
       },
       {
-        "id": "6EIil35vnEA",
-        "title": "Osananajimi to wa Love - Visual revela lançamento para 2026",
-        "dur": 73
+        "id": "ek4xit2s5nU",
+        "title": "New Anime 2025 Episode 1-12 English Dub Part 2",
+        "dur": 7264
       },
       {
-        "id": "6WszLxzdKhA",
-        "title": "Kono Hon wo Nusumu Mono wa Ganha Adaptação para Anime",
-        "dur": 119
+        "id": "m9RlqiPKnJo",
+        "title": "The Fruit of Evolution Episode 1-12 English Dubbed Anime Full Screen",
+        "dur": 14349
       },
       {
-        "id": "detRI57tifM",
-        "title": "Os Melhores Mangás Seinen",
-        "dur": 350
+        "id": "EvOfJaUTpQE",
+        "title": "Cute Tamer anime english dubbed - full anime",
+        "dur": 15148
       },
       {
-        "id": "YQOpTknlQfI",
-        "title": "Ranma 1/2 terá o mangá reimpresso no Brasil pela Editora JBC #manga #mangaedit #mangarecommendations",
-        "dur": 131
+        "id": "cOvFiAg0bas",
+        "title": "The Holy Man`s Voyage full episode HD | Anime Realms",
+        "dur": 25294
       },
       {
-        "id": "Xe2LaUE99Pw",
-        "title": "Chikuwa Senki Mangá terá adaptação para anime! #anime #animemomentos #animeedits #otaku #manga",
-        "dur": 79
+        "id": "NHFS-emlL3E",
+        "title": "Isekai Executioner New Anime Complete 2024 English Dub",
+        "dur": 13977
       },
       {
-        "id": "FjovuxvsLQI",
-        "title": "Masasumi Kakizaki, lançará mangá sobre a segunda guerra mundial! #manga #mangarecommendations",
-        "dur": 130
+        "id": "FEPqmcb76fg",
+        "title": "A Parallel World Of the LOST ONES Full HD series Ep 1-12 (eng dub)",
+        "dur": 14614
       },
       {
-        "id": "Og6vfrLgww8",
-        "title": "Souzai Saishuka no Isekai Ryokouki ganha anime! #anime #animemomentos #animeedits #manga",
-        "dur": 95
+        "id": "yiGJkQjZv7Y",
+        "title": "I'm the Villainess, So I'm Taming the Final Boss Episode 1-12 English Dubbed Anime Full Screen",
+        "dur": 15226
       },
       {
-        "id": "RgEe-HkmZJc",
-        "title": "Mayonaka Heart pode ter anúncio de anime! #anime #animemomentos #animeedits #manga #animescenas",
-        "dur": 83
+        "id": "2wH7z-Ud1nY",
+        "title": "If It's for My Daughter, I'd Even Defeat a Demon Lord : Episode 1-12 Dub",
+        "dur": 14957
       },
       {
-        "id": "UquE1vBdmcU",
-        "title": "Black Torch pode ter anúncio de anime! #anime #animemomentos #animeedits #manga #animescenas",
-        "dur": 64
+        "id": "3mg8dXrnifM",
+        "title": "My Dog can talk  | Full HD | Full Episode 1-12 English Dubbed | Anime Realms",
+        "dur": 13296
       },
       {
-        "id": "r1pFRK_bYh0",
-        "title": "A Tale of the Secreta Saint tem adaptação para anime anunciada! #anime #manga #lightnovel",
-        "dur": 72
+        "id": "eAwzSHvMCso",
+        "title": "My Isekai Life Episodes 1-12 English Dubbed | New Anime 2024 Full Screen",
+        "dur": 17908
       },
       {
-        "id": "wWyJ0Y2_qaE",
-        "title": "Ninja vs Gokudo terá adaptação para anime! #anime #animemomentos #animeedits #manga #ninjavsgokudo",
-        "dur": 29
+        "id": "8CRBjUBz17U",
+        "title": "My Instant Death Ability Is Overpowered | FULL | English Dubbed | Anime 2024",
+        "dur": 13118
       },
       {
-        "id": "cxGTJdgRTLc",
-        "title": "Yuusha Party wo Oidasareta pode ganhar anime! #anime #animebrasil #animeedits #manga",
-        "dur": 47
+        "id": "qld5w-W5t24",
+        "title": "A Journey Through Another World Raising kids while adventuring | Full HD | Full Episode",
+        "dur": 14558
       },
       {
-        "id": "FA8TCrowIvo",
-        "title": "Neko tô Ryuu terá adaptação para anime! #anime #animebrasil #animeedits #manga",
-        "dur": 54
+        "id": "KTlUaLIuGYs",
+        "title": "How NOT to Summon a Demon Lord | Full HD | Full Episode 1-12 English Dubbed | Anime Realms",
+        "dur": 12762
       },
       {
-        "id": "LEFEeYTCXQw",
-        "title": "Mangá Girls' Last Tour será publicado no Brasil pela Baú editora! #manga",
-        "dur": 118
+        "id": "4vSugFpRR3A",
+        "title": "Reincarnated with Unlimited Mana Mage in Another World New Anime English Dub 2025 Full Screen 1-12",
+        "dur": 19378
       },
       {
-        "id": "WIGBknkK4No",
-        "title": "Mangá Shuenchi será publicado no Brasil pela editora Conrad! #manga",
-        "dur": 61
+        "id": "rH9jZXfOgns",
+        "title": "Death-Row Criminals and the Elixir of Life Full animared Series HD (eng dub) Ep. 1-13",
+        "dur": 16410
       },
       {
-        "id": "dpwDwDJTEnc",
-        "title": "Kimi no Yokogao wo Miteita chega ao Brasil pela editora Taverna do Rei! #manga",
-        "dur": 102
-      },
-      {
-        "id": "DURsovVTq-c",
-        "title": "Hitogatana",
-        "dur": 64
-      },
-      {
-        "id": "ricSG4wvG5Y",
-        "title": "-50Kg no Cinderella",
-        "dur": 86
-      },
-      {
-        "id": "knzaPbeC-zI",
-        "title": "Kawaii wa Kimi no Mono",
-        "dur": 51
+        "id": "hfTWX8TOvSQ",
+        "title": "THE YAKUZA'S GUIDE TO BABYSITTING Episode 1-12 English Dubbed Anime Full Screen",
+        "dur": 15050
       }
     ]
   },
@@ -1666,157 +1556,57 @@ window.SANDFLIX_ANIME_YT_FALLBACKS = {
   "1542261": {
     "title": "Doraemon: Nobita and the New Castle of the Undersea Devil",
     "type": "playlist",
-    "playlistId": "PLBxjSc9BR4bY",
+    "playlistId": "PLQzPCiDO0KWo",
     "videos": [
       {
-        "id": "iTnflgTPvlQ",
-        "title": "Doraemon Nobita's Little Star Wars (2021) Sci-fi/Adventure Movie in English Review & Facts | Aarav o",
-        "dur": 7055
+        "id": "giMXJxZpbtg",
+        "title": "Doraemon movie| Doraemon, Nobita Adventure full movie in hindi dubbed.",
+        "dur": 6158
       },
       {
-        "id": "NTVUzgyUYh0",
-        "title": "doraemon : The Night Before The Wedding Full Movie In Hindi | Doraemon Special Episode | Explain",
-        "dur": 2485
+        "id": "PFUDL4OcpbU",
+        "title": "Doraemon New Movie In Hindi - Explorer Bow Bow - Doraemon New Movie - 04/04/2024",
+        "dur": 6739
       },
       {
-        "id": "trhLhgA0eh8",
-        "title": "gol gol golmal nobita movie doreamon",
-        "dur": 5763
+        "id": "UlP6MoFKQjY",
+        "title": "Doraemon: New Nobita's Great Demon-Peko and The Exploration Party of Five | Hindi Movie",
+        "dur": 5592
       },
       {
-        "id": "tqTMvuFSSfo",
-        "title": "Nobita Doraemon Ek Nayi Duniya",
-        "dur": 5113
+        "id": "-lew2FXc0RU",
+        "title": "Doraemon | Stand By Me 1  [ Hindi ]",
+        "dur": 5748
       },
       {
-        "id": "D1eV8g5CtsI",
-        "title": "Nobita Drifts in the Universe  | Doraemon Cartoons | Rhymes & Kidz Songs | @TeenyClubWorld",
-        "dur": 5101
+        "id": "OD_wzByKvw0",
+        "title": "Doraemon Movie: Nobita and the Birth of Japan Full Movie In Hindi Dubbed",
+        "dur": 4495
       },
       {
-        "id": "rxqGgBugfJo",
-        "title": "Doraemon : Nobita in the Robot Kingdom (2013) Explained in Hindi | Anime Film | Movies World Hindi",
-        "dur": 830
+        "id": "FhzVauP0pIU",
+        "title": "Doraemon movie in hindi Nobita jannat no. 1 doraemon nobita old movie ",
+        "dur": 3925
       },
       {
-        "id": "KIkGoDLFeHc",
-        "title": "哆啦A梦最重要的道具丢了！神级道具登场，未来的你拯救自己！一口气看完《哆啦A梦》五部剧场版",
-        "dur": 3849
+        "id": "QPMM0N02L4U",
+        "title": "Doraemon Movie Nobita   The Explorer Bow! Bow!   HD OFFICIAL HINDI",
+        "dur": 6279
       },
       {
-        "id": "-C7_50tzQL4",
-        "title": "Doraemon with english subtitles from (Ujjal jyoti das)",
-        "dur": 2641
+        "id": "4WwN0UmbOL8",
+        "title": "Doraemon New Movie 2026 😱 Nobita’s Most Dangerous Adventure! | Hindi | Scrollxyra",
+        "dur": 6039
       },
       {
-        "id": "wPCh1WM5nwU",
-        "title": "Doraemon New with english subtitle",
-        "dur": 2641
+        "id": "NXf_2Fmth0I",
+        "title": "Doraemon movie in hindi Nobita and the birth of Japan doraemon nobita old movie ",
+        "dur": 3925
       },
       {
-        "id": "Kk5YoUOWsPA",
-        "title": "Doraemon birthday special episode- Doraemon and the Kaito Rose eng sub.",
-        "dur": 2433
-      },
-      {
-        "id": "g9pF3lb78vs",
-        "title": "Doraemon birthday special episode- Whale and the mystery of Pipe island",
-        "dur": 2641
-      },
-      {
-        "id": "IPeIv8t564M",
-        "title": "Episode 12",
-        "dur": 0
-      },
-      {
-        "id": "PNG1AZQUHJg",
-        "title": "DORAEMON MOVE THE BLUE TEAR SUB INDO",
-        "dur": 2441
-      },
-      {
-        "id": "FijIDksuOk4",
-        "title": "হঠাৎ মনস্টাররা পুরো পৃথিবীতে চলে আসে || Movie explain in Bangla || Doreamon Movie explain in Bangla ",
-        "dur": 1187
-      },
-      {
-        "id": "RrRWCCQXPt4",
-        "title": "Doraemon Nobita's dinosaur movie (1980) explanation in hindi।Movie explained in Hindi। Mr. MM Filmi।",
-        "dur": 526
-      },
-      {
-        "id": "E7-_3hXTt6Y",
-        "title": "Doraemon: Nobita's Dinosaur (2006) Explained In Hindi || Doraemon Movie Explained In Hindi #Doraemon",
-        "dur": 1307
-      },
-      {
-        "id": "7sNJd1ZSJ28",
-        "title": "Doraemon: Nobita's Art World Tales Explained in hindi |",
-        "dur": 1985
-      },
-      {
-        "id": "a0v3pmzrCuc",
-        "title": "নবিতার মেঘের শহর | Doraemon Movie Explained In Bangla | AR Story Channel",
-        "dur": 1397
-      },
-      {
-        "id": "EMZni-HChKQ",
-        "title": "Doraemon Nobita and the Tin Labyrinth (1993) Adventure/Animation Movie in English | Review & Facts",
-        "dur": 5046
-      },
-      {
-        "id": "7NbMqT7hK_A",
-        "title": "Episode 20",
-        "dur": 0
-      },
-      {
-        "id": "jmyD2A5A0IM",
-        "title": "জীবন্ত গাছেদের দুনিয়ায় ডরিমন | Movie Explained In Bangla | AR Story Channel",
-        "dur": 1097
-      },
-      {
-        "id": "J2ztXVhV4x8",
-        "title": "ドラミちゃん アララ少年山賊団! Dorami-chan: Wow, The Kid Gang of Bandits! [1991] Japanese, No Subs",
-        "dur": 2396
-      },
-      {
-        "id": "YojpX4mpJpw",
-        "title": "Dorami-chan: Hello, Dynosis Kids!! (ラミちゃん ハロー恐竜キッズ-Dorami-chan: Hello Kyouryuu Kids!!)",
-        "dur": 2457
-      },
-      {
-        "id": "lVuKqXEHY1U",
-        "title": "Doraemon in hindi short movie | mission sky underground |",
-        "dur": 2687
-      },
-      {
-        "id": "FgWlEcdkvYI",
-        "title": "DORAEMON 2019 NEW SHORT MOVIE ENG SUB",
-        "dur": 1856
-      },
-      {
-        "id": "oUBf7hPkI7E",
-        "title": "Doraemon new episode in Hindi without zoom affect || 2026 new episode || in Hindi language#doraemon ",
-        "dur": 1801
-      },
-      {
-        "id": "NBS9Rc7OGDA",
-        "title": "What Am I for Momotaro",
-        "dur": 2789
-      },
-      {
-        "id": "9R1KE6xF3N4",
-        "title": "DOREMON new episode in hindi # meat Nobita and grandmother",
-        "dur": 649
-      },
-      {
-        "id": "EkIo7VAZ5RM",
-        "title": "Entire Story Of Doraemon In 23 Minutes 😱",
-        "dur": 1410
-      },
-      {
-        "id": "SaUTb01BoMs",
-        "title": "Doraemon Episode Nobita Birth Story In Hindi  2021",
-        "dur": 1360
+        "id": "jL3ykxhpgKo",
+        "title": "Doraemon peko movie in Hindi full ",
+        "dur": 6158
       }
     ]
   },
@@ -1980,157 +1770,22 @@ window.SANDFLIX_ANIME_YT_FALLBACKS = {
   "1566920": {
     "title": "The Apothecary Diaries: The Deceased Empress' Treasure",
     "type": "playlist",
-    "playlistId": "PLu3f9qqvB_59XDVpYnHFYCYMdqZEK5OBF",
+    "playlistId": "PLvq6MYIQj48ivkmIuB7sNrfGqxTMgMtIJ",
     "videos": [
       {
-        "id": "_H-RhVidxPo",
-        "title": "The Apothecary Diaries Season 2 - Official Teaser",
-        "dur": 73
+        "id": "drEyZG1zbS4",
+        "title": "Alya Sometimes Hides Her Feelings in Russian Episode 1 Full English Dub",
+        "dur": 1490
       },
       {
-        "id": "0yDYAgRmbpc",
-        "title": "Episode 2",
-        "dur": 0
+        "id": "C1PVPpUxzCM",
+        "title": "《Alya Sometimes Hides Her Feelings in Russian》#1 (ENG sub | JP dub)【Ani-One Asia】",
+        "dur": 1480
       },
       {
-        "id": "71_usWG0kjI",
-        "title": "Episode 3",
-        "dur": 0
-      },
-      {
-        "id": "-k9z-k7BO6o",
-        "title": "Episode 4",
-        "dur": 0
-      },
-      {
-        "id": "a0N2sEGDGOM",
-        "title": "Episode 5",
-        "dur": 0
-      },
-      {
-        "id": "b4D4dSkdP-I",
-        "title": "Episode 6",
-        "dur": 0
-      },
-      {
-        "id": "phGNIxxKpp8",
-        "title": "Episode 7",
-        "dur": 0
-      },
-      {
-        "id": "8guUQ6C6noo",
-        "title": "Episode 8",
-        "dur": 0
-      },
-      {
-        "id": "zrGjzTVESjw",
-        "title": "Episode 9",
-        "dur": 0
-      },
-      {
-        "id": "54r5dKmkEFE",
-        "title": "Episode 10",
-        "dur": 0
-      },
-      {
-        "id": "d-csX6suJog",
-        "title": "Episode 11",
-        "dur": 0
-      },
-      {
-        "id": "fRd6UblYFcU",
-        "title": "Episode 12",
-        "dur": 0
-      },
-      {
-        "id": "ZAFPKurXhkw",
-        "title": "Episode 13",
-        "dur": 0
-      },
-      {
-        "id": "HN6zbYq35rM",
-        "title": "Episode 14",
-        "dur": 0
-      },
-      {
-        "id": "usSjsCXl4qQ",
-        "title": "Episode 15",
-        "dur": 0
-      },
-      {
-        "id": "DZL1IeEEjrI",
-        "title": "Episode 16",
-        "dur": 0
-      },
-      {
-        "id": "1aG1AOmxckU",
-        "title": "Episode 17",
-        "dur": 0
-      },
-      {
-        "id": "eLscqlINmkQ",
-        "title": "Episode 18",
-        "dur": 0
-      },
-      {
-        "id": "PhihmzyoSmM",
-        "title": "Episode 19",
-        "dur": 0
-      },
-      {
-        "id": "XnuFRKV0WjY",
-        "title": "Episode 20",
-        "dur": 0
-      },
-      {
-        "id": "TjaNVS2aqp8",
-        "title": "Episode 21",
-        "dur": 0
-      },
-      {
-        "id": "H1KZ1apsSF4",
-        "title": "Episode 22",
-        "dur": 0
-      },
-      {
-        "id": "dOPN-81F5IQ",
-        "title": "Episode 23",
-        "dur": 0
-      },
-      {
-        "id": "YJfPbZHxmYY",
-        "title": "Episode 24",
-        "dur": 0
-      },
-      {
-        "id": "K_irSk2G-68",
-        "title": "Episode 25",
-        "dur": 0
-      },
-      {
-        "id": "6RWa03RbyOM",
-        "title": "The Apothecary Diaries Season 2 | Teaser PV",
-        "dur": 93
-      },
-      {
-        "id": "fV2LLgBOKzc",
-        "title": "『薬屋のひとりごと』第24話挿入歌「想い咲く時」【第2期2025年放送決定！】",
-        "dur": 119
-      },
-      {
-        "id": "sRi5E1_pAik",
-        "title": "Episode 28",
-        "dur": 0
-      },
-      {
-        "id": "3BYutu3Pf_0",
-        "title": "【2025.1.10 23:40 ON AIR】『薬屋のひとりごと』第2期ファイナルPV／EDテーマ：平井 大「幸せのレシピ」",
-        "dur": 105
-      },
-      {
-        "id": "wOleNo7T6_4",
-        "title": "The Apothecary Diaries Season 2 | Opening | Lilas - In Bloom",
-        "dur": 91
+        "id": "bt4Uq6HMPrU",
+        "title": "Alya Sometimes Hides Her Feelings in Russian Episode 1 Full English Sub",
+        "dur": 1490
       }
     ]
   },
@@ -2264,381 +1919,321 @@ window.SANDFLIX_ANIME_YT_FALLBACKS = {
   "1591447": {
     "title": "Girls und Panzer: Motto Love Love Sakusen Desu! Act 1",
     "type": "playlist",
-    "playlistId": "PLP6HT_218iJGZrvJeEl2HXPgDgLcwUwkW",
+    "playlistId": "PLvDvKs50k2cBvwOxljTHqLdupeqiQs7ns",
     "videos": [
       {
-        "id": "BnzS7rZ_t9Q",
-        "title": "Girls Und Panzer 03 - Colored Tanks Scene (English Dub Version)",
-        "dur": 78
+        "id": "RNfrdwGxvWQ",
+        "title": "Real Tanker Slowly Descends into Madness Watching Girls und Panzer",
+        "dur": 1598
       },
       {
-        "id": "DIdVG63Y_lk",
-        "title": "Girls Und Panzer 04  - The Humiliating Ankou Dance (English Dub Version)",
-        "dur": 49
+        "id": "LcVLvLy1Y1o",
+        "title": "Real Tanker Needs THERAPY After Girls Und Panzer Ep. 3",
+        "dur": 973
       },
       {
-        "id": "Emncf4kP_m0",
-        "title": "Girls Und Panzer - Angler Fish Dance (Episode 9 version) (English Dub)",
-        "dur": 58
+        "id": "eggsjsoH-5Q",
+        "title": "Okay Girls Und Panzer Isn't Too Bad...",
+        "dur": 1192
       },
       {
-        "id": "YcJhpRn6Qps",
-        "title": "Girls Und Panzer Dub Finale - Russian Accent",
-        "dur": 24
+        "id": "G-2oTmmpOvI",
+        "title": "Perhaps I Was Too Harsh on Girls Und Panzer...",
+        "dur": 1385
       },
       {
-        "id": "K-CSWuPjsdI",
-        "title": "the best of anchovy",
-        "dur": 180
+        "id": "wRidBIHNgHo",
+        "title": "Expert Tanker is Actually Learning Something from Girls Und Panzer",
+        "dur": 1136
       },
       {
-        "id": "WsgZaWLTWO8",
-        "title": "the best of yukari akiyama",
-        "dur": 238
+        "id": "zzi5PLkyUTs",
+        "title": "Did I Just Watch Two Tanks Have a Fist Fight...",
+        "dur": 2068
       },
       {
-        "id": "G3UGMVhDLQM",
-        "title": "the best of Katyusha",
-        "dur": 176
+        "id": "fkyXp1RuztI",
+        "title": "Um... why is a singing TODDLER commanding a Soviet tank battalion???",
+        "dur": 1240
       },
       {
-        "id": "vntsHRjRh88",
-        "title": "the best of Darjeeling",
-        "dur": 201
+        "id": "vBNvy1xtcNQ",
+        "title": "So we're just drifting tanks in the snow now?",
+        "dur": 1336
       },
       {
-        "id": "YEuQ0r4korc",
-        "title": "marching through the snow (GUP dub)",
-        "dur": 95
+        "id": "knmADTgLx5g",
+        "title": "These Girls are Tanking Harder than the Washington Wizards",
+        "dur": 1349
       },
       {
-        "id": "Ne4y5X0l0qQ",
-        "title": "Girls Und Panzer: Yukari Akiyama First Appearance",
-        "dur": 32
+        "id": "TrTrHwh6DcY",
+        "title": "WHERE TF DID THEY GET A MAUS?!?!",
+        "dur": 1578
       },
       {
-        "id": "U5zM86qYIKQ",
-        "title": "Girls Und Panzer: Searching for Tanks",
-        "dur": 41
+        "id": "uiuQ_IxqiGg",
+        "title": "Girls Und Panzer is 100% Pure, All-Natural PEAK",
+        "dur": 1187
       },
       {
-        "id": "NlmHkDQEXwM",
-        "title": "Girls Und Panzer: Tank Cafe",
-        "dur": 33
+        "id": "UoLpclOmxAE",
+        "title": "Girls Und Panzer: DER FILM is Avengers but with tanks",
+        "dur": 2686
       },
       {
-        "id": "lKtwrH6sM0M",
-        "title": "Girls Und Panzer: The P40",
-        "dur": 27
+        "id": "usR7_Hmdvss",
+        "title": "onion",
+        "dur": 1796
       },
       {
-        "id": "Hc_PFohSvFU",
-        "title": "Girls Und Panzer OVA: Swimsuit of All Kind",
-        "dur": 26
+        "id": "7vFkwPYa008",
+        "title": "GuP Das Finale Part 2: I swear that tree just spoke Japanese",
+        "dur": 1865
       },
       {
-        "id": "km0isyEr2rA",
-        "title": "Girls Und Panzer OVA: The Panzer Five",
-        "dur": 29
+        "id": "VdFEwmJ_BCc",
+        "title": "WTF IS A WHITE WITCH???",
+        "dur": 1660
       },
       {
-        "id": "PBmIdbCj5-c",
-        "title": "Girls Und Panzer: Taking Down the Maus",
-        "dur": 37
+        "id": "MOFzRGNmxAA",
+        "title": "Y'all weren't kidding, my jaw is on the FLOOR",
+        "dur": 1820
       },
       {
-        "id": "IQ8btA-tvwY",
-        "title": "Girls Und Panzer: Repairing The Tiger P on the Move",
-        "dur": 26
+        "id": "ih40KT5vcOw",
+        "title": "IRL Tanker Gets Schooled By Weird Anime Girl, Again",
+        "dur": 906
       },
       {
-        "id": "TCV1vLRR7Hc",
-        "title": "Girls Und Panzer: Miho Loves them All",
-        "dur": 34
+        "id": "yXCu0tq_Gv0",
+        "title": "Girls Und Panzer is Turning this Tanker Japanese",
+        "dur": 702
       },
       {
-        "id": "ycFsBujm3jA",
-        "title": "Girls Und Panzer: Crush Kuromorimie Like Operation Bagration Did",
-        "dur": 39
+        "id": "t0OKO_RQHsU",
+        "title": "Anime Girl Teaches American Tanker About DISGUSTING Russian Tanks (this one was the best one yet)",
+        "dur": 1337
       },
       {
-        "id": "NQjauNRnCu0",
-        "title": "Girls Und Panzer: Yukari Falls",
-        "dur": 29
-      },
-      {
-        "id": "_rRof98zDYw",
-        "title": "Girls Und Panzer Der Film: Kuromorimine Joins Oarai",
-        "dur": 22
-      },
-      {
-        "id": "rUN-wCqet2c",
-        "title": "Girls Und Panzer Der Film: Saunders Joins Oarai",
-        "dur": 17
-      },
-      {
-        "id": "cJ8CsNPATYY",
-        "title": "Girls Und Panzer Der Film: Pravda Joins Oarai",
-        "dur": 16
-      },
-      {
-        "id": "L6mpWkZNRGI",
-        "title": "Girls Und Panzer Der Film: St. Gloriana Joins Oarai",
-        "dur": 16
-      },
-      {
-        "id": "-NE4MUzTHdc",
-        "title": "Girls Und Panzer Der Film: Anzio Joins Oarai",
-        "dur": 16
-      },
-      {
-        "id": "3axC6lfUPcg",
-        "title": "Girls Und Panzer Der Film: Jatkosoka Joins Oarai",
-        "dur": 12
-      },
-      {
-        "id": "V_eQwy5RKHE",
-        "title": "Girls Und Panzer Der Film: Chihatan Joins Oarai",
-        "dur": 18
-      },
-      {
-        "id": "vRDQ9xopE9s",
-        "title": "Girls Und Panzer Das Finale: Bar Challenges Part 1",
-        "dur": 20
-      },
-      {
-        "id": "cluuVkIDblQ",
-        "title": "Girls Und Panzer Das Finale: Bar Challenges Part 2",
-        "dur": 23
-      },
-      {
-        "id": "kuEWhTAy-fM",
-        "title": "Girls Und Panzer Das Finale: Bar Challenges Part 3",
-        "dur": 29
+        "id": "kpcCS60dqQM",
+        "title": "US Tanker vs Weird ASF Anime Girl (German Tank Edition)",
+        "dur": 1107
       }
     ]
   },
   "1592548": {
     "title": "Girls und Panzer das Finale Part 5",
     "type": "playlist",
-    "playlistId": "PLAWXpWrA7xaQdEBiRqtHPy4mQum7PlPDv",
+    "playlistId": "PLvDvKs50k2cBvwOxljTHqLdupeqiQs7ns",
     "videos": [
       {
-        "id": "lCzkTYUqBoo",
-        "title": "TANKS IN ACTION 12 | Girls und Panzer das Finale EP4 | ガールズ&パンツァー最終章 4",
-        "dur": 148
+        "id": "RNfrdwGxvWQ",
+        "title": "Real Tanker Slowly Descends into Madness Watching Girls und Panzer",
+        "dur": 1598
       },
       {
-        "id": "hkk4CUAXslA",
-        "title": "TANKS IN ACTION 11 | Girls und Panzer das Finale EP4 | ガールズ&パンツァー最終章 4",
-        "dur": 259
+        "id": "LcVLvLy1Y1o",
+        "title": "Real Tanker Needs THERAPY After Girls Und Panzer Ep. 3",
+        "dur": 973
       },
       {
-        "id": "aPtZLYoMfPE",
-        "title": "TANKS IN ACTION 10 | Girls und Panzer das Finale EP3 | ガールズ&パンツァー最終章 3",
-        "dur": 279
+        "id": "eggsjsoH-5Q",
+        "title": "Okay Girls Und Panzer Isn't Too Bad...",
+        "dur": 1192
       },
       {
-        "id": "FNAe4TMzrDM",
-        "title": "TANKS IN ACTION 9 | Girls und Panzer das Finale EP3 | ガールズ&パンツァー最終章 3",
-        "dur": 280
+        "id": "G-2oTmmpOvI",
+        "title": "Perhaps I Was Too Harsh on Girls Und Panzer...",
+        "dur": 1385
       },
       {
-        "id": "wZ3vt0ySwuc",
-        "title": "TANKS IN ACTION 8 | Girls und Panzer das Finale EP2 | ガールズ&パンツァー最終章 2",
-        "dur": 364
+        "id": "wRidBIHNgHo",
+        "title": "Expert Tanker is Actually Learning Something from Girls Und Panzer",
+        "dur": 1136
       },
       {
-        "id": "vXkjFjWw97Y",
-        "title": "TANKS IN ACTION 7 | German Dub | Girls und Panzer | ガールズ&パンツァー",
-        "dur": 318
+        "id": "zzi5PLkyUTs",
+        "title": "Did I Just Watch Two Tanks Have a Fist Fight...",
+        "dur": 2068
       },
       {
-        "id": "PSVvN-k0i9c",
-        "title": "TANKS IN ACTION 6 | Girls und Panzer das Finale | ガールズ&パンツァー最終章",
-        "dur": 67
+        "id": "fkyXp1RuztI",
+        "title": "Um... why is a singing TODDLER commanding a Soviet tank battalion???",
+        "dur": 1240
       },
       {
-        "id": "QmgvU1YV7aw",
-        "title": "TANKS IN ACTION 5 | Girls und Panzer | ガールズ&パンツァー",
-        "dur": 459
+        "id": "vBNvy1xtcNQ",
+        "title": "So we're just drifting tanks in the snow now?",
+        "dur": 1336
       },
       {
-        "id": "OmCenmUltE8",
-        "title": "TANKS IN ACTION 4 | Girls und Panzer OVA | ガールズ&パンツァー : これが本当のアンツィオ戦です！",
-        "dur": 156
+        "id": "knmADTgLx5g",
+        "title": "These Girls are Tanking Harder than the Washington Wizards",
+        "dur": 1349
       },
       {
-        "id": "kem3jneU3s0",
-        "title": "TANKS IN ACTION 3 | Ver.2018 | Girls und Panzer der Film | ガールズ&パンツァー劇場版",
-        "dur": 186
+        "id": "TrTrHwh6DcY",
+        "title": "WHERE TF DID THEY GET A MAUS?!?!",
+        "dur": 1578
       },
       {
-        "id": "Rceylw-2WJ0",
-        "title": "TANKS IN ACTION 2 | Girls und Panzer der Film | ガールズ&パンツァー劇場版",
-        "dur": 112
+        "id": "uiuQ_IxqiGg",
+        "title": "Girls Und Panzer is 100% Pure, All-Natural PEAK",
+        "dur": 1187
       },
       {
-        "id": "8qgzBT4msbo",
-        "title": "TANKS IN ACTION 1 | Girls und Panzer | ガールズ&パンツァー",
-        "dur": 196
+        "id": "UoLpclOmxAE",
+        "title": "Girls Und Panzer: DER FILM is Avengers but with tanks",
+        "dur": 2686
+      },
+      {
+        "id": "usR7_Hmdvss",
+        "title": "onion",
+        "dur": 1796
+      },
+      {
+        "id": "7vFkwPYa008",
+        "title": "GuP Das Finale Part 2: I swear that tree just spoke Japanese",
+        "dur": 1865
+      },
+      {
+        "id": "VdFEwmJ_BCc",
+        "title": "WTF IS A WHITE WITCH???",
+        "dur": 1660
+      },
+      {
+        "id": "MOFzRGNmxAA",
+        "title": "Y'all weren't kidding, my jaw is on the FLOOR",
+        "dur": 1820
+      },
+      {
+        "id": "ih40KT5vcOw",
+        "title": "IRL Tanker Gets Schooled By Weird Anime Girl, Again",
+        "dur": 906
+      },
+      {
+        "id": "yXCu0tq_Gv0",
+        "title": "Girls Und Panzer is Turning this Tanker Japanese",
+        "dur": 702
+      },
+      {
+        "id": "t0OKO_RQHsU",
+        "title": "Anime Girl Teaches American Tanker About DISGUSTING Russian Tanks (this one was the best one yet)",
+        "dur": 1337
+      },
+      {
+        "id": "kpcCS60dqQM",
+        "title": "US Tanker vs Weird ASF Anime Girl (German Tank Edition)",
+        "dur": 1107
       }
     ]
   },
   "1609620": {
     "title": "Girls und Panzer: Motto Love Love Sakusen Desu! Act 2",
     "type": "playlist",
-    "playlistId": "PLP6HT_218iJGZrvJeEl2HXPgDgLcwUwkW",
+    "playlistId": "PLvDvKs50k2cBvwOxljTHqLdupeqiQs7ns",
     "videos": [
       {
-        "id": "BnzS7rZ_t9Q",
-        "title": "Girls Und Panzer 03 - Colored Tanks Scene (English Dub Version)",
-        "dur": 78
+        "id": "RNfrdwGxvWQ",
+        "title": "Real Tanker Slowly Descends into Madness Watching Girls und Panzer",
+        "dur": 1598
       },
       {
-        "id": "DIdVG63Y_lk",
-        "title": "Girls Und Panzer 04  - The Humiliating Ankou Dance (English Dub Version)",
-        "dur": 49
+        "id": "LcVLvLy1Y1o",
+        "title": "Real Tanker Needs THERAPY After Girls Und Panzer Ep. 3",
+        "dur": 973
       },
       {
-        "id": "Emncf4kP_m0",
-        "title": "Girls Und Panzer - Angler Fish Dance (Episode 9 version) (English Dub)",
-        "dur": 58
+        "id": "eggsjsoH-5Q",
+        "title": "Okay Girls Und Panzer Isn't Too Bad...",
+        "dur": 1192
       },
       {
-        "id": "YcJhpRn6Qps",
-        "title": "Girls Und Panzer Dub Finale - Russian Accent",
-        "dur": 24
+        "id": "G-2oTmmpOvI",
+        "title": "Perhaps I Was Too Harsh on Girls Und Panzer...",
+        "dur": 1385
       },
       {
-        "id": "K-CSWuPjsdI",
-        "title": "the best of anchovy",
-        "dur": 180
+        "id": "wRidBIHNgHo",
+        "title": "Expert Tanker is Actually Learning Something from Girls Und Panzer",
+        "dur": 1136
       },
       {
-        "id": "WsgZaWLTWO8",
-        "title": "the best of yukari akiyama",
-        "dur": 238
+        "id": "zzi5PLkyUTs",
+        "title": "Did I Just Watch Two Tanks Have a Fist Fight...",
+        "dur": 2068
       },
       {
-        "id": "G3UGMVhDLQM",
-        "title": "the best of Katyusha",
-        "dur": 176
+        "id": "fkyXp1RuztI",
+        "title": "Um... why is a singing TODDLER commanding a Soviet tank battalion???",
+        "dur": 1240
       },
       {
-        "id": "vntsHRjRh88",
-        "title": "the best of Darjeeling",
-        "dur": 201
+        "id": "vBNvy1xtcNQ",
+        "title": "So we're just drifting tanks in the snow now?",
+        "dur": 1336
       },
       {
-        "id": "YEuQ0r4korc",
-        "title": "marching through the snow (GUP dub)",
-        "dur": 95
+        "id": "knmADTgLx5g",
+        "title": "These Girls are Tanking Harder than the Washington Wizards",
+        "dur": 1349
       },
       {
-        "id": "Ne4y5X0l0qQ",
-        "title": "Girls Und Panzer: Yukari Akiyama First Appearance",
-        "dur": 32
+        "id": "TrTrHwh6DcY",
+        "title": "WHERE TF DID THEY GET A MAUS?!?!",
+        "dur": 1578
       },
       {
-        "id": "U5zM86qYIKQ",
-        "title": "Girls Und Panzer: Searching for Tanks",
-        "dur": 41
+        "id": "uiuQ_IxqiGg",
+        "title": "Girls Und Panzer is 100% Pure, All-Natural PEAK",
+        "dur": 1187
       },
       {
-        "id": "NlmHkDQEXwM",
-        "title": "Girls Und Panzer: Tank Cafe",
-        "dur": 33
+        "id": "UoLpclOmxAE",
+        "title": "Girls Und Panzer: DER FILM is Avengers but with tanks",
+        "dur": 2686
       },
       {
-        "id": "lKtwrH6sM0M",
-        "title": "Girls Und Panzer: The P40",
-        "dur": 27
+        "id": "usR7_Hmdvss",
+        "title": "onion",
+        "dur": 1796
       },
       {
-        "id": "Hc_PFohSvFU",
-        "title": "Girls Und Panzer OVA: Swimsuit of All Kind",
-        "dur": 26
+        "id": "7vFkwPYa008",
+        "title": "GuP Das Finale Part 2: I swear that tree just spoke Japanese",
+        "dur": 1865
       },
       {
-        "id": "km0isyEr2rA",
-        "title": "Girls Und Panzer OVA: The Panzer Five",
-        "dur": 29
+        "id": "VdFEwmJ_BCc",
+        "title": "WTF IS A WHITE WITCH???",
+        "dur": 1660
       },
       {
-        "id": "PBmIdbCj5-c",
-        "title": "Girls Und Panzer: Taking Down the Maus",
-        "dur": 37
+        "id": "MOFzRGNmxAA",
+        "title": "Y'all weren't kidding, my jaw is on the FLOOR",
+        "dur": 1820
       },
       {
-        "id": "IQ8btA-tvwY",
-        "title": "Girls Und Panzer: Repairing The Tiger P on the Move",
-        "dur": 26
+        "id": "ih40KT5vcOw",
+        "title": "IRL Tanker Gets Schooled By Weird Anime Girl, Again",
+        "dur": 906
       },
       {
-        "id": "TCV1vLRR7Hc",
-        "title": "Girls Und Panzer: Miho Loves them All",
-        "dur": 34
+        "id": "yXCu0tq_Gv0",
+        "title": "Girls Und Panzer is Turning this Tanker Japanese",
+        "dur": 702
       },
       {
-        "id": "ycFsBujm3jA",
-        "title": "Girls Und Panzer: Crush Kuromorimie Like Operation Bagration Did",
-        "dur": 39
+        "id": "t0OKO_RQHsU",
+        "title": "Anime Girl Teaches American Tanker About DISGUSTING Russian Tanks (this one was the best one yet)",
+        "dur": 1337
       },
       {
-        "id": "NQjauNRnCu0",
-        "title": "Girls Und Panzer: Yukari Falls",
-        "dur": 29
-      },
-      {
-        "id": "_rRof98zDYw",
-        "title": "Girls Und Panzer Der Film: Kuromorimine Joins Oarai",
-        "dur": 22
-      },
-      {
-        "id": "rUN-wCqet2c",
-        "title": "Girls Und Panzer Der Film: Saunders Joins Oarai",
-        "dur": 17
-      },
-      {
-        "id": "cJ8CsNPATYY",
-        "title": "Girls Und Panzer Der Film: Pravda Joins Oarai",
-        "dur": 16
-      },
-      {
-        "id": "L6mpWkZNRGI",
-        "title": "Girls Und Panzer Der Film: St. Gloriana Joins Oarai",
-        "dur": 16
-      },
-      {
-        "id": "-NE4MUzTHdc",
-        "title": "Girls Und Panzer Der Film: Anzio Joins Oarai",
-        "dur": 16
-      },
-      {
-        "id": "3axC6lfUPcg",
-        "title": "Girls Und Panzer Der Film: Jatkosoka Joins Oarai",
-        "dur": 12
-      },
-      {
-        "id": "V_eQwy5RKHE",
-        "title": "Girls Und Panzer Der Film: Chihatan Joins Oarai",
-        "dur": 18
-      },
-      {
-        "id": "vRDQ9xopE9s",
-        "title": "Girls Und Panzer Das Finale: Bar Challenges Part 1",
-        "dur": 20
-      },
-      {
-        "id": "cluuVkIDblQ",
-        "title": "Girls Und Panzer Das Finale: Bar Challenges Part 2",
-        "dur": 23
-      },
-      {
-        "id": "kuEWhTAy-fM",
-        "title": "Girls Und Panzer Das Finale: Bar Challenges Part 3",
-        "dur": 29
+        "id": "kpcCS60dqQM",
+        "title": "US Tanker vs Weird ASF Anime Girl (German Tank Edition)",
+        "dur": 1107
       }
     ]
   },
