@@ -18808,3 +18808,123 @@ body.has-yt-mini-bar #gallery-view {
   color: #94a3b8;
   font-weight: 600;
 }
+
+/* ============================================================================
+   SPOTIFY-GRADE PREMIUM MUSIC HERO BANNER (Visual Polish Only — Exact Same Size)
+   ============================================================================ */
+.sandify-music-hero {
+  background: linear-gradient(165deg, #0d2b1c 0%, #0b1215 46%, #080a0f 100%) !important;
+  border: 1px solid rgba(30, 215, 96, 0.24) !important;
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.82),
+    0 0 40px rgba(29, 185, 84, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09) !important;
+}
+
+.sandify-music-hero .sandify-music-hero-stage {
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 40%, rgba(29, 185, 84, 0.30) 0%, rgba(16, 48, 32, 0.45) 45%, rgba(8, 10, 15, 0.96) 100%);
+}
+
+.sandify-music-hero .sandify-music-stage-glow {
+  background:
+    radial-gradient(circle at 18% 30%, rgba(30, 215, 96, 0.34), transparent 46%),
+    radial-gradient(circle at 82% 28%, rgba(16, 185, 129, 0.24), transparent 44%),
+    radial-gradient(circle at 50% 78%, rgba(29, 185, 84, 0.22), transparent 55%);
+  animation: spotifyBannerPulse 8s ease-in-out infinite alternate;
+}
+
+@keyframes spotifyBannerPulse {
+  0% { opacity: 0.85; transform: scale(1); }
+  100% { opacity: 1; transform: scale(1.04); }
+}
+
+.sandify-music-hero .sandify-music-stage-mosaic {
+  opacity: 0.54;
+  filter: saturate(1.22) contrast(1.08);
+}
+
+.sandify-music-hero .sandify-mosaic-tile {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.72), 0 0 18px rgba(29, 185, 84, 0.14);
+}
+
+.sandify-music-hero .sandify-stage-vinyl {
+  background:
+    conic-gradient(from 0deg, rgba(255, 255, 255, 0.08) 0deg, transparent 55deg, rgba(255, 255, 255, 0.06) 180deg, transparent 235deg, rgba(255, 255, 255, 0.08) 360deg),
+    repeating-radial-gradient(circle at center, #14191e 0px, #14191e 3px, #090b0e 4px, #090b0e 6px);
+  border: 2px solid rgba(30, 215, 96, 0.65);
+  box-shadow:
+    0 0 48px rgba(30, 215, 96, 0.42),
+    0 18px 44px rgba(0, 0, 0, 0.88),
+    inset 0 0 18px rgba(0, 0, 0, 0.85);
+}
+
+.sandify-music-hero .sandify-stage-vinyl-core {
+  background: radial-gradient(circle at 35% 35%, #19221d, #0a0d12);
+  border: 2.5px solid #1ed760;
+  box-shadow: 0 0 18px rgba(30, 215, 96, 0.55);
+}
+
+.sandify-music-hero .sandify-stage-eq span {
+  background: linear-gradient(180deg, #4ade80 0%, #1ed760 55%, #059669 100%);
+  box-shadow: 0 0 10px rgba(30, 215, 96, 0.45);
+}
+
+.sandify-music-hero .sandify-hero-banner-fade {
+  background: linear-gradient(180deg, rgba(8, 10, 15, 0.02) 28%, rgba(8, 12, 16, 0.74) 76%, #080b10 100%);
+}
+
+.sandify-music-hero .sandify-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  background: rgba(30, 215, 96, 0.14);
+  border: 1px solid rgba(30, 215, 96, 0.35);
+  color: #1ed760;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.sandify-music-hero .sandify-hero-heading {
+  background: linear-gradient(180deg, #ffffff 0%, #dcfce7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none;
+  filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.65));
+  letter-spacing: -0.02em;
+}
+
+.sandify-music-hero .sandify-hero-sub {
+  color: rgba(226, 232, 240, 0.86);
+}
+
+.sandify-music-hero .spotify-btn-play {
+  background: linear-gradient(135deg, #1ed760 0%, #1db954 100%);
+  color: #05140a;
+  box-shadow: 0 8px 28px rgba(30, 215, 96, 0.42);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.sandify-music-hero .spotify-btn-play:hover {
+  transform: scale(1.06);
+  box-shadow: 0 12px 34px rgba(30, 215, 96, 0.6);
+  filter: brightness(1.06);
+}
+
+.sandify-music-hero .sandify-cta-glass {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.sandify-music-hero .sandify-cta-glass:hover {
+  background: rgba(30, 215, 96, 0.16);
+  border-color: rgba(30, 215, 96, 0.45);
+  transform: translateY(-1px);
+}
