@@ -8439,6 +8439,7 @@ window.selectMusicCategory = selectMusicCategory;
   registerExternalMusicAlbums(window.SANDFLIX_PUNJABI_ALBUMS);
   registerExternalMusicAlbums(window.SANDFLIX_CATEGORY_ALBUMS);
   registerExternalMusicAlbums(window.SANDFLIX_RAJASTHANI_ALBUMS);
+  registerExternalMusicAlbums(window.SANDFLIX_GLOBAL_TOP100_ALBUMS);
   applyCurrentMusicCategoryFilter();
 })();
 
