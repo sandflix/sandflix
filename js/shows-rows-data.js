@@ -574,29 +574,6 @@
         epOverviewPrefix: "Nine to Six"
       })
     },
-    boy_stole_billions_s1: {
-      key: "boy_stole_billions_s1",
-      tmdb: "337600",
-      isTop10: false,
-      title: "The Boy Who Stole Billions (2026)",
-      shortTitle: "The Boy Who Stole Billions",
-      type: "Docuseries",
-      season: 1,
-      seasonLabel: "Season 1",
-      episodeCountLabel: "3 Episodes",
-      year: "2026",
-      age: "U/A 16+",
-      genres: "Drama • Thriller",
-      audio: "Hindi, English",
-      landscape: "assets/images/shows/boy_stole_billions_s1_poster.jpg",
-      poster: "assets/images/shows/boy_stole_billions_s1_poster.jpg",
-      desc: "The series delves into one of the biggest frauds in U.S. history with unprecedented access and exclusive firsthand accounts from Sam Bankman-Fried himself from prison.",
-      episodes: buildEpisodes(3, {
-        season: 1,
-        duration: '45m',
-        epOverviewPrefix: "The Boy Who Stole Billions"
-      })
-    },
     musafir_cafe_s1: {
       key: "musafir_cafe_s1",
       tmdb: "313101",
@@ -710,29 +687,6 @@
         season: 1,
         duration: '45m',
         epOverviewPrefix: "Made in India: A Titan Story"
-      })
-    },
-    knight_seven_kingdoms_s2: {
-      key: "knight_seven_kingdoms_s2",
-      tmdb: "224372",
-      isTop10: false,
-      title: "A Knight of the Seven Kingdoms (2026)",
-      shortTitle: "A Knight of the Seven Kingdoms",
-      type: "Fantasy Epic",
-      season: 2,
-      seasonLabel: "Seasons 1–2",
-      episodeCountLabel: "6 Episodes",
-      year: "2026",
-      age: "U/A 16+",
-      genres: "Drama • Action • Fantasy",
-      audio: "English, Hindi",
-      landscape: "assets/images/shows/knight_seven_kingdoms_s2_landscape.jpg",
-      poster: "assets/images/shows/knight_seven_kingdoms_s2_poster.jpg",
-      desc: "A century before the events of Game of Thrones, two unlikely heroes wandered Westeros: a young, naive but courageous knight, Ser Duncan the Tall, and his diminutive squire, Egg. Set in an age when the Targaryen line still holds the Iron Throne and the last dragon has not yet passed from living memory, great destinies, powerful foes, and dangerous exploits await these improbable and incomparable friends.",
-      episodes: buildEpisodes(6, {
-        season: 2,
-        duration: '45m',
-        epOverviewPrefix: "A Knight of the Seven Kingdoms"
       })
     },
     his_and_hers_s1: {
@@ -1141,8 +1095,8 @@
       age: "U/A 16+",
       genres: "Drama • Mystery • Art",
       audio: "Hindi [Original]",
-      landscape: "assets/images/shows/chaalchitra_s1_poster.jpg",
-      poster: "assets/images/shows/chaalchitra_s1_poster.jpg",
+      landscape: "assets/images/shows/chaalchitra_s1_poster.jpg?v=2",
+      poster: "assets/images/shows/chaalchitra_s1_poster.jpg?v=2",
       desc: "Chaalchitra: The Sacred Frame (2026) unfolds an atmospheric Indian mystery across 7 gripping episodes.",
       episodes: buildEpisodes(7, {
         season: 1,
@@ -1214,7 +1168,7 @@
     var firstEp = (s.episodes && s.episodes.length) ? s.episodes[0].number : 1;
     var ep1Title = s.embedType === 'movie' ? s.title : (s.shortTitle + ' — S' + s.season + ' E' + firstEp);
     var playCall = buildShowPlayCall(s, s.season, firstEp, ep1Title);
-    var top10TagHtml = s.isTop10 ? '<span class="n-card-top-tag">TOP 10</span>' : '';
+    var top10TagHtml = s.isTop10 ? '<span class="n-card-top-tag n-card-top10-ribbon" aria-label="Top 10"><span class="top10-word">TOP</span><span class="top10-num">10</span></span>' : '';
     return (
       '<article class="n-card compact official-master-card show-series-card" onclick="openShowDetailsModal(\'' + s.key + '\')" title="' + s.title + ' (' + s.seasonLabel + ')">' +
       '<div class="n-card-thumb">' +
@@ -1263,8 +1217,8 @@
     showsRowTrackReality: [
       'indias_got_latent_s2', 'wwe_wargames_s40', 'kapil_show_s5', 'roadies_s21'
     ],
-    showsRowTrackIndian2026: ["pritam_pedro_s1", "chaalchitra_s1", "raakh_s1", "sapne_vs_everyone_s2", "ekaki_s1", "o_saathi_re_s1", "nine_to_six_s1", "boy_stole_billions_s1", "musafir_cafe_s1", "taskaree_s1", "chiraiya_s1", "adarsh_baal_vidyalaya_s1", "operation_safed_sagar_s1", "made_in_india_titan_s1"],
-    showsRowTrackIntl2026: ["one_piece_live_s2", "special_ops_lioness_s3", "knight_seven_kingdoms_s2", "his_and_hers_s1", "young_sherlock_s1", "widows_bay_s1", "lanterns_s1", "the_testaments_s1", "spider_noir_s1", "east_of_eden_s1", "trinity_s1", "pride_prejudice_s1", "the_hunt_s1", "lord_of_the_flies_s1", "cape_fear_s1", "the_gentlemen_s2", "carrie_s1"],
+    showsRowTrackIndian2026: ["pritam_pedro_s1", "chaalchitra_s1", "raakh_s1", "sapne_vs_everyone_s2", "ekaki_s1", "o_saathi_re_s1", "nine_to_six_s1", "musafir_cafe_s1", "taskaree_s1", "chiraiya_s1", "adarsh_baal_vidyalaya_s1", "operation_safed_sagar_s1", "made_in_india_titan_s1"],
+    showsRowTrackIntl2026: ["one_piece_live_s2", "special_ops_lioness_s3", "his_and_hers_s1", "young_sherlock_s1", "widows_bay_s1", "lanterns_s1", "the_testaments_s1", "spider_noir_s1", "east_of_eden_s1", "trinity_s1", "pride_prejudice_s1", "the_hunt_s1", "lord_of_the_flies_s1", "cape_fear_s1", "the_gentlemen_s2", "carrie_s1"],
     showsRowTrackUpcoming2026: ["tantara_s1", "unaccustomed_earth_s1", "ted_animated_s1", "frisco_king_s1"]
   };
 
