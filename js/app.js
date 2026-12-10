@@ -5634,8 +5634,69 @@ function filterAudiobooks(filterKey, btnEl) {
   if (btnEl) btnEl.classList.add('active');
   renderAudiobooksList(filterKey);
 }
+
+function toggleAudiobookCategoryDropdown(event) {
+  if (event) event.stopPropagation();
+  const menu = document.getElementById('audiobookCatDropdownMenu');
+  const btn = document.getElementById('audiobookCatDropdownBtn');
+  if (!menu) return;
+  const open = menu.classList.toggle('show');
+  if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+
+function selectAudiobookCategory(filterKey, label, el) {
+  filterKey = filterKey || 'all';
+  const menu = document.getElementById('audiobookCatDropdownMenu');
+  const allBtn = document.getElementById('audiobookAllChip');
+  const catBtn = document.getElementById('audiobookCatDropdownBtn');
+  const lblEl = document.getElementById('currentAudiobookCatLabel');
+
+  if (menu) menu.classList.remove('show');
+  if (catBtn) catBtn.setAttribute('aria-expanded', 'false');
+
+  document.querySelectorAll('#audiobooksFilterChips .sandify-s-chip[data-ab-cat]').forEach(chip => {
+    chip.classList.toggle('active', chip.getAttribute('data-ab-cat') === filterKey);
+  });
+
+  if (filterKey === 'all') {
+    if (allBtn) allBtn.classList.add('active');
+    if (catBtn) catBtn.classList.remove('active');
+    if (lblEl) lblEl.textContent = 'Categories';
+  } else {
+    if (allBtn) allBtn.classList.remove('active');
+    if (catBtn) catBtn.classList.add('active');
+    if (lblEl) lblEl.textContent = label || 'Categories';
+  }
+
+  if (menu) {
+    menu.querySelectorAll('a').forEach(a => a.classList.remove('active'));
+    if (el && el.tagName === 'A') {
+      el.classList.add('active');
+    } else {
+      const targetLink = Array.from(menu.querySelectorAll('a')).find(a =>
+        (a.getAttribute('onclick') || '').indexOf(`'${filterKey}'`) !== -1
+      );
+      if (targetLink) targetLink.classList.add('active');
+    }
+  }
+
+  renderAudiobooksList(filterKey);
+}
+
+document.addEventListener('click', (e) => {
+  const dd = document.getElementById('audiobookCatDropdown');
+  const menu = document.getElementById('audiobookCatDropdownMenu');
+  const btn = document.getElementById('audiobookCatDropdownBtn');
+  if (dd && menu && menu.classList.contains('show') && !dd.contains(e.target)) {
+    menu.classList.remove('show');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+});
+
 window.renderAudiobooksList = renderAudiobooksList;
 window.filterAudiobooks = filterAudiobooks;
+window.toggleAudiobookCategoryDropdown = toggleAudiobookCategoryDropdown;
+window.selectAudiobookCategory = selectAudiobookCategory;
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', () => renderAudiobooksList('all'));
 } else {
