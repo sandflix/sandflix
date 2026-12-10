@@ -1126,6 +1126,76 @@
         epOverviewPrefix: "Frisco King"
       })
     }
+,
+    chaalchitra_s1: {
+      key: "chaalchitra_s1",
+      tmdb: "328925",
+      isTop10: false,
+      title: "Chaalchitra: The Sacred Frame (2026)",
+      shortTitle: "Chaalchitra: The Sacred Frame",
+      type: "Indian Web Series",
+      season: 1,
+      seasonLabel: "Season 1",
+      episodeCountLabel: "7 Episodes",
+      year: "2026",
+      age: "U/A 16+",
+      genres: "Drama • Mystery • Art",
+      audio: "Hindi [Original]",
+      landscape: "assets/images/shows/chaalchitra_s1_poster.jpg",
+      poster: "assets/images/shows/chaalchitra_s1_poster.jpg",
+      desc: "Chaalchitra: The Sacred Frame (2026) unfolds an atmospheric Indian mystery across 7 gripping episodes.",
+      episodes: buildEpisodes(7, {
+        season: 1,
+        duration: "44m",
+        epOverviewPrefix: "Chaalchitra: The Sacred Frame"
+      })
+    },
+    special_ops_lioness_s3: {
+      key: "special_ops_lioness_s3",
+      tmdb: "113962",
+      isTop10: true,
+      title: "Special Ops: Lioness (2023–2026)",
+      shortTitle: "Special Ops: Lioness",
+      type: "Action Espionage Series",
+      season: 3,
+      seasonLabel: "Seasons 1–3",
+      episodeCountLabel: "8 Episodes",
+      year: "2023–2026",
+      age: "A 18+",
+      genres: "Drama • Thriller • Espionage",
+      audio: "English, Hindi",
+      landscape: "assets/images/shows/special_ops_lioness_s3_landscape.jpg",
+      poster: "assets/images/shows/special_ops_lioness_s3_poster.jpg",
+      desc: "Lioness, inspired by an actual U.S. Military program, follows the life of Joe while she attempts to balance her personal and professional life as the tip of the CIA's spear in the war on terror. The Lioness Program, overseen by Kaitlyn Meade and Donald Westfield, enlists an aggressive Marine Raider named Cruz to operate undercover alongside Joe among the power brokers of State terrorism in the CIA's efforts to thwart the next 9/11.",
+      episodes: buildEpisodes(8, {
+        season: 3,
+        duration: "48m",
+        epOverviewPrefix: "Special Ops: Lioness"
+      })
+    },
+    one_piece_live_s2: {
+      key: "one_piece_live_s2",
+      tmdb: "111110",
+      isTop10: true,
+      title: "ONE PIECE (2023–2026) – Netflix Live Action",
+      shortTitle: "ONE PIECE",
+      type: "Live Action Adventure",
+      season: 2,
+      seasonLabel: "Seasons 1–2",
+      episodeCountLabel: "8 Episodes",
+      year: "2023–2026",
+      age: "U/A 13+",
+      genres: "Action • Adventure • Fantasy",
+      audio: "English, Hindi, Japanese",
+      landscape: "assets/images/shows/one_piece_live_s2_landscape.jpg",
+      poster: "assets/images/shows/one_piece_live_s2_poster.jpg",
+      desc: "With his straw hat and ragtag crew, young pirate Monkey D. Luffy goes on an epic voyage for treasure in this live-action adaptation of the popular manga.",
+      episodes: buildEpisodes(8, {
+        season: 2,
+        duration: "55m",
+        epOverviewPrefix: "ONE PIECE"
+      })
+    }
   };
 
   window.SANDFLIX_SHOWS_DB = SANDFLIX_SHOWS_DB;
@@ -1177,7 +1247,7 @@
 
   var SHOWS_ROW_KEYS = {
     showsRowTrackTrending: [
-      'indias_got_latent_s2', 'melbourne_mates_s1', 'trinity_s1', 'berlin_lady_s1', 'rana_naidu_s2',
+      'one_piece_live_s2', 'special_ops_lioness_s3', 'indias_got_latent_s2', 'melbourne_mates_s1', 'trinity_s1', 'berlin_lady_s1', 'rana_naidu_s2',
       'taskaree_s1', 'wednesday_s2', 'super_subbu_s1', 'money_heist_s5',
       'from_s4', 'kapil_show_s5', 'dhindora_s2', 'akka_s1', 'wwe_wargames_s40',
       'roadies_s21', 'the_body_s1', 'the_blue_road_s1', 'manglik_s1'
@@ -1193,8 +1263,8 @@
     showsRowTrackReality: [
       'indias_got_latent_s2', 'wwe_wargames_s40', 'kapil_show_s5', 'roadies_s21'
     ],
-    showsRowTrackIndian2026: ["pritam_pedro_s1", "raakh_s1", "sapne_vs_everyone_s2", "ekaki_s1", "o_saathi_re_s1", "nine_to_six_s1", "boy_stole_billions_s1", "musafir_cafe_s1", "taskaree_s1", "chiraiya_s1", "adarsh_baal_vidyalaya_s1", "operation_safed_sagar_s1", "made_in_india_titan_s1"],
-    showsRowTrackIntl2026: ["knight_seven_kingdoms_s2", "his_and_hers_s1", "young_sherlock_s1", "widows_bay_s1", "lanterns_s1", "the_testaments_s1", "spider_noir_s1", "east_of_eden_s1", "trinity_s1", "pride_prejudice_s1", "the_hunt_s1", "lord_of_the_flies_s1", "cape_fear_s1", "the_gentlemen_s2", "carrie_s1"],
+    showsRowTrackIndian2026: ["pritam_pedro_s1", "chaalchitra_s1", "raakh_s1", "sapne_vs_everyone_s2", "ekaki_s1", "o_saathi_re_s1", "nine_to_six_s1", "boy_stole_billions_s1", "musafir_cafe_s1", "taskaree_s1", "chiraiya_s1", "adarsh_baal_vidyalaya_s1", "operation_safed_sagar_s1", "made_in_india_titan_s1"],
+    showsRowTrackIntl2026: ["one_piece_live_s2", "special_ops_lioness_s3", "knight_seven_kingdoms_s2", "his_and_hers_s1", "young_sherlock_s1", "widows_bay_s1", "lanterns_s1", "the_testaments_s1", "spider_noir_s1", "east_of_eden_s1", "trinity_s1", "pride_prejudice_s1", "the_hunt_s1", "lord_of_the_flies_s1", "cape_fear_s1", "the_gentlemen_s2", "carrie_s1"],
     showsRowTrackUpcoming2026: ["tantara_s1", "unaccustomed_earth_s1", "ted_animated_s1", "frisco_king_s1"]
   };
 
