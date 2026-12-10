@@ -530,7 +530,7 @@
       var statusClass = (currentModalSeason === s.season && ep.status === 'Scheduled') ? 'is-scheduled' : 'is-released';
       var statusText = (currentModalSeason === s.season) ? ep.status : 'Released';
       return (
-        '<div class="shows-ep-row" onclick="closeShowDetailsModal(true); ' + epPlayCall + ';" role="button" tabindex="0">' +
+        '<div class="shows-ep-row" onclick="launchShowEpisodeFromModal(\'' + s.key + '\', ' + currentModalSeason + ', ' + ep.number + ');" role="button" tabindex="0">' +
         '<div class="shows-ep-num">' + ep.number + '</div>' +
         '<div class="shows-ep-thumb">' +
         '<img src="' + s.landscape + '" alt="' + ep.title + '" loading="lazy">' +
@@ -618,6 +618,62 @@
   }
   window.openShowDetailsModal = openShowDetailsModal;
 
+  function launchShowEpisodeFromModal(showKey, seasonNum, epNum) {
+    var s = SANDFLIX_SHOWS_DB[showKey];
+    if (!s) return;
+    var sec = parseInt(seasonNum, 10) || s.season || 1;
+    var num = parseInt(epNum, 10) || 1;
+    var epObj = (s.episodes || []).find(function (e) { return e.number === num; }) || { title: 'Episode ' + num };
+    window.__sandflixShowPlayContext = {
+      key: s.key,
+      tmdb: String(s.tmdb),
+      season: sec,
+      episode: num,
+      totalEpisodes: (s.episodes || []).length
+    };
+    window.__sandflixShowReturnToEpisodes = true;
+    closeShowDetailsModal(true);
+    if (s.embedType === 'movie') {
+      openEmbedPlayer(s.tmdb, s.title + ' — ' + epObj.title, 1, s.key);
+    } else {
+      var epPlayTitle = s.shortTitle + ' — S' + sec + ' E' + num + ' (' + epObj.title + ')';
+      openShowEpisodePlayer(s.tmdb, sec, num, epPlayTitle);
+    }
+  }
+  window.launchShowEpisodeFromModal = launchShowEpisodeFromModal;
+
+  function playNextShowEpisode() {
+    var ctx = window.__sandflixShowPlayContext;
+    if (!ctx || !ctx.key) return false;
+    var s = SANDFLIX_SHOWS_DB[ctx.key];
+    if (!s || s.embedType === 'movie' || !Array.isArray(s.episodes)) return false;
+    var nextNum = ctx.episode + 1;
+    if (nextNum > s.episodes.length) return false;
+    ctx.episode = nextNum;
+    var epObj = s.episodes.find(function (e) { return e.number === nextNum; }) || { title: 'Episode ' + nextNum };
+    var epPlayTitle = s.shortTitle + ' — S' + ctx.season + ' E' + nextNum + ' (' + epObj.title + ')';
+    window.__sandflixShowReturnToEpisodes = true;
+    if (typeof window.openShowEpisodePlayer === 'function') {
+      window.openShowEpisodePlayer(s.tmdb, ctx.season, nextNum, epPlayTitle);
+      return true;
+    }
+    return false;
+  }
+  window.playNextShowEpisode = playNextShowEpisode;
+
+  function reopenActiveShowModal() {
+    var ctx = window.__sandflixShowPlayContext;
+    window.__sandflixShowReturnToEpisodes = false;
+    if (!ctx || !ctx.key || !SANDFLIX_SHOWS_DB[ctx.key]) return;
+    openShowDetailsModal(ctx.key);
+    if (ctx.season && ctx.season !== currentModalSeason) {
+      var sel = document.getElementById('sModalSeasonSelect');
+      if (sel) sel.value = String(ctx.season);
+      renderShowModalEpisodes(SANDFLIX_SHOWS_DB[ctx.key], ctx.season);
+    }
+  }
+  window.reopenActiveShowModal = reopenActiveShowModal;
+
   function closeShowDetailsModal(keepScrollLock) {
     var modal = document.getElementById('showsEpisodeModal');
     if (modal) {
@@ -625,6 +681,7 @@
       modal.setAttribute('aria-hidden', 'true');
     }
     if (!keepScrollLock) {
+      window.__sandflixShowReturnToEpisodes = false;
       document.body.style.overflow = '';
     }
   }
@@ -633,12 +690,7 @@
   function playCurrentShowFirstEpisode() {
     var s = currentModalShowKey ? SANDFLIX_SHOWS_DB[currentModalShowKey] : null;
     if (!s) return;
-    closeShowDetailsModal(true);
-    if (s.embedType === 'movie') {
-      openEmbedPlayer(s.tmdb, s.title, 1, s.key);
-    } else {
-      openShowEpisodePlayer(s.tmdb, currentModalSeason, 1, s.shortTitle + ' — S' + currentModalSeason + ' E1');
-    }
+    launchShowEpisodeFromModal(s.key, currentModalSeason, 1);
   }
   window.playCurrentShowFirstEpisode = playCurrentShowFirstEpisode;
 
