@@ -321,12 +321,46 @@
 
       if (spinner) spinner.classList.remove('active');
       try {
-        if (window.history && window.history.pushState) {
+        if (window.history && window.history.pushState && window.location.hash !== '#player') {
           window.history.pushState({ type: 'netflix-player', targetTime: 'tv_' + tmdbId + '_s' + currentEmbedSeason + 'e' + currentEmbedEpisode }, null, '#player');
         }
       } catch(e){}
     }
     window.openShowEpisodePlayer = openShowEpisodePlayer;
+
+    var lastShowAutoNextAt = 0;
+    window.addEventListener('message', function(ev) {
+      if (currentEmbedType !== 'tv') return;
+      var modal = document.getElementById('netflixBlackPlayerModal');
+      if (!modal || !modal.classList.contains('active') || !modal.classList.contains('is-embed-active')) return;
+      if (!ev || !ev.data) return;
+      var payload = ev.data;
+      if (typeof payload === 'string') {
+        try { payload = JSON.parse(payload); } catch(e) {}
+      }
+      var isEnded = false;
+      if (typeof payload === 'string') {
+        var low = payload.toLowerCase();
+        if (low === 'ended' || low === 'complete' || low === 'video_ended') isEnded = true;
+      } else if (payload && typeof payload === 'object') {
+        var evName = String(payload.event || payload.type || (payload.data && payload.data.event) || '').toLowerCase();
+        if (evName === 'ended' || evName === 'complete' || evName === 'video_ended' || evName === 'playback_ended') {
+          isEnded = true;
+        } else if (payload.type === 'PLAYER_EVENT' && payload.data) {
+          var dEv = String(payload.data.event || '').toLowerCase();
+          if (dEv === 'ended' || dEv === 'complete') isEnded = true;
+          else if (dEv === 'timeupdate' && payload.data.duration > 60 && payload.data.currentTime >= payload.data.duration - 1.2) {
+            isEnded = true;
+          }
+        }
+      }
+      if (isEnded && Date.now() - lastShowAutoNextAt > 4000) {
+        lastShowAutoNextAt = Date.now();
+        if (typeof window.playNextShowEpisode === 'function') {
+          window.playNextShowEpisode();
+        }
+      }
+    });
 
     function openNetflixBlackPlayer(targetTime, fromHistory) {
       if (typeof window.__realOpenNetflixBlackPlayer === 'function') {
@@ -375,6 +409,10 @@
 
         if (document.fullscreenElement) {
           try { document.exitFullscreen(); } catch(e){}
+        }
+
+        if (window.__sandflixShowReturnToEpisodes && typeof window.reopenActiveShowModal === 'function') {
+          window.reopenActiveShowModal();
         }
 
         if (!fromHistory && window.location.hash === '#player') {
