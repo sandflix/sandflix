@@ -9590,6 +9590,10 @@ function closeNetflixBlackPlayer(fromHistory) {
     try { document.exitFullscreen(); } catch (e) {}
   }
 
+  if (window.__sandflixShowReturnToEpisodes && typeof window.reopenActiveShowModal === 'function') {
+    window.reopenActiveShowModal();
+  }
+
   // 2. Clean URL hash & history state safely without getting trapped by iframe navigation history
   try {
     if (!fromHistory) {
