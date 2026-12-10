@@ -2754,21 +2754,32 @@
         </div>
       </div>
 
-      <div class="sandify-hub-chips" id="audiobooksFilterChips">
-        <button class="sandify-s-chip active" onclick="filterAudiobooks('all', this)">All Audiobooks</button>
-        <button class="sandify-s-chip" onclick="filterAudiobooks('hindi', this)">Hindi</button>
-        <button class="sandify-s-chip" onclick="filterAudiobooks('english', this)">English</button>
-        <button class="sandify-s-chip" onclick="filterAudiobooks('self-help', this)">Self-Help &amp; Mindset</button>
-        <button class="sandify-s-chip" onclick="filterAudiobooks('business', this)">Finance &amp; Business</button>
-        <button class="sandify-s-chip" onclick="filterAudiobooks('fiction', this)">Fiction &amp; Thriller</button>
-        <button class="sandify-s-chip" onclick="filterAudiobooks('mythology', this)">Mythology &amp; Spiritual</button>
-        <button class="sandify-s-chip" onclick="filterAudiobooks('biography', this)">Biography &amp; History</button>
-        <button class="sandify-s-chip" onclick="filterAudiobooks('classics', this)">Indian Classics</button>
-        <button class="sandify-s-chip" onclick="filterAudiobooks('indian', this)">Indian Audiobooks</button>
-        <button class="sandify-s-chip" onclick="filterAudiobooks('foreign', this)">Foreign Audiobooks</button>
-        <button class="sandify-s-chip" onclick="filterAudiobooks('short', this)">Short (&lt; 2h)</button>
-        <button class="sandify-s-chip" onclick="filterAudiobooks('medium', this)">Medium (2h &ndash; 4h)</button>
-        <button class="sandify-s-chip" onclick="filterAudiobooks('epic', this)">Epic (4h+)</button>
+      <div class="sandify-hub-chips podcast-chips-with-dropdown" id="audiobooksFilterChips">
+        <button class="sandify-s-chip active" id="audiobookAllChip" onclick="selectAudiobookCategory('all', 'Categories', this)">All Audiobooks</button>
+        <div class="netflix-genre-dropdown podcast-cat-dropdown" id="audiobookCatDropdown">
+          <button class="sandify-s-chip podcast-cat-btn" id="audiobookCatDropdownBtn" onclick="toggleAudiobookCategoryDropdown(event)" aria-haspopup="true" aria-expanded="false">
+            <span id="currentAudiobookCatLabel">Categories</span>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><polygon points="7 10 12 15 17 10"></polygon></svg>
+          </button>
+          <div class="genre-dropdown-menu" id="audiobookCatDropdownMenu">
+            <a href="javascript:void(0)" class="genre-all-link active" onclick="selectAudiobookCategory('all', 'Categories', this)">All Categories</a>
+            <a href="javascript:void(0)" onclick="selectAudiobookCategory('hindi', 'Hindi', this)">Hindi</a>
+            <a href="javascript:void(0)" onclick="selectAudiobookCategory('english', 'English', this)">English</a>
+            <a href="javascript:void(0)" onclick="selectAudiobookCategory('self-help', 'Self-Help &amp; Mindset', this)">Self-Help &amp; Mindset</a>
+            <a href="javascript:void(0)" onclick="selectAudiobookCategory('business', 'Finance &amp; Business', this)">Finance &amp; Business</a>
+            <a href="javascript:void(0)" onclick="selectAudiobookCategory('fiction', 'Fiction &amp; Thriller', this)">Fiction &amp; Thriller</a>
+            <a href="javascript:void(0)" onclick="selectAudiobookCategory('mythology', 'Mythology &amp; Spiritual', this)">Mythology &amp; Spiritual</a>
+            <a href="javascript:void(0)" onclick="selectAudiobookCategory('biography', 'Biography &amp; History', this)">Biography &amp; History</a>
+            <a href="javascript:void(0)" onclick="selectAudiobookCategory('classics', 'Indian Classics', this)">Indian Classics</a>
+            <a href="javascript:void(0)" onclick="selectAudiobookCategory('indian', 'Indian Audiobooks', this)">Indian Audiobooks</a>
+            <a href="javascript:void(0)" onclick="selectAudiobookCategory('foreign', 'Foreign Audiobooks', this)">Foreign Audiobooks</a>
+            <a href="javascript:void(0)" onclick="selectAudiobookCategory('short', 'Short (&lt; 2h)', this)">Short (&lt; 2h)</a>
+            <a href="javascript:void(0)" onclick="selectAudiobookCategory('medium', 'Medium (2h &ndash; 4h)', this)">Medium (2h &ndash; 4h)</a>
+            <a href="javascript:void(0)" onclick="selectAudiobookCategory('epic', 'Epic (4h+)', this)">Epic (4h+)</a>
+          </div>
+        </div>
+        <button class="sandify-s-chip" data-ab-cat="hindi" onclick="selectAudiobookCategory('hindi', 'Hindi', this)">Hindi</button>
+        <button class="sandify-s-chip" data-ab-cat="english" onclick="selectAudiobookCategory('english', 'English', this)">English</button>
       </div>
 
       <!-- Audiobooks Sections: Indian & Foreign Audiobooks -->
@@ -3818,7 +3829,7 @@
   <script src="js/sanatan-albums-data.js?v=20261209_sanatan50_v1"></script>
   <script src="js/albums-2025-2026-data.js?v=20261210_albums2526_v1"></script>
   <script src="js/audiobooks-500-data.js?v=20261210_audiobooks500_v1"></script>
-  <script src="js/app.js?v=20261210_audiobooks500_v1"></script>
+  <script src="js/app.js?v=20261210_audiobooks_dd_v2"></script>
 </body>
 
 </html>
