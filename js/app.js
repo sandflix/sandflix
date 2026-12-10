@@ -5547,6 +5547,17 @@ function renderAudiobookCardsHtml(books) {
 }
 
 function renderAudiobooksList(filterKey) {
+  if (Array.isArray(window.SANDFLIX_500_AUDIOBOOKS) && !window.__sandflix500BooksRegistered) {
+    window.__sandflix500BooksRegistered = true;
+    const existingIds = new Set(OST_TRACKS.map(t => t.id));
+    window.SANDFLIX_500_AUDIOBOOKS.forEach(b => {
+      if (!existingIds.has(b.id)) {
+        existingIds.add(b.id);
+        OST_TRACKS.push(b);
+      }
+    });
+  }
+
   const container = document.getElementById('audiobooksTracklist');
   if (!container) return;
   filterKey = filterKey || 'all';
@@ -5555,34 +5566,65 @@ function renderAudiobooksList(filterKey) {
     if (t.album !== 'audiobookss') return false;
     if (filterKey === 'all') return true;
     if (filterKey === 'indian' || filterKey === 'foreign') return t.origin === filterKey;
+    if (filterKey === 'hindi' || filterKey === 'english') return (t.lang || (t.origin === 'indian' ? 'hindi' : 'english')) === filterKey;
+    if (['self-help', 'business', 'fiction', 'mythology', 'biography', 'classics'].includes(filterKey)) {
+      return t.genre === filterKey;
+    }
     return t.category === filterKey;
   });
 
-  const indianBooks = allBooks.filter(b => b.origin === 'indian');
-  const foreignBooks = allBooks.filter(b => b.origin === 'foreign');
+  const hindiBooks = allBooks.filter(b => (b.lang || (b.origin === 'indian' ? 'hindi' : 'english')) === 'hindi');
+  const englishBooks = allBooks.filter(b => (b.lang || (b.origin === 'indian' ? 'hindi' : 'english')) === 'english');
 
   let html = '';
-  if (indianBooks.length) {
-    html += `
-      <section class="audiobooks-section-block" aria-label="Indian Audiobooks">
-        <div class="audiobooks-section-header">
-          <h3 class="audiobooks-section-title">Indian Audiobooks</h3>
-          <span class="audiobooks-section-count">${indianBooks.length} Books</span>
-        </div>
-        <div class="audiobooks-cards-grid">${renderAudiobookCardsHtml(indianBooks)}</div>
-      </section>
-    `;
-  }
-  if (foreignBooks.length) {
-    html += `
-      <section class="audiobooks-section-block" aria-label="Foreign Audiobooks">
-        <div class="audiobooks-section-header">
-          <h3 class="audiobooks-section-title">Foreign Audiobooks</h3>
-          <span class="audiobooks-section-count">${foreignBooks.length} Books</span>
-        </div>
-        <div class="audiobooks-cards-grid">${renderAudiobookCardsHtml(foreignBooks)}</div>
-      </section>
-    `;
+  if (filterKey === 'indian' || filterKey === 'foreign') {
+    const indianBooks = allBooks.filter(b => b.origin === 'indian');
+    const foreignBooks = allBooks.filter(b => b.origin === 'foreign');
+    if (indianBooks.length) {
+      html += `
+        <section class="audiobooks-section-block" aria-label="Indian Audiobooks">
+          <div class="audiobooks-section-header">
+            <h3 class="audiobooks-section-title">Indian Audiobooks</h3>
+            <span class="audiobooks-section-count">${indianBooks.length} Books</span>
+          </div>
+          <div class="audiobooks-cards-grid">${renderAudiobookCardsHtml(indianBooks)}</div>
+        </section>
+      `;
+    }
+    if (foreignBooks.length) {
+      html += `
+        <section class="audiobooks-section-block" aria-label="Foreign Audiobooks">
+          <div class="audiobooks-section-header">
+            <h3 class="audiobooks-section-title">Foreign Audiobooks</h3>
+            <span class="audiobooks-section-count">${foreignBooks.length} Books</span>
+          </div>
+          <div class="audiobooks-cards-grid">${renderAudiobookCardsHtml(foreignBooks)}</div>
+        </section>
+      `;
+    }
+  } else {
+    if (hindiBooks.length) {
+      html += `
+        <section class="audiobooks-section-block" aria-label="Hindi Audiobooks">
+          <div class="audiobooks-section-header">
+            <h3 class="audiobooks-section-title">Hindi Audiobooks</h3>
+            <span class="audiobooks-section-count">${hindiBooks.length} Books</span>
+          </div>
+          <div class="audiobooks-cards-grid">${renderAudiobookCardsHtml(hindiBooks)}</div>
+        </section>
+      `;
+    }
+    if (englishBooks.length) {
+      html += `
+        <section class="audiobooks-section-block" aria-label="English Audiobooks">
+          <div class="audiobooks-section-header">
+            <h3 class="audiobooks-section-title">English Audiobooks</h3>
+            <span class="audiobooks-section-count">${englishBooks.length} Books</span>
+          </div>
+          <div class="audiobooks-cards-grid">${renderAudiobookCardsHtml(englishBooks)}</div>
+        </section>
+      `;
+    }
   }
   container.innerHTML = html;
 }
