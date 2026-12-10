@@ -7207,11 +7207,11 @@ function playOSTTrack(trackId) {
     ostAudio.setAttribute('disableRemotePlayback', '');
   } catch(e) {}
 
-  let resolvedSrc = track.src || '';
+  let resolvedSrc = decodeURI(track.src || '');
   if (/^(arijit_singh_tracks|Nusrat Fateh Ali Khan|audio|audio2|sidhu moose wala songs|Stronger Soul Motivation)\//i.test(resolvedSrc) && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
     resolvedSrc = 'https://raw.githubusercontent.com/sandflix/sandflix/main/' + resolvedSrc;
   }
-  ostAudio.src = encodeURI(decodeURI(resolvedSrc));
+  ostAudio.src = encodeURI(resolvedSrc);
   const playPromise = ostAudio.play();
   if (playPromise !== undefined) {
     playPromise.then(() => {
