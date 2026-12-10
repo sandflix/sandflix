@@ -175,8 +175,13 @@ function switchPage(pageKey, fromHistory) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 
   // Reset Sandify Tracks to Home view when navigating to gallery via navbar/tabs
-  if (pageKey === 'gallery' && !fromHistory && typeof switchSandifyTab === 'function') {
-    switchSandifyTab('home', true);
+  if (pageKey === 'gallery') {
+    if (typeof ensureSandifyAlbumPacksLoaded === 'function') {
+      ensureSandifyAlbumPacksLoaded();
+    }
+    if (!fromHistory && typeof switchSandifyTab === 'function') {
+      switchSandifyTab('home', true);
+    }
   }
 
   // Update URL hash & push state if not from history popstate
@@ -7005,14 +7010,58 @@ let ostSavedVolume = 0.9;
 ostAudio.volume = ostSavedVolume;
 ostAudio.preload = 'auto';
 
-// Global error listener for fallback audio loading
-ostAudio.addEventListener('error', (e) => {
-  const track = OST_TRACKS[currentOSTIndex];
-  if (track && track.fallbackSrc && ostAudio.src.indexOf(track.fallbackSrc) === -1) {
-    console.log('Main audio failed, trying fallback source:', track.fallbackSrc);
-    ostAudio.src = track.fallbackSrc;
-    ostAudio.play().catch(err => console.warn('Fallback play error:', err));
+let ostAudioFallbackUrl = '';
+let ostAudioWatchdog = null;
+
+function clearOstWatchdog() {
+  if (ostAudioWatchdog) {
+    clearTimeout(ostAudioWatchdog);
+    ostAudioWatchdog = null;
   }
+}
+
+function resolveManualAudioUrls(rawSrc) {
+  const cleanPath = encodeURI(decodeURI(rawSrc || ''));
+  const isManualGitFolder = /^(arijit_singh_tracks|Nusrat Fateh Ali Khan|audio|audio2|sidhu moose wala songs|Stronger Soul Motivation)\//i.test(rawSrc || '');
+  if (!isManualGitFolder || location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+    return { primary: cleanPath, secondary: '' };
+  }
+  const over20Mb = /(04_ankh_uthi_mohabbat_ne|20_sanson_ki_mala|21_sochta_hoon_keh_woh_kitne_masoom_thay|25_yeh_jo_halka_halka_suroor_full_original|06_if_you_have_these_habits_mind_sharp|08_manifest_with_law_of_attraction)\.m4a$/i.test(rawSrc || '');
+  const rawUrl = 'https://raw.githubusercontent.com/sandflix/sandflix/main/' + cleanPath;
+  if (over20Mb) {
+    return { primary: rawUrl, secondary: '' };
+  }
+  return {
+    primary: 'https://cdn.jsdelivr.net/gh/sandflix/sandflix@main/' + cleanPath,
+    secondary: rawUrl
+  };
+}
+
+function tryOstAudioFallback(reason) {
+  clearOstWatchdog();
+  const track = OST_TRACKS[currentOSTIndex];
+  const nextUrl = ostAudioFallbackUrl || (track && track.fallbackSrc) || '';
+  if (!nextUrl || ostAudio.src === nextUrl) return;
+  if (ostAudioFallbackUrl && ostAudio.src === ostAudioFallbackUrl) {
+    ostAudioFallbackUrl = '';
+    if (track && track.fallbackSrc && ostAudio.src !== track.fallbackSrc) {
+      ostAudio.src = track.fallbackSrc;
+      ostAudio.play().catch(err => console.warn('Fallback play error:', err));
+    }
+    return;
+  }
+  console.log('Audio switching to fallback (' + (reason || 'retry') + '):', nextUrl);
+  ostAudioFallbackUrl = (track && track.fallbackSrc && nextUrl !== track.fallbackSrc) ? track.fallbackSrc : '';
+  ostAudio.src = nextUrl;
+  ostAudio.play().catch(err => console.warn('Fallback play error:', err));
+}
+
+ostAudio.addEventListener('canplay', clearOstWatchdog);
+ostAudio.addEventListener('playing', clearOstWatchdog);
+
+// Global error listener for fallback audio loading
+ostAudio.addEventListener('error', () => {
+  tryOstAudioFallback('error');
 });
 
 // Format seconds into MM:SS
@@ -7187,8 +7236,13 @@ function playOSTTrack(trackId) {
 
   stopSandifyMusicYt();
 
+  const track = targetTrack;
+  const urls = resolveManualAudioUrls(track.src || '');
+  const resolvedSrc = urls.primary;
+  ostAudioFallbackUrl = urls.secondary || track.fallbackSrc || '';
+
   // If already playing this track, toggle play/pause
-  if (currentOSTIndex === targetIndex && ostAudio.src && (ostAudio.src.endsWith(OST_TRACKS[targetIndex].src) || ostAudio.src.includes(encodeURI(OST_TRACKS[targetIndex].src)) || (OST_TRACKS[targetIndex].fallbackSrc && ostAudio.src.endsWith(OST_TRACKS[targetIndex].fallbackSrc)))) {
+  if (currentOSTIndex === targetIndex && ostAudio.src && (ostAudio.src === resolvedSrc || ostAudio.src.endsWith(track.src) || ostAudio.src.includes(encodeURI(track.src)) || (track.fallbackSrc && ostAudio.src.endsWith(track.fallbackSrc)))) {
     if (ostAudio.paused) {
       const p = ostAudio.play();
       if (p !== undefined) p.catch(e => console.warn('Audio play error:', e));
@@ -7200,28 +7254,28 @@ function playOSTTrack(trackId) {
 
   // Switch to new track synchronously inside user click gesture
   currentOSTIndex = targetIndex;
-  const track = OST_TRACKS[currentOSTIndex];
 
   try {
     ostAudio.setAttribute('controlsList', 'nodownload noplaybackrate');
     ostAudio.setAttribute('disableRemotePlayback', '');
   } catch(e) {}
 
-  let resolvedSrc = track.src || '';
-  if (/^(arijit_singh_tracks|Nusrat Fateh Ali Khan|audio|audio2|sidhu moose wala songs|Stronger Soul Motivation)\//i.test(resolvedSrc) && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
-    resolvedSrc = 'https://raw.githubusercontent.com/sandflix/sandflix/main/' + resolvedSrc;
-  }
-  ostAudio.src = encodeURI(decodeURI(resolvedSrc));
+  clearOstWatchdog();
+  ostAudio.src = resolvedSrc;
   const playPromise = ostAudio.play();
+  if (ostAudioFallbackUrl) {
+    ostAudioWatchdog = setTimeout(() => {
+      if (currentOSTIndex === targetIndex && ostAudio.readyState < 2 && !ostAudio.paused) {
+        tryOstAudioFallback('slow-buffer');
+      }
+    }, 3200);
+  }
   if (playPromise !== undefined) {
     playPromise.then(() => {
       isOSTPlaying = true;
     }).catch(e => {
       console.warn('Audio play rejected by browser:', e);
-      if (track.fallbackSrc && ostAudio.src.indexOf(track.fallbackSrc) === -1) {
-        ostAudio.src = track.fallbackSrc;
-        ostAudio.play().catch(err => console.warn('Fallback play error:', err));
-      }
+      tryOstAudioFallback('rejected');
     });
   }
 
@@ -8216,9 +8270,60 @@ const SANDIFY_ALBUMS = {
 
 let currentSandifyTab = 'home';
 
+const SANDIFY_LAZY_PACKS = [
+  'js/punjabi-albums-data.js?v=20261209_punjabi_female_v4',
+  'js/sanatan-albums-data.js?v=20261209_sanatan50_v1',
+  'js/global-top100-albums-data.js?v=20261209_global100_v4',
+  'js/haryanvi-albums-data.js?v=20261209_haryanvi_v1',
+  'js/rajasthani-albums-data.js?v=20261209_rajasthani_v2',
+  'js/regional-india-albums-data.js?v=20261209_regional11_v1',
+  'js/world-artists-albums-data.js?v=20261209_world141_v1'
+];
+let sandifyPacksPromise = null;
+let sandifyPacksLoaded = false;
+
+function loadScriptSequential(src) {
+  return new Promise((resolve) => {
+    const s = document.createElement('script');
+    s.src = src;
+    s.async = true;
+    s.onload = () => resolve(true);
+    s.onerror = () => resolve(false);
+    document.body.appendChild(s);
+  });
+}
+
+function ensureSandifyAlbumPacksLoaded() {
+  if (sandifyPacksLoaded) return Promise.resolve(true);
+  if (sandifyPacksPromise) return sandifyPacksPromise;
+
+  const badge = document.querySelector('#sandifyAlbumsHeader .sandify-badge-count');
+  if (badge && badge.textContent.indexOf('Loading') === -1) {
+    badge.dataset.prevText = badge.textContent;
+    badge.textContent = 'Loading albums...';
+  }
+
+  // Load wave 1 (popular) first, then wave 2 in parallel batches without blocking UI
+  const wave1 = SANDIFY_LAZY_PACKS.slice(0, 4).map(loadScriptSequential);
+  sandifyPacksPromise = Promise.all(wave1)
+    .then(() => Promise.all(SANDIFY_LAZY_PACKS.slice(4).map(loadScriptSequential)))
+    .then(() => {
+      sandifyPacksLoaded = true;
+      if (typeof window.applyCurrentMusicCategoryFilter === 'function') {
+        window.applyCurrentMusicCategoryFilter();
+      }
+      return true;
+    });
+  return sandifyPacksPromise;
+}
+window.ensureSandifyAlbumPacksLoaded = ensureSandifyAlbumPacksLoaded;
+
 function switchSandifyTab(tabKey, fromHistory) {
   tabKey = tabKey || 'home';
   currentSandifyTab = tabKey;
+  if (tabKey === 'music' || tabKey === 'home') {
+    ensureSandifyAlbumPacksLoaded();
+  }
 
   const galleryEl = document.getElementById('gallery-view');
   const subNavEl = document.getElementById('sandifySubNav');
@@ -8393,24 +8498,29 @@ function tagAllMusicAlbumCards() {
   });
 }
 
+let musicFilterRaf = null;
 function applyCurrentMusicCategoryFilter() {
-  tagAllMusicAlbumCards();
-  const grid = document.getElementById('sandifyAlbumsGrid');
-  if (!grid) return;
-  const cards = grid.querySelectorAll('.spotify-music-card');
-  let visibleCount = 0;
-  cards.forEach(card => {
-    const cats = (card.getAttribute('data-categories') || 'all').split(/\s+/);
-    const match = currentMusicCategory === 'all' || cats.includes(currentMusicCategory);
-    card.style.display = match ? '' : 'none';
-    if (match) visibleCount++;
+  if (musicFilterRaf) cancelAnimationFrame(musicFilterRaf);
+  musicFilterRaf = requestAnimationFrame(() => {
+    musicFilterRaf = null;
+    tagAllMusicAlbumCards();
+    const grid = document.getElementById('sandifyAlbumsGrid');
+    if (!grid) return;
+    const cards = grid.querySelectorAll('.spotify-music-card');
+    let visibleCount = 0;
+    cards.forEach(card => {
+      const cats = (card.getAttribute('data-categories') || 'all').split(/\s+/);
+      const match = currentMusicCategory === 'all' || cats.includes(currentMusicCategory);
+      card.style.display = match ? '' : 'none';
+      if (match) visibleCount++;
+    });
+    const badge = document.querySelector('#sandifyAlbumsHeader .sandify-badge-count');
+    if (badge) {
+      badge.textContent = currentMusicCategory === 'all'
+        ? `${visibleCount} Albums`
+        : `${visibleCount} ${visibleCount === 1 ? 'Album' : 'Albums'}`;
+    }
   });
-  const badge = document.querySelector('#sandifyAlbumsHeader .sandify-badge-count');
-  if (badge) {
-    badge.textContent = currentMusicCategory === 'all'
-      ? `${visibleCount} Albums`
-      : `${visibleCount} ${visibleCount === 1 ? 'Album' : 'Albums'}`;
-  }
 }
 window.applyCurrentMusicCategoryFilter = applyCurrentMusicCategoryFilter;
 
@@ -8490,6 +8600,11 @@ window.selectMusicCategory = selectMusicCategory;
 let lastSandifyTabBeforeSubpage = 'music';
 
 function openSandifySubpage(albumKey, fromHistory) {
+  albumKey = albumKey || 'divine-symphony';
+  if (!SANDIFY_ALBUMS[albumKey] && !sandifyPacksLoaded) {
+    ensureSandifyAlbumPacksLoaded().then(() => openSandifySubpage(albumKey, fromHistory));
+    return;
+  }
   if (!fromHistory) {
     const mainEl = document.getElementById('sandifyMainView');
     const homeElCheck = document.getElementById('sandifyHomeView');
