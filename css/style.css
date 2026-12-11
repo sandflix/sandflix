@@ -20278,3 +20278,142 @@ body.has-yt-mini-bar #gallery-view {
     border-radius: 14px;
   }
 }
+
+/* =========================================================================
+   SANDIFY HOME RESPONSIVE SEARCH ENGINE BAR & RESULTS GRID
+   (PC, Laptop, Tablet & Mobile)
+   ========================================================================= */
+.sandify-home-search-wrap {
+  position: relative;
+  flex: 1 1 340px;
+  max-width: 520px;
+  min-width: 240px;
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+  padding: 0 14px;
+  height: 44px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sandify-home-search-wrap:focus-within {
+  background: rgba(20, 22, 28, 0.94);
+  border-color: #e50914;
+  box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.24), 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+
+.sandify-home-search-icon {
+  flex: 0 0 auto;
+  color: rgba(255, 255, 255, 0.68);
+  margin-right: 10px;
+  pointer-events: none;
+  transition: color 0.2s ease;
+}
+
+.sandify-home-search-wrap:focus-within .sandify-home-search-icon {
+  color: #ff3b47;
+}
+
+.sandify-home-search-input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.sandify-home-search-input::placeholder {
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.sandify-home-search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.sandify-home-search-clear {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 17px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-left: 6px;
+  transition: background 0.16s ease;
+}
+
+.sandify-home-search-clear:hover {
+  background: #e50914;
+}
+
+.sandify-home-search-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(172px, 1fr));
+  gap: 12px;
+}
+
+.sandify-home-search-empty {
+  grid-column: 1 / -1;
+  padding: 28px 18px;
+  text-align: center;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 14px;
+}
+
+.sandify-search-type-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(10, 12, 16, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@media (max-width: 1024px) {
+  .sandify-home-search-wrap {
+    order: 3;
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .sandify-home-search-wrap {
+    min-width: 0;
+    height: 42px;
+    padding: 0 12px;
+  }
+  .sandify-home-search-input {
+    font-size: 13.5px;
+  }
+  .sandify-home-search-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+}

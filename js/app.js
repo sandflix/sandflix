@@ -6594,9 +6594,8 @@ async function playYouTubePodcast(videoId, encodedTitle, encodedArtist, cardEl, 
 }
 
 function scrollBackToLastPodcastCard(videoId) {
-  const target = (lastClickedPodcastCardEl && document.body.contains(lastClickedPodcastCardEl))
-    ? lastClickedPodcastCardEl
-    : (videoId ? document.querySelector(`#podcastsTracklist [data-yt-card="${videoId}"]`) : null);
+  const listMatch = videoId ? document.querySelector(`#podcastsTracklist [data-yt-card="${videoId}"]`) : null;
+  const target = listMatch || ((lastClickedPodcastCardEl && document.body.contains(lastClickedPodcastCardEl)) ? lastClickedPodcastCardEl : null);
   if (!target) return;
   requestAnimationFrame(() => {
     target.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
@@ -6619,7 +6618,7 @@ function minimizeYouTubePodcast(fromHistory) {
     closeYouTubePodcast(true);
     return;
   }
-  if (galleryEl && currentSandifyTab === 'podcasts') {
+  if (galleryEl) {
     galleryEl.style.display = 'block';
     galleryEl.classList.add('active');
   }
@@ -6627,7 +6626,10 @@ function minimizeYouTubePodcast(fromHistory) {
     watchView.classList.add('is-minimized');
     document.body.classList.add('has-yt-mini-bar');
   }
-  if (podView && currentSandifyTab === 'podcasts') {
+  if (typeof switchSandifyTab === 'function' && currentSandifyTab !== 'podcasts') {
+    switchSandifyTab('podcasts', true);
+  }
+  if (podView) {
     podView.style.display = 'block';
     scrollBackToLastPodcastCard(activeVid);
   }
@@ -6680,11 +6682,14 @@ function closeYouTubePodcast(fromHistory) {
     watchView.style.display = 'none';
   }
   const galleryEl = document.getElementById('gallery-view');
-  if (galleryEl && currentSandifyTab === 'podcasts') {
+  if (galleryEl) {
     galleryEl.style.display = 'block';
     galleryEl.classList.add('active');
   }
-  if (podView && currentSandifyTab === 'podcasts') {
+  if (typeof switchSandifyTab === 'function' && currentSandifyTab !== 'podcasts') {
+    switchSandifyTab('podcasts', true);
+  }
+  if (podView) {
     podView.style.display = 'block';
     scrollBackToLastPodcastCard(activeVid);
   }
@@ -14685,7 +14690,12 @@ function filterSandifyHome(kind, btnEl) {
   document.querySelectorAll('#sandifyHomeFilterPills .sandify-home-pill').forEach(b => {
     b.classList.toggle('active', b === btnEl || b.getAttribute('data-home-filter') === kind);
   });
-  document.querySelectorAll('#sandifyHomeView .sandify-home-section[data-home-section]').forEach(sec => {
+  const searchInput = document.getElementById('sandifyHomeSearchInput');
+  if (searchInput && String(searchInput.value || '').trim()) {
+    searchSandifyHome(searchInput.value);
+    return;
+  }
+  document.querySelectorAll('#sandifyHomeView .sandify-home-section[data-home-section]:not(#sandifyHomeSearchResults)').forEach(sec => {
     const secType = sec.getAttribute('data-home-section');
     sec.style.display = (kind === 'all' || secType === 'all' || secType === kind) ? '' : 'none';
   });
@@ -14718,6 +14728,153 @@ function playSandifyDailyMix(mixKey) {
   }
 }
 
+let sandifyHomeSearchTimer = null;
+
+function handleSandifyHomeSearchInput(rawVal) {
+  const clearBtn = document.getElementById('sandifyHomeSearchClear');
+  const q = String(rawVal || '').trim();
+  if (clearBtn) clearBtn.style.display = q ? 'inline-flex' : 'none';
+  if (sandifyHomeSearchTimer) clearTimeout(sandifyHomeSearchTimer);
+  sandifyHomeSearchTimer = setTimeout(() => {
+    searchSandifyHome(q);
+  }, 110);
+}
+
+function getAllSandifyHomeAlbumsForSearch() {
+  const seen = new Set();
+  const list = [];
+  const pushAlbum = (al, slugOverride) => {
+    if (!al) return;
+    const slug = slugOverride || al.slug;
+    if (!slug || seen.has(slug)) return;
+    seen.add(slug);
+    list.push(Object.assign({ slug }, al));
+  };
+  if (typeof SANDIFY_ALBUMS !== 'undefined' && SANDIFY_ALBUMS) {
+    Object.keys(SANDIFY_ALBUMS).forEach(slug => pushAlbum(SANDIFY_ALBUMS[slug], slug));
+  }
+  [
+    window.SANDFLIX_2025_2026_ALBUMS,
+    window.SANDFLIX_PUNJABI_ALBUMS,
+    window.SANDFLIX_HARYANVI_ALBUMS,
+    window.SANDFLIX_SANATAN_ALBUMS,
+    window.SANDFLIX_RAJASTHANI_ALBUMS,
+    window.SANDFLIX_GLOBAL_TOP100_ALBUMS,
+    window.SANDFLIX_REGIONAL_ALBUMS
+  ].forEach(arr => {
+    if (Array.isArray(arr)) arr.forEach(a => pushAlbum(a));
+  });
+  return list;
+}
+
+function injectSearchTypeBadge(cardHtml, label) {
+  return cardHtml.replace('<div class="spotify-card-art-box">', `<div class="spotify-card-art-box"><span class="sandify-search-type-badge">${label}</span>`);
+}
+
+function searchSandifyHome(rawQuery) {
+  const q = String(rawQuery || '').trim().toLowerCase();
+  const resSec = document.getElementById('sandifyHomeSearchResults');
+  const gridEl = document.getElementById('sandifyHomeSearchGrid');
+  const headEl = document.getElementById('sandifyHomeSearchHeading');
+  const subEl = document.getElementById('sandifyHomeSearchSub');
+  const dynHost = document.getElementById('sandifyDynamicHomeShelves');
+  const staticSecs = document.querySelectorAll('#sandifyHomeView > .sandify-sp-home-shell > .sandify-home-section:not(#sandifyHomeSearchResults)');
+  if (!resSec || !gridEl) return;
+
+  if (!q) {
+    resSec.style.display = 'none';
+    gridEl.innerHTML = '';
+    if (dynHost) dynHost.style.display = '';
+    const activePill = document.querySelector('#sandifyHomeFilterPills .sandify-home-pill.active');
+    const activeKind = activePill ? (activePill.getAttribute('data-home-filter') || 'all') : 'all';
+    staticSecs.forEach(sec => { sec.style.display = ''; });
+    filterSandifyHome(activeKind, activePill);
+    return;
+  }
+
+  if (dynHost) dynHost.style.display = 'none';
+  staticSecs.forEach(sec => { sec.style.display = 'none'; });
+  resSec.style.display = 'block';
+
+  const activePill = document.querySelector('#sandifyHomeFilterPills .sandify-home-pill.active');
+  const activeKind = activePill ? (activePill.getAttribute('data-home-filter') || 'all') : 'all';
+  const matches = [];
+  const MAX_RESULTS = 48;
+
+  if (activeKind === 'all' || activeKind === 'music') {
+    const albums = getAllSandifyHomeAlbumsForSearch();
+    for (let i = 0; i < albums.length && matches.length < 18; i++) {
+      const a = albums[i];
+      const hay = `${a.title || ''} ${a.artist1 || ''} ${a.subtitle || ''}`.toLowerCase();
+      if (hay.indexOf(q) !== -1) {
+        matches.push(injectSearchTypeBadge(renderAlbumShelfCardHtml(a), 'Album'));
+      }
+    }
+  }
+
+  if ((activeKind === 'all' || activeKind === 'music' || activeKind === 'audiobooks') && typeof OST_TRACKS !== 'undefined' && Array.isArray(OST_TRACKS)) {
+    for (let i = 0; i < OST_TRACKS.length && matches.length < MAX_RESULTS; i++) {
+      const t = OST_TRACKS[i];
+      if (!t) continue;
+      const isBook = t.cat === 'audiobook' || t.album === 'audiobookss' || (t.tag && t.tag.toLowerCase().indexOf('audiobook') !== -1);
+      if (activeKind === 'audiobooks' && !isBook) continue;
+      if (activeKind === 'music' && isBook) continue;
+      const hay = `${t.title || ''} ${t.artist || ''} ${t.tag || ''} ${t.album || ''}`.toLowerCase();
+      if (hay.indexOf(q) !== -1) {
+        matches.push(injectSearchTypeBadge(renderTrackShelfCardHtml(t), isBook ? 'Audiobook' : 'Song'));
+      }
+    }
+  }
+
+  if ((activeKind === 'all' || activeKind === 'podcasts') && matches.length < MAX_RESULTS) {
+    const seenVid = new Set();
+    const podSecs = Array.isArray(window.PODCAST_CATEGORY_SECTIONS) ? window.PODCAST_CATEGORY_SECTIONS : [];
+    for (let s = 0; s < podSecs.length && matches.length < MAX_RESULTS; s++) {
+      const shows = Array.isArray(podSecs[s].shows) ? podSecs[s].shows : [];
+      for (let j = 0; j < shows.length && matches.length < MAX_RESULTS; j++) {
+        const eps = Array.isArray(shows[j].episodes) ? shows[j].episodes : [];
+        for (let k = 0; k < eps.length && matches.length < MAX_RESULTS; k++) {
+          const ep = eps[k];
+          if (!ep || !ep.videoId || seenVid.has(ep.videoId)) continue;
+          const hay = `${ep.title || ''} ${ep.artist || ''} ${ep.show || shows[j].show || ''}`.toLowerCase();
+          if (hay.indexOf(q) !== -1) {
+            seenVid.add(ep.videoId);
+            matches.push(injectSearchTypeBadge(renderPodShelfCardHtml(ep), 'Podcast'));
+          }
+        }
+      }
+    }
+    if (typeof RAJ_SHAMANI_YT_PODCASTS !== 'undefined' && Array.isArray(RAJ_SHAMANI_YT_PODCASTS)) {
+      for (let r = 0; r < RAJ_SHAMANI_YT_PODCASTS.length && matches.length < MAX_RESULTS; r++) {
+        const ep = RAJ_SHAMANI_YT_PODCASTS[r];
+        if (!ep || !ep.videoId || seenVid.has(ep.videoId)) continue;
+        const hay = `${ep.title || ''} ${ep.artist || ''}`.toLowerCase();
+        if (hay.indexOf(q) !== -1) {
+          seenVid.add(ep.videoId);
+          matches.push(injectSearchTypeBadge(renderPodShelfCardHtml(ep), 'Podcast'));
+        }
+      }
+    }
+  }
+
+  if (headEl) headEl.textContent = `Search Results for "${rawQuery.trim()}"`;
+  if (subEl) subEl.textContent = matches.length ? `${matches.length} top matches across Sandify` : 'No matching songs, albums, audiobooks, or podcasts found';
+  gridEl.innerHTML = matches.length
+    ? matches.join('')
+    : `<div class="sandify-home-search-empty">No results found for "<strong>${escHomeHtml(rawQuery.trim())}</strong>". Try another artist, song, audiobook, or podcast name.</div>`;
+}
+
+function clearSandifyHomeSearch() {
+  const inputEl = document.getElementById('sandifyHomeSearchInput');
+  const clearBtn = document.getElementById('sandifyHomeSearchClear');
+  if (inputEl) inputEl.value = '';
+  if (clearBtn) clearBtn.style.display = 'none';
+  searchSandifyHome('');
+}
+
+window.handleSandifyHomeSearchInput = handleSandifyHomeSearchInput;
+window.searchSandifyHome = searchSandifyHome;
+window.clearSandifyHomeSearch = clearSandifyHomeSearch;
 window.filterSandifyHome = filterSandifyHome;
 window.scrollSandifyShelf = scrollSandifyShelf;
 window.playSandifyDailyMix = playSandifyDailyMix;
