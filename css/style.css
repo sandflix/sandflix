@@ -18219,24 +18219,29 @@ body.has-yt-mini-bar #gallery-view {
 }
 
 .sandify-sp-quick-play {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  background: var(--sfy-green);
-  color: #08120c;
+  background: #e50914;
+  color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   opacity: 0;
   transform: translateY(4px) scale(0.92);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
-  transition: opacity 180ms var(--sfy-ease-out), transform 180ms var(--sfy-ease-out);
+  box-shadow: 0 8px 18px rgba(229, 9, 20, 0.55);
+  transition: opacity 180ms var(--sfy-ease-out), transform 180ms var(--sfy-ease-out), background 160ms ease;
 }
 
 .sandify-sp-quick-tile:hover .sandify-sp-quick-play {
   opacity: 1;
   transform: translateY(0) scale(1);
+}
+
+.sandify-sp-quick-play:hover {
+  background: #ff1e2d;
+  transform: scale(1.06) !important;
 }
 
 /* Spotify-Style 6-Column Shelves for Music, Audiobooks & Podcasts */
@@ -18247,33 +18252,58 @@ body.has-yt-mini-bar #gallery-view {
 }
 
 #sandifyHomeView .spotify-music-card {
-  background: var(--sfy-surface-1);
-  border: 1px solid var(--sfy-border);
-  border-radius: var(--sfy-radius-md);
+  background: transparent;
+  border: none;
+  border-radius: 10px;
   padding: 12px;
-  transition: background-color 200ms ease, border-color 200ms ease, transform 180ms var(--sfy-ease-out);
+  box-shadow: none;
+  transition: background-color 220ms ease;
 }
 
 #sandifyHomeView .spotify-music-card:hover {
-  background: var(--sfy-surface-2);
-  border-color: rgba(255, 255, 255, 0.18);
-  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.085);
+  border: none;
+  box-shadow: none;
+  transform: none;
 }
 
 #sandifyHomeView .spotify-music-card:active {
-  transform: scale(0.98);
+  background: rgba(255, 255, 255, 0.12);
+  transform: scale(0.985);
 }
 
 #sandifyHomeView .spotify-card-art-box {
-  border-radius: var(--sfy-radius-sm);
+  border-radius: 8px;
   overflow: hidden;
   margin-bottom: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  background: #14161c;
+}
+
+#sandifyHomeView .spotify-music-card:hover .spotify-card-img {
+  transform: none;
+}
+
+#sandifyHomeView .spotify-card-play {
+  width: 46px;
+  height: 46px;
+  background: #e50914;
+  color: #ffffff;
+  bottom: 8px;
+  right: 8px;
+  box-shadow: 0 8px 20px rgba(229, 9, 20, 0.55), 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+#sandifyHomeView .spotify-card-play:hover {
+  background: #ff1e2d;
 }
 
 #sandifyHomeView .spotify-card-name {
-  font-size: 0.92rem;
+  font-size: 14.5px;
   font-weight: 700;
-  margin: 0 0 4px;
+  color: #ffffff;
+  margin: 0 0 4px 0;
+  line-height: 1.32;
   display: -webkit-box;
   -webkit-line-clamp: 1;
   -webkit-box-orient: vertical;
@@ -19561,43 +19591,53 @@ body.has-yt-mini-bar #gallery-view {
    ========================================================================= */
 .sandify-sp-home-shell {
   position: relative;
-  padding: 18px 0 36px;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 16px 32px 64px;
+  box-sizing: border-box;
+}
+
+.sandify-sp-home-shell .sandify-home-section {
+  max-width: 100%;
+  margin: 0 auto 30px;
+  padding: 0;
 }
 
 .sandify-home-ambient {
-  position: absolute;
-  top: -36px;
-  left: -24px;
-  right: -24px;
-  height: 360px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 390px;
   pointer-events: none;
   z-index: 0;
-  background: radial-gradient(ellipse 75% 80% at 22% 0%, rgba(229, 9, 20, 0.28) 0%, rgba(245, 158, 11, 0.08) 48%, transparent 78%);
+  background: radial-gradient(ellipse 80% 85% at 22% 0%, rgba(229, 9, 20, 0.3) 0%, rgba(180, 20, 30, 0.1) 46%, transparent 78%);
   transition: background 0.55s ease;
 }
 
 .sandify-home-ambient[data-tone="gold"] {
-  background: radial-gradient(ellipse 75% 80% at 22% 0%, rgba(245, 158, 11, 0.28) 0%, rgba(229, 9, 20, 0.1) 48%, transparent 78%);
-}
-
-.sandify-home-ambient[data-tone="violet"] {
-  background: radial-gradient(ellipse 75% 80% at 22% 0%, rgba(139, 92, 246, 0.26) 0%, rgba(229, 9, 20, 0.08) 48%, transparent 78%);
+  background: radial-gradient(ellipse 80% 85% at 22% 0%, rgba(217, 119, 6, 0.28) 0%, rgba(229, 9, 20, 0.12) 48%, transparent 78%);
 }
 
 .sandify-home-ambient[data-tone="amber"] {
-  background: radial-gradient(ellipse 75% 80% at 22% 0%, rgba(217, 119, 6, 0.28) 0%, rgba(229, 9, 20, 0.09) 48%, transparent 78%);
+  background: radial-gradient(ellipse 80% 85% at 22% 0%, rgba(245, 158, 11, 0.26) 0%, rgba(229, 9, 20, 0.1) 48%, transparent 78%);
+}
+
+.sandify-home-ambient[data-tone="rose"] {
+  background: radial-gradient(ellipse 80% 85% at 22% 0%, rgba(225, 29, 72, 0.3) 0%, rgba(229, 9, 20, 0.1) 48%, transparent 78%);
 }
 
 .sandify-home-topbar,
 .sandify-home-pills,
-.sandify-sp-home-shell .sandify-home-section {
+.sandify-sp-home-shell .sandify-home-section,
+#sandifyDynamicHomeShelves {
   position: relative;
   z-index: 1;
 }
 
 .sandify-home-topbar {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
@@ -19606,7 +19646,7 @@ body.has-yt-mini-bar #gallery-view {
 
 .sandify-home-greeting {
   margin: 0;
-  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  font-size: clamp(1.55rem, 2.8vw, 2.15rem);
   font-weight: 800;
   letter-spacing: -0.025em;
   color: #ffffff;
@@ -19616,6 +19656,27 @@ body.has-yt-mini-bar #gallery-view {
   display: flex;
   align-items: center;
   gap: 10px;
+}
+
+.sandify-cta-red {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 20px;
+  border-radius: 9999px;
+  border: none;
+  background: #e50914;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(229, 9, 20, 0.45);
+  transition: background 0.18s ease, transform 0.15s ease;
+}
+
+.sandify-cta-red:hover {
+  background: #ff1e2d;
+  transform: translateY(-1px);
 }
 
 .sandify-home-pills {
@@ -19629,17 +19690,17 @@ body.has-yt-mini-bar #gallery-view {
 .sandify-home-pill {
   padding: 7px 16px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.07);
-  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f1f5f9;
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
-  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
 .sandify-home-pill:hover {
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.15);
   color: #ffffff;
 }
 
@@ -19647,21 +19708,39 @@ body.has-yt-mini-bar #gallery-view {
   background: #e50914;
   border-color: #e50914;
   color: #ffffff;
-  box-shadow: 0 4px 16px rgba(229, 9, 20, 0.42);
+  box-shadow: 0 4px 16px rgba(229, 9, 20, 0.45);
 }
 
 .sandify-sp-quick-grid--8 {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  gap: 10px 12px;
+}
+
+.sandify-sp-quick-grid--8 .sandify-sp-quick-tile {
+  min-height: 58px;
+  border-radius: 6px;
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0 12px 0 0;
+}
+
+.sandify-sp-quick-grid--8 .sandify-sp-quick-tile:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.sandify-sp-quick-grid--8 .sandify-sp-quick-tile img {
+  width: 58px;
+  height: 58px;
 }
 
 .sandify-sp-hscroll {
   display: flex;
-  gap: 16px;
+  gap: 10px;
   overflow-x: auto;
   scroll-behavior: smooth;
-  padding: 4px 2px 12px;
+  margin: 0 -12px;
+  padding: 2px 4px 10px;
   scrollbar-width: none;
 }
 
@@ -19672,6 +19751,24 @@ body.has-yt-mini-bar #gallery-view {
 .sandify-sp-hscroll .spotify-music-card {
   flex: 0 0 184px;
   min-width: 184px;
+  content-visibility: auto;
+  contain-intrinsic-size: 184px 250px;
+}
+
+.sandify-see-all-link {
+  background: none;
+  border: none;
+  color: #b3b3b3;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px 6px;
+  transition: color 0.15s ease;
+}
+
+.sandify-see-all-link:hover {
+  color: #ffffff;
+  text-decoration: underline;
 }
 
 .sandify-shelf-nav {
@@ -19681,25 +19778,24 @@ body.has-yt-mini-bar #gallery-view {
 }
 
 .sandify-shelf-arrow {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(15, 17, 22, 0.85);
   color: #ffffff;
-  font-size: 20px;
+  font-size: 19px;
   line-height: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+  transition: background 0.18s ease, border-color 0.18s ease;
 }
 
 .sandify-shelf-arrow:hover {
-  background: rgba(229, 9, 20, 0.24);
-  border-color: rgba(229, 9, 20, 0.7);
-  transform: scale(1.06);
+  background: #e50914;
+  border-color: #e50914;
 }
 
 .sandify-mix-card .spotify-card-art-box {
@@ -19708,28 +19804,27 @@ body.has-yt-mini-bar #gallery-view {
 
 .sandify-mix-badge {
   position: absolute;
-  left: 10px;
-  bottom: 10px;
-  padding: 3px 8px;
-  border-radius: 6px;
-  background: rgba(11, 12, 16, 0.84);
-  border-left: 3px solid #e50914;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  padding: 8px 10px 7px;
+  background: linear-gradient(180deg, transparent 0%, rgba(8, 9, 12, 0.9) 55%);
+  border-bottom: 3px solid #e50914;
   color: #ffffff;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.06em;
-  backdrop-filter: blur(6px);
+  letter-spacing: 0.05em;
 }
 
-.sandify-mix-card.mix-gold .sandify-mix-badge { border-left-color: #f59e0b; }
-.sandify-mix-card.mix-amber .sandify-mix-badge { border-left-color: #fbbf24; }
-.sandify-mix-card.mix-violet .sandify-mix-badge { border-left-color: #8b5cf6; }
-.sandify-mix-card.mix-emerald .sandify-mix-badge { border-left-color: #10b981; }
+.sandify-mix-card.mix-gold .sandify-mix-badge { border-bottom-color: #f59e0b; }
+.sandify-mix-card.mix-amber .sandify-mix-badge { border-bottom-color: #fbbf24; }
+.sandify-mix-card.mix-rose .sandify-mix-badge { border-bottom-color: #f43f5e; }
+.sandify-mix-card.mix-crimson .sandify-mix-badge { border-bottom-color: #e50914; }
 
 .sandify-artist-circle-card .spotify-card-art-box {
-  border-radius: 50%;
+  border-radius: 50% !important;
   overflow: hidden;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.52);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6) !important;
 }
 
 .sandify-artist-circle-card .spotify-card-img {
@@ -19738,6 +19833,18 @@ body.has-yt-mini-bar #gallery-view {
 
 .sandify-artist-circle-card {
   text-align: center;
+}
+
+.sandify-mood-tile.mood-crimson-dark { background: linear-gradient(135deg, rgba(185, 28, 28, 0.55), rgba(30, 8, 12, 0.92)); }
+.sandify-mood-tile.mood-burgundy     { background: linear-gradient(135deg, rgba(153, 27, 27, 0.5), rgba(69, 10, 10, 0.9)); }
+
+@media (max-width: 768px) {
+  .sandify-sp-home-shell {
+    padding: 12px 14px 56px;
+  }
+  .sandify-sp-hscroll {
+    margin: 0 -6px;
+  }
 }
 
 .sandify-mood-grid {
