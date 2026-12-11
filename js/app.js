@@ -14390,14 +14390,215 @@ function initNetflixSearch() { initDualSearchEngines(); }
 })();
 
 // ============================================================================
-// SANDIFY SPOTIFY-INSPIRED HOME HUB (Greeting, Filter Pills, Mixes, Ambient)
+// SANDIFY SPOTIFY-INSPIRED HOME HUB (12 Rich Dynamic Catalog Shelves • Red Theme)
 // ============================================================================
+function escHomeHtml(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function renderAlbumShelfCardHtml(a, extraClass) {
+  if (!a) return '';
+  const t = escHomeHtml(a.title);
+  const sub = escHomeHtml(a.artist1 || a.subtitle || 'Album');
+  const cov = escHomeHtml(a.cover || 'assets/images/movie_poster_hd.jpg');
+  const slug = escHomeHtml(a.slug);
+  const st = a.startTrack || 1;
+  return (
+    `<article class="spotify-music-card ${extraClass || ''}" onclick="openSandifySubpage('${slug}')">` +
+      `<div class="spotify-card-art-box">` +
+        `<img src="${cov}" alt="${t}" class="spotify-card-img" loading="lazy" decoding="async">` +
+        `<button type="button" class="spotify-card-play" onclick="event.stopPropagation(); playOSTTrack(${st});" aria-label="Play ${t}"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></button>` +
+      `</div>` +
+      `<h3 class="spotify-card-name">${t}</h3>` +
+      `<p class="spotify-card-artists">${sub}</p>` +
+    `</article>`
+  );
+}
+
+function renderTrackShelfCardHtml(t) {
+  if (!t) return '';
+  const title = escHomeHtml(t.title);
+  const art = escHomeHtml(t.artist || t.tag || 'Audio');
+  const img = escHomeHtml(t.cover || t.thumb || t.banner || 'assets/images/audiobooks/book_01.jpg');
+  return (
+    `<article class="spotify-music-card" onclick="playOSTTrack(${t.id})">` +
+      `<div class="spotify-card-art-box">` +
+        `<img src="${img}" alt="${title}" class="spotify-card-img" loading="lazy" decoding="async">` +
+        `<button type="button" class="spotify-card-play" onclick="event.stopPropagation(); playOSTTrack(${t.id});" aria-label="Play ${title}"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></button>` +
+      `</div>` +
+      `<h3 class="spotify-card-name">${title}</h3>` +
+      `<p class="spotify-card-artists">${art}</p>` +
+    `</article>`
+  );
+}
+
+function renderPodShelfCardHtml(ep) {
+  if (!ep || !ep.videoId) return '';
+  const title = escHomeHtml(ep.title);
+  const art = escHomeHtml(ep.artist || ep.show || 'Podcast');
+  const img = escHomeHtml(ep.banner || ('https://i.ytimg.com/vi/' + ep.videoId + '/hqdefault.jpg'));
+  return (
+    `<article class="spotify-music-card podcast-card" onclick="playYouTubePodcast('${ep.videoId}', null, null, this)">` +
+      `<div class="spotify-card-art-box">` +
+        `<img src="${img}" alt="${title}" class="spotify-card-img" loading="lazy" decoding="async">` +
+        `<button type="button" class="spotify-card-play" onclick="event.stopPropagation(); playYouTubePodcast('${ep.videoId}', null, null, this.closest('.podcast-card'));" aria-label="Play ${title}"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></button>` +
+      `</div>` +
+      `<h3 class="spotify-card-name">${title}</h3>` +
+      `<p class="spotify-card-artists">${art}</p>` +
+    `</article>`
+  );
+}
+
+function buildHomeSectionHtml(id, title, kind, seeAllTab, cardsHtml, catFilter, catLabel) {
+  if (!cardsHtml) return '';
+  const seeAllFn = catFilter
+    ? `switchSandifyTab('music'); selectMusicCategory('${catFilter}', '${catLabel || catFilter}');`
+    : `switchSandifyTab('${seeAllTab || 'music'}')`;
+  return (
+    `<section class="sandify-home-section" data-home-section="${kind}">` +
+      `<div class="sandify-sec-head-row">` +
+        `<div><h2 class="sandify-sec-title">${title}</h2></div>` +
+        `<div class="sandify-shelf-nav">` +
+          `<button type="button" class="sandify-see-all-link" onclick="${seeAllFn}">Show all</button>` +
+          `<button type="button" class="sandify-shelf-arrow" onclick="scrollSandifyShelf('${id}', -1)" aria-label="Scroll left">&#8249;</button>` +
+          `<button type="button" class="sandify-shelf-arrow" onclick="scrollSandifyShelf('${id}', 1)" aria-label="Scroll right">&#8250;</button>` +
+        `</div>` +
+      `</div>` +
+      `<div class="sandify-sp-hscroll" id="${id}">${cardsHtml}</div>` +
+    `</section>`
+  );
+}
+
+function buildSandifySpotifyHomeShelves() {
+  const host = document.getElementById('sandifyDynamicHomeShelves');
+  if (!host || host.dataset.built === '1') return;
+  host.dataset.built = '1';
+
+  const sectionsHtml = [];
+
+  // 1. Made For You: 8 Daily Mixes (Sandflix Crimson / Gold Theme)
+  const mixes = [
+    { key: 'hindi', cls: 'mix-crimson', badge: 'DAILY MIX 01', name: 'Daily Mix 01', desc: 'Arijit Singh, Pritam & 2025–26 Hindi', img: 'assets/images/arijit_singh_hd.jpg' },
+    { key: 'punjabi', cls: 'mix-gold', badge: 'DAILY MIX 02', name: 'Daily Mix 02', desc: 'Sidhu Moose Wala, Karan Aujla & Diljit', img: 'assets/images/moosetape_cover_hd.jpg' },
+    { key: 'sanatan', cls: 'mix-amber', badge: 'DAILY MIX 03', name: 'Daily Mix 03', desc: 'Ramayana OST, Hanuman Chalisa & Bhakti', img: 'assets/images/hanuman_meditation_hd.jpg' },
+    { key: 'english', cls: 'mix-rose', badge: 'DAILY MIX 04', name: 'Daily Mix 04', desc: 'Global Top 100, Pop & Trending 2026', img: 'assets/images/stronger_soul_album.jpg' },
+    { key: 'rajasthani', cls: 'mix-crimson', badge: 'DAILY MIX 05', name: 'Daily Mix 05', desc: 'Nusrat Fateh Ali Khan, Sufi & Marwari', img: 'assets/images/nusrat_fateh_ali_khan_hd.jpg' },
+    { key: 'haryanvi', cls: 'mix-gold', badge: 'DAILY MIX 06', name: 'Daily Mix 06', desc: 'Masoom Sharma, Dhanda Nyoliwala & MC Square', img: 'assets/images/haryanvi_artists/dhanda-nyoliwala.jpg' },
+    { key: 'romance', cls: 'mix-rose', badge: 'DAILY MIX 07', name: 'Love & Lo-Fi Mix', desc: 'Romantic Melodies & Late Night Vibes', img: 'assets/images/sidhu_hits_hd.jpg' },
+    { key: 'workout', cls: 'mix-amber', badge: 'DAILY MIX 08', name: 'Beast Mode Mix', desc: 'High-Energy Hip-Hop & Motivation', img: 'assets/images/pbx1_album.jpg' }
+  ];
+  const mixCards = mixes.map(m =>
+    `<article class="spotify-music-card sandify-mix-card ${m.cls}" onclick="playSandifyDailyMix('${m.key}')">` +
+      `<div class="spotify-card-art-box">` +
+        `<img src="${m.img}" alt="${m.name}" class="spotify-card-img" loading="lazy" decoding="async">` +
+        `<span class="sandify-mix-badge">${m.badge}</span>` +
+        `<button type="button" class="spotify-card-play" onclick="event.stopPropagation(); playSandifyDailyMix('${m.key}');" aria-label="Play ${m.name}"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></button>` +
+      `</div>` +
+      `<h3 class="spotify-card-name">${m.name}</h3>` +
+      `<p class="spotify-card-artists">${m.desc}</p>` +
+    `</article>`
+  ).join('');
+  sectionsHtml.push(buildHomeSectionHtml('sandifyDailyMixShelf', 'Made For You', 'music', 'music', mixCards));
+
+  // 2. 2025-2026 New Releases (All 40 Albums)
+  const rel2526 = Array.isArray(window.SANDFLIX_2025_2026_ALBUMS) ? window.SANDFLIX_2025_2026_ALBUMS : [];
+  if (rel2526.length) {
+    sectionsHtml.push(buildHomeSectionHtml('sandifyHome2526Shelf', 'Fresh 2025–2026 Releases', 'music', 'music', rel2526.map(a => renderAlbumShelfCardHtml(a)).join('')));
+  }
+
+  // 3. Popular Artists (24 Circular Cards across Industries)
+  const artistPools = []
+    .concat(Array.isArray(window.SANDFLIX_PUNJABI_ALBUMS) ? window.SANDFLIX_PUNJABI_ALBUMS.slice(0, 6) : [])
+    .concat(Array.isArray(window.SANDFLIX_HARYANVI_ALBUMS) ? window.SANDFLIX_HARYANVI_ALBUMS.slice(0, 4) : [])
+    .concat(Array.isArray(window.SANDFLIX_SANATAN_ALBUMS) ? window.SANDFLIX_SANATAN_ALBUMS.slice(0, 4) : [])
+    .concat(Array.isArray(window.SANDFLIX_GLOBAL_TOP100_ALBUMS) ? window.SANDFLIX_GLOBAL_TOP100_ALBUMS.slice(0, 6) : [])
+    .concat(Array.isArray(window.SANDFLIX_RAJASTHANI_ALBUMS) ? window.SANDFLIX_RAJASTHANI_ALBUMS.slice(0, 4) : []);
+  if (artistPools.length) {
+    sectionsHtml.push(buildHomeSectionHtml('sandifyHomeArtistsShelf', 'Popular Artists', 'music', 'music', artistPools.map(a => renderAlbumShelfCardHtml(a, 'sandify-artist-circle-card')).join('')));
+  }
+
+  // 4. Original Studio Albums (All 10 Manual Albums)
+  const studioSlugs = ['divine-symphony', 'hanuman-divine', 'arijit-singh', 'moosetape', 'sidhu-classics', 'nusrat-fateh-ali-khan', 'no-name', 'pbx-1', 'sidhu-singles', 'stronger-soul'];
+  if (typeof SANDIFY_ALBUMS !== 'undefined') {
+    const studioCards = studioSlugs.map(slug => {
+      const al = SANDIFY_ALBUMS[slug];
+      if (!al) return '';
+      return renderAlbumShelfCardHtml(Object.assign({ slug }, al));
+    }).join('');
+    sectionsHtml.push(buildHomeSectionHtml('sandifyHomeStudioShelf', 'Original Studio Collections', 'music', 'music', studioCards));
+  }
+
+  // 5. Audiobooks: Best-Selling Hindi (30 Books)
+  const books500 = Array.isArray(window.SANDFLIX_500_AUDIOBOOKS) ? window.SANDFLIX_500_AUDIOBOOKS : [];
+  const hindiBooks = books500.filter(b => b.lang === 'hindi').slice(0, 30);
+  if (hindiBooks.length) {
+    sectionsHtml.push(buildHomeSectionHtml('sandifyHomeHindiBooksShelf', 'Audiobooks: Hindi Bestsellers', 'audiobooks', 'audiobooks', hindiBooks.map(renderTrackShelfCardHtml).join('')));
+  }
+
+  // 6. Audiobooks: Global English Bestsellers (30 Books)
+  const engBooks = books500.filter(b => b.lang === 'english').slice(0, 30);
+  if (engBooks.length) {
+    sectionsHtml.push(buildHomeSectionHtml('sandifyHomeEngBooksShelf', 'Audiobooks: Global English Hits', 'audiobooks', 'audiobooks', engBooks.map(renderTrackShelfCardHtml).join('')));
+  }
+
+  // 7. Audiobooks: Mythology, Gita & Mindset (24 Books + Built-in Classics)
+  const builtInBooks = (typeof OST_TRACKS !== 'undefined') ? OST_TRACKS.filter(t => t.album === 'audiobookss' && t.id >= 306 && t.id <= 321) : [];
+  const mythBooks = books500.filter(b => b.genre === 'mythology' || b.genre === 'self-help').slice(0, 20);
+  const curatedBooks = builtInBooks.concat(mythBooks);
+  if (curatedBooks.length) {
+    sectionsHtml.push(buildHomeSectionHtml('sandifyHomeWisdomBooksShelf', 'Mindset, Wisdom & Mythology Audiobooks', 'audiobooks', 'audiobooks', curatedBooks.map(renderTrackShelfCardHtml).join('')));
+  }
+
+  // 8. Trending Podcasts & Conversations (OST Podcasts + Raj Shamani + Curated Sections)
+  const ostPods = (typeof OST_TRACKS !== 'undefined') ? OST_TRACKS.filter(t => t.id >= 322 && t.id <= 335) : [];
+  const shamaniPods = (typeof RAJ_SHAMANI_YT_PODCASTS !== 'undefined' && Array.isArray(RAJ_SHAMANI_YT_PODCASTS)) ? RAJ_SHAMANI_YT_PODCASTS.slice(0, 12) : [];
+  const podHtml1 = ostPods.map(renderTrackShelfCardHtml).join('') + shamaniPods.map(renderPodShelfCardHtml).join('');
+  if (podHtml1) {
+    sectionsHtml.push(buildHomeSectionHtml('sandifyHomePodsShelf', 'Trending Podcasts & Talk Shows', 'podcasts', 'podcasts', podHtml1));
+  }
+
+  // 9. Podcasts: Spirituality, Business & Deep Dives (From PODCAST_CATEGORY_SECTIONS)
+  if (Array.isArray(window.PODCAST_CATEGORY_SECTIONS)) {
+    const deepEps = window.PODCAST_CATEGORY_SECTIONS.flatMap(sec => (sec.shows || []).flatMap(sh => (sh.episodes || []).slice(0, 2))).slice(0, 28);
+    if (deepEps.length) {
+      sectionsHtml.push(buildHomeSectionHtml('sandifyHomeDeepPodsShelf', 'Top Episodes: Spirituality, Business & Tech', 'podcasts', 'podcasts', deepEps.map(renderPodShelfCardHtml).join('')));
+    }
+  }
+
+  // 10. Punjabi & Haryanvi Powerhouse (30 Albums)
+  const punjHary = []
+    .concat(Array.isArray(window.SANDFLIX_PUNJABI_ALBUMS) ? window.SANDFLIX_PUNJABI_ALBUMS.slice(0, 20) : [])
+    .concat(Array.isArray(window.SANDFLIX_HARYANVI_ALBUMS) ? window.SANDFLIX_HARYANVI_ALBUMS.slice(0, 10) : []);
+  if (punjHary.length) {
+    sectionsHtml.push(buildHomeSectionHtml('sandifyHomePunjabiShelf', 'Punjabi & Haryanvi Powerhouse', 'music', 'music', punjHary.map(a => renderAlbumShelfCardHtml(a)).join(''), 'punjabi', 'Punjabi'));
+  }
+
+  // 11. Sanatan & Devotional Peace (28 Albums)
+  const sanatan = Array.isArray(window.SANDFLIX_SANATAN_ALBUMS) ? window.SANDFLIX_SANATAN_ALBUMS.slice(0, 28) : [];
+  if (sanatan.length) {
+    sectionsHtml.push(buildHomeSectionHtml('sandifyHomeSanatanShelf', 'Sanatan Dharma & Bhajan Collection', 'music', 'music', sanatan.map(a => renderAlbumShelfCardHtml(a)).join(''), 'sanatan', 'Sanatan &amp; Devotional'));
+  }
+
+  // 12. Global Top 100 & Regional Icons (40 Albums)
+  const globalReg = []
+    .concat(Array.isArray(window.SANDFLIX_GLOBAL_TOP100_ALBUMS) ? window.SANDFLIX_GLOBAL_TOP100_ALBUMS.slice(0, 24) : [])
+    .concat(Array.isArray(window.SANDFLIX_RAJASTHANI_ALBUMS) ? window.SANDFLIX_RAJASTHANI_ALBUMS.slice(0, 12) : [])
+    .concat(Array.isArray(window.SANDFLIX_REGIONAL_INDIA_ALBUMS) ? window.SANDFLIX_REGIONAL_INDIA_ALBUMS.slice(0, 14) : []);
+  if (globalReg.length) {
+    sectionsHtml.push(buildHomeSectionHtml('sandifyHomeGlobalShelf', 'Global Top 100, Rajasthani & Regional Icons', 'music', 'music', globalReg.map(a => renderAlbumShelfCardHtml(a)).join('')));
+  }
+
+  host.innerHTML = sectionsHtml.join('');
+}
+
 function initSandifySpotifyHome() {
   const greetEl = document.getElementById('sandifyHomeGreeting');
   if (greetEl) {
     const hr = new Date().getHours();
     greetEl.textContent = hr < 12 ? 'Good Morning' : (hr < 17 ? 'Good Afternoon' : 'Good Evening');
   }
+
+  buildSandifySpotifyHomeShelves();
 
   const ambientEl = document.getElementById('sandifyHomeAmbient');
   const quickGrid = document.getElementById('sandifyHomeQuickGrid');
@@ -14433,14 +14634,17 @@ function playSandifyDailyMix(mixKey) {
   if (typeof OST_TRACKS === 'undefined' || !OST_TRACKS.length) return;
   const matchers = {
     hindi: t => t.cat === 'hindi' || (t.album && t.album.indexOf('arijit') !== -1),
-    punjabi: t => t.cat === 'punjabi' || t.cat === 'haryanvi' || (t.album && (t.album.indexOf('moosetape') !== -1 || t.album.indexOf('sidhu') !== -1)),
+    punjabi: t => t.cat === 'punjabi' || (t.album && (t.album.indexOf('moosetape') !== -1 || t.album.indexOf('sidhu') !== -1)),
+    haryanvi: t => t.cat === 'haryanvi',
     sanatan: t => t.cat === 'devotional' || t.cat === 'sanatan' || (t.album && (t.album.indexOf('divine') !== -1 || t.album.indexOf('hanuman') !== -1)),
     english: t => t.cat === 'english' || (t.album && t.album.indexOf('top100') !== -1),
-    rajasthani: t => t.cat === 'rajasthani' || (t.album && t.album.indexOf('nusrat') !== -1)
+    rajasthani: t => t.cat === 'rajasthani' || (t.album && t.album.indexOf('nusrat') !== -1),
+    romance: t => t.cat === 'hindi' || t.cat === 'devotional',
+    workout: t => t.cat === 'punjabi' || t.cat === 'haryanvi' || (t.album && t.album.indexOf('stronger-soul') !== -1)
   };
   const fn = matchers[mixKey];
   const pool = fn ? OST_TRACKS.filter(fn) : OST_TRACKS;
-  const chosen = pool.length ? pool[Math.floor(Math.random() * Math.min(pool.length, 25))] : OST_TRACKS[0];
+  const chosen = pool.length ? pool[Math.floor(Math.random() * Math.min(pool.length, 40))] : OST_TRACKS[0];
   if (chosen && typeof playOSTTrack === 'function') {
     playOSTTrack(chosen.id);
   }
@@ -14450,6 +14654,7 @@ window.filterSandifyHome = filterSandifyHome;
 window.scrollSandifyShelf = scrollSandifyShelf;
 window.playSandifyDailyMix = playSandifyDailyMix;
 window.initSandifySpotifyHome = initSandifySpotifyHome;
+window.buildSandifySpotifyHomeShelves = buildSandifySpotifyHomeShelves;
 
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initSandifySpotifyHome);
