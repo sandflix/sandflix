@@ -27,7 +27,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/android-chrome-192x192.png?v=3">
   <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/android-chrome-512x512.png?v=3">
 
-  <link rel="stylesheet" href="css/style.css?v=20261211_spotify_home_v1">
+  <link rel="stylesheet" href="css/style.css?v=20261211_spotify_red_v2">
 
   <!-- Exact Netflix Desktop Pill Search Capsule Styling (1:1 Replica of Netflix Desktop Reference) -->
 
@@ -1968,28 +1968,24 @@
     </nav>
 
     <!-- =========================================================================
-         SANDIFY SUB-PAGE 1: SANDIFY HOME HUB (Spotify-Inspired Audio Home)
+         SANDIFY SUB-PAGE 1: SANDIFY HOME HUB (Authentic Spotify Anatomy • Sandflix Red)
          ========================================================================= -->
     <div class="sandify-home-view" id="sandifyHomeView">
       <div class="sandify-sp-home-shell">
         <div class="sandify-home-ambient" id="sandifyHomeAmbient" aria-hidden="true"></div>
 
-        <!-- Top Spotify-Style Greeting + Filter Pills + Instant Mix Controls -->
+        <!-- Sticky Top Bar: Greeting + Filter Pills + Instant Red Play Controls -->
         <header class="sandify-home-topbar">
           <div class="sandify-home-greet-wrap">
-            <div class="sandify-hero-eyebrow" style="margin-bottom: 6px;">
-              <span class="sandify-wave-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-              <span>SANDIFY AUDIO &bull; MUSIC &bull; AUDIOBOOKS &bull; PODCASTS</span>
-            </div>
             <h1 class="sandify-home-greeting" id="sandifyHomeGreeting">Good Evening</h1>
           </div>
           <div class="sandify-home-actions">
-            <button type="button" class="sandify-cta-green" onclick="playOSTTrack(1)">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+            <button type="button" class="sandify-cta-red" onclick="playOSTTrack(1)">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
               <span>Play Mix</span>
             </button>
             <button type="button" class="sandify-cta-glass" onclick="shufflePlayOST()">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line></svg>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line></svg>
               <span>Shuffle</span>
             </button>
           </div>
@@ -1998,18 +1994,17 @@
         <div class="sandify-home-pills" id="sandifyHomeFilterPills" role="tablist" aria-label="Filter Sandify Home">
           <button type="button" class="sandify-home-pill active" data-home-filter="all" onclick="filterSandifyHome('all', this)">All</button>
           <button type="button" class="sandify-home-pill" data-home-filter="music" onclick="filterSandifyHome('music', this)">Music</button>
-          <button type="button" class="sandify-home-pill" data-home-filter="audiobooks" onclick="filterSandifyHome('audiobooks', this)">Audiobooks</button>
           <button type="button" class="sandify-home-pill" data-home-filter="podcasts" onclick="filterSandifyHome('podcasts', this)">Podcasts</button>
+          <button type="button" class="sandify-home-pill" data-home-filter="audiobooks" onclick="filterSandifyHome('audiobooks', this)">Audiobooks</button>
         </div>
 
-        <!-- Spotify 2x4 Quick-Access Grid (Recently Played + Top Picks) -->
+        <!-- Spotify Signature 2x4 Shortcut Grid ("Jump Back In") -->
         <section class="sandify-home-section" data-home-section="all">
           <div class="sandify-sp-quick-grid sandify-sp-quick-grid--8" id="sandifyHomeQuickGrid">
             <button type="button" class="sandify-sp-quick-tile" data-track-id="1" data-ambient="crimson" onclick="playOSTTrack(1)">
               <img src="assets/images/tracks/track_01.jpg" alt="Ramayana: The Divine Symphony" loading="eager" decoding="async">
               <div class="sandify-sp-quick-meta">
-                <strong>Ramayana: The Divine Symphony</strong>
-                <span>Music &bull; A.R. Rahman &times; Zimmer</span>
+                <strong>Ramayana: Divine Symphony</strong>
               </div>
               <span class="sandify-sp-quick-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span>
             </button>
@@ -2017,39 +2012,34 @@
               <img src="assets/images/arijit_singh_hd.jpg" alt="Arijit Singh Anthems" loading="eager" decoding="async">
               <div class="sandify-sp-quick-meta">
                 <strong>Arijit Singh Anthems</strong>
-                <span>Music &bull; Soulful Melodies</span>
               </div>
               <span class="sandify-sp-quick-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span>
             </button>
             <button type="button" class="sandify-sp-quick-tile" data-track-id="33" data-ambient="crimson" onclick="playOSTTrack(33)">
               <img src="assets/images/moosetape_cover_hd.jpg" alt="Moosetape: Sidhu Moose Wala" loading="eager" decoding="async">
               <div class="sandify-sp-quick-meta">
-                <strong>Moosetape: The Immortal Legacy</strong>
-                <span>Music &bull; Sidhu Moose Wala</span>
+                <strong>Moosetape: Sidhu Moose Wala</strong>
               </div>
               <span class="sandify-sp-quick-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span>
             </button>
             <button type="button" class="sandify-sp-quick-tile" data-track-id="315" data-ambient="amber" onclick="playOSTTrack(315)">
-              <img src="assets/images/audiobooks/book_10.jpg" alt="Atomic Habits" loading="eager" decoding="async">
+              <img src="assets/images/audiobooks/book_10.jpg" alt="Atomic Habits Audiobook" loading="eager" decoding="async">
               <div class="sandify-sp-quick-meta">
-                <strong>Atomic Habits</strong>
-                <span>Audiobook &bull; James Clear</span>
+                <strong>Atomic Habits (Audiobook)</strong>
               </div>
               <span class="sandify-sp-quick-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span>
             </button>
-            <button type="button" class="sandify-sp-quick-tile" data-track-id="322" data-ambient="violet" onclick="playOSTTrack(322)">
+            <button type="button" class="sandify-sp-quick-tile" data-track-id="322" data-ambient="rose" onclick="playOSTTrack(322)">
               <img src="assets/images/podcasts/pod_01.jpg" alt="The Ranveer Show" loading="eager" decoding="async">
               <div class="sandify-sp-quick-meta">
-                <strong>Indian Jungles &amp; Secrets</strong>
-                <span>Podcast &bull; The Ranveer Show</span>
+                <strong>The Ranveer Show Podcast</strong>
               </div>
               <span class="sandify-sp-quick-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span>
             </button>
             <button type="button" class="sandify-sp-quick-tile" data-track-id="216" data-ambient="gold" onclick="playOSTTrack(216)">
               <img src="assets/images/nusrat_fateh_ali_khan_hd.jpg" alt="Shahenshah-e-Qawwali" loading="eager" decoding="async">
               <div class="sandify-sp-quick-meta">
-                <strong>Shahenshah-e-Qawwali</strong>
-                <span>Music &bull; Nusrat Fateh Ali Khan</span>
+                <strong>Nusrat Fateh Ali Khan</strong>
               </div>
               <span class="sandify-sp-quick-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span>
             </button>
@@ -2057,406 +2047,54 @@
               <img src="assets/images/audiobooks/book_01.jpg" alt="Harry Potter Audiobook" loading="eager" decoding="async">
               <div class="sandify-sp-quick-meta">
                 <strong>Harry Potter Collection</strong>
-                <span>Audiobook &bull; Full Narration</span>
               </div>
               <span class="sandify-sp-quick-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span>
             </button>
-            <button type="button" class="sandify-sp-quick-tile" data-track-id="323" data-ambient="violet" onclick="playOSTTrack(323)">
+            <button type="button" class="sandify-sp-quick-tile" data-track-id="323" data-ambient="crimson" onclick="playOSTTrack(323)">
               <img src="assets/images/podcasts/pod_02.jpg" alt="Figuring Out Raj Shamani" loading="eager" decoding="async">
               <div class="sandify-sp-quick-meta">
-                <strong>Next Big Business Idea</strong>
-                <span>Podcast &bull; Raj Shamani</span>
+                <strong>Figuring Out &bull; Raj Shamani</strong>
               </div>
               <span class="sandify-sp-quick-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span>
             </button>
           </div>
         </section>
 
-        <!-- Made For You: 5 Sandify Daily Mixes -->
-        <section class="sandify-home-section" data-home-section="music">
-          <div class="sandify-sec-head-row">
-            <div>
-              <h2 class="sandify-sec-title">Made For You</h2>
-              <p class="sandify-sec-sub">Endless mixes tuned to your favorite vibes</p>
-            </div>
-            <div class="sandify-shelf-nav">
-              <button type="button" class="sandify-shelf-arrow" onclick="scrollSandifyShelf('sandifyDailyMixShelf', -1)" aria-label="Scroll left">&#8249;</button>
-              <button type="button" class="sandify-shelf-arrow" onclick="scrollSandifyShelf('sandifyDailyMixShelf', 1)" aria-label="Scroll right">&#8250;</button>
-            </div>
-          </div>
-          <div class="sandify-sp-hscroll" id="sandifyDailyMixShelf">
-            <article class="spotify-music-card sandify-mix-card mix-crimson" onclick="playSandifyDailyMix('hindi')">
-              <div class="spotify-card-art-box">
-                <img src="assets/images/arijit_singh_hd.jpg" alt="Daily Mix 01" class="spotify-card-img" loading="lazy" decoding="async">
-                <span class="sandify-mix-badge">DAILY MIX 01</span>
-                <button type="button" class="spotify-card-play" onclick="event.stopPropagation(); playSandifyDailyMix('hindi');" aria-label="Play Daily Mix 01"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></button>
-              </div>
-              <h3 class="spotify-card-name">Daily Mix 01</h3>
-              <p class="spotify-card-artists">Arijit Singh, Pritam &amp; 2025–26 Hindi</p>
-            </article>
-            <article class="spotify-music-card sandify-mix-card mix-gold" onclick="playSandifyDailyMix('punjabi')">
-              <div class="spotify-card-art-box">
-                <img src="assets/images/moosetape_cover_hd.jpg" alt="Daily Mix 02" class="spotify-card-img" loading="lazy" decoding="async">
-                <span class="sandify-mix-badge">DAILY MIX 02</span>
-                <button type="button" class="spotify-card-play" onclick="event.stopPropagation(); playSandifyDailyMix('punjabi');" aria-label="Play Daily Mix 02"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></button>
-              </div>
-              <h3 class="spotify-card-name">Daily Mix 02</h3>
-              <p class="spotify-card-artists">Sidhu Moose Wala, Karan Aujla &amp; Haryanvi</p>
-            </article>
-            <article class="spotify-music-card sandify-mix-card mix-amber" onclick="playSandifyDailyMix('sanatan')">
-              <div class="spotify-card-art-box">
-                <img src="assets/images/hanuman_meditation_hd.jpg" alt="Daily Mix 03" class="spotify-card-img" loading="lazy" decoding="async">
-                <span class="sandify-mix-badge">DAILY MIX 03</span>
-                <button type="button" class="spotify-card-play" onclick="event.stopPropagation(); playSandifyDailyMix('sanatan');" aria-label="Play Daily Mix 03"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></button>
-              </div>
-              <h3 class="spotify-card-name">Daily Mix 03</h3>
-              <p class="spotify-card-artists">Ramayana OST, Hanuman Chalisa &amp; Bhakti</p>
-            </article>
-            <article class="spotify-music-card sandify-mix-card mix-violet" onclick="playSandifyDailyMix('english')">
-              <div class="spotify-card-art-box">
-                <img src="assets/images/stronger_soul_album.jpg" alt="Daily Mix 04" class="spotify-card-img" loading="lazy" decoding="async">
-                <span class="sandify-mix-badge">DAILY MIX 04</span>
-                <button type="button" class="spotify-card-play" onclick="event.stopPropagation(); playSandifyDailyMix('english');" aria-label="Play Daily Mix 04"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></button>
-              </div>
-              <h3 class="spotify-card-name">Daily Mix 04</h3>
-              <p class="spotify-card-artists">Global Top 100, Pop &amp; Focus Anthems</p>
-            </article>
-            <article class="spotify-music-card sandify-mix-card mix-emerald" onclick="playSandifyDailyMix('rajasthani')">
-              <div class="spotify-card-art-box">
-                <img src="assets/images/nusrat_fateh_ali_khan_hd.jpg" alt="Daily Mix 05" class="spotify-card-img" loading="lazy" decoding="async">
-                <span class="sandify-mix-badge">DAILY MIX 05</span>
-                <button type="button" class="spotify-card-play" onclick="event.stopPropagation(); playSandifyDailyMix('rajasthani');" aria-label="Play Daily Mix 05"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></button>
-              </div>
-              <h3 class="spotify-card-name">Daily Mix 05</h3>
-              <p class="spotify-card-artists">Nusrat Fateh Ali Khan, Sufi &amp; Rajasthani Folk</p>
-            </article>
-          </div>
-        </section>
-
-        <!-- Popular Albums & 2025-2026 Hits Shelf -->
-        <section class="sandify-home-section" data-home-section="music">
-          <div class="sandify-sec-head-row">
-            <div>
-              <h2 class="sandify-sec-title">Popular Albums &amp; 2025–2026 Hits</h2>
-              <p class="sandify-sec-sub">Stream full studio albums or tap play for instant tracks</p>
-            </div>
-            <div class="sandify-shelf-nav">
-              <button type="button" class="sandify-see-all-btn" onclick="switchSandifyTab('music')">Show all &rarr;</button>
-              <button type="button" class="sandify-shelf-arrow" onclick="scrollSandifyShelf('sandifyHomeAlbumsShelf', -1)" aria-label="Scroll left">&#8249;</button>
-              <button type="button" class="sandify-shelf-arrow" onclick="scrollSandifyShelf('sandifyHomeAlbumsShelf', 1)" aria-label="Scroll right">&#8250;</button>
-            </div>
-          </div>
-          <div class="sandify-sp-hscroll" id="sandifyHomeAlbumsShelf">
-            <article class="spotify-music-card" onclick="openSandifySubpage('divine-symphony')">
-              <div class="spotify-card-art-box">
-                <img src="assets/images/movie_poster_hd.jpg" alt="Ramayana: The Divine Symphony" class="spotify-card-img" loading="lazy" decoding="async">
-                <button type="button" class="spotify-card-play" onclick="event.stopPropagation(); playOSTTrack(1);" aria-label="Play Ramayana OST"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></button>
-              </div>
-              <h3 class="spotify-card-name">Ramayana: The Divine Symphony</h3>
-              <p class="spotify-card-artists">A.R. Rahman, Hans Zimmer</p>
-            </article>
-            <article class="spotify-music-card" onclick="openSandifySubpage('hanuman-divine')">
-              <div class="spotify-card-art-box">
-                <img src="assets/images/hanuman_meditation_hd.jpg" alt="Hanuman &amp; Shiv Shakti" class="spotify-card-img" loading="lazy" decoding="async">
-                <button type="button" class="spotify-card-play" onclick="event.stopPropagation(); playOSTTrack(9);" aria-label="Play Hanuman Album"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></button>
-              </div>
-              <h3 class="spotify-card-name">Hanuman &amp; Shiv Shakti</h3>
-              <p class="spotify-card-artists">Piyush Mishra, Shankar Mahadevan</p>
-            </article>
-            <article class="spotify-music-card" onclick="openSandifySubpage('arijit-singh')">
-              <div class="spotify-card-art-box">
-                <img src="assets/images/arijit_singh_hd.jpg" alt="Arijit Singh: Soulful Melodies" class="spotify-card-img" loading="lazy" decoding="async">
-                <button type="button" class="spotify-card-play" onclick="event.stopPropagation(); playOSTTrack(92);" aria-label="Play Arijit Singh"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></button>
-              </div>
-              <h3 class="spotify-card-name">Arijit Singh: Soulful Melodies</h3>
-              <p class="spotify-card-artists">Arijit Singh, Pritam, Mithoon</p>
-            </article>
-            <article class="spotify-music-card" onclick="openSandifySubpage('moosetape')">
-              <div class="spotify-card-art-box">
-                <img src="assets/images/moosetape_cover_hd.jpg" alt="Moosetape: The Immortal Legacy" class="spotify-card-img" loading="lazy" decoding="async">
-                <button type="button" class="spotify-card-play" onclick="event.stopPropagation(); playOSTTrack(33);" aria-label="Play Moosetape"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></button>
-              </div>
-              <h3 class="spotify-card-name">Moosetape: The Immortal Legacy</h3>
-              <p class="spotify-card-artists">Sidhu Moose Wala, Bohemia</p>
-            </article>
-            <article class="spotify-music-card" onclick="openSandifySubpage('punjabi-top-hits-2026')">
-              <div class="spotify-card-art-box">
-                <img src="assets/images/sidhu_hits_hd.jpg" alt="Punjabi Top Hits 2026" class="spotify-card-img" loading="lazy" decoding="async">
-                <button type="button" class="spotify-card-play" onclick="event.stopPropagation(); playOSTTrack(15001);" aria-label="Play Punjabi Top Hits 2026"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></button>
-              </div>
-              <h3 class="spotify-card-name">Punjabi Top Hits 2026</h3>
-              <p class="spotify-card-artists">2026 Releases &bull; Punjabi</p>
-            </article>
-            <article class="spotify-music-card" onclick="openSandifySubpage('nusrat-fateh-ali-khan')">
-              <div class="spotify-card-art-box">
-                <img src="assets/images/nusrat_fateh_ali_khan_hd.jpg" alt="Shahenshah-e-Qawwali" class="spotify-card-img" loading="lazy" decoding="async">
-                <button type="button" class="spotify-card-play" onclick="event.stopPropagation(); playOSTTrack(216);" aria-label="Play Nusrat Fateh Ali Khan"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></button>
-              </div>
-              <h3 class="spotify-card-name">Shahenshah-e-Qawwali</h3>
-              <p class="spotify-card-artists">Ustad Nusrat Fateh Ali Khan</p>
-            </article>
-            <article class="spotify-music-card" onclick="openSandifySubpage('stronger-soul')">
-              <div class="spotify-card-art-box">
-                <img src="assets/images/stronger_soul_album.jpg" alt="Stronger Soul Motivation" class="spotify-card-img" loading="lazy" decoding="async">
-                <button type="button" class="spotify-card-play" onclick="event.stopPropagation(); playOSTTrack(292);" aria-label="Play Stronger Soul"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></button>
-              </div>
-              <h3 class="spotify-card-name">Stronger Soul Motivation</h3>
-              <p class="spotify-card-artists">Eddie Pinero &bull; Focus &amp; Mindset</p>
-            </article>
-          </div>
-        </section>
-
-        <!-- Spotify-Style Circular Popular Artists Shelf -->
-        <section class="sandify-home-section" data-home-section="music">
-          <div class="sandify-sec-head-row">
-            <div>
-              <h2 class="sandify-sec-title">Popular Artists</h2>
-              <p class="sandify-sec-sub">Tap any artist to stream their full discography</p>
-            </div>
-            <div class="sandify-shelf-nav">
-              <button type="button" class="sandify-see-all-btn" onclick="switchSandifyTab('music')">Show all &rarr;</button>
-              <button type="button" class="sandify-shelf-arrow" onclick="scrollSandifyShelf('sandifyHomeArtistsShelf', -1)" aria-label="Scroll left">&#8249;</button>
-              <button type="button" class="sandify-shelf-arrow" onclick="scrollSandifyShelf('sandifyHomeArtistsShelf', 1)" aria-label="Scroll right">&#8250;</button>
-            </div>
-          </div>
-          <div class="sandify-sp-hscroll" id="sandifyHomeArtistsShelf">
-            <article class="spotify-music-card sandify-artist-circle-card" onclick="openSandifySubpage('arijit-singh')">
-              <div class="spotify-card-art-box">
-                <img src="assets/images/arijit_singh_hd.jpg" alt="Arijit Singh" class="spotify-card-img" loading="lazy" decoding="async">
-                <button type="button" class="spotify-card-play" onclick="event.stopPropagation(); playOSTTrack(92);" aria-label="Play Arijit Singh"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></button>
-              </div>
-              <h3 class="spotify-card-name">Arijit Singh</h3>
-              <p class="spotify-card-artists">Artist</p>
-            </article>
-            <article class="spotify-music-card sandify-artist-circle-card" onclick="openSandifySubpage('moosetape')">
-              <div class="spotify-card-art-box">
-                <img src="assets/images/sidhu_hits_hd.jpg" alt="Sidhu Moose Wala" class="spotify-card-img" loading="lazy" decoding="async">
-                <button type="button" class="spotify-card-play" onclick="event.stopPropagation(); playOSTTrack(33);" aria-label="Play Sidhu Moose Wala"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></button>
-              </div>
-              <h3 class="spotify-card-name">Sidhu Moose Wala</h3>
-              <p class="spotify-card-artists">Artist</p>
-            </article>
-            <article class="spotify-music-card sandify-artist-circle-card" onclick="openSandifySubpage('nusrat-fateh-ali-khan')">
-              <div class="spotify-card-art-box">
-                <img src="assets/images/nusrat_fateh_ali_khan_hd.jpg" alt="Nusrat Fateh Ali Khan" class="spotify-card-img" loading="lazy" decoding="async">
-                <button type="button" class="spotify-card-play" onclick="event.stopPropagation(); playOSTTrack(216);" aria-label="Play Nusrat Fateh Ali Khan"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></button>
-              </div>
-              <h3 class="spotify-card-name">Nusrat Fateh Ali Khan</h3>
-              <p class="spotify-card-artists">Artist</p>
-            </article>
-            <article class="spotify-music-card sandify-artist-circle-card" onclick="openSandifySubpage('diljit-dosanjh')">
-              <div class="spotify-card-art-box">
-                <img src="assets/images/punjabi_artists/diljit-dosanjh.jpg" alt="Diljit Dosanjh" class="spotify-card-img" loading="lazy" decoding="async">
-                <button type="button" class="spotify-card-play" onclick="event.stopPropagation(); openSandifySubpage('diljit-dosanjh');" aria-label="Open Diljit Dosanjh"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></button>
-              </div>
-              <h3 class="spotify-card-name">Diljit Dosanjh</h3>
-              <p class="spotify-card-artists">Artist</p>
-            </article>
-            <article class="spotify-music-card sandify-artist-circle-card" onclick="openSandifySubpage('masoom-sharma')">
-              <div class="spotify-card-art-box">
-                <img src="assets/images/haryanvi_artists/masoom-sharma.jpg" alt="Masoom Sharma" class="spotify-card-img" loading="lazy" decoding="async">
-                <button type="button" class="spotify-card-play" onclick="event.stopPropagation(); openSandifySubpage('masoom-sharma');" aria-label="Open Masoom Sharma"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></button>
-              </div>
-              <h3 class="spotify-card-name">Masoom Sharma</h3>
-              <p class="spotify-card-artists">Artist</p>
-            </article>
-            <article class="spotify-music-card sandify-artist-circle-card" onclick="openSandifySubpage('hansraj-raghuwanshi')">
-              <div class="spotify-card-art-box">
-                <img src="assets/images/sanatan_artists/hansraj-raghuwanshi.jpg" alt="Hansraj Raghuwanshi" class="spotify-card-img" loading="lazy" decoding="async">
-                <button type="button" class="spotify-card-play" onclick="event.stopPropagation(); openSandifySubpage('hansraj-raghuwanshi');" aria-label="Open Hansraj Raghuwanshi"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></button>
-              </div>
-              <h3 class="spotify-card-name">Hansraj Raghuwanshi</h3>
-              <p class="spotify-card-artists">Artist</p>
-            </article>
-            <article class="spotify-music-card sandify-artist-circle-card" onclick="openSandifySubpage('top100-003-the-weeknd')">
-              <div class="spotify-card-art-box">
-                <img src="assets/images/global_artists/the-weeknd.jpg" alt="The Weeknd" class="spotify-card-img" loading="lazy" decoding="async">
-                <button type="button" class="spotify-card-play" onclick="event.stopPropagation(); openSandifySubpage('top100-003-the-weeknd');" aria-label="Open The Weeknd"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></button>
-              </div>
-              <h3 class="spotify-card-name">The Weeknd</h3>
-              <p class="spotify-card-artists">Artist</p>
-            </article>
-            <article class="spotify-music-card sandify-artist-circle-card" onclick="openSandifySubpage('top100-006-taylor-swift')">
-              <div class="spotify-card-art-box">
-                <img src="assets/images/global_artists/taylor-swift.jpg" alt="Taylor Swift" class="spotify-card-img" loading="lazy" decoding="async">
-                <button type="button" class="spotify-card-play" onclick="event.stopPropagation(); openSandifySubpage('top100-006-taylor-swift');" aria-label="Open Taylor Swift"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></button>
-              </div>
-              <h3 class="spotify-card-name">Taylor Swift</h3>
-              <p class="spotify-card-artists">Artist</p>
-            </article>
-          </div>
-        </section>
-
-        <!-- Audiobooks Shelf (Hindi & English) -->
-        <section class="sandify-home-section" data-home-section="audiobooks">
-          <div class="sandify-sec-head-row">
-            <div>
-              <h2 class="sandify-sec-title">Audiobooks For You</h2>
-              <p class="sandify-sec-sub">500+ Hindi &amp; English narrations &mdash; tap play for ad-free audio</p>
-            </div>
-            <div class="sandify-shelf-nav">
-              <button type="button" class="sandify-see-all-btn" onclick="switchSandifyTab('audiobooks')">Show all &rarr;</button>
-              <button type="button" class="sandify-shelf-arrow" onclick="scrollSandifyShelf('sandifyHomeBooksShelf', -1)" aria-label="Scroll left">&#8249;</button>
-              <button type="button" class="sandify-shelf-arrow" onclick="scrollSandifyShelf('sandifyHomeBooksShelf', 1)" aria-label="Scroll right">&#8250;</button>
-            </div>
-          </div>
-          <div class="sandify-sp-hscroll" id="sandifyHomeBooksShelf">
-            <article class="spotify-music-card" onclick="playOSTTrack(315)">
-              <div class="spotify-card-art-box">
-                <img src="assets/images/audiobooks/book_10.jpg" alt="Atomic Habits" class="spotify-card-img" loading="lazy" decoding="async">
-                <button type="button" class="spotify-card-play" onclick="event.stopPropagation(); playOSTTrack(315);" aria-label="Play Atomic Habits"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></button>
-              </div>
-              <h3 class="spotify-card-name">Atomic Habits</h3>
-              <p class="spotify-card-artists">James Clear &bull; Audiobook</p>
-            </article>
-            <article class="spotify-music-card" onclick="playOSTTrack(317)">
-              <div class="spotify-card-art-box">
-                <img src="assets/images/audiobooks/book_12.jpg" alt="The Psychology of Money" class="spotify-card-img" loading="lazy" decoding="async">
-                <button type="button" class="spotify-card-play" onclick="event.stopPropagation(); playOSTTrack(317);" aria-label="Play The Psychology of Money"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></button>
-              </div>
-              <h3 class="spotify-card-name">The Psychology of Money</h3>
-              <p class="spotify-card-artists">Morgan Housel &bull; Audiobook</p>
-            </article>
-            <article class="spotify-music-card" onclick="playOSTTrack(320)">
-              <div class="spotify-card-art-box">
-                <img src="assets/images/audiobooks/book_15.jpg" alt="Rich Dad Poor Dad" class="spotify-card-img" loading="lazy" decoding="async">
-                <button type="button" class="spotify-card-play" onclick="event.stopPropagation(); playOSTTrack(320);" aria-label="Play Rich Dad Poor Dad"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></button>
-              </div>
-              <h3 class="spotify-card-name">Rich Dad Poor Dad</h3>
-              <p class="spotify-card-artists">Robert Kiyosaki &bull; Audiobook</p>
-            </article>
-            <article class="spotify-music-card" onclick="playOSTTrack(309)">
-              <div class="spotify-card-art-box">
-                <img src="assets/images/audiobooks/book_04.jpg" alt="Think Like a Monk" class="spotify-card-img" loading="lazy" decoding="async">
-                <button type="button" class="spotify-card-play" onclick="event.stopPropagation(); playOSTTrack(309);" aria-label="Play Think Like a Monk"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></button>
-              </div>
-              <h3 class="spotify-card-name">Think Like a Monk</h3>
-              <p class="spotify-card-artists">Jay Shetty &bull; 1h 13m</p>
-            </article>
-            <article class="spotify-music-card" onclick="playOSTTrack(308)">
-              <div class="spotify-card-art-box">
-                <img src="assets/images/audiobooks/book_03.jpg" alt="Sapiens" class="spotify-card-img" loading="lazy" decoding="async">
-                <button type="button" class="spotify-card-play" onclick="event.stopPropagation(); playOSTTrack(308);" aria-label="Play Sapiens"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></button>
-              </div>
-              <h3 class="spotify-card-name">Sapiens: History of Humankind</h3>
-              <p class="spotify-card-artists">Yuval Noah Harari &bull; 1h 12m</p>
-            </article>
-            <article class="spotify-music-card" onclick="playOSTTrack(321)">
-              <div class="spotify-card-art-box">
-                <img src="assets/images/audiobooks/book_16.jpg" alt="Bhagavad Gita" class="spotify-card-img" loading="lazy" decoding="async">
-                <button type="button" class="spotify-card-play" onclick="event.stopPropagation(); playOSTTrack(321);" aria-label="Play Bhagavad Gita"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></button>
-              </div>
-              <h3 class="spotify-card-name">Bhagavad Gita (Geeta Saar)</h3>
-              <p class="spotify-card-artists">Sacred Wisdom &bull; Audiobook</p>
-            </article>
-            <article class="spotify-music-card" onclick="playOSTTrack(16251)">
-              <div class="spotify-card-art-box">
-                <img src="assets/images/audiobooks/book_05.jpg" alt="The Hidden Hindu (Hindi)" class="spotify-card-img" loading="lazy" decoding="async">
-                <button type="button" class="spotify-card-play" onclick="event.stopPropagation(); playOSTTrack(16251);" aria-label="Play The Hidden Hindu"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></button>
-              </div>
-              <h3 class="spotify-card-name">The Hidden Hindu (Hindi)</h3>
-              <p class="spotify-card-artists">Akshat Gupta &bull; Hindi Audiobook</p>
-            </article>
-          </div>
-        </section>
-
-        <!-- Trending Podcasts Shelf -->
-        <section class="sandify-home-section" data-home-section="podcasts">
-          <div class="sandify-sec-head-row">
-            <div>
-              <h2 class="sandify-sec-title">Trending Podcasts</h2>
-              <p class="sandify-sec-sub">Deep conversations, business insights &amp; unfiltered stories</p>
-            </div>
-            <div class="sandify-shelf-nav">
-              <button type="button" class="sandify-see-all-btn" onclick="switchSandifyTab('podcasts')">Show all &rarr;</button>
-              <button type="button" class="sandify-shelf-arrow" onclick="scrollSandifyShelf('sandifyHomePodsShelf', -1)" aria-label="Scroll left">&#8249;</button>
-              <button type="button" class="sandify-shelf-arrow" onclick="scrollSandifyShelf('sandifyHomePodsShelf', 1)" aria-label="Scroll right">&#8250;</button>
-            </div>
-          </div>
-          <div class="sandify-sp-hscroll" id="sandifyHomePodsShelf">
-            <article class="spotify-music-card" onclick="playOSTTrack(322)">
-              <div class="spotify-card-art-box">
-                <img src="assets/images/podcasts/pod_01.jpg" alt="Horror &amp; Science Of Indian Jungles" class="spotify-card-img" loading="lazy" decoding="async">
-                <button type="button" class="spotify-card-play" onclick="event.stopPropagation(); playOSTTrack(322);" aria-label="Play Podcast"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></button>
-              </div>
-              <h3 class="spotify-card-name">Horror &amp; Science Of Indian Jungles</h3>
-              <p class="spotify-card-artists">The Ranveer Show (TRS) &bull; 1h 44m</p>
-            </article>
-            <article class="spotify-music-card" onclick="playOSTTrack(323)">
-              <div class="spotify-card-art-box">
-                <img src="assets/images/podcasts/pod_02.jpg" alt="Next Big Business Idea" class="spotify-card-img" loading="lazy" decoding="async">
-                <button type="button" class="spotify-card-play" onclick="event.stopPropagation(); playOSTTrack(323);" aria-label="Play Podcast"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></button>
-              </div>
-              <h3 class="spotify-card-name">Next Big Business Idea &amp; Money</h3>
-              <p class="spotify-card-artists">Figuring Out &bull; Raj Shamani</p>
-            </article>
-            <article class="spotify-music-card" onclick="playOSTTrack(324)">
-              <div class="spotify-card-art-box">
-                <img src="assets/images/podcasts/pod_03.jpg" alt="Billionaire Brain Secrets" class="spotify-card-img" loading="lazy" decoding="async">
-                <button type="button" class="spotify-card-play" onclick="event.stopPropagation(); playOSTTrack(324);" aria-label="Play Podcast"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></button>
-              </div>
-              <h3 class="spotify-card-name">Billionaire Brain Secrets</h3>
-              <p class="spotify-card-artists">Figuring Out &bull; Dr. Sweta Adatia</p>
-            </article>
-            <article class="spotify-music-card" onclick="playOSTTrack(325)">
-              <div class="spotify-card-art-box">
-                <img src="assets/images/podcasts/pod_04.jpg" alt="Inside India's Bureaucracy" class="spotify-card-img" loading="lazy" decoding="async">
-                <button type="button" class="spotify-card-play" onclick="event.stopPropagation(); playOSTTrack(325);" aria-label="Play Podcast"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></button>
-              </div>
-              <h3 class="spotify-card-name">Inside India's Bureaucracy: UPSC</h3>
-              <p class="spotify-card-artists">Figuring Out &bull; Amit Kilhor</p>
-            </article>
-            <article class="spotify-music-card" onclick="playOSTTrack(326)">
-              <div class="spotify-card-art-box">
-                <img src="assets/images/podcasts/pod_05.jpg" alt="Vijay &amp; Rashmika Unfiltered" class="spotify-card-img" loading="lazy" decoding="async">
-                <button type="button" class="spotify-card-play" onclick="event.stopPropagation(); playOSTTrack(326);" aria-label="Play Podcast"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></button>
-              </div>
-              <h3 class="spotify-card-name">Vijay &amp; Rashmika Unfiltered</h3>
-              <p class="spotify-card-artists">Prakhar Gupta Experience (PGX)</p>
-            </article>
-            <article class="spotify-music-card" onclick="switchSandifyTab('podcasts')">
-              <div class="spotify-card-art-box">
-                <img src="assets/images/sandify_tracks_banner.jpg" alt="All Video Podcasts" class="spotify-card-img" loading="lazy" decoding="async">
-                <button type="button" class="spotify-card-play" onclick="event.stopPropagation(); switchSandifyTab('podcasts');" aria-label="Browse All Podcasts"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></button>
-              </div>
-              <h3 class="spotify-card-name">Video Podcasts Hub</h3>
-              <p class="spotify-card-artists">Explore all episodes &amp; shows</p>
-            </article>
-          </div>
-        </section>
+        <!-- Dynamic Spotify-Style Shelves Container (Populated by buildSandifySpotifyHomeShelves) -->
+        <div id="sandifyDynamicHomeShelves"></div>
 
         <!-- Browse by Mood & Genre -->
         <section class="sandify-home-section" data-home-section="music">
           <div class="sandify-sec-head-row">
             <div>
               <h2 class="sandify-sec-title">Browse by Mood &amp; Genre</h2>
-              <p class="sandify-sec-sub">Jump straight into your favorite sound</p>
             </div>
+            <button type="button" class="sandify-see-all-link" onclick="switchSandifyTab('music')">Show all</button>
           </div>
           <div class="sandify-mood-grid">
             <button type="button" class="sandify-mood-tile mood-crimson" onclick="switchSandifyTab('music'); selectMusicCategory('sanatan', 'Sanatan &amp; Devotional');">
               <span>Sanatan &amp; Bhakti</span>
-              <small>Divine Chants &amp; Bhajans</small>
+              <small>Divine Chants, Bhajans &amp; Mantras</small>
             </button>
             <button type="button" class="sandify-mood-tile mood-gold" onclick="switchSandifyTab('music'); selectMusicCategory('punjabi', 'Punjabi');">
               <span>Punjabi Hits</span>
-              <small>Sidhu, Diljit, Karan Aujla</small>
+              <small>Sidhu, Diljit, Karan Aujla &amp; More</small>
             </button>
             <button type="button" class="sandify-mood-tile mood-amber" onclick="switchSandifyTab('music'); selectMusicCategory('haryanvi', 'Haryanvi');">
               <span>Haryanvi</span>
-              <small>Masoom Sharma, Dhanda</small>
+              <small>Masoom Sharma, Dhanda Nyoliwala</small>
             </button>
             <button type="button" class="sandify-mood-tile mood-rose" onclick="switchSandifyTab('music'); selectMusicCategory('hindi', 'Hindi');">
               <span>Hindi &amp; Bollywood</span>
-              <small>Arijit, Shreya &amp; 2025–26</small>
+              <small>Arijit Singh &amp; 2025–2026 Releases</small>
             </button>
-            <button type="button" class="sandify-mood-tile mood-violet" onclick="switchSandifyTab('music'); selectMusicCategory('hiphop', 'Hip-Hop &amp; Rap');">
+            <button type="button" class="sandify-mood-tile mood-crimson-dark" onclick="switchSandifyTab('music'); selectMusicCategory('hiphop', 'Hip-Hop &amp; Rap');">
               <span>Hip-Hop &amp; Rap</span>
               <small>Global &amp; Desi Bars</small>
             </button>
-            <button type="button" class="sandify-mood-tile mood-emerald" onclick="switchSandifyTab('music'); selectMusicCategory('rajasthani', 'Rajasthani');">
+            <button type="button" class="sandify-mood-tile mood-burgundy" onclick="switchSandifyTab('music'); selectMusicCategory('rajasthani', 'Rajasthani');">
               <span>Rajasthani Folk</span>
-              <small>Manganiyar &amp; Maand</small>
+              <small>Manganiyar, Maand &amp; Sufi</small>
             </button>
           </div>
         </section>
@@ -4009,7 +3647,7 @@
   <script src="js/sanatan-albums-data.js?v=20261209_sanatan50_v1"></script>
   <script src="js/albums-2025-2026-data.js?v=20261210_albums2526_v1"></script>
   <script src="js/audiobooks-500-data.js?v=20261210_audiobooks500_v1"></script>
-  <script src="js/app.js?v=20261211_spotify_home_v1"></script>
+  <script src="js/app.js?v=20261211_spotify_red_v2"></script>
 </body>
 
 </html>
