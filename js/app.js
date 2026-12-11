@@ -14388,3 +14388,71 @@ function initNetflixSearch() { initDualSearchEngines(); }
 
   document.addEventListener('DOMContentLoaded', updateLikedBadge);
 })();
+
+// ============================================================================
+// SANDIFY SPOTIFY-INSPIRED HOME HUB (Greeting, Filter Pills, Mixes, Ambient)
+// ============================================================================
+function initSandifySpotifyHome() {
+  const greetEl = document.getElementById('sandifyHomeGreeting');
+  if (greetEl) {
+    const hr = new Date().getHours();
+    greetEl.textContent = hr < 12 ? 'Good Morning' : (hr < 17 ? 'Good Afternoon' : 'Good Evening');
+  }
+
+  const ambientEl = document.getElementById('sandifyHomeAmbient');
+  const quickGrid = document.getElementById('sandifyHomeQuickGrid');
+  if (ambientEl && quickGrid && !quickGrid.dataset.ambientBound) {
+    quickGrid.dataset.ambientBound = '1';
+    quickGrid.querySelectorAll('.sandify-sp-quick-tile').forEach(tile => {
+      tile.addEventListener('mouseenter', () => {
+        ambientEl.setAttribute('data-tone', tile.getAttribute('data-ambient') || 'crimson');
+      });
+    });
+  }
+}
+
+function filterSandifyHome(kind, btnEl) {
+  kind = kind || 'all';
+  document.querySelectorAll('#sandifyHomeFilterPills .sandify-home-pill').forEach(b => {
+    b.classList.toggle('active', b === btnEl || b.getAttribute('data-home-filter') === kind);
+  });
+  document.querySelectorAll('#sandifyHomeView .sandify-home-section[data-home-section]').forEach(sec => {
+    const secType = sec.getAttribute('data-home-section');
+    sec.style.display = (kind === 'all' || secType === 'all' || secType === kind) ? '' : 'none';
+  });
+}
+
+function scrollSandifyShelf(shelfId, dir) {
+  const el = document.getElementById(shelfId);
+  if (!el) return;
+  const dist = Math.max(280, Math.floor(el.clientWidth * 0.72));
+  el.scrollBy({ left: dir * dist, behavior: 'smooth' });
+}
+
+function playSandifyDailyMix(mixKey) {
+  if (typeof OST_TRACKS === 'undefined' || !OST_TRACKS.length) return;
+  const matchers = {
+    hindi: t => t.cat === 'hindi' || (t.album && t.album.indexOf('arijit') !== -1),
+    punjabi: t => t.cat === 'punjabi' || t.cat === 'haryanvi' || (t.album && (t.album.indexOf('moosetape') !== -1 || t.album.indexOf('sidhu') !== -1)),
+    sanatan: t => t.cat === 'devotional' || t.cat === 'sanatan' || (t.album && (t.album.indexOf('divine') !== -1 || t.album.indexOf('hanuman') !== -1)),
+    english: t => t.cat === 'english' || (t.album && t.album.indexOf('top100') !== -1),
+    rajasthani: t => t.cat === 'rajasthani' || (t.album && t.album.indexOf('nusrat') !== -1)
+  };
+  const fn = matchers[mixKey];
+  const pool = fn ? OST_TRACKS.filter(fn) : OST_TRACKS;
+  const chosen = pool.length ? pool[Math.floor(Math.random() * Math.min(pool.length, 25))] : OST_TRACKS[0];
+  if (chosen && typeof playOSTTrack === 'function') {
+    playOSTTrack(chosen.id);
+  }
+}
+
+window.filterSandifyHome = filterSandifyHome;
+window.scrollSandifyShelf = scrollSandifyShelf;
+window.playSandifyDailyMix = playSandifyDailyMix;
+window.initSandifySpotifyHome = initSandifySpotifyHome;
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initSandifySpotifyHome);
+} else {
+  initSandifySpotifyHome();
+}
