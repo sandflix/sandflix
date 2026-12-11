@@ -14591,6 +14591,72 @@ function buildSandifySpotifyHomeShelves() {
   host.innerHTML = sectionsHtml.join('');
 }
 
+function populateSandifyAudiobooksBanner() {
+  const wall = document.getElementById('sandifyAudiobooksBannerWall');
+  if (!wall || wall.dataset.hydrated === '1') return;
+  const books = Array.isArray(window.SANDFLIX_500_AUDIOBOOKS) ? window.SANDFLIX_500_AUDIOBOOKS : [];
+  if (!books.length) return;
+  const seen = new Set();
+  const covers = [];
+  const hindi = books.filter(b => b.lang === 'hindi');
+  const english = books.filter(b => b.lang !== 'hindi');
+  const maxLen = Math.max(hindi.length, english.length);
+  for (let i = 0; i < maxLen && covers.length < 16; i++) {
+    [hindi[i], english[i]].forEach(b => {
+      if (!b || covers.length >= 16) return;
+      const src = b.thumb || b.banner || b.cover;
+      if (src && !seen.has(src)) {
+        seen.add(src);
+        covers.push({ src, title: b.title || 'Audiobook' });
+      }
+    });
+  }
+  if (!covers.length) return;
+  const imgs = wall.querySelectorAll('img');
+  imgs.forEach((img, idx) => {
+    const item = covers[idx % covers.length];
+    img.src = item.src;
+    img.alt = item.title;
+  });
+  wall.dataset.hydrated = '1';
+}
+
+function populateSandifyPodcastsBanner() {
+  const wall = document.getElementById('sandifyPodcastsBannerWall');
+  if (!wall || wall.dataset.hydrated === '1') return;
+  const seen = new Set();
+  const thumbs = [];
+  const podSecs = Array.isArray(window.PODCAST_CATEGORY_SECTIONS) ? window.PODCAST_CATEGORY_SECTIONS : [];
+  podSecs.forEach(sec => {
+    if (!Array.isArray(sec.shows)) return;
+    sec.shows.forEach(sh => {
+      const ep = Array.isArray(sh.episodes) && sh.episodes[0];
+      const src = ep && (ep.banner || ep.thumb);
+      if (src && !seen.has(src)) {
+        seen.add(src);
+        thumbs.push({ src, title: sh.show || ep.title || 'Podcast' });
+      }
+    });
+  });
+  if (typeof RAJ_SHAMANI_YT_PODCASTS !== 'undefined' && Array.isArray(RAJ_SHAMANI_YT_PODCASTS)) {
+    RAJ_SHAMANI_YT_PODCASTS.forEach(p => {
+      const src = p.banner || p.thumb;
+      if (src && !seen.has(src)) {
+        seen.add(src);
+        thumbs.push({ src, title: p.title || 'Podcast' });
+      }
+    });
+  }
+  if (!thumbs.length) return;
+  const imgs = wall.querySelectorAll('img');
+  imgs.forEach((img, idx) => {
+    const item = thumbs[idx % thumbs.length];
+    img.src = item.src;
+    img.alt = item.title;
+  });
+  wall.dataset.hydrated = '1';
+}
+
 function initSandifySpotifyHome() {
   const greetEl = document.getElementById('sandifyHomeGreeting');
   if (greetEl) {
@@ -14599,6 +14665,8 @@ function initSandifySpotifyHome() {
   }
 
   buildSandifySpotifyHomeShelves();
+  populateSandifyAudiobooksBanner();
+  populateSandifyPodcastsBanner();
 
   const ambientEl = document.getElementById('sandifyHomeAmbient');
   const quickGrid = document.getElementById('sandifyHomeQuickGrid');
