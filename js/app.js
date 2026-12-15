@@ -132,6 +132,7 @@ function switchPage(pageKey, fromHistory) {
     if (typeof initHomeBillboard === 'function') initHomeBillboard();
     if (moviesBbVideo && !moviesBbVideo.paused) moviesBbVideo.pause();
   } else if (pageKey === 'movies') {
+    if (typeof window.renderMoviesPageRows === 'function') window.renderMoviesPageRows();
     if (typeof initMoviesBillboard === 'function') initMoviesBillboard();
     if (homeBbVideo && !homeBbVideo.paused) homeBbVideo.pause();
   } else if (pageKey === 'search') {
@@ -144,6 +145,11 @@ function switchPage(pageKey, fromHistory) {
       setTimeout(() => dInput.focus(), 80);
     }
     if (typeof applyDesktopSearchFilter === 'function') applyDesktopSearchFilter();
+    if (typeof applyMobileSearchFilter === 'function') applyMobileSearchFilter();
+  } else if (pageKey === 'gallery' || pageKey === 'ai-talk') {
+    if (homeBbVideo && !homeBbVideo.paused) homeBbVideo.pause();
+    if (moviesBbVideo && !moviesBbVideo.paused) moviesBbVideo.pause();
+    if (typeof window.ensureSandifyDataLoaded === 'function') window.ensureSandifyDataLoaded();
   } else {
     if (homeBbVideo && !homeBbVideo.paused) homeBbVideo.pause();
     if (moviesBbVideo && !moviesBbVideo.paused) moviesBbVideo.pause();
@@ -5697,11 +5703,7 @@ window.renderAudiobooksList = renderAudiobooksList;
 window.filterAudiobooks = filterAudiobooks;
 window.toggleAudiobookCategoryDropdown = toggleAudiobookCategoryDropdown;
 window.selectAudiobookCategory = selectAudiobookCategory;
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', () => renderAudiobooksList('all'));
-} else {
-  renderAudiobooksList('all');
-}
+// Deferred until Sandify data bundle loads via ensureSandifyDataLoaded()
 
 const RAJ_SHAMANI_CHANNEL_ID = 'UCzwCEE_PchiBULMnAJqhGVg';
 let RAJ_SHAMANI_YT_PODCASTS = [
@@ -7093,15 +7095,8 @@ window.togglePodcastCategoryDropdown = togglePodcastCategoryDropdown;
 window.selectPodcastCategory = selectPodcastCategory;
 window.renderPodcastsList = renderPodcastsList;
 window.filterPodcasts = filterPodcasts;
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', () => {
-    renderPodcastsList('all');
-    fetchLatestYouTubePodcasts();
-  });
-} else {
-  renderPodcastsList('all');
-  fetchLatestYouTubePodcasts();
-}
+window.fetchLatestYouTubePodcasts = fetchLatestYouTubePodcasts;
+// Deferred until Sandify data bundle loads via ensureSandifyDataLoaded()
 
 let ostAudio = new Audio();
 let currentOSTIndex = 0;
@@ -8325,6 +8320,9 @@ const SANDIFY_ALBUMS = {
 let currentSandifyTab = 'home';
 
 function switchSandifyTab(tabKey, fromHistory) {
+  if (!window.__sandifyDataReady && typeof window.ensureSandifyDataLoaded === 'function') {
+    window.ensureSandifyDataLoaded();
+  }
   tabKey = tabKey || 'home';
   currentSandifyTab = tabKey;
 
@@ -8583,7 +8581,7 @@ document.addEventListener('click', (e) => {
 window.toggleMusicCategoryDropdown = toggleMusicCategoryDropdown;
 window.selectMusicCategory = selectMusicCategory;
 
-(function registerPunjabiAlbumsIntoSandify() {
+function registerAllSandifyExternalAlbums() {
   registerExternalMusicAlbums(window.SANDFLIX_PUNJABI_ALBUMS);
   registerExternalMusicAlbums(window.SANDFLIX_CATEGORY_ALBUMS);
   registerExternalMusicAlbums(window.SANDFLIX_RAJASTHANI_ALBUMS);
@@ -8594,11 +8592,19 @@ window.selectMusicCategory = selectMusicCategory;
   registerExternalMusicAlbums(window.SANDFLIX_SANATAN_ALBUMS);
   registerExternalMusicAlbums(window.SANDFLIX_2025_2026_ALBUMS);
   applyCurrentMusicCategoryFilter();
-})();
+}
+window.registerAllSandifyExternalAlbums = registerAllSandifyExternalAlbums;
+if (window.SANDFLIX_PUNJABI_ALBUMS || window.SANDFLIX_GLOBAL_TOP100_ALBUMS) {
+  registerAllSandifyExternalAlbums();
+}
 
 let lastSandifyTabBeforeSubpage = 'music';
 
 function openSandifySubpage(albumKey, fromHistory) {
+  if (!window.__sandifyDataReady && typeof window.ensureSandifyDataLoaded === 'function' && albumKey && !SANDIFY_ALBUMS[albumKey]) {
+    window.ensureSandifyDataLoaded().then(() => openSandifySubpage(albumKey, fromHistory));
+    return;
+  }
   if (!fromHistory) {
     const mainEl = document.getElementById('sandifyMainView');
     const homeElCheck = document.getElementById('sandifyHomeView');
@@ -9083,7 +9089,8 @@ const SANDFLIX_EMBED_MOVIES = {
   'naruto_blood_prison': { title: 'Naruto Shippuden: Blood Prison', tmdb: '75624' },
   'naruto_road_to_ninja': { title: 'Road to Ninja: Naruto the Movie', tmdb: '118406' },
   'mononoke_curse_of_serpent': { title: 'Mononoke: The Curse of the Serpent', tmdb: '1322562' },
-  'the_ribbon_hero': { title: 'The Ribbon Hero', tmdb: '1679730' },
+  'the_ribbon_hero': { title: 'The Ribbon Hero', tmdb: '1679730' }
+,
   'ramayana_rise_of_a_legend': { title: 'Ramayana: Rise of a Legend (2026)', tmdb: '656908' },
   'mookuthi_amman_2': { title: 'Mookuthi Amman 2 (2026)', tmdb: '1327835' },
   'om_chapter_1_udhiram': { title: 'OM: Chapter 1 – Udhiram (2026)', tmdb: '1384528' },
@@ -12624,12 +12631,6 @@ const sandflixCatalog = [
     "genres": [
       "Action"
     ],
-    "industry": "Indian Cinema",
-    "quality": "4K UHD",
-    "tmdbId": "1418709"
-  },
-  {
-    "key": "dhadak2",
     "title": "DHADAK 2",
     "year": "2025",
     "age": "U/A 16+",
@@ -15216,9 +15217,12 @@ function renderMobileSearchResults(results, query) {
 
 // --- MASTER INITIALIZATION ---
 function initDualSearchEngines() {
-  // Render full catalog on both Desktop & Mobile immediately
-  applyDesktopSearchFilter();
-  applyMobileSearchFilter();
+  // Defer rendering 310 search cards until user actually opens Search view (instant Home Page load!)
+  const curPage = typeof getCurrentActivePage === 'function' ? getCurrentActivePage() : 'home';
+  if (curPage === 'search') {
+    applyDesktopSearchFilter();
+    applyMobileSearchFilter();
+  }
 
   // Desktop click outside listener to collapse search bar if empty (keeps open if on search page)
   document.addEventListener('click', function(e) {
@@ -15998,8 +16002,83 @@ window.playSandifyDailyMix = playSandifyDailyMix;
 window.initSandifySpotifyHome = initSandifySpotifyHome;
 window.buildSandifySpotifyHomeShelves = buildSandifySpotifyHomeShelves;
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initSandifySpotifyHome);
-} else {
-  initSandifySpotifyHome();
-}
+// =========================================================================
+// ON-DEMAND PARALLEL LOADER FOR SANDIFY MUSIC / PODCASTS / AUDIOBOOKS (6.8 MB)
+// Keeps Home, Movies, Shows, Anime & Search lightning-fast on initial load!
+// =========================================================================
+(function setupSandifyLazyLoader() {
+  const SANDIFY_BUNDLE_SCRIPTS = [
+    'js/tracks-data.js?v=20261201_v221_top10_50_cards_loop',
+    'js/podcasts-categories-data.js?v=20261201_v221_top10_50_cards_loop',
+    'js/punjabi-albums-data.js?v=20261209_punjabi_female_v4',
+    'js/music-categories-data.js?v=20261209_music_cats_v1',
+    'js/rajasthani-albums-data.js?v=20261209_rajasthani_v2',
+    'js/global-top100-albums-data.js?v=20261209_global100_v4',
+    'js/haryanvi-albums-data.js?v=20261209_haryanvi_v1',
+    'js/regional-india-albums-data.js?v=20261209_regional11_v1',
+    'js/world-artists-albums-data.js?v=20261209_world141_v1',
+    'js/sanatan-albums-data.js?v=20261209_sanatan50_v1',
+    'js/albums-2025-2026-data.js?v=20261210_albums2526_v1',
+    'js/audiobooks-500-data.js?v=20261210_audiobooks500_v1'
+  ];
+
+  let sandifyLoadPromise = null;
+  window.__sandifyDataReady = false;
+
+  function loadScriptAsync(src) {
+    return new Promise((resolve) => {
+      const s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.onload = () => resolve(true);
+      s.onerror = () => resolve(false);
+      document.body.appendChild(s);
+    });
+  }
+
+  function hydrateSandifyAfterLoad() {
+    window.__sandifyDataReady = true;
+    try { if (typeof window.registerAllSandifyExternalAlbums === 'function') window.registerAllSandifyExternalAlbums(); } catch (e) {}
+    try { if (typeof window.renderSandifyTracks === 'function') window.renderSandifyTracks(); } catch (e) {}
+    try { if (typeof window.renderAudiobooksList === 'function') window.renderAudiobooksList('all'); } catch (e) {}
+    try { if (typeof window.renderPodcastsList === 'function') window.renderPodcastsList('all'); } catch (e) {}
+    try { if (typeof window.initSandifySpotifyHome === 'function') window.initSandifySpotifyHome(); } catch (e) {}
+    try { if (typeof window.fetchLatestYouTubePodcasts === 'function') window.fetchLatestYouTubePodcasts(); } catch (e) {}
+    try { if (typeof window.invalidateSandflixAiCatalogCache === 'function') window.invalidateSandflixAiCatalogCache(); } catch (e) {}
+  }
+
+  function ensureSandifyDataLoaded() {
+    if (window.__sandifyDataReady) return Promise.resolve(true);
+    if (sandifyLoadPromise) return sandifyLoadPromise;
+
+    const shelvesEl = document.getElementById('sandifyHomeShelves');
+    if (shelvesEl && !shelvesEl.innerHTML.trim()) {
+      shelvesEl.innerHTML = '<div style="padding:32px 16px;text-align:center;color:rgba(255,255,255,0.75);font-size:0.95rem;">Loading Sandify Music, Podcasts &amp; Audiobooks...</div>';
+    }
+
+    sandifyLoadPromise = Promise.all(SANDIFY_BUNDLE_SCRIPTS.map(loadScriptAsync)).then(() => {
+      hydrateSandifyAfterLoad();
+      return true;
+    });
+    return sandifyLoadPromise;
+  }
+
+  window.ensureSandifyDataLoaded = ensureSandifyDataLoaded;
+
+  // Prefetch on hover/focus of Sandify or AI nav tabs for zero-wait click feel
+  function bindSandifyPrefetch() {
+    const triggers = document.querySelectorAll('[data-target="gallery-view"], [data-target="ai-talk-view"]');
+    triggers.forEach((el) => {
+      el.addEventListener('pointerenter', () => ensureSandifyDataLoaded(), { once: true, passive: true });
+    });
+    if (window.location && (window.location.hash === '#gallery' || window.location.hash === '#ai-talk')) {
+      ensureSandifyDataLoaded();
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindSandifyPrefetch);
+  } else {
+    bindSandifyPrefetch();
+  }
+})();

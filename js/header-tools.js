@@ -663,6 +663,9 @@
   var aitSilenceTimer = null;
   var aitTtsWatchdog = null;
   var aitCatalogCache = null;
+  window.invalidateSandflixAiCatalogCache = function () {
+    aitCatalogCache = null;
+  };
 
   function buildSandflixCatalogIndex() {
     if (aitCatalogCache) return aitCatalogCache;
@@ -2131,6 +2134,7 @@
   // 2. SANDFLIX AI TALK PLATFORM (Chat & Voice)
   // =========================================================================
   function openSandflixAiTalkModal() {
+    if (typeof window.ensureSandifyDataLoaded === 'function') window.ensureSandifyDataLoaded();
     var modal = document.getElementById('sandflixAiTalkModal');
     if (!modal) return;
     modal.classList.add('active');
