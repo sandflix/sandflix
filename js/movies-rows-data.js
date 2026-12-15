@@ -294,28 +294,79 @@
     }, { passive: true });
   }
 
-  function renderMovieRows() {
+  const PRIORITY_HOME_TRACKS = new Set([
+    'rowTrackTrending',
+    'rowTrackSpotlightPremieres',
+    'rowTrackAcclaimed',
+    'rowTrackAction'
+  ]);
+
+  let moviesPageRowsRendered = false;
+
+  function buildTrackHtml(homeTrackId) {
+    const isTop10 = homeTrackId === 'rowTrackTop10Movies';
+    const baseHtml = SANDFLIX_ROW_CARDS[homeTrackId].join('\n');
+    // 5 sets of 10 = 50 cards for seamless infinite Top 10 looping
+    return isTop10 ? [baseHtml, baseHtml, baseHtml, baseHtml, baseHtml].join('\n') : baseHtml;
+  }
+
+  function renderSingleHomeTrack(homeTrackId) {
+    const homeTrack = document.getElementById(homeTrackId);
+    if (!homeTrack || homeTrack.dataset.rowRendered === '1') return;
+    homeTrack.innerHTML = buildTrackHtml(homeTrackId);
+    homeTrack.dataset.rowRendered = '1';
+    if (homeTrackId === 'rowTrackTop10Movies') initTop10InfiniteCarousel(homeTrack);
+  }
+
+  function renderMoviesPageRows() {
+    if (moviesPageRowsRendered) return;
+    moviesPageRowsRendered = true;
     Object.keys(SANDFLIX_ROW_CARDS).forEach(function (homeTrackId) {
-      const isTop10 = homeTrackId === 'rowTrackTop10Movies';
-      const baseHtml = SANDFLIX_ROW_CARDS[homeTrackId].join('\n');
-      // 5 sets of 10 = 50 cards for seamless infinite Top 10 looping
-      const cardsHtml = isTop10 ? [baseHtml, baseHtml, baseHtml, baseHtml, baseHtml].join('\n') : baseHtml;
-
-      const homeTrack = document.getElementById(homeTrackId);
-      if (homeTrack) {
-        homeTrack.innerHTML = cardsHtml;
-        if (isTop10) initTop10InfiniteCarousel(homeTrack);
-      }
-
       const moviesTrackId = 'movies' + homeTrackId.charAt(0).toUpperCase() + homeTrackId.slice(1);
       const moviesTrack = document.getElementById(moviesTrackId);
-      if (moviesTrack) {
-        moviesTrack.innerHTML = cardsHtml;
-        if (isTop10) initTop10InfiniteCarousel(moviesTrack);
+      if (moviesTrack && moviesTrack.dataset.rowRendered !== '1') {
+        moviesTrack.innerHTML = buildTrackHtml(homeTrackId);
+        moviesTrack.dataset.rowRendered = '1';
+        if (homeTrackId === 'rowTrackTop10Movies') initTop10InfiniteCarousel(moviesTrack);
       }
     });
   }
 
+  function renderHomeMovieRows() {
+    const allKeys = Object.keys(SANDFLIX_ROW_CARDS);
+    const deferredKeys = [];
+    allKeys.forEach(function (homeTrackId) {
+      if (PRIORITY_HOME_TRACKS.has(homeTrackId)) {
+        renderSingleHomeTrack(homeTrackId);
+      } else {
+        deferredKeys.push(homeTrackId);
+      }
+    });
+
+    if (deferredKeys.length) {
+      const renderRest = function () {
+        deferredKeys.forEach(renderSingleHomeTrack);
+      };
+      if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(function () { setTimeout(renderRest, 0); });
+      } else {
+        setTimeout(renderRest, 0);
+      }
+    }
+  }
+
+  function renderMovieRows() {
+    renderHomeMovieRows();
+    renderMoviesPageRows();
+  }
+
+  window.renderHomeMovieRows = renderHomeMovieRows;
+  window.renderMoviesPageRows = renderMoviesPageRows;
   window.renderMovieRows = renderMovieRows;
-  renderMovieRows();
+
+  // Render visible Home rows immediately; defer hidden Movies page rows until Movies tab is opened
+  renderHomeMovieRows();
+  if (typeof window !== 'undefined' && window.location && window.location.hash === '#movies') {
+    renderMoviesPageRows();
+  }
 })();

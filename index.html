@@ -31,17 +31,20 @@
 
   <!-- Exact Netflix Desktop Pill Search Capsule Styling (1:1 Replica of Netflix Desktop Reference) -->
 
-  <!-- Premium Fonts: Cinzel, Cinzel Decorative, Marcellus, Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
+  <!-- Premium Fonts: Cinzel, Cinzel Decorative, Marcellus, Plus Jakarta Sans (Non-Blocking Async Load) -->
+  <link rel="preload" as="style"
     href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700;800;900&family=Marcellus&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
-    rel="stylesheet">
+    onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700;800;900&family=Marcellus&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet">
+  </noscript>
 
   <!-- =========================================================================
        SANDFLIX ENTERPRISE AD-SHIELD & LINK NEUTRALIZER (Advanced Ad Blocking)
        ========================================================================= -->
-  <script src="js/head-init.js?v=20261210_shows_autonext_v1"></script>
+  <script defer src="js/head-init.js?v=20261210_shows_autonext_v1"></script>
 
 </head>
 
@@ -54,7 +57,7 @@
     <div class="header-content">
       <div class="brand-container" onclick="switchPage('home')" title="SANDFLIX - Watch Online">
         <div class="brand-wordmark-wrap">
-          <img src="assets/images/sandflix_logo.png?v=5" alt="SANDFLIX" class="brand-wordmark-img" decoding="async">
+          <img src="assets/images/sandflix_logo.png?v=5" alt="SANDFLIX" class="brand-wordmark-img" fetchpriority="high" decoding="async">
         </div>
       </div>
 
@@ -138,7 +141,7 @@
       
       <!-- Full-Bleed HD Video Preview Layer -->
       <div class="billboard-video-wrap" id="homeBillboardVideoWrap">
-        <video id="homeBillboardVideo" class="bb-video-layer is-front" preload="auto" autoplay muted playsinline></video>
+        <video id="homeBillboardVideo" class="bb-video-layer is-front" preload="metadata" autoplay muted playsinline></video>
         <video id="homeBillboardVideoNext" class="bb-video-layer" preload="none" muted playsinline></video>
       </div>
 
@@ -3737,25 +3740,13 @@
     </div>
   </div>
 
-  <!-- Main Application Script (Production Ready - Fast Cached) -->
-  <script src="js/movies-rows-data.js?v=20261215_indian2026_live_v2"></script>
-  <script src="js/shows-rows-data.js?v=20261210_shows_top10_fix_v3"></script>
-  <script src="js/header-tools.js?v=20261215_indian2026_live_v2"></script>
-  <script src="js/tracks-data.js?v=20261201_v221_top10_50_cards_loop"></script>
-  <script src="js/podcasts-categories-data.js?v=20261201_v221_top10_50_cards_loop"></script>
-  <script src="js/anime-rows-data.js?v=20261209_anime_episodes_v1"></script>
-  <script src="js/anime-playlists-data.js?v=20261209_anime_episodes_v2"></script>
-  <script src="js/punjabi-albums-data.js?v=20261209_punjabi_female_v4"></script>
-  <script src="js/music-categories-data.js?v=20261209_music_cats_v1"></script>
-  <script src="js/rajasthani-albums-data.js?v=20261209_rajasthani_v2"></script>
-  <script src="js/global-top100-albums-data.js?v=20261209_global100_v4"></script>
-  <script src="js/haryanvi-albums-data.js?v=20261209_haryanvi_v1"></script>
-  <script src="js/regional-india-albums-data.js?v=20261209_regional11_v1"></script>
-  <script src="js/world-artists-albums-data.js?v=20261209_world141_v1"></script>
-  <script src="js/sanatan-albums-data.js?v=20261209_sanatan50_v1"></script>
-  <script src="js/albums-2025-2026-data.js?v=20261210_albums2526_v1"></script>
-  <script src="js/audiobooks-500-data.js?v=20261210_audiobooks500_v1"></script>
-  <script src="js/app.js?v=20261215_indian2026_live_v2"></script>
+  <!-- Main Application Scripts (Deferred Parallel Load; 6.8MB Sandify Music/Podcast/Audiobook bundles lazy-loaded on demand) -->
+  <script defer src="js/movies-rows-data.js?v=20261215_turbo_perf_v3"></script>
+  <script defer src="js/shows-rows-data.js?v=20261210_shows_top10_fix_v3"></script>
+  <script defer src="js/header-tools.js?v=20261215_turbo_perf_v3"></script>
+  <script defer src="js/anime-rows-data.js?v=20261209_anime_episodes_v1"></script>
+  <script defer src="js/anime-playlists-data.js?v=20261209_anime_episodes_v2"></script>
+  <script defer src="js/app.js?v=20261215_turbo_perf_v3"></script>
 </body>
 
 </html>
