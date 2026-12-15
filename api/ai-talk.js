@@ -41,7 +41,7 @@ export default async function handler(req, res) {
         })).filter((m) => m.content)
       : [];
 
-    const safeCatalog = catalogContext ? String(catalogContext).slice(0, 2800) : '';
+    const safeCatalog = catalogContext ? String(catalogContext).slice(0, 14000) : '';
     const systemPrompt =
       'You are Jessica, Sandflix AI — a super cute, warm, cheerful best-friend companion on Sandflix. ' +
       'Talk like a close, caring friend in natural Hindi/Hinglish (Devanagari Hindi + everyday English words like movie, show, episode, podcast, audiobook, play). If the user speaks English, reply in warm friendly English. ' +

@@ -696,8 +696,39 @@
       });
     });
 
-    // 2. Movies (from #rowTrackTrending, #movies-view, and all home movie rows)
+    // 2. Movies (from window.sandflixCatalog + #home-view/#movies-view DOM cards)
     var seenMovies = {};
+    var fullCatalog = Array.isArray(window.sandflixCatalog) ? window.sandflixCatalog : [];
+    fullCatalog.forEach(function (c) {
+      if (!c || !c.title) return;
+      var norm = c.title.toLowerCase().trim();
+      if (seenMovies[norm]) return;
+      seenMovies[norm] = true;
+      var genresText = Array.isArray(c.genres) ? c.genres.join(' • ') : (c.genres || 'Movie');
+      items.push({
+        kind: 'movie',
+        key: c.key,
+        title: c.title,
+        fullTitle: c.title + (c.year ? ' (' + c.year + ')' : ''),
+        year: c.year || '',
+        meta: genresText + (c.year ? ' • ' + c.year : '') + (c.industry ? ' • ' + c.industry : ''),
+        desc: c.desc || 'Available to stream in HD / 4K UHD on Sandflix.',
+        playFn: function () {
+          if (c.key === 'part1') {
+            if (typeof window.openNetflixBlackPlayer === 'function') window.openNetflixBlackPlayer('part1');
+          } else if (c.tmdbId && typeof window.openEmbedPlayer === 'function') {
+            window.openEmbedPlayer(c.tmdbId, c.title + (c.year ? ' (' + c.year + ')' : ''), 1, c.key);
+          } else if (typeof window.openNetflixBlackPlayer === 'function') {
+            window.openNetflixBlackPlayer(c.key);
+          }
+        },
+        openFn: function () {
+          if (typeof window.openMovieDetailsModal === 'function') window.openMovieDetailsModal(c.key);
+          else if (typeof window.switchPage === 'function') window.switchPage('movies');
+        }
+      });
+    });
+
     var movieCards = document.querySelectorAll('#home-view .n-card, #movies-view .n-card');
     movieCards.forEach(function (card) {
       var nameEl = card.querySelector('.n-movie-name');
@@ -779,7 +810,9 @@
     for (var idx = 0; idx < items.length; idx++) {
       items[idx].idx = idx;
     }
-    aitCatalogCache = items;
+    if (fullCatalog.length > 0) {
+      aitCatalogCache = items;
+    }
     return items;
   }
 
@@ -975,9 +1008,9 @@
     }
 
     var lines = [
-      'Shows & Series: ' + (shows.join(', ') || 'FROM, The Great Indian Kapil Show, Dhindora, Akka, WWE Survivor Series, MTV Roadies, The Body, The Blue Road, Manglik'),
-      'Movies: ' + (movies.join(', ') || 'Ramayana: Part One, 418, Drishyam: The Conclusion, Pushpa 2, Alpha'),
-      'Audiobooks: ' + (audiobooks.join(', ') || 'The 7 Habits of Highly Effective People, The Subtle Art of Not Giving a F*ck, Sapiens'),
+      'Shows & Series (Total ' + shows.length + ' available): ' + (shows.join(', ') || 'FROM, The Great Indian Kapil Show, Dhindora, Akka, WWE Survivor Series, MTV Roadies, The Body, The Blue Road, Manglik'),
+      'Movies (Total ' + movies.length + ' movies available on Sandflix): ' + (movies.join(', ') || 'Ramayana: Part One, 418, Drishyam: The Conclusion, Pushpa 2, Alpha'),
+      'Audiobooks (Total ' + audiobooks.length + '): ' + (audiobooks.join(', ') || 'The 7 Habits of Highly Effective People, The Subtle Art of Not Giving a F*ck, Sapiens'),
       'Music (Sandify Tracks): Arijit Singh, Sidhu Moose Wala, Nusrat Fateh Ali Khan, Stronger Soul Motivation | Tracks: ' + songs.slice(0, 12).join(', '),
       'Podcast Categories: ' + (podCats.join(', ') || 'Spirituality & Sanatan Dharma, History & Mythology, Business & Entrepreneurship, Science & Technology, Horror & Mystery, Psychology, Finance, Motivation, True Crime, Documentary'),
       'Podcast Shows: ' + podcastShows.join(', ')

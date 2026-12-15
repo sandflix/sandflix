@@ -9083,7 +9083,60 @@ const SANDFLIX_EMBED_MOVIES = {
   'naruto_blood_prison': { title: 'Naruto Shippuden: Blood Prison', tmdb: '75624' },
   'naruto_road_to_ninja': { title: 'Road to Ninja: Naruto the Movie', tmdb: '118406' },
   'mononoke_curse_of_serpent': { title: 'Mononoke: The Curse of the Serpent', tmdb: '1322562' },
-  'the_ribbon_hero': { title: 'The Ribbon Hero', tmdb: '1679730' }
+  'the_ribbon_hero': { title: 'The Ribbon Hero', tmdb: '1679730' },
+  'ramayana_rise_of_a_legend': { title: 'Ramayana: Rise of a Legend (2026)', tmdb: '656908' },
+  'mookuthi_amman_2': { title: 'Mookuthi Amman 2 (2026)', tmdb: '1327835' },
+  'om_chapter_1_udhiram': { title: 'OM: Chapter 1 – Udhiram (2026)', tmdb: '1384528' },
+  'mysaa': { title: 'Mysaa (2026)', tmdb: '1504630' },
+  'gunmaaster_g9': { title: 'Gunmaaster G9 (2026)', tmdb: '1510775' },
+  'mirzapur_the_movie': { title: 'Mirzapur: The Movie (2026)', tmdb: '1378537' },
+  'bharat_desh_hai_mera': { title: 'Bharat Desh Hai Mera (2026)', tmdb: '1774411' },
+  'yeh_prem_mol_liya': { title: 'Yeh Prem Mol Liya (2026)', tmdb: '1209723' },
+  'hunger_games_sunrise': { title: 'The Hunger Games: Sunrise on the Reaping (2026)', tmdb: '1300968' },
+  'social_reckoning': { title: 'The Social Reckoning (2026)', tmdb: '1281331' },
+  'cat_in_the_hat': { title: 'The Cat in the Hat (2026)', tmdb: '1117898' },
+  'beekeeper_2': { title: 'The Beekeeper 2 (2027)', tmdb: '1440769' },
+  'children_of_blood_and_bone': { title: 'Children of Blood and Bone (2027)', tmdb: '621304' },
+  'golmaal_5': { title: 'Golmaal 5 (2027)', tmdb: '1214368' },
+  'mahakali': { title: 'Mahakali (2027)', tmdb: '1370456' },
+  'pride_of_bharat_shivaji': { title: 'The Pride of Bharat: Chhatrapati Shivaji Maharaj (2027)', tmdb: '1263040' },
+  'love_and_war': { title: 'Love & War (2027)', tmdb: '1235057' },
+  'operation_tral': { title: 'Operation Tral (2027)', tmdb: '1652778' },
+  'maserati_the_brothers': { title: 'Maserati: The Brothers (2027)', tmdb: '1096831' },
+  'silaa': { title: 'Silaa (2027)', tmdb: '1489402' },
+  'g2_goodachari_2': { title: 'G2 (Goodachari 2) (2027)', tmdb: '811946' },
+  'ice_age_boiling_point': { title: 'Ice Age: Boiling Point (2027)', tmdb: '1384758' },
+  'naagzilla': { title: 'Naagzilla (2027)', tmdb: '1411327' },
+  'cocomelon_the_movie': { title: 'Cocomelon: The Movie (2027)', tmdb: '1480503' },
+  'mupapa': { title: 'Mupapa (2027)', tmdb: '1423254' },
+  'thomas_crown_affair': { title: 'The Thomas Crown Affair (2027)', tmdb: '615121' },
+  'force_3': { title: 'Force 3 (2027)', tmdb: '1540136' },
+  'fauzi': { title: 'Fauzi (2027)', tmdb: '1257973' },
+  'sonic_4': { title: 'Sonic the Hedgehog 4 (2027)', tmdb: '1401586' },
+  'godzilla_x_kong_supernova': { title: 'Godzilla x Kong: Supernova (2027)', tmdb: '1288438' },
+  'beparwah': { title: 'Beparwah (2027)', tmdb: '1554131' },
+  'legend_of_zelda': { title: 'The Legend of Zelda (2027)', tmdb: '1177369' },
+  'not_alone': { title: 'Not Alone (2027)', tmdb: '1718699' },
+  'dada_sourav_ganguly': { title: 'Dada: The Sourav Ganguly Story (2027)', tmdb: '1134437' },
+  'star_wars_starfighter': { title: 'Star Wars: Starfighter (2027)', tmdb: '1417668' },
+  'samuk': { title: 'Samuk (2027)', tmdb: '1701275' },
+  'how_to_train_your_dragon_2': { title: 'How to Train Your Dragon 2 (2027)', tmdb: '1458319' },
+  'spiderman_beyond_spiderverse': { title: 'Spider-Man: Beyond the Spider-Verse (2027)', tmdb: '911916' },
+  'shrek_5': { title: 'Shrek 5 (2027)', tmdb: '421892' },
+  'superman_man_of_tomorrow': { title: 'Superman: Man of Tomorrow (2027)', tmdb: '1523140' },
+  'a_quiet_place_part_3': { title: 'A Quiet Place Part III (2027)', tmdb: '1324923' },
+  'minecraft_movie_squared': { title: 'A Minecraft Movie Squared (2027)', tmdb: '1461519' },
+  'bluey_the_movie': { title: 'Bluey: The Movie (2027)', tmdb: '1403836' },
+  'the_great_beyond': { title: 'The Great Beyond (2027)', tmdb: '1288211' },
+  'chauhaan': { title: 'Chauhaan (2027)', tmdb: '1720742' },
+  'spirit_2027': { title: 'Spirit (2027)', tmdb: '881903' },
+  'frozen_3': { title: 'Frozen III (2027)', tmdb: '1024604' },
+  'gremlins_3': { title: 'Gremlins 3 (2027)', tmdb: '1423577' },
+  'tumbbad_2': { title: 'Tumbbad 2 (2027)', tmdb: '1356563' },
+  'avengers_secret_wars': { title: 'Avengers: Secret Wars (2027)', tmdb: '1003598' },
+  'lotr_hunt_for_gollum': { title: 'The Lord of the Rings: The Hunt for Gollum (2027)', tmdb: '1090869' },
+  'maha_munjya': { title: 'Maha Munjya (2027)', tmdb: '1382950' },
+  'narnia_magicians_nephew': { title: "Narnia: The Magician's Nephew (2027)", tmdb: '1147572' }
 };
 window.SANDFLIX_EMBED_MOVIES = SANDFLIX_EMBED_MOVIES;
 
@@ -12189,7 +12242,8 @@ const sandflixCatalog = [
       "Action"
     ],
     "industry": "Indian Cinema",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1389379"
   },
   {
     "key": "never-surrender",
@@ -12206,7 +12260,8 @@ const sandflixCatalog = [
       "Thriller"
     ],
     "industry": "Hollywood",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1616687"
   },
   {
     "key": "paradise",
@@ -12221,7 +12276,8 @@ const sandflixCatalog = [
       "Action"
     ],
     "industry": "South Indian",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1376856"
   },
   {
     "key": "alpha",
@@ -12236,7 +12292,8 @@ const sandflixCatalog = [
       "Thriller"
     ],
     "industry": "Bollywood",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1122030"
   },
   {
     "key": "tereishkmein",
@@ -12252,7 +12309,8 @@ const sandflixCatalog = [
       "Musical"
     ],
     "industry": "Indian Cinema",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1142921"
   },
   {
     "key": "pushpa2",
@@ -12268,7 +12326,8 @@ const sandflixCatalog = [
       "Musical"
     ],
     "industry": "Indian Cinema",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "857598"
   },
   {
     "key": "dorothy",
@@ -12276,14 +12335,15 @@ const sandflixCatalog = [
     "year": "2026",
     "age": "U/A 16+",
     "dur": "2h 28m",
-    "desc": "In a rural Tamil Nadu village shaped by traditional norms and toxic masculinity, the unexpected arrival of Dorothy (Keerthy Suresh) \u2014 a bold, independent woman \u2014 transforms the lives and worldview of two inseparable friends. Directed by Karthik Subbaraj with music by Maestro Ilaiyaraaja. World premiered at TIFF 2026. Streamed in 1080P HEVC via Peachify.",
+    "desc": "In a rural Tamil Nadu village shaped by traditional norms and toxic masculinity, the unexpected arrival of Dorothy (Keerthy Suresh) — a bold, independent woman — transforms the lives and worldview of two inseparable friends. Directed by Karthik Subbaraj with music by Maestro Ilaiyaraaja. World premiered at TIFF 2026. Streamed in 1080P HEVC via Peachify.",
     "hero": "assets/images/dorothy_landscape.jpg",
     "poster": "assets/images/dorothy_poster.jpg",
     "genres": [
       "Musical"
     ],
     "industry": "South Indian",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1578079"
   },
   {
     "key": "jurassic_rebirth",
@@ -12299,7 +12359,8 @@ const sandflixCatalog = [
       "Drama"
     ],
     "industry": "Indian Cinema",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1234821"
   },
   {
     "key": "adipurush",
@@ -12315,7 +12376,8 @@ const sandflixCatalog = [
       "Drama"
     ],
     "industry": "Indian Cinema",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "734253"
   },
   {
     "key": "maharaj",
@@ -12331,7 +12393,8 @@ const sandflixCatalog = [
       "Drama"
     ],
     "industry": "Indian Cinema",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1171099"
   },
   {
     "key": "with_love",
@@ -12346,7 +12409,8 @@ const sandflixCatalog = [
       "Action"
     ],
     "industry": "Indian Cinema",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1508564"
   },
   {
     "key": "never_surrender",
@@ -12362,7 +12426,8 @@ const sandflixCatalog = [
       "Drama"
     ],
     "industry": "Indian Cinema",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1616687"
   },
   {
     "key": "made_in_korea",
@@ -12370,7 +12435,7 @@ const sandflixCatalog = [
     "year": "2026",
     "age": "U/A 13+",
     "dur": "1h 53m",
-    "desc": "An ambitious and spirited young woman from a small town in Tamil Nadu embarks on a life-changing journey to Seoul, South Korea \u2014 a land she has passionately dreamed of for years. Navigating language barriers, cultural shocks, and emotional highs, she discovers resilience, unexpected friendship, and belonging in an unfamiliar world. Starring Priyanka Arul Mohan, Rishikanth, Park Hye-jin, Baek Si-hun. Directed by Ra. Karthik. Streamed in 1080P HEVC via Autoembed IMDb tt38674977.",
+    "desc": "An ambitious and spirited young woman from a small town in Tamil Nadu embarks on a life-changing journey to Seoul, South Korea — a land she has passionately dreamed of for years. Navigating language barriers, cultural shocks, and emotional highs, she discovers resilience, unexpected friendship, and belonging in an unfamiliar world. Starring Priyanka Arul Mohan, Rishikanth, Park Hye-jin, Baek Si-hun. Directed by Ra. Karthik. Streamed in 1080P HEVC via Autoembed IMDb tt38674977.",
     "hero": "assets/images/made_in_korea_landscape.jpg",
     "poster": "assets/images/made_in_korea_poster.jpg",
     "genres": [
@@ -12378,7 +12443,8 @@ const sandflixCatalog = [
       "Drama"
     ],
     "industry": "South Indian",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1561687"
   },
   {
     "key": "peddi",
@@ -12394,7 +12460,8 @@ const sandflixCatalog = [
       "Drama"
     ],
     "industry": "Indian Cinema",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1057265"
   },
   {
     "key": "cocktail2",
@@ -12409,7 +12476,8 @@ const sandflixCatalog = [
       "Romance"
     ],
     "industry": "Indian Cinema",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1392469"
   },
   {
     "key": "avarachan",
@@ -12426,7 +12494,8 @@ const sandflixCatalog = [
       "Drama"
     ],
     "industry": "South Indian",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1290035"
   },
   {
     "key": "reporting_live",
@@ -12441,7 +12510,8 @@ const sandflixCatalog = [
       "Thriller"
     ],
     "industry": "Indian Cinema",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1389172"
   },
   {
     "key": "heartland",
@@ -12456,7 +12526,8 @@ const sandflixCatalog = [
       "Musical"
     ],
     "industry": "Indian Cinema",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1543469"
   },
   {
     "key": "one_year_to_live",
@@ -12472,7 +12543,8 @@ const sandflixCatalog = [
       "Drama"
     ],
     "industry": "Indian Cinema",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1654940"
   },
   {
     "key": "allen",
@@ -12488,7 +12560,8 @@ const sandflixCatalog = [
       "Drama"
     ],
     "industry": "Indian Cinema",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1518204"
   },
   {
     "key": "jolly_llb_3",
@@ -12503,7 +12576,8 @@ const sandflixCatalog = [
       "Action"
     ],
     "industry": "Indian Cinema",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1015981"
   },
   {
     "key": "saiyaara",
@@ -12518,7 +12592,8 @@ const sandflixCatalog = [
       "Musical"
     ],
     "industry": "Indian Cinema",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1241634"
   },
   {
     "key": "the_last_house",
@@ -12534,7 +12609,8 @@ const sandflixCatalog = [
       "Drama"
     ],
     "industry": "Indian Cinema",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1284041"
   },
   {
     "key": "brawlers",
@@ -12542,14 +12618,15 @@ const sandflixCatalog = [
     "year": "2026",
     "age": "U/A 16+",
     "dur": "1h 38m",
-    "desc": "Na\u00efm is gentle and warm in ordinary life, but possesses beast-like martial fury in combat. Desperate to finance medical care for his aging dog, he joins ",
+    "desc": "Naïm is gentle and warm in ordinary life, but possesses beast-like martial fury in combat. Desperate to finance medical care for his aging dog, he joins ",
     "hero": "assets/images/brawlers_landscape.jpg",
     "poster": "assets/images/brawlers_poster.jpg",
     "genres": [
       "Action"
     ],
     "industry": "Indian Cinema",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1418709"
   },
   {
     "key": "dhadak2",
@@ -12565,11 +12642,12 @@ const sandflixCatalog = [
       "Romance"
     ],
     "industry": "Bollywood",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1213777"
   },
   {
     "key": "demon_slayer",
-    "title": "DEMON SLAYER: KIMETSU NO YAIBA \u2013 INFINITY CASTLE",
+    "title": "DEMON SLAYER: KIMETSU NO YAIBA – INFINITY CASTLE",
     "year": "2025",
     "age": "U/A 16+",
     "dur": "2h 15m",
@@ -12582,7 +12660,8 @@ const sandflixCatalog = [
       "Musical"
     ],
     "industry": "Indian Cinema",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1311031"
   },
   {
     "key": "hi_papa",
@@ -12598,7 +12677,8 @@ const sandflixCatalog = [
       "Musical"
     ],
     "industry": "South Indian",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1068452"
   },
   {
     "key": "dragon",
@@ -12614,7 +12694,8 @@ const sandflixCatalog = [
       "Drama"
     ],
     "industry": "Indian Cinema",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1273049"
   },
   {
     "key": "youth",
@@ -12631,7 +12712,8 @@ const sandflixCatalog = [
       "Musical"
     ],
     "industry": "Indian Cinema",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1542352"
   },
   {
     "key": "chhaava",
@@ -12647,7 +12729,8 @@ const sandflixCatalog = [
       "Musical"
     ],
     "industry": "Bollywood",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1196943"
   },
   {
     "key": "maa",
@@ -12663,7 +12746,8 @@ const sandflixCatalog = [
       "Drama"
     ],
     "industry": "Indian Cinema",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1389158"
   },
   {
     "key": "retro",
@@ -12680,7 +12764,8 @@ const sandflixCatalog = [
       "Musical"
     ],
     "industry": "Indian Cinema",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1265827"
   },
   {
     "key": "the_odyssey",
@@ -12696,7 +12781,8 @@ const sandflixCatalog = [
       "Drama"
     ],
     "industry": "Hollywood",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1368337"
   },
   {
     "key": "goat",
@@ -12712,7 +12798,8 @@ const sandflixCatalog = [
       "Animation"
     ],
     "industry": "Indian Cinema",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1297842"
   },
   {
     "key": "scary_movie_6",
@@ -12727,7 +12814,8 @@ const sandflixCatalog = [
       "Horror"
     ],
     "industry": "Hollywood",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1273221"
   },
   {
     "key": "coolie",
@@ -12743,7 +12831,8 @@ const sandflixCatalog = [
       "Thriller"
     ],
     "industry": "South Indian",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1153399"
   },
   {
     "key": "dhurandhar",
@@ -12759,7 +12848,8 @@ const sandflixCatalog = [
       "Thriller"
     ],
     "industry": "Bollywood",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1291608"
   },
   {
     "key": "jailer_2",
@@ -12775,7 +12865,8 @@ const sandflixCatalog = [
       "Drama"
     ],
     "industry": "South Indian",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1234139"
   },
   {
     "key": "disclosure_day",
@@ -12791,7 +12882,8 @@ const sandflixCatalog = [
       "Sci-Fi"
     ],
     "industry": "Hollywood",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1275779"
   },
   {
     "key": "wuthering_heights",
@@ -12799,14 +12891,15 @@ const sandflixCatalog = [
     "year": "2026",
     "age": "U/A 16+",
     "dur": "2h 25m",
-    "desc": "Academy Award winner Emerald Fennell directs a visceral, intoxicating reimagining of Emily Bront\u00eb",
+    "desc": "Academy Award winner Emerald Fennell directs a visceral, intoxicating reimagining of Emily Brontë",
     "hero": "assets/images/wuthering_heights_landscape.jpg?v=20261120_v110_clean_art",
     "poster": "assets/images/wuthering_heights_poster.jpg?v=20261120_v110_clean_art",
     "genres": [
       "Action"
     ],
     "industry": "Indian Cinema",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1316092"
   },
   {
     "key": "hoppers",
@@ -12823,7 +12916,8 @@ const sandflixCatalog = [
       "Animation"
     ],
     "industry": "Hollywood",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1327819"
   },
   {
     "key": "michael",
@@ -12839,7 +12933,8 @@ const sandflixCatalog = [
       "Musical"
     ],
     "industry": "Hollywood",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "936075"
   },
   {
     "key": "mario_galaxy",
@@ -12854,7 +12949,8 @@ const sandflixCatalog = [
       "Animation"
     ],
     "industry": "Indian Cinema",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1226863"
   },
   {
     "key": "minions_monsters",
@@ -12870,7 +12966,8 @@ const sandflixCatalog = [
       "Drama"
     ],
     "industry": "Hollywood",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1315772"
   },
   {
     "key": "mortal_kombat_2",
@@ -12885,7 +12982,8 @@ const sandflixCatalog = [
       "Action"
     ],
     "industry": "Hollywood",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "931285"
   },
   {
     "key": "kartavya",
@@ -12903,7 +13001,8 @@ const sandflixCatalog = [
       "Thriller"
     ],
     "industry": "Bollywood",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1628367"
   },
   {
     "key": "gandhari",
@@ -12919,7 +13018,8 @@ const sandflixCatalog = [
       "Thriller"
     ],
     "industry": "Bollywood",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1355228"
   },
   {
     "key": "toaster",
@@ -12936,7 +13036,8 @@ const sandflixCatalog = [
       "Thriller"
     ],
     "industry": "Bollywood",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1416391"
   },
   {
     "key": "shiva",
@@ -12969,161 +13070,169 @@ const sandflixCatalog = [
     ],
     "industry": "Indian Cinema",
     "quality": "4K UHD"
-  }
-,
-  {
-      "key": "spiderman_brand_new_day",
-      "title": "Spider-Man: Brand New Day",
-      "year": "2026",
-      "age": "PG-13",
-      "dur": "Summer 2026",
-      "desc": "Peter Parker begins a brand-new chapter navigating life after the worldwide memory wipe erased his civilian identity. As street-level crime escalates across New York City and formidable new adversaries emerge from the shadows, Spider-Man must forge unexpected alliances and discover what it truly costs to be a standalone hero.",
-      "hero": "assets/images/spiderman_brand_new_day_landscape.jpg?v=20261120_v111_row7_fullcard",
-      "poster": "assets/images/spiderman_brand_new_day_poster.jpg?v=20261120_v111_row7_fullcard",
-      "genres": [
-          "Action",
-          "Sci-Fi",
-          "Superhero"
-      ],
-      "industry": "Hollywood Cinema",
-      "quality": "4K UHD"
   },
   {
-      "key": "clayface",
-      "title": "Clayface",
-      "year": "2026",
-      "age": "R",
-      "dur": "Fall 2026",
-      "desc": "A body-horror psychological noir exploring the tragic descent of Basil Karlo, a once-revered B-movie actor whose desperate quest for vanity and youth leads him to an experimental chemical treatment. Mutating into a monstrous, shape-shifting entity consumed by identity dysphoria, he wages a horrifying war against Gotham City's elite.",
-      "hero": "assets/images/clayface_landscape.jpg?v=20261120_v111_row7_fullcard",
-      "poster": "assets/images/clayface_poster.jpg?v=20261120_v111_row7_fullcard",
-      "genres": [
-          "Horror",
-          "Thriller",
-          "DC Universe"
-      ],
-      "industry": "Hollywood Cinema",
-      "quality": "4K UHD"
+    "key": "spiderman_brand_new_day",
+    "title": "Spider-Man: Brand New Day",
+    "year": "2026",
+    "age": "PG-13",
+    "dur": "Summer 2026",
+    "desc": "Peter Parker begins a brand-new chapter navigating life after the worldwide memory wipe erased his civilian identity. As street-level crime escalates across New York City and formidable new adversaries emerge from the shadows, Spider-Man must forge unexpected alliances and discover what it truly costs to be a standalone hero.",
+    "hero": "assets/images/spiderman_brand_new_day_landscape.jpg?v=20261120_v111_row7_fullcard",
+    "poster": "assets/images/spiderman_brand_new_day_poster.jpg?v=20261120_v111_row7_fullcard",
+    "genres": [
+      "Action",
+      "Sci-Fi",
+      "Superhero"
+    ],
+    "industry": "Hollywood Cinema",
+    "quality": "4K UHD",
+    "tmdbId": "969681"
   },
   {
-      "key": "resident_evil_2026",
-      "title": "Resident Evil",
-      "year": "2026",
-      "age": "R",
-      "dur": "Fall 2026",
-      "desc": "A terrifying cinematic reboot returning to the claustrophobic survival-horror roots of Capcom's iconic franchise. Trapped deep inside the infected bio-weapons research complex of the Arklay Mountains, a specialized tactical team faces grotesque viral mutations and Umbrella Corporation's catastrophic bio-hazard cover-up.",
-      "hero": "assets/images/resident_evil_2026_landscape.jpg?v=20261120_v111_row7_fullcard",
-      "poster": "assets/images/resident_evil_2026_poster.jpg?v=20261120_v111_row7_fullcard",
-      "genres": [
-          "Horror",
-          "Action",
-          "Sci-Fi"
-      ],
-      "industry": "Hollywood Cinema",
-      "quality": "4K UHD"
+    "key": "clayface",
+    "title": "Clayface",
+    "year": "2026",
+    "age": "R",
+    "dur": "Fall 2026",
+    "desc": "A body-horror psychological noir exploring the tragic descent of Basil Karlo, a once-revered B-movie actor whose desperate quest for vanity and youth leads him to an experimental chemical treatment. Mutating into a monstrous, shape-shifting entity consumed by identity dysphoria, he wages a horrifying war against Gotham City's elite.",
+    "hero": "assets/images/clayface_landscape.jpg?v=20261120_v111_row7_fullcard",
+    "poster": "assets/images/clayface_poster.jpg?v=20261120_v111_row7_fullcard",
+    "genres": [
+      "Horror",
+      "Thriller",
+      "DC Universe"
+    ],
+    "industry": "Hollywood Cinema",
+    "quality": "4K UHD",
+    "tmdbId": "1400940"
   },
   {
-      "key": "street_fighter",
-      "title": "Street Fighter",
-      "year": "2026",
-      "age": "PG-13",
-      "dur": "March 2026",
-      "desc": "Legendary martial artists from across the globe converge to battle in the shadowy World Warrior Tournament orchestrated by M. Bison's Shadaloo syndicate. Ryu and Ken Masters must master the ancient power of Ansatsuken and overcome dark Hadou energy to prevent worldwide devastation.",
-      "hero": "assets/images/street_fighter_landscape.jpg?v=20261120_v111_row7_fullcard",
-      "poster": "assets/images/street_fighter_poster.jpg?v=20261120_v111_row7_fullcard",
-      "genres": [
-          "Action",
-          "Martial Arts"
-      ],
-      "industry": "Hollywood Cinema",
-      "quality": "4K UHD"
+    "key": "resident_evil_2026",
+    "title": "Resident Evil",
+    "year": "2026",
+    "age": "R",
+    "dur": "Fall 2026",
+    "desc": "A terrifying cinematic reboot returning to the claustrophobic survival-horror roots of Capcom's iconic franchise. Trapped deep inside the infected bio-weapons research complex of the Arklay Mountains, a specialized tactical team faces grotesque viral mutations and Umbrella Corporation's catastrophic bio-hazard cover-up.",
+    "hero": "assets/images/resident_evil_2026_landscape.jpg?v=20261120_v111_row7_fullcard",
+    "poster": "assets/images/resident_evil_2026_poster.jpg?v=20261120_v111_row7_fullcard",
+    "genres": [
+      "Horror",
+      "Action",
+      "Sci-Fi"
+    ],
+    "industry": "Hollywood Cinema",
+    "quality": "4K UHD",
+    "tmdbId": "1423191"
   },
   {
-      "key": "toy_story_5",
-      "title": "Toy Story 5",
-      "year": "2026",
-      "age": "G",
-      "dur": "June 2026",
-      "desc": "Woody, Buzz Lightyear, and the beloved toy crew face their ultimate 21st-century existential challenge: competing for children's devotion against modern digital screens, tablets, and interactive electronics. Together, they embark on a hilarious, heartwarming quest to prove the enduring magic of imagination and playtime.",
-      "hero": "assets/images/toy_story_5_landscape.jpg?v=20261120_v111_row7_fullcard",
-      "poster": "assets/images/toy_story_5_poster.jpg?v=20261120_v111_row7_fullcard",
-      "genres": [
-          "Animation",
-          "Family",
-          "Comedy"
-      ],
-      "industry": "Hollywood Cinema",
-      "quality": "4K UHD"
+    "key": "street_fighter",
+    "title": "Street Fighter",
+    "year": "2026",
+    "age": "PG-13",
+    "dur": "March 2026",
+    "desc": "Legendary martial artists from across the globe converge to battle in the shadowy World Warrior Tournament orchestrated by M. Bison's Shadaloo syndicate. Ryu and Ken Masters must master the ancient power of Ansatsuken and overcome dark Hadou energy to prevent worldwide devastation.",
+    "hero": "assets/images/street_fighter_landscape.jpg?v=20261120_v111_row7_fullcard",
+    "poster": "assets/images/street_fighter_poster.jpg?v=20261120_v111_row7_fullcard",
+    "genres": [
+      "Action",
+      "Martial Arts"
+    ],
+    "industry": "Hollywood Cinema",
+    "quality": "4K UHD",
+    "tmdbId": "1153576"
   },
   {
-      "key": "supergirl_woman_of_tomorrow",
-      "title": "Supergirl: Woman of Tomorrow",
-      "year": "2026",
-      "age": "PG-13",
-      "dur": "June 2026",
-      "desc": "Unlike her cousin Superman who was raised on Earth by loving parents, Kara Zor-El grew up on a chipped-off rock of Krypton, witnessing everyone around her die tragically. Hardened and accompanied by Krypto the Superdog, she embarks on an epic, interstellar revenge quest across the cosmos with an alien girl named Ruthye.",
-      "hero": "assets/images/supergirl_woman_of_tomorrow_landscape.jpg?v=20261120_v111_row7_fullcard",
-      "poster": "assets/images/supergirl_woman_of_tomorrow_poster.jpg?v=20261120_v111_row7_fullcard",
-      "genres": [
-          "Action",
-          "Sci-Fi",
-          "Superhero"
-      ],
-      "industry": "Hollywood Cinema",
-      "quality": "4K UHD"
+    "key": "toy_story_5",
+    "title": "Toy Story 5",
+    "year": "2026",
+    "age": "G",
+    "dur": "June 2026",
+    "desc": "Woody, Buzz Lightyear, and the beloved toy crew face their ultimate 21st-century existential challenge: competing for children's devotion against modern digital screens, tablets, and interactive electronics. Together, they embark on a hilarious, heartwarming quest to prove the enduring magic of imagination and playtime.",
+    "hero": "assets/images/toy_story_5_landscape.jpg?v=20261120_v111_row7_fullcard",
+    "poster": "assets/images/toy_story_5_poster.jpg?v=20261120_v111_row7_fullcard",
+    "genres": [
+      "Animation",
+      "Family",
+      "Comedy"
+    ],
+    "industry": "Hollywood Cinema",
+    "quality": "4K UHD",
+    "tmdbId": "1084244"
   },
   {
-      "key": "mandalorian_and_grogu",
-      "title": "Star Wars: The Mandalorian and Grogu",
-      "year": "2026",
-      "age": "PG-13",
-      "dur": "May 2026",
-      "desc": "The legendary Mandalorian bounty hunter Din Djarin and his Force-sensitive apprentice Grogu transition to the grand theatrical big screen. Partnering with the fledgling New Republic, they hunt Imperial remnants scheming in the dark corners of the outer rim galaxy to protect the fragile peace.",
-      "hero": "assets/images/mandalorian_and_grogu_landscape.jpg?v=20261120_v111_row7_fullcard",
-      "poster": "assets/images/mandalorian_and_grogu_poster.jpg?v=20261120_v111_row7_fullcard",
-      "genres": [
-          "Action",
-          "Sci-Fi",
-          "Adventure"
-      ],
-      "industry": "Hollywood Cinema",
-      "quality": "4K UHD"
+    "key": "supergirl_woman_of_tomorrow",
+    "title": "Supergirl: Woman of Tomorrow",
+    "year": "2026",
+    "age": "PG-13",
+    "dur": "June 2026",
+    "desc": "Unlike her cousin Superman who was raised on Earth by loving parents, Kara Zor-El grew up on a chipped-off rock of Krypton, witnessing everyone around her die tragically. Hardened and accompanied by Krypto the Superdog, she embarks on an epic, interstellar revenge quest across the cosmos with an alien girl named Ruthye.",
+    "hero": "assets/images/supergirl_woman_of_tomorrow_landscape.jpg?v=20261120_v111_row7_fullcard",
+    "poster": "assets/images/supergirl_woman_of_tomorrow_poster.jpg?v=20261120_v111_row7_fullcard",
+    "genres": [
+      "Action",
+      "Sci-Fi",
+      "Superhero"
+    ],
+    "industry": "Hollywood Cinema",
+    "quality": "4K UHD",
+    "tmdbId": "1081003"
   },
   {
-      "key": "godzilla_minus_zero",
-      "title": "Godzilla Minus Zero",
-      "year": "2026",
-      "age": "PG-13",
-      "dur": "November 2026",
-      "desc": "Following the Academy Award-winning global triumph of Godzilla Minus One, visionary director Takashi Yamazaki returns with the next colossal chapter in the Toho kaiju saga. As postwar Japan strives to rebuild, a terrifying atomic terror re-emerges from the oceanic abyss with catastrophic destructive fury.",
-      "hero": "assets/images/godzilla_minus_zero_landscape.jpg?v=20261120_v111_row7_fullcard",
-      "poster": "assets/images/godzilla_minus_zero_poster.jpg?v=20261120_v111_row7_fullcard",
-      "genres": [
-          "Action",
-          "Sci-Fi",
-          "Drama"
-      ],
-      "industry": "International Cinema",
-      "quality": "4K UHD"
+    "key": "mandalorian_and_grogu",
+    "title": "Star Wars: The Mandalorian and Grogu",
+    "year": "2026",
+    "age": "PG-13",
+    "dur": "May 2026",
+    "desc": "The legendary Mandalorian bounty hunter Din Djarin and his Force-sensitive apprentice Grogu transition to the grand theatrical big screen. Partnering with the fledgling New Republic, they hunt Imperial remnants scheming in the dark corners of the outer rim galaxy to protect the fragile peace.",
+    "hero": "assets/images/mandalorian_and_grogu_landscape.jpg?v=20261120_v111_row7_fullcard",
+    "poster": "assets/images/mandalorian_and_grogu_poster.jpg?v=20261120_v111_row7_fullcard",
+    "genres": [
+      "Action",
+      "Sci-Fi",
+      "Adventure"
+    ],
+    "industry": "Hollywood Cinema",
+    "quality": "4K UHD",
+    "tmdbId": "1228710"
   },
   {
-      "key": "project_hail_mary",
-      "title": "Project Hail Mary",
-      "year": "2026",
-      "age": "PG-13",
-      "dur": "March 2026",
-      "desc": "Ryland Grace, a middle-school science teacher turned lone survivor of an interstellar desperate mission, awakens from a coma with amnesia light-years from Earth. As our sun dies from an alien microbe, Grace must combine scientific deduction and an extraordinary interspecies friendship with an alien named Rocky to save humanity.",
-      "hero": "assets/images/project_hail_mary_landscape.jpg?v=20261120_v111_row7_fullcard",
-      "poster": "assets/images/project_hail_mary_poster.jpg?v=20261120_v111_row7_fullcard",
-      "genres": [
-          "Sci-Fi",
-          "Adventure",
-          "Drama"
-      ],
-      "industry": "Hollywood Cinema",
-      "quality": "4K UHD"
+    "key": "godzilla_minus_zero",
+    "title": "Godzilla Minus Zero",
+    "year": "2026",
+    "age": "PG-13",
+    "dur": "November 2026",
+    "desc": "Following the Academy Award-winning global triumph of Godzilla Minus One, visionary director Takashi Yamazaki returns with the next colossal chapter in the Toho kaiju saga. As postwar Japan strives to rebuild, a terrifying atomic terror re-emerges from the oceanic abyss with catastrophic destructive fury.",
+    "hero": "assets/images/godzilla_minus_zero_landscape.jpg?v=20261120_v111_row7_fullcard",
+    "poster": "assets/images/godzilla_minus_zero_poster.jpg?v=20261120_v111_row7_fullcard",
+    "genres": [
+      "Action",
+      "Sci-Fi",
+      "Drama"
+    ],
+    "industry": "International Cinema",
+    "quality": "4K UHD",
+    "tmdbId": "1381071"
   },
-    {
+  {
+    "key": "project_hail_mary",
+    "title": "Project Hail Mary",
+    "year": "2026",
+    "age": "PG-13",
+    "dur": "March 2026",
+    "desc": "Ryland Grace, a middle-school science teacher turned lone survivor of an interstellar desperate mission, awakens from a coma with amnesia light-years from Earth. As our sun dies from an alien microbe, Grace must combine scientific deduction and an extraordinary interspecies friendship with an alien named Rocky to save humanity.",
+    "hero": "assets/images/project_hail_mary_landscape.jpg?v=20261120_v111_row7_fullcard",
+    "poster": "assets/images/project_hail_mary_poster.jpg?v=20261120_v111_row7_fullcard",
+    "genres": [
+      "Sci-Fi",
+      "Adventure",
+      "Drama"
+    ],
+    "industry": "Hollywood Cinema",
+    "quality": "4K UHD",
+    "tmdbId": "687163"
+  },
+  {
     "key": "hanuman_ansh",
     "title": "Hanuman Ansh",
     "year": "2026",
@@ -13132,9 +13241,14 @@ const sandflixCatalog = [
     "desc": "A grieving boy seeks God to meet his departed mother, and in finding the divine, learns to serve humanity through the eternal devotion and inspiration of Lord Hanuman. Starring Shobhinaw Satyaa, Vihaan Shedge, Chandan Anand, Purnima Tiwari, Anil Rastogi. Directed by Vishal Chaturvedi. Streamed in 4K UHD via Peachify.",
     "hero": "assets/images/hanuman_ansh_landscape.jpg?v=20261122_v113_recent_add",
     "poster": "assets/images/hanuman_ansh_poster.jpg?v=20261122_v113_recent_add",
-    "genres": ["Family", "Drama", "Devotional"],
+    "genres": [
+      "Family",
+      "Drama",
+      "Devotional"
+    ],
     "industry": "Indian Cinema",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1709391"
   },
   {
     "key": "kon_city",
@@ -13145,11 +13259,16 @@ const sandflixCatalog = [
     "desc": "Saravana, Mithra, Jacky, and Janaki are skilled con artists hiding out as an ordinary family in Multan. Facing unexpected threats and gripping twists, they plan the ultimate heist. Starring Arjun Das, Anna Ben, Yogi Babu, Vadivukarasi, Thambi Ramaiah. Directed by Harish Durairaj. Streamed in 4K UHD via Peachify.",
     "hero": "assets/images/kon_city_landscape.jpg?v=20261122_v113_recent_add",
     "poster": "assets/images/kon_city_poster.jpg?v=20261122_v113_recent_add",
-    "genres": ["Comedy", "Crime", "Drama"],
+    "genres": [
+      "Comedy",
+      "Crime",
+      "Drama"
+    ],
     "industry": "Indian Cinema",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1596008"
   },
-{
+  {
     "key": "baththa",
     "title": "Baththa",
     "year": "2026",
@@ -13158,9 +13277,14 @@ const sandflixCatalog = [
     "desc": "In 1986 Madras, a timid eight-year-old boy accidentally traps a feared gangster inside a deserted school toilet. As tension mounts and the hunt for the missing gangster intensifies, an unlikely bond and a chain of chaotic events reshape their lives. Starring Vijay Sethupathi, Sai Prithviraj, Lijomol Jose, and Sahasra Sree. Directed by Balaji Tharaneetharan. Streamed in 4K UHD via Peachify.",
     "hero": "assets/images/baththa_landscape.jpg?v=20261122_v112_new_trending",
     "poster": "assets/images/baththa_poster.jpg?v=20261122_v112_new_trending",
-    "genres": ["Action", "Comedy", "Drama"],
+    "genres": [
+      "Action",
+      "Comedy",
+      "Drama"
+    ],
     "industry": "Indian Cinema",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1515692"
   },
   {
     "key": "haiku",
@@ -13171,9 +13295,13 @@ const sandflixCatalog = [
     "desc": "A charismatic young man uses the delicate art of poetry to navigate the complex maze of modern romance and protect his fragile relationship against societal pressures. Starring Aegan, Sridevi Apalla, Femina George, and Adhirchi Arun. Directed by Yuvaraj Chinnasamy. Streamed in 4K UHD via Peachify.",
     "hero": "assets/images/haiku_landscape.jpg?v=20261122_v112_new_trending",
     "poster": "assets/images/haiku_poster.jpg?v=20261122_v112_new_trending",
-    "genres": ["Romance", "Comedy"],
+    "genres": [
+      "Romance",
+      "Comedy"
+    ],
     "industry": "Indian Cinema",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1593350"
   },
   {
     "key": "gdn",
@@ -13184,9 +13312,14 @@ const sandflixCatalog = [
     "desc": "The inspiring biopic of G.D. Naidu, the Edison of India, who overcame insurmountable challenges and defied a repressive colonial regime to create transformative inventions and industrial breakthroughs. Starring R. Madhavan, Priyamani, Sathyaraj, and Jayaram. Directed by Krishnakumar Ramakumar. Streamed in 4K UHD via Peachify.",
     "hero": "assets/images/gdn_landscape.jpg?v=20261122_v112_new_trending",
     "poster": "assets/images/gdn_poster.jpg?v=20261122_v112_new_trending",
-    "genres": ["Biopic", "Drama", "History"],
+    "genres": [
+      "Biopic",
+      "Drama",
+      "History"
+    ],
     "industry": "Indian Cinema",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1489543"
   },
   {
     "key": "movie_418",
@@ -13197,9 +13330,14 @@ const sandflixCatalog = [
     "desc": "Set in a medical college situated in a dread-stricken village, the gripping narrative confronts the rational science behind superstitions and the terrifying, superstitious truths lurking behind scientific reality. Starring Chaithra J Achar, Charan Lakkaraju, Preethi Pagadala, and Ramesh Indira. Directed by Kiran Nadagouda. Streamed in 4K UHD via Peachify.",
     "hero": "assets/images/movie_418_landscape.jpg?v=20261122_v112_new_trending",
     "poster": "assets/images/movie_418_poster.jpg?v=20261122_v112_new_trending",
-    "genres": ["Horror", "Mystery", "Thriller"],
+    "genres": [
+      "Horror",
+      "Mystery",
+      "Thriller"
+    ],
     "industry": "Indian Cinema",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1606527"
   },
   {
     "key": "steps",
@@ -13210,319 +13348,226 @@ const sandflixCatalog = [
     "desc": "After being blamed for disrupting the Royal Ball with a stolen magic wand, a misunderstood stepsister accidentally turns her world upside down and embarks on an unforgettable fantasy adventure to restore harmony. Starring the vocal talents of Ali Wong, Amanda Seyfried, Stephanie Hsu, and Nikki Glaser. Directed by Alyce Tzue. Streamed in 4K UHD via Peachify.",
     "hero": "assets/images/steps_landscape.jpg?v=20261122_v112_new_trending",
     "poster": "assets/images/steps_poster.jpg?v=20261122_v112_new_trending",
-    "genres": ["Animation", "Fantasy", "Comedy"],
+    "genres": [
+      "Animation",
+      "Fantasy",
+      "Comedy"
+    ],
     "industry": "Hollywood Cinema",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1595124"
   },
-{
-  "key": "drishyam_the_conclusion",
-  "title": "Drishyam: The Conclusion",
-  "year": "2026",
-  "age": "U/A 16+",
-  "dur": "2h 45m",
-  "desc": "Vijay Salgaonkar (Ajay Devgn) faces the ultimate reckoning in the electrifying final chapter of the iconic crime saga. As the past resurfaces and the law closes in, Vijay goes to unprecedented lengths to shield his family once and for all. Directed by Abhishek Pathak, starring Ajay Devgn, Tabu, Shriya Saran, Jaideep Ahlawat.",
-  "hero": "assets/images/drishyam_landscape.jpg",
-  "poster": "assets/images/drishyam_poster.jpg",
-  "genres": [
-    "Crime",
-    "Thriller",
-    "Drama"
-  ],
-  "industry": "Indian Cinema",
-  "quality": "4K UHD"
-},
-{
-  "key": "scene",
-  "title": "Scene",
-  "year": "2026",
-  "age": "U/A 16+",
-  "dur": "2h 25m",
-  "desc": "Inbaraj, a retired police officer, is forced back into duty when a chilling new case mirrors one he closed years ago. Teamed up with a chaotic and unpredictable squad, the investigation spirals into high-stakes twists and dark secrets. Starring Suriya, Nazriya Nazim & Naslen.",
-  "hero": "assets/images/movies/scene_landscape.jpg",
-  "poster": "assets/images/movies/scene_poster.jpg",
-  "genres": ["Crime", "Mystery", "Thriller"],
-  "industry": "Indian Cinema",
-  "quality": "4K UHD"
-},
-{
-  "key": "mission_impossible_final_reckoning",
-  "title": "Mission: Impossible – The Final Reckoning",
-  "year": "2025",
-  "age": "U/A 13+",
-  "dur": "2h 49m",
-  "desc": "Ethan Hunt (Tom Cruise) and the IMF team race against time across the globe in an explosive final showdown against The Entity, where every choice carries ultimate consequences.",
-  "hero": "assets/images/movies/mission_impossible_final_reckoning_landscape.jpg",
-  "poster": "assets/images/movies/mission_impossible_final_reckoning_poster.jpg",
-  "genres": ["Action", "Spy Thriller", "Adventure"],
-  "industry": "Hollywood Cinema",
-  "quality": "4K UHD"
-},
-{
-  "key": "ak47",
-  "title": "Aadarsha Kutumbam House No: 47 – AK47",
-  "year": "2026",
-  "age": "U/A 13+",
-  "dur": "2h 29m",
-  "desc": "Chittibabu (Venkatesh), a debt-ridden family man, hits a sudden ₹100 crore lottery jackpot and moves into a luxurious villa at House No. 47. But when a ruthless dacoit gang targets their new home, Chitti must unleash wit and courage to protect his family. Directed by Trivikram Srinivas, starring Venkatesh Daggubati & Srinidhi Shetty.",
-  "hero": "assets/images/ak47_landscape.jpg",
-  "poster": "assets/images/ak47_poster.jpg",
-  "genres": [
-    "Action",
-    "Comedy",
-    "Family Drama"
-  ],
-  "industry": "Indian Cinema",
-  "quality": "4K UHD"
-},
-{
-  "key": "daayra",
-  "title": "Daayra",
-  "year": "2026",
-  "age": "U/A 13+",
-  "dur": "2h 21m",
-  "desc": "Raman (Prithviraj Sukumaran), a seasoned police officer with a controversial record of staged encounters and harsh interrogations, finds himself locked in an intense psychological battle as Ajooni (Kareena Kapoor Khan) relentlessly challenges his methods at every step. Directed by Meghna Gulzar, produced by Junglee Pictures & Pen Studios. Streamed in 4K UHD via Peachify.",
-  "hero": "assets/images/daayra_landscape.jpg?v=20261120_v106_new_premieres",
-  "poster": "assets/images/daayra_poster.jpg?v=20261120_v106_new_premieres",
-  "genres": [
-    "Crime",
-    "Drama"
-  ],
-  "industry": "Indian Cinema",
-  "quality": "4K UHD"
-},
-{
-  "key": "vishwanath_and_sons",
-  "title": "Vishwanath & Sons",
-  "year": "2026",
-  "age": "U/A 13+",
-  "dur": "2h 41m",
-  "desc": "A heartwarming and gripping drama chronicling the legacy of a distinguished family firm. When unexpected corporate rivals and interpersonal tensions threaten everything their patriarch built, a devoted son steps forward to reclaim honor and justice. Starring Suriya, Mamitha Baiju, Raveena Tandon. Directed by Venky Atluri. Streamed in 4K UHD via Peachify.",
-  "hero": "assets/images/vishwanath_and_sons_landscape.jpg?v=20261120_v106_new_premieres",
-  "poster": "assets/images/vishwanath_and_sons_poster.jpg?v=20261120_v106_new_premieres",
-  "genres": [
-    "Drama",
-    "Romance",
-    "Comedy"
-  ],
-  "industry": "Indian Cinema",
-  "quality": "4K UHD"
-},
-{
-  "key": "gajab_raat",
-  "title": "Gajab Raat",
-  "year": "2026",
-  "age": "U/A 13+",
-  "dur": "2h 4m",
-  "desc": "A gripping nocturnal thriller where an unexpected chain of events plunges an ordinary town into a maze of crime, suspense, and dark revelations before sunrise. Starring Manoj Bajpayee, Divya Dutta, Akshay Oberoi, Saqib Saleem. Directed by Ritesh Shah. Streamed in 1080P HEVC via Peachify.",
-  "hero": "assets/images/gajab_raat_landscape.jpg?v=20261120_v106_new_premieres",
-  "poster": "assets/images/gajab_raat_poster.jpg?v=20261120_v106_new_premieres",
-  "genres": [
-    "Thriller",
-    "Crime"
-  ],
-  "industry": "Indian Cinema",
-  "quality": "1080P HEVC"
-},
-{
-  "key": "dilwali_diwali",
-  "title": "Dilwali Diwali",
-  "year": "2026",
-  "age": "U/A 13+",
-  "dur": "1h 1m",
-  "desc": "A lighthearted festive comedy exploring the chaotic, humorous, and emotional mishaps of a vibrant Indian family gathering for Diwali celebrations. Starring Mihir Ahuja, Manoj Pahwa, Neelu Kohli. Directed by Ritesh Menon. Streamed in 1080P HEVC via Peachify.",
-  "hero": "assets/images/dilwali_diwali_landscape.jpg?v=20261120_v106_new_premieres",
-  "poster": "assets/images/dilwali_diwali_poster.jpg?v=20261120_v106_new_premieres",
-  "genres": [
-    "Comedy"
-  ],
-  "industry": "Indian Cinema",
-  "quality": "1080P HEVC"
-},
-{
-  "key": "mahavatar_narsimha",
-  "title": "Mahavatar Narsimha",
-  "year": "2025",
-  "age": "U/A 13+",
-  "dur": "2h 11m",
-  "desc": "An epic animated cinematic saga portraying the divine avatar of Lord Vishnu\u2014Narasimha\u2014and his supreme manifestation to vanquish the demonic king Hiranyakashipu and protect his devout follower Prahlada. Directed by Ashwin Kumar. Streamed in 4K UHD via Peachify.",
-  "hero": "assets/images/mahavatar_narsimha_landscape.jpg?v=20261120_v106_new_premieres",
-  "poster": "assets/images/mahavatar_narsimha_poster.jpg?v=20261120_v106_new_premieres",
-  "genres": [
-    "Animation",
-    "Action",
-    "Fantasy",
-    "Drama"
-  ],
-  "industry": "Indian Cinema",
-  "quality": "4K UHD"
-},
-{
-  "key": "border_2",
-  "title": "Border 2",
-  "year": "2026",
-  "age": "U/A 13+",
-  "dur": "3h 21m",
-  "desc": "The grand military action sequel set against the backdrop of historical conflicts. A courageous battalion of Indian soldiers mounts an unyielding defense against overwhelming enemy forces, exemplifying ultimate valor, brotherhood, and patriotism. Starring Sunny Deol, Varun Dhawan, Diljit Dosanjh, Ahan Shetty. Directed by Anurag Singh. Streamed in 4K UHD via Peachify.",
-  "hero": "assets/images/border_2_landscape.jpg?v=20261120_v106_new_premieres",
-  "poster": "assets/images/border_2_poster.jpg?v=20261120_v106_new_premieres",
-  "genres": [
-    "Action",
-    "Drama",
-    "War"
-  ],
-  "industry": "Indian Cinema",
-  "quality": "4K UHD"
-},
-{
-  "key": "ikkis",
-  "title": "Ikkis",
-  "year": "2026",
-  "age": "U/A 13+",
-  "dur": "2h 28m",
-  "desc": "A deeply moving biographical war drama recounting the extraordinary bravery and sacrifice of Second Lieutenant Arun Khetarpal PVC, who fought heroically during the Battle of Basantar at the age of twenty-one. Starring Dharmendra, Jaideep Ahlawat, Agastya Nanda. Directed by Sriram Raghavan. Streamed in 1080P HEVC via Peachify.",
-  "hero": "assets/images/ikkis_landscape.jpg?v=20261120_v106_new_premieres",
-  "poster": "assets/images/ikkis_poster.jpg?v=20261120_v106_new_premieres",
-  "genres": [
-    "History",
-    "War",
-    "Drama"
-  ],
-  "industry": "Indian Cinema",
-  "quality": "1080P HEVC"
-},
-{
-  "key": "guarding_stars",
-  "title": "Guarding Stars",
-  "year": "2026",
-  "age": "U/A 13+",
-  "dur": "1h 49m",
-  "desc": "An engaging romantic comedy following a high-profile bodyguard tasked with protecting an eccentric international music star, only to find unexpected affection blossoming amidst chaos and spotlights. Starring Leighton Meester, Jared Padalecki, Andie MacDowell. Directed by Elizabeth Allen Rosenbaum. Streamed in 4K UHD via Peachify.",
-  "hero": "assets/images/guarding_stars_landscape.jpg?v=20261120_v106_new_premieres",
-  "poster": "assets/images/guarding_stars_poster.jpg?v=20261120_v106_new_premieres",
-  "genres": [
-    "Romance",
-    "Comedy"
-  ],
-  "industry": "Hollywood",
-  "quality": "4K UHD"
-}
-,
   {
-    "key": "baththa",
-    "title": "Baththa",
+    "key": "drishyam_the_conclusion",
+    "title": "Drishyam: The Conclusion",
+    "year": "2026",
+    "age": "U/A 16+",
+    "dur": "2h 45m",
+    "desc": "Vijay Salgaonkar (Ajay Devgn) faces the ultimate reckoning in the electrifying final chapter of the iconic crime saga. As the past resurfaces and the law closes in, Vijay goes to unprecedented lengths to shield his family once and for all. Directed by Abhishek Pathak, starring Ajay Devgn, Tabu, Shriya Saran, Jaideep Ahlawat.",
+    "hero": "assets/images/drishyam_landscape.jpg",
+    "poster": "assets/images/drishyam_poster.jpg",
+    "genres": [
+      "Crime",
+      "Thriller",
+      "Drama"
+    ],
+    "industry": "Indian Cinema",
+    "quality": "4K UHD",
+    "tmdbId": "1269325"
+  },
+  {
+    "key": "scene",
+    "title": "Scene",
+    "year": "2026",
+    "age": "U/A 16+",
+    "dur": "2h 25m",
+    "desc": "Inbaraj, a retired police officer, is forced back into duty when a chilling new case mirrors one he closed years ago. Teamed up with a chaotic and unpredictable squad, the investigation spirals into high-stakes twists and dark secrets. Starring Suriya, Nazriya Nazim & Naslen.",
+    "hero": "assets/images/movies/scene_landscape.jpg",
+    "poster": "assets/images/movies/scene_poster.jpg",
+    "genres": [
+      "Crime",
+      "Mystery",
+      "Thriller"
+    ],
+    "industry": "Indian Cinema",
+    "quality": "4K UHD",
+    "tmdbId": "1402181"
+  },
+  {
+    "key": "mission_impossible_final_reckoning",
+    "title": "Mission: Impossible – The Final Reckoning",
+    "year": "2025",
+    "age": "U/A 13+",
+    "dur": "2h 49m",
+    "desc": "Ethan Hunt (Tom Cruise) and the IMF team race against time across the globe in an explosive final showdown against The Entity, where every choice carries ultimate consequences.",
+    "hero": "assets/images/movies/mission_impossible_final_reckoning_landscape.jpg",
+    "poster": "assets/images/movies/mission_impossible_final_reckoning_poster.jpg",
+    "genres": [
+      "Action",
+      "Spy Thriller",
+      "Adventure"
+    ],
+    "industry": "Hollywood Cinema",
+    "quality": "4K UHD",
+    "tmdbId": "575265"
+  },
+  {
+    "key": "ak47",
+    "title": "Aadarsha Kutumbam House No: 47 – AK47",
     "year": "2026",
     "age": "U/A 13+",
-    "dur": "2h 15m",
-    "desc": "In 1986 Madras, a timid eight-year-old boy accidentally traps a feared gangster inside a deserted school toilet. As tension mounts and the hunt for the missing gangster intensifies, an unlikely bond and a chain of chaotic events reshape their lives. Starring Vijay Sethupathi, Sai Prithviraj, Lijomol Jose, and Sahasra Sree. Directed by Balaji Tharaneetharan. Streamed in 4K UHD via Peachify.",
-    "hero": "assets/images/baththa_landscape.jpg",
-    "poster": "assets/images/baththa_poster.jpg",
+    "dur": "2h 29m",
+    "desc": "Chittibabu (Venkatesh), a debt-ridden family man, hits a sudden ₹100 crore lottery jackpot and moves into a luxurious villa at House No. 47. But when a ruthless dacoit gang targets their new home, Chitti must unleash wit and courage to protect his family. Directed by Trivikram Srinivas, starring Venkatesh Daggubati & Srinidhi Shetty.",
+    "hero": "assets/images/ak47_landscape.jpg",
+    "poster": "assets/images/ak47_poster.jpg",
     "genres": [
       "Action",
       "Comedy",
-      "Drama"
-    ],
-    "industry": "South Indian",
-    "quality": "4K UHD"
-  },
-  {
-    "key": "haiku",
-    "title": "Haiku",
-    "year": "2026",
-    "age": "U/A 13+",
-    "dur": "2h 10m",
-    "desc": "A charismatic young man uses the delicate art of poetry to navigate the complex maze of modern romance and protect his fragile relationship against societal pressures. Starring Aegan, Sridevi Apalla, Femina George, and Adhirchi Arun. Directed by Yuvaraj Chinnasamy. Streamed in 4K UHD via Peachify.",
-    "hero": "assets/images/haiku_landscape.jpg",
-    "poster": "assets/images/haiku_poster.jpg",
-    "genres": [
-      "Romance",
-      "Drama",
-      "Comedy"
-    ],
-    "industry": "South Indian",
-    "quality": "4K UHD"
-  },
-  {
-    "key": "gdn",
-    "title": "G.D.N",
-    "year": "2026",
-    "age": "U/A 13+",
-    "dur": "2h 20m",
-    "desc": "Biographical drama chronicling the astonishing life and revolutionary inventions of G.D. Naidu, celebrated as the Edison of India. Starring Jayam Ravi, directed by Vignesh Shivan. Streamed in 4K UHD via Peachify.",
-    "hero": "assets/images/gdn_landscape.jpg",
-    "poster": "assets/images/gdn_poster.jpg",
-    "genres": [
-      "Drama",
-      "History"
-    ],
-    "industry": "South Indian",
-    "quality": "4K UHD"
-  },
-  {
-    "key": "movie_418",
-    "title": "418",
-    "year": "2026",
-    "age": "A 18+",
-    "dur": "2h 05m",
-    "desc": "A tense atmospheric psychological survival thriller set during an unprecedented subterranean containment protocol. Streamed in 4K UHD via Peachify.",
-    "hero": "assets/images/418_landscape.jpg",
-    "poster": "assets/images/418_poster.jpg",
-    "genres": [
-      "Thriller",
-      "Mystery",
-      "Sci-Fi"
-    ],
-    "industry": "South Indian",
-    "quality": "4K UHD"
-  },
-  {
-    "key": "steps",
-    "title": "Steps",
-    "year": "2026",
-    "age": "U/A 13+",
-    "dur": "1h 55m",
-    "desc": "An uplifting and emotional musical sports drama depicting an ambitious underdog dancer from humble origins rising through high-stakes street battles. Streamed in 4K UHD via Peachify.",
-    "hero": "assets/images/steps_landscape.jpg",
-    "poster": "assets/images/steps_poster.jpg",
-    "genres": [
-      "Drama",
-      "Music"
-    ],
-    "industry": "South Indian",
-    "quality": "4K UHD"
-  },
-  {
-    "key": "hanuman_ansh",
-    "title": "Hanuman Ansh",
-    "year": "2026",
-    "age": "U/A 7+",
-    "dur": "2h 10m",
-    "desc": "A grieving boy seeks God to meet his departed mother, and in finding the divine, learns to serve humanity through the eternal devotion and inspiration of Lord Hanuman. Starring Shobhinaw Satyaa, Vihaan Shedge, Chandan Anand, Purnima Tiwari, Anil Rastogi. Directed by Vishal Chaturvedi. Streamed in 4K UHD via Peachify.",
-    "hero": "assets/images/hanuman_ansh_landscape.jpg",
-    "poster": "assets/images/hanuman_ansh_poster.jpg",
-    "genres": [
-      "Drama",
-      "Action",
-      "Family"
+      "Family Drama"
     ],
     "industry": "Indian Cinema",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1496785"
   },
   {
-    "key": "kon_city",
-    "title": "KON City",
+    "key": "daayra",
+    "title": "Daayra",
     "year": "2026",
     "age": "U/A 13+",
-    "dur": "2h 20m",
-    "desc": "Saravana, Mithra, Jacky, and Janaki are skilled con artists hiding out as an ordinary family in Multan. Facing unexpected threats and gripping twists, they plan the ultimate heist. Starring Arjun Das, Anna Ben, Yogi Babu, Vadivukarasi, Thambi Ramaiah. Directed by Harish Durairaj. Streamed in 4K UHD via Peachify.",
-    "hero": "assets/images/kon_city_landscape.jpg",
-    "poster": "assets/images/kon_city_poster.jpg",
+    "dur": "2h 21m",
+    "desc": "Raman (Prithviraj Sukumaran), a seasoned police officer with a controversial record of staged encounters and harsh interrogations, finds himself locked in an intense psychological battle as Ajooni (Kareena Kapoor Khan) relentlessly challenges his methods at every step. Directed by Meghna Gulzar, produced by Junglee Pictures & Pen Studios. Streamed in 4K UHD via Peachify.",
+    "hero": "assets/images/daayra_landscape.jpg?v=20261120_v106_new_premieres",
+    "poster": "assets/images/daayra_poster.jpg?v=20261120_v106_new_premieres",
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "industry": "Indian Cinema",
+    "quality": "4K UHD",
+    "tmdbId": "1215889"
+  },
+  {
+    "key": "vishwanath_and_sons",
+    "title": "Vishwanath & Sons",
+    "year": "2026",
+    "age": "U/A 13+",
+    "dur": "2h 41m",
+    "desc": "A heartwarming and gripping drama chronicling the legacy of a distinguished family firm. When unexpected corporate rivals and interpersonal tensions threaten everything their patriarch built, a devoted son steps forward to reclaim honor and justice. Starring Suriya, Mamitha Baiju, Raveena Tandon. Directed by Venky Atluri. Streamed in 4K UHD via Peachify.",
+    "hero": "assets/images/vishwanath_and_sons_landscape.jpg?v=20261120_v106_new_premieres",
+    "poster": "assets/images/vishwanath_and_sons_poster.jpg?v=20261120_v106_new_premieres",
+    "genres": [
+      "Drama",
+      "Romance",
+      "Comedy"
+    ],
+    "industry": "Indian Cinema",
+    "quality": "4K UHD",
+    "tmdbId": "1408162"
+  },
+  {
+    "key": "gajab_raat",
+    "title": "Gajab Raat",
+    "year": "2026",
+    "age": "U/A 13+",
+    "dur": "2h 4m",
+    "desc": "A gripping nocturnal thriller where an unexpected chain of events plunges an ordinary town into a maze of crime, suspense, and dark revelations before sunrise. Starring Manoj Bajpayee, Divya Dutta, Akshay Oberoi, Saqib Saleem. Directed by Ritesh Shah. Streamed in 1080P HEVC via Peachify.",
+    "hero": "assets/images/gajab_raat_landscape.jpg?v=20261120_v106_new_premieres",
+    "poster": "assets/images/gajab_raat_poster.jpg?v=20261120_v106_new_premieres",
+    "genres": [
+      "Thriller",
+      "Crime"
+    ],
+    "industry": "Indian Cinema",
+    "quality": "1080P HEVC",
+    "tmdbId": "1453407"
+  },
+  {
+    "key": "dilwali_diwali",
+    "title": "Dilwali Diwali",
+    "year": "2026",
+    "age": "U/A 13+",
+    "dur": "1h 1m",
+    "desc": "A lighthearted festive comedy exploring the chaotic, humorous, and emotional mishaps of a vibrant Indian family gathering for Diwali celebrations. Starring Mihir Ahuja, Manoj Pahwa, Neelu Kohli. Directed by Ritesh Menon. Streamed in 1080P HEVC via Peachify.",
+    "hero": "assets/images/dilwali_diwali_landscape.jpg?v=20261120_v106_new_premieres",
+    "poster": "assets/images/dilwali_diwali_poster.jpg?v=20261120_v106_new_premieres",
+    "genres": [
+      "Comedy"
+    ],
+    "industry": "Indian Cinema",
+    "quality": "1080P HEVC",
+    "tmdbId": "1810711"
+  },
+  {
+    "key": "mahavatar_narsimha",
+    "title": "Mahavatar Narsimha",
+    "year": "2025",
+    "age": "U/A 13+",
+    "dur": "2h 11m",
+    "desc": "An epic animated cinematic saga portraying the divine avatar of Lord Vishnu—Narasimha—and his supreme manifestation to vanquish the demonic king Hiranyakashipu and protect his devout follower Prahlada. Directed by Ashwin Kumar. Streamed in 4K UHD via Peachify.",
+    "hero": "assets/images/mahavatar_narsimha_landscape.jpg?v=20261120_v106_new_premieres",
+    "poster": "assets/images/mahavatar_narsimha_poster.jpg?v=20261120_v106_new_premieres",
+    "genres": [
+      "Animation",
+      "Action",
+      "Fantasy",
+      "Drama"
+    ],
+    "industry": "Indian Cinema",
+    "quality": "4K UHD",
+    "tmdbId": "1383072"
+  },
+  {
+    "key": "border_2",
+    "title": "Border 2",
+    "year": "2026",
+    "age": "U/A 13+",
+    "dur": "3h 21m",
+    "desc": "The grand military action sequel set against the backdrop of historical conflicts. A courageous battalion of Indian soldiers mounts an unyielding defense against overwhelming enemy forces, exemplifying ultimate valor, brotherhood, and patriotism. Starring Sunny Deol, Varun Dhawan, Diljit Dosanjh, Ahan Shetty. Directed by Anurag Singh. Streamed in 4K UHD via Peachify.",
+    "hero": "assets/images/border_2_landscape.jpg?v=20261120_v106_new_premieres",
+    "poster": "assets/images/border_2_poster.jpg?v=20261120_v106_new_premieres",
     "genres": [
       "Action",
-      "Crime",
-      "Thriller"
+      "Drama",
+      "War"
     ],
-    "industry": "South Indian",
-    "quality": "4K UHD"
+    "industry": "Indian Cinema",
+    "quality": "4K UHD",
+    "tmdbId": "1213898"
+  },
+  {
+    "key": "ikkis",
+    "title": "Ikkis",
+    "year": "2026",
+    "age": "U/A 13+",
+    "dur": "2h 28m",
+    "desc": "A deeply moving biographical war drama recounting the extraordinary bravery and sacrifice of Second Lieutenant Arun Khetarpal PVC, who fought heroically during the Battle of Basantar at the age of twenty-one. Starring Dharmendra, Jaideep Ahlawat, Agastya Nanda. Directed by Sriram Raghavan. Streamed in 1080P HEVC via Peachify.",
+    "hero": "assets/images/ikkis_landscape.jpg?v=20261120_v106_new_premieres",
+    "poster": "assets/images/ikkis_poster.jpg?v=20261120_v106_new_premieres",
+    "genres": [
+      "History",
+      "War",
+      "Drama"
+    ],
+    "industry": "Indian Cinema",
+    "quality": "1080P HEVC",
+    "tmdbId": "1196946"
+  },
+  {
+    "key": "guarding_stars",
+    "title": "Guarding Stars",
+    "year": "2026",
+    "age": "U/A 13+",
+    "dur": "1h 49m",
+    "desc": "An engaging romantic comedy following a high-profile bodyguard tasked with protecting an eccentric international music star, only to find unexpected affection blossoming amidst chaos and spotlights. Starring Leighton Meester, Jared Padalecki, Andie MacDowell. Directed by Elizabeth Allen Rosenbaum. Streamed in 4K UHD via Peachify.",
+    "hero": "assets/images/guarding_stars_landscape.jpg?v=20261120_v106_new_premieres",
+    "poster": "assets/images/guarding_stars_poster.jpg?v=20261120_v106_new_premieres",
+    "genres": [
+      "Romance",
+      "Comedy"
+    ],
+    "industry": "Hollywood",
+    "quality": "4K UHD",
+    "tmdbId": "1551025"
   },
   {
     "key": "verity",
@@ -13539,7 +13584,8 @@ const sandflixCatalog = [
       "Drama"
     ],
     "industry": "Hollywood",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1283515"
   },
   {
     "key": "devil_wears_prada_2",
@@ -13555,25 +13601,8 @@ const sandflixCatalog = [
       "Drama"
     ],
     "industry": "Hollywood",
-    "quality": "4K UHD"
-  },
-  {
-    "key": "minions_monsters",
-    "title": "Minions & Monsters",
-    "year": "2026",
-    "age": "U",
-    "dur": "1h 30m",
-    "desc": "This is the rambunctious, ridiculous and totally true story of how the Minions conquered Hollywood, became movie stars, lost everything, unleashed monsters onto the world and then banded together to try and save the planet from the mayhem they had just created. Starring Pierre Coffin, Trey Parker, Christoph Waltz, Allison Janney. Directed by Pierre Coffin. Streamed in 4K UHD via Peachify.",
-    "hero": "assets/images/minions_monsters_landscape.jpg",
-    "poster": "assets/images/minions_monsters_poster.jpg",
-    "genres": [
-      "Animation",
-      "Adventure",
-      "Comedy",
-      "Family"
-    ],
-    "industry": "Hollywood",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1314481"
   },
   {
     "key": "obsession",
@@ -13589,24 +13618,8 @@ const sandflixCatalog = [
       "Thriller"
     ],
     "industry": "Hollywood",
-    "quality": "4K UHD"
-  },
-  {
-    "key": "resident_evil_2026",
-    "title": "Resident Evil",
-    "year": "2026",
-    "age": "A 18+",
-    "dur": "1h 55m",
-    "desc": "Medical courier Bryan unwittingly finds himself fighting for survival as one fateful delivery thrusts him into a nightmarish zombie outbreak. Starring Austin Abrams, Paul Walter Hauser, Kali Reis, Zach Cherry. Directed by Zach Cregger. Streamed in 4K UHD via Peachify.",
-    "hero": "assets/images/resident_evil_2026_landscape.jpg",
-    "poster": "assets/images/resident_evil_2026_poster.jpg",
-    "genres": [
-      "Horror",
-      "Sci-Fi",
-      "Action"
-    ],
-    "industry": "Hollywood",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1339713"
   },
   {
     "key": "backrooms",
@@ -13623,24 +13636,8 @@ const sandflixCatalog = [
       "Sci-Fi"
     ],
     "industry": "Hollywood",
-    "quality": "4K UHD"
-  },
-  {
-    "key": "mandalorian_and_grogu",
-    "title": "The Mandalorian and Grogu",
-    "year": "2026",
-    "age": "U/A 13+",
-    "dur": "2h 15m",
-    "desc": "The evil Empire has fallen, and Imperial warlords remain scattered throughout the galaxy. Din Djarin and his young apprentice Grogu must navigate perilous missions across the Outer Rim. Starring Pedro Pascal, Jeremy Allen White, Sigourney Weaver. Directed by Jon Favreau. Streamed in 4K UHD via Peachify.",
-    "hero": "assets/images/mandalorian_and_grogu_landscape.jpg",
-    "poster": "assets/images/mandalorian_and_grogu_poster.jpg",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Sci-Fi"
-    ],
-    "industry": "Hollywood",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1083381"
   },
   {
     "key": "moana",
@@ -13658,39 +13655,8 @@ const sandflixCatalog = [
       "Comedy"
     ],
     "industry": "Hollywood",
-    "quality": "4K UHD"
-  },
-  {
-    "key": "disclosure_day",
-    "title": "Disclosure Day",
-    "year": "2026",
-    "age": "U/A 13+",
-    "dur": "2h 26m",
-    "desc": "A cybersecurity expert becomes a whistleblower after uncovering secrets about aliens, putting him on the run from a corporation. Meanwhile, a meteorologist experiencing strange phenomena joins forces with him to prove there's life beyond our understanding. Starring Emily Blunt, Josh O'Connor, Colin Firth, Eve Hewson. Directed by Steven Spielberg. Streamed in 4K UHD via Peachify.",
-    "hero": "assets/images/disclosure_day_landscape.jpg",
-    "poster": "assets/images/disclosure_day_poster.jpg",
-    "genres": [
-      "Sci-Fi",
-      "Thriller"
-    ],
-    "industry": "Hollywood",
-    "quality": "4K UHD"
-  },
-  {
-    "key": "wuthering_heights",
-    "title": "Wuthering Heights",
-    "year": "2026",
-    "age": "A 18+",
-    "dur": "2h 16m",
-    "desc": "Tragedy strikes when Heathcliff falls in love with Catherine Earnshaw, a woman from a wealthy family in 18th-century England. Starring Margot Robbie, Jacob Elordi, Hong Chau, Shazad Latif. Directed by Emerald Fennell. Streamed in 4K UHD via Peachify.",
-    "hero": "assets/images/wuthering_heights_landscape.jpg",
-    "poster": "assets/images/wuthering_heights_poster.jpg",
-    "genres": [
-      "Romance",
-      "Drama"
-    ],
-    "industry": "Hollywood",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1108427"
   },
   {
     "key": "scream_7",
@@ -13707,7 +13673,8 @@ const sandflixCatalog = [
       "Crime"
     ],
     "industry": "Hollywood",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1159559"
   },
   {
     "key": "man_with_the_bag",
@@ -13718,9 +13685,13 @@ const sandflixCatalog = [
     "desc": "Santa teams up with a former thief to pull off the greatest heist of his life and save Christmas. Starring Arnold Schwarzenegger, Alan Ritchson, Awkwafina. Streamed in 4K UHD via Peachify.",
     "hero": "assets/images/man_with_the_bag_landscape.jpg?v=20261128_v184",
     "poster": "assets/images/man_with_the_bag_landscape.jpg?v=20261128_v184",
-    "genres": ["Action", "Comedies"],
+    "genres": [
+      "Action",
+      "Comedies"
+    ],
     "industry": "Hollywood",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1137888"
   },
   {
     "key": "violent_night_2",
@@ -13731,9 +13702,14 @@ const sandflixCatalog = [
     "desc": "Santa Claus returns for another brutal holiday showdown. Starring David Harbour and Kristen Bell. Streamed in 4K UHD via Peachify.",
     "hero": "assets/images/violent_night_2_landscape.jpg?v=20261128_v184",
     "poster": "assets/images/violent_night_2_landscape.jpg?v=20261128_v184",
-    "genres": ["Action", "Thrillers", "Comedies"],
+    "genres": [
+      "Action",
+      "Thrillers",
+      "Comedies"
+    ],
     "industry": "Hollywood",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1078446"
   },
   {
     "key": "jumanji_open_world",
@@ -13744,9 +13720,14 @@ const sandflixCatalog = [
     "desc": "The Jumanji crew enters a sprawling new open-world realm. Streamed in 4K UHD via Peachify.",
     "hero": "assets/images/jumanji_open_world_landscape.jpg?v=20261128_v184",
     "poster": "assets/images/jumanji_open_world_landscape.jpg?v=20261128_v184",
-    "genres": ["Action", "Comedies", "Fantasy"],
+    "genres": [
+      "Action",
+      "Comedies",
+      "Fantasy"
+    ],
     "industry": "Hollywood",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1260649"
   },
   {
     "key": "avengers_doomsday",
@@ -13757,9 +13738,13 @@ const sandflixCatalog = [
     "desc": "Earth's Mightiest Heroes unite across the multiverse to face Victor Von Doom. Directed by the Russo Brothers. Streamed in 4K UHD via Peachify.",
     "hero": "assets/images/avengers_doomsday_landscape.jpg?v=20261128_v184",
     "poster": "assets/images/avengers_doomsday_landscape.jpg?v=20261128_v184",
-    "genres": ["Action", "Sci-Fi"],
+    "genres": [
+      "Action",
+      "Sci-Fi"
+    ],
     "industry": "Hollywood",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1003596"
   },
   {
     "key": "dune_part_three",
@@ -13770,9 +13755,13 @@ const sandflixCatalog = [
     "desc": "Denis Villeneuve concludes the Arrakis saga starring Timothée Chalamet and Zendaya. Streamed in 4K UHD via Peachify.",
     "hero": "assets/images/dune_part_three_landscape.jpg?v=20261128_v184",
     "poster": "assets/images/dune_part_three_landscape.jpg?v=20261128_v184",
-    "genres": ["Sci-Fi", "Dramas"],
+    "genres": [
+      "Sci-Fi",
+      "Dramas"
+    ],
     "industry": "Hollywood",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1170608"
   },
   {
     "key": "angry_birds_3",
@@ -13783,9 +13772,14 @@ const sandflixCatalog = [
     "desc": "Red, Chuck, and Bomb embark on a brand-new animated family adventure. Streamed in 4K UHD via Peachify.",
     "hero": "assets/images/angry_birds_3_landscape.jpg?v=20261128_v184",
     "poster": "assets/images/angry_birds_3_landscape.jpg?v=20261128_v184",
-    "genres": ["Anime", "Children & Family", "Comedies"],
+    "genres": [
+      "Anime",
+      "Children & Family",
+      "Comedies"
+    ],
     "industry": "Hollywood",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1300926"
   },
   {
     "key": "artificial",
@@ -13796,9 +13790,13 @@ const sandflixCatalog = [
     "desc": "A gripping tech drama directed by Luca Guadagnino starring Andrew Garfield. Streamed in 4K UHD via Peachify.",
     "hero": "assets/images/artificial_landscape.jpg?v=20261128_v184",
     "poster": "assets/images/artificial_landscape.jpg?v=20261128_v184",
-    "genres": ["Dramas", "Thrillers"],
+    "genres": [
+      "Dramas",
+      "Thrillers"
+    ],
     "industry": "Hollywood",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1492198"
   },
   {
     "key": "mr_irrelevant",
@@ -13809,11 +13807,1130 @@ const sandflixCatalog = [
     "desc": "The inspiring underdog sports drama starring David Corenswet. Streamed in 4K UHD via Peachify.",
     "hero": "assets/images/mr_irrelevant_landscape.jpg?v=20261128_v184",
     "poster": "assets/images/mr_irrelevant_landscape.jpg?v=20261128_v184",
-    "genres": ["Sports", "Dramas"],
+    "genres": [
+      "Sports",
+      "Dramas"
+    ],
     "industry": "Hollywood",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1372443"
+  },
+  {
+    "key": "dogs_christmas",
+    "title": "A Dog's Perfect Christmas",
+    "year": "2026",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "A Dog's Perfect Christmas (2026) — Holiday, Family Comedy, Drama. Streamed in 1080P HEVC on Sandflix.",
+    "hero": "assets/images/dogs_christmas_landscape.jpg",
+    "poster": "assets/images/dogs_christmas_landscape.jpg",
+    "genres": [
+      "Holiday",
+      "Family Comedy",
+      "Drama"
+    ],
+    "industry": "Hollywood",
+    "quality": "1080P HEVC",
+    "tmdbId": "1570488"
+  },
+  {
+    "key": "dont_trouble",
+    "title": "Don't Trouble the Trouble",
+    "year": "2026",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Don't Trouble the Trouble (2026) — Fantasy Comedy, Drama, Magic Adventure. Streamed in 1080P HEVC on Sandflix.",
+    "hero": "assets/images/dont_trouble_landscape.jpg",
+    "poster": "assets/images/dont_trouble_landscape.jpg",
+    "genres": [
+      "Fantasy Comedy",
+      "Drama",
+      "Magic Adventure"
+    ],
+    "industry": "Hollywood",
+    "quality": "1080P HEVC",
+    "tmdbId": "1261763"
+  },
+  {
+    "key": "ramayana_rise_of_a_legend",
+    "title": "Ramayana: Rise of a Legend",
+    "year": "2026",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Ramayana: Rise of a Legend (2026) — Mythology, Epic, Action. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies/ramayana_rise_of_a_legend_landscape.jpg",
+    "poster": "assets/images/movies/ramayana_rise_of_a_legend_poster.jpg",
+    "genres": [
+      "Mythology",
+      "Epic",
+      "Action"
+    ],
+    "industry": "Indian Cinema",
+    "quality": "4K UHD",
+    "tmdbId": "656908"
+  },
+  {
+    "key": "mookuthi_amman_2",
+    "title": "Mookuthi Amman 2",
+    "year": "2026",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Mookuthi Amman 2 (2026) — Fantasy, Comedy, Devotional. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies/mookuthi_amman_2_landscape.jpg",
+    "poster": "assets/images/movies/mookuthi_amman_2_poster.jpg",
+    "genres": [
+      "Fantasy",
+      "Comedy",
+      "Devotional"
+    ],
+    "industry": "South Indian",
+    "quality": "4K UHD",
+    "tmdbId": "1327835"
+  },
+  {
+    "key": "om_chapter_1_udhiram",
+    "title": "OM: Chapter 1 – Udhiram",
+    "year": "2026",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "OM: Chapter 1 – Udhiram (2026) — Action, Spy Thriller, Dhanush. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies/om_chapter_1_udhiram_landscape.jpg",
+    "poster": "assets/images/movies/om_chapter_1_udhiram_poster.jpg",
+    "genres": [
+      "Action",
+      "Spy Thriller",
+      "Dhanush"
+    ],
+    "industry": "South Indian",
+    "quality": "4K UHD",
+    "tmdbId": "1384528"
+  },
+  {
+    "key": "mysaa",
+    "title": "Mysaa",
+    "year": "2026",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Mysaa (2026) — Action, Drama, Rashmika Mandanna. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies/mysaa_landscape.jpg",
+    "poster": "assets/images/movies/mysaa_poster.jpg",
+    "genres": [
+      "Action",
+      "Drama",
+      "Rashmika Mandanna"
+    ],
+    "industry": "South Indian",
+    "quality": "4K UHD",
+    "tmdbId": "1504630"
+  },
+  {
+    "key": "gunmaaster_g9",
+    "title": "Gunmaaster G9",
+    "year": "2026",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Gunmaaster G9 (2026) — Action, Thriller, Emraan Hashmi. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies/gunmaaster_g9_landscape.jpg",
+    "poster": "assets/images/movies/gunmaaster_g9_poster.jpg",
+    "genres": [
+      "Action",
+      "Thriller",
+      "Emraan Hashmi"
+    ],
+    "industry": "Indian Cinema",
+    "quality": "4K UHD",
+    "tmdbId": "1510775"
+  },
+  {
+    "key": "mirzapur_the_movie",
+    "title": "Mirzapur: The Movie",
+    "year": "2026",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Mirzapur: The Movie (2026) — Crime, Action, Thriller. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies/mirzapur_the_movie_landscape.jpg",
+    "poster": "assets/images/movies/mirzapur_the_movie_poster.jpg",
+    "genres": [
+      "Crime",
+      "Action",
+      "Thriller"
+    ],
+    "industry": "Indian Cinema",
+    "quality": "4K UHD",
+    "tmdbId": "1378537"
+  },
+  {
+    "key": "bharat_desh_hai_mera",
+    "title": "Bharat Desh Hai Mera",
+    "year": "2026",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Bharat Desh Hai Mera (2026) — Drama, Patriotic, Hindi. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies/bharat_desh_hai_mera_landscape.jpg",
+    "poster": "assets/images/movies/bharat_desh_hai_mera_poster.jpg",
+    "genres": [
+      "Drama",
+      "Patriotic",
+      "Hindi"
+    ],
+    "industry": "Indian Cinema",
+    "quality": "4K UHD",
+    "tmdbId": "1774411"
+  },
+  {
+    "key": "yeh_prem_mol_liya",
+    "title": "Yeh Prem Mol Liya",
+    "year": "2026",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Yeh Prem Mol Liya (2026) — Romance, Drama, Hindi. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies/yeh_prem_mol_liya_landscape.jpg",
+    "poster": "assets/images/movies/yeh_prem_mol_liya_poster.jpg",
+    "genres": [
+      "Romance",
+      "Drama",
+      "Hindi"
+    ],
+    "industry": "Indian Cinema",
+    "quality": "4K UHD",
+    "tmdbId": "1209723"
+  },
+  {
+    "key": "hunger_games_sunrise",
+    "title": "The Hunger Games: Sunrise on the Reaping",
+    "year": "2026",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "The Hunger Games: Sunrise on the Reaping (2026) — Sci-Fi, Action, Adventure. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies/hunger_games_sunrise_landscape.jpg",
+    "poster": "assets/images/movies/hunger_games_sunrise_poster.jpg",
+    "genres": [
+      "Sci-Fi",
+      "Action",
+      "Adventure"
+    ],
+    "industry": "Hollywood",
+    "quality": "4K UHD",
+    "tmdbId": "1300968"
+  },
+  {
+    "key": "social_reckoning",
+    "title": "The Social Reckoning",
+    "year": "2026",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "The Social Reckoning (2026) — Drama, Biography, Thriller. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies/social_reckoning_landscape.jpg",
+    "poster": "assets/images/movies/social_reckoning_poster.jpg",
+    "genres": [
+      "Drama",
+      "Biography",
+      "Thriller"
+    ],
+    "industry": "Hollywood",
+    "quality": "4K UHD",
+    "tmdbId": "1281331"
+  },
+  {
+    "key": "cat_in_the_hat",
+    "title": "The Cat in the Hat",
+    "year": "2026",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "The Cat in the Hat (2026) — Animation, Family, Comedy. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies/cat_in_the_hat_landscape.png",
+    "poster": "assets/images/movies/cat_in_the_hat_poster.png",
+    "genres": [
+      "Animation",
+      "Family",
+      "Comedy"
+    ],
+    "industry": "Hollywood",
+    "quality": "4K UHD",
+    "tmdbId": "1117898"
+  },
+  {
+    "key": "beekeeper_2",
+    "title": "The Beekeeper 2",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "The Beekeeper 2 (2027) — Action, Thriller, Jason Statham. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/beekeeper_2_landscape.jpg",
+    "poster": "assets/images/movies2027/beekeeper_2_poster.jpg",
+    "genres": [
+      "Action",
+      "Thriller",
+      "Jason Statham"
+    ],
+    "industry": "Hollywood",
+    "quality": "4K UHD",
+    "tmdbId": "1440769"
+  },
+  {
+    "key": "children_of_blood_and_bone",
+    "title": "Children of Blood and Bone",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Children of Blood and Bone (2027) — Fantasy, Adventure, Epic. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/children_of_blood_and_bone_landscape.jpg",
+    "poster": "assets/images/movies2027/children_of_blood_and_bone_poster.jpg",
+    "genres": [
+      "Fantasy",
+      "Adventure",
+      "Epic"
+    ],
+    "industry": "Hollywood",
+    "quality": "4K UHD",
+    "tmdbId": "621304"
+  },
+  {
+    "key": "golmaal_5",
+    "title": "Golmaal 5",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Golmaal 5 (2027) — Comedy, Action, Rohit Shetty. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/golmaal_5_landscape.jpg",
+    "poster": "assets/images/movies2027/golmaal_5_poster.jpg",
+    "genres": [
+      "Comedy",
+      "Action",
+      "Rohit Shetty"
+    ],
+    "industry": "Indian Cinema",
+    "quality": "4K UHD",
+    "tmdbId": "1214368"
+  },
+  {
+    "key": "mahakali",
+    "title": "Mahakali",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Mahakali (2027) — Mythology, Superhero, PVCU. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/mahakali_landscape.jpg",
+    "poster": "assets/images/movies2027/mahakali_poster.jpg",
+    "genres": [
+      "Mythology",
+      "Superhero",
+      "PVCU"
+    ],
+    "industry": "Indian Cinema",
+    "quality": "4K UHD",
+    "tmdbId": "1370456"
+  },
+  {
+    "key": "pride_of_bharat_shivaji",
+    "title": "The Pride of Bharat: Chhatrapati Shivaji Maharaj",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "The Pride of Bharat: Chhatrapati Shivaji Maharaj (2027) — Historical, Epic, Action. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/pride_of_bharat_shivaji_landscape.jpg",
+    "poster": "assets/images/movies2027/pride_of_bharat_shivaji_poster.jpg",
+    "genres": [
+      "Historical",
+      "Epic",
+      "Action"
+    ],
+    "industry": "Indian Cinema",
+    "quality": "4K UHD",
+    "tmdbId": "1263040"
+  },
+  {
+    "key": "love_and_war",
+    "title": "Love & War",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Love & War (2027) — Romance, Drama, Sanjay Leela Bhansali. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/love_and_war_landscape.jpg",
+    "poster": "assets/images/movies2027/love_and_war_poster.jpg",
+    "genres": [
+      "Romance",
+      "Drama",
+      "Sanjay Leela Bhansali"
+    ],
+    "industry": "Indian Cinema",
+    "quality": "4K UHD",
+    "tmdbId": "1235057"
+  },
+  {
+    "key": "operation_tral",
+    "title": "Operation Tral",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Operation Tral (2027) — Action, Military, Thriller. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/operation_tral_landscape.jpg",
+    "poster": "assets/images/movies2027/operation_tral_poster.jpg",
+    "genres": [
+      "Action",
+      "Military",
+      "Thriller"
+    ],
+    "industry": "Indian Cinema",
+    "quality": "4K UHD",
+    "tmdbId": "1652778"
+  },
+  {
+    "key": "maserati_the_brothers",
+    "title": "Maserati: The Brothers",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Maserati: The Brothers (2027) — Biography, Drama, Racing. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/maserati_the_brothers_landscape.jpg",
+    "poster": "assets/images/movies2027/maserati_the_brothers_poster.jpg",
+    "genres": [
+      "Biography",
+      "Drama",
+      "Racing"
+    ],
+    "industry": "Hollywood",
+    "quality": "4K UHD",
+    "tmdbId": "1096831"
+  },
+  {
+    "key": "silaa",
+    "title": "Silaa",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Silaa (2027) — Action, Romance, Thriller. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/silaa_landscape.jpg",
+    "poster": "assets/images/movies2027/silaa_poster.jpg",
+    "genres": [
+      "Action",
+      "Romance",
+      "Thriller"
+    ],
+    "industry": "Indian Cinema",
+    "quality": "4K UHD",
+    "tmdbId": "1489402"
+  },
+  {
+    "key": "g2_goodachari_2",
+    "title": "G2 (Goodachari 2)",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "G2 (Goodachari 2) (2027) — Spy Thriller, Action, Adivi Sesh. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/g2_goodachari_2_landscape.jpg",
+    "poster": "assets/images/movies2027/g2_goodachari_2_poster.jpg",
+    "genres": [
+      "Spy Thriller",
+      "Action",
+      "Adivi Sesh"
+    ],
+    "industry": "South Indian",
+    "quality": "4K UHD",
+    "tmdbId": "811946"
+  },
+  {
+    "key": "ice_age_boiling_point",
+    "title": "Ice Age: Boiling Point",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Ice Age: Boiling Point (2027) — Animation, Adventure, Comedy. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/ice_age_boiling_point_landscape.jpg",
+    "poster": "assets/images/movies2027/ice_age_boiling_point_poster.jpg",
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Comedy"
+    ],
+    "industry": "Hollywood",
+    "quality": "4K UHD",
+    "tmdbId": "1384758"
+  },
+  {
+    "key": "narnia_magicians_nephew",
+    "title": "Narnia: The Magician's Nephew",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Narnia: The Magician's Nephew (2027) — Fantasy, Adventure, Greta Gerwig. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/narnia_magicians_nephew_landscape.jpg",
+    "poster": "assets/images/movies2027/narnia_magicians_nephew_poster.jpg",
+    "genres": [
+      "Fantasy",
+      "Adventure",
+      "Greta Gerwig"
+    ],
+    "industry": "Hollywood",
+    "quality": "4K UHD",
+    "tmdbId": "1147572"
+  },
+  {
+    "key": "naagzilla",
+    "title": "Naagzilla",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Naagzilla (2027) — Fantasy, Comedy, Kartik Aaryan. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/naagzilla_landscape.jpg",
+    "poster": "assets/images/movies2027/naagzilla_poster.jpg",
+    "genres": [
+      "Fantasy",
+      "Comedy",
+      "Kartik Aaryan"
+    ],
+    "industry": "Indian Cinema",
+    "quality": "4K UHD",
+    "tmdbId": "1411327"
+  },
+  {
+    "key": "cocomelon_the_movie",
+    "title": "Cocomelon: The Movie",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Cocomelon: The Movie (2027) — Animation, Family, Musical. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/cocomelon_the_movie_landscape.jpg",
+    "poster": "assets/images/movies2027/cocomelon_the_movie_poster.jpg",
+    "genres": [
+      "Animation",
+      "Family",
+      "Musical"
+    ],
+    "industry": "Hollywood",
+    "quality": "4K UHD",
+    "tmdbId": "1480503"
+  },
+  {
+    "key": "mupapa",
+    "title": "Mupapa",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Mupapa (2027) — Drama, Comedy. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/mupapa_landscape.jpg",
+    "poster": "assets/images/movies2027/mupapa_poster.jpg",
+    "genres": [
+      "Drama",
+      "Comedy"
+    ],
+    "industry": "Hollywood",
+    "quality": "4K UHD",
+    "tmdbId": "1423254"
+  },
+  {
+    "key": "thomas_crown_affair",
+    "title": "The Thomas Crown Affair",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "The Thomas Crown Affair (2027) — Heist, Thriller, Romance. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/thomas_crown_affair_landscape.jpg",
+    "poster": "assets/images/movies2027/thomas_crown_affair_poster.jpg",
+    "genres": [
+      "Heist",
+      "Thriller",
+      "Romance"
+    ],
+    "industry": "Hollywood",
+    "quality": "4K UHD",
+    "tmdbId": "615121"
+  },
+  {
+    "key": "force_3",
+    "title": "Force 3",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Force 3 (2027) — Action, Thriller, John Abraham. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/force_3_landscape.jpg",
+    "poster": "assets/images/movies2027/force_3_poster.jpg",
+    "genres": [
+      "Action",
+      "Thriller",
+      "John Abraham"
+    ],
+    "industry": "Indian Cinema",
+    "quality": "4K UHD",
+    "tmdbId": "1540136"
+  },
+  {
+    "key": "fauzi",
+    "title": "Fauzi",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Fauzi (2027) — Period Action, Drama, Prabhas. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/fauzi_landscape.jpg",
+    "poster": "assets/images/movies2027/fauzi_poster.jpg",
+    "genres": [
+      "Period Action",
+      "Drama",
+      "Prabhas"
+    ],
+    "industry": "South Indian",
+    "quality": "4K UHD",
+    "tmdbId": "1257973"
+  },
+  {
+    "key": "sonic_4",
+    "title": "Sonic the Hedgehog 4",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Sonic the Hedgehog 4 (2027) — Action, Adventure, Family. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/sonic_4_landscape.jpg",
+    "poster": "assets/images/movies2027/sonic_4_poster.jpg",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Family"
+    ],
+    "industry": "Hollywood",
+    "quality": "4K UHD",
+    "tmdbId": "1401586"
+  },
+  {
+    "key": "godzilla_x_kong_supernova",
+    "title": "Godzilla x Kong: Supernova",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Godzilla x Kong: Supernova (2027) — Sci-Fi, Monster, Action. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/godzilla_x_kong_supernova_landscape.jpg",
+    "poster": "assets/images/movies2027/godzilla_x_kong_supernova_poster.jpg",
+    "genres": [
+      "Sci-Fi",
+      "Monster",
+      "Action"
+    ],
+    "industry": "Hollywood",
+    "quality": "4K UHD",
+    "tmdbId": "1288438"
+  },
+  {
+    "key": "beparwah",
+    "title": "Beparwah",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Beparwah (2027) — Action, Drama, Thriller. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/beparwah_landscape.jpg",
+    "poster": "assets/images/movies2027/beparwah_poster.jpg",
+    "genres": [
+      "Action",
+      "Drama",
+      "Thriller"
+    ],
+    "industry": "Indian Cinema",
+    "quality": "4K UHD",
+    "tmdbId": "1554131"
+  },
+  {
+    "key": "legend_of_zelda",
+    "title": "The Legend of Zelda",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "The Legend of Zelda (2027) — Fantasy, Adventure, Nintendo. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/legend_of_zelda_landscape.jpg",
+    "poster": "assets/images/movies2027/legend_of_zelda_poster.jpg",
+    "genres": [
+      "Fantasy",
+      "Adventure",
+      "Nintendo"
+    ],
+    "industry": "Hollywood",
+    "quality": "4K UHD",
+    "tmdbId": "1177369"
+  },
+  {
+    "key": "not_alone",
+    "title": "Not Alone",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Not Alone (2027) — Thriller, Sci-Fi, Drama. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/not_alone_landscape.jpg",
+    "poster": "assets/images/movies2027/not_alone_poster.jpg",
+    "genres": [
+      "Thriller",
+      "Sci-Fi",
+      "Drama"
+    ],
+    "industry": "Hollywood",
+    "quality": "4K UHD",
+    "tmdbId": "1718699"
+  },
+  {
+    "key": "dada_sourav_ganguly",
+    "title": "Dada: The Sourav Ganguly Story",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Dada: The Sourav Ganguly Story (2027) — Biography, Sports, Cricket. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/dada_sourav_ganguly_landscape.jpg",
+    "poster": "assets/images/movies2027/dada_sourav_ganguly_poster.jpg",
+    "genres": [
+      "Biography",
+      "Sports",
+      "Cricket"
+    ],
+    "industry": "Indian Cinema",
+    "quality": "4K UHD",
+    "tmdbId": "1134437"
+  },
+  {
+    "key": "star_wars_starfighter",
+    "title": "Star Wars: Starfighter",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Star Wars: Starfighter (2027) — Sci-Fi, Action, Star Wars. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/star_wars_starfighter_landscape.jpg",
+    "poster": "assets/images/movies2027/star_wars_starfighter_poster.jpg",
+    "genres": [
+      "Sci-Fi",
+      "Action",
+      "Star Wars"
+    ],
+    "industry": "Hollywood",
+    "quality": "4K UHD",
+    "tmdbId": "1417668"
+  },
+  {
+    "key": "samuk",
+    "title": "Samuk",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Samuk (2027) — Drama, Thriller. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/samuk_landscape.jpg",
+    "poster": "assets/images/movies2027/samuk_poster.jpg",
+    "genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "industry": "Hollywood",
+    "quality": "4K UHD",
+    "tmdbId": "1701275"
+  },
+  {
+    "key": "how_to_train_your_dragon_2",
+    "title": "How to Train Your Dragon 2",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "How to Train Your Dragon 2 (2027) — Fantasy, Adventure, Family. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/how_to_train_your_dragon_2_landscape.jpg",
+    "poster": "assets/images/movies2027/how_to_train_your_dragon_2_poster.jpg",
+    "genres": [
+      "Fantasy",
+      "Adventure",
+      "Family"
+    ],
+    "industry": "Hollywood",
+    "quality": "4K UHD",
+    "tmdbId": "1458319"
+  },
+  {
+    "key": "spiderman_beyond_spiderverse",
+    "title": "Spider-Man: Beyond the Spider-Verse",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Spider-Man: Beyond the Spider-Verse (2027) — Animation, Action, Marvel. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/spiderman_beyond_spiderverse_landscape.jpg",
+    "poster": "assets/images/movies2027/spiderman_beyond_spiderverse_poster.jpg",
+    "genres": [
+      "Animation",
+      "Action",
+      "Marvel"
+    ],
+    "industry": "Hollywood",
+    "quality": "4K UHD",
+    "tmdbId": "911916"
+  },
+  {
+    "key": "shrek_5",
+    "title": "Shrek 5",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Shrek 5 (2027) — Animation, Comedy, Family. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/shrek_5_landscape.jpg",
+    "poster": "assets/images/movies2027/shrek_5_poster.jpg",
+    "genres": [
+      "Animation",
+      "Comedy",
+      "Family"
+    ],
+    "industry": "Hollywood",
+    "quality": "4K UHD",
+    "tmdbId": "421892"
+  },
+  {
+    "key": "superman_man_of_tomorrow",
+    "title": "Superman: Man of Tomorrow",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Superman: Man of Tomorrow (2027) — Action, Sci-Fi, DC Studios. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/superman_man_of_tomorrow_landscape.jpg",
+    "poster": "assets/images/movies2027/superman_man_of_tomorrow_poster.jpg",
+    "genres": [
+      "Action",
+      "Sci-Fi",
+      "DC Studios"
+    ],
+    "industry": "Hollywood",
+    "quality": "4K UHD",
+    "tmdbId": "1523140"
+  },
+  {
+    "key": "a_quiet_place_part_3",
+    "title": "A Quiet Place Part III",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "A Quiet Place Part III (2027) — Horror, Sci-Fi, Thriller. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/a_quiet_place_part_3_landscape.jpg",
+    "poster": "assets/images/movies2027/a_quiet_place_part_3_poster.jpg",
+    "genres": [
+      "Horror",
+      "Sci-Fi",
+      "Thriller"
+    ],
+    "industry": "Hollywood",
+    "quality": "4K UHD",
+    "tmdbId": "1324923"
+  },
+  {
+    "key": "minecraft_movie_squared",
+    "title": "A Minecraft Movie Squared",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "A Minecraft Movie Squared (2027) — Adventure, Comedy, Family. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/minecraft_movie_squared_landscape.jpg",
+    "poster": "assets/images/movies2027/minecraft_movie_squared_poster.jpg",
+    "genres": [
+      "Adventure",
+      "Comedy",
+      "Family"
+    ],
+    "industry": "Hollywood",
+    "quality": "4K UHD",
+    "tmdbId": "1461519"
+  },
+  {
+    "key": "bluey_the_movie",
+    "title": "Bluey: The Movie",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Bluey: The Movie (2027) — Animation, Family, Comedy. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/bluey_the_movie_landscape.jpg",
+    "poster": "assets/images/movies2027/bluey_the_movie_poster.jpg",
+    "genres": [
+      "Animation",
+      "Family",
+      "Comedy"
+    ],
+    "industry": "Hollywood",
+    "quality": "4K UHD",
+    "tmdbId": "1403836"
+  },
+  {
+    "key": "the_great_beyond",
+    "title": "The Great Beyond",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "The Great Beyond (2027) — Sci-Fi, Adventure, Drama. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/the_great_beyond_landscape.jpg",
+    "poster": "assets/images/movies2027/the_great_beyond_poster.jpg",
+    "genres": [
+      "Sci-Fi",
+      "Adventure",
+      "Drama"
+    ],
+    "industry": "Hollywood",
+    "quality": "4K UHD",
+    "tmdbId": "1288211"
+  },
+  {
+    "key": "chauhaan",
+    "title": "Chauhaan",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Chauhaan (2027) — Historical, Action, Epic. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/chauhaan_landscape.jpg",
+    "poster": "assets/images/movies2027/chauhaan_poster.jpg",
+    "genres": [
+      "Historical",
+      "Action",
+      "Epic"
+    ],
+    "industry": "Indian Cinema",
+    "quality": "4K UHD",
+    "tmdbId": "1720742"
+  },
+  {
+    "key": "spirit_2027",
+    "title": "Spirit",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Spirit (2027) — Action, Crime, Prabhas. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/spirit_2027_landscape.jpg",
+    "poster": "assets/images/movies2027/spirit_2027_poster.jpg",
+    "genres": [
+      "Action",
+      "Crime",
+      "Prabhas"
+    ],
+    "industry": "Hollywood",
+    "quality": "4K UHD",
+    "tmdbId": "881903"
+  },
+  {
+    "key": "frozen_3",
+    "title": "Frozen III",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Frozen III (2027) — Animation, Fantasy, Disney. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/frozen_3_landscape.jpg",
+    "poster": "assets/images/movies2027/frozen_3_poster.jpg",
+    "genres": [
+      "Animation",
+      "Fantasy",
+      "Disney"
+    ],
+    "industry": "Hollywood",
+    "quality": "4K UHD",
+    "tmdbId": "1024604"
+  },
+  {
+    "key": "gremlins_3",
+    "title": "Gremlins 3",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Gremlins 3 (2027) — Horror, Comedy, Fantasy. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/gremlins_3_landscape.jpg",
+    "poster": "assets/images/movies2027/gremlins_3_poster.jpg",
+    "genres": [
+      "Horror",
+      "Comedy",
+      "Fantasy"
+    ],
+    "industry": "Hollywood",
+    "quality": "4K UHD",
+    "tmdbId": "1423577"
+  },
+  {
+    "key": "tumbbad_2",
+    "title": "Tumbbad 2",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Tumbbad 2 (2027) — Horror, Mythology, Thriller. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/tumbbad_2_landscape.jpg",
+    "poster": "assets/images/movies2027/tumbbad_2_poster.jpg",
+    "genres": [
+      "Horror",
+      "Mythology",
+      "Thriller"
+    ],
+    "industry": "Indian Cinema",
+    "quality": "4K UHD",
+    "tmdbId": "1356563"
+  },
+  {
+    "key": "avengers_secret_wars",
+    "title": "Avengers: Secret Wars",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Avengers: Secret Wars (2027) — Action, Sci-Fi, Marvel Studios. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/avengers_secret_wars_landscape.jpg",
+    "poster": "assets/images/movies2027/avengers_secret_wars_poster.jpg",
+    "genres": [
+      "Action",
+      "Sci-Fi",
+      "Marvel Studios"
+    ],
+    "industry": "Hollywood",
+    "quality": "4K UHD",
+    "tmdbId": "1003598"
+  },
+  {
+    "key": "lotr_hunt_for_gollum",
+    "title": "The Lord of the Rings: The Hunt for Gollum",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "The Lord of the Rings: The Hunt for Gollum (2027) — Fantasy, Adventure, Epic. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/lotr_hunt_for_gollum_landscape.jpg",
+    "poster": "assets/images/movies2027/lotr_hunt_for_gollum_poster.jpg",
+    "genres": [
+      "Fantasy",
+      "Adventure",
+      "Epic"
+    ],
+    "industry": "Hollywood",
+    "quality": "4K UHD",
+    "tmdbId": "1090869"
+  },
+  {
+    "key": "maha_munjya",
+    "title": "Maha Munjya",
+    "year": "2027",
+    "age": "U/A 13+",
+    "dur": "2h 15m",
+    "desc": "Maha Munjya (2027) — Horror, Comedy, Maddock. Streamed in 4K UHD on Sandflix.",
+    "hero": "assets/images/movies2027/maha_munjya_landscape.jpg",
+    "poster": "assets/images/movies2027/maha_munjya_poster.jpg",
+    "genres": [
+      "Horror",
+      "Comedy",
+      "Maddock"
+    ],
+    "industry": "Indian Cinema",
+    "quality": "4K UHD",
+    "tmdbId": "1382950"
+  },
+  {
+    "key": "chainsaw_reze_arc",
+    "title": "Chainsaw Man: Reze Arc",
+    "year": "2025",
+    "age": "U/A 13+",
+    "dur": "1h 55m",
+    "desc": "Chainsaw Man: Reze Arc (2025) — Anime, Action, Dark Fantasy. Streamed in HD / 4K UHD on Sandflix.",
+    "hero": "assets/images/hero_banner_hd.jpg",
+    "poster": "assets/images/hero_banner_hd.jpg",
+    "genres": [
+      "Anime",
+      "Action",
+      "Dark Fantasy"
+    ],
+    "industry": "Anime",
+    "quality": "4K UHD",
+    "tmdbId": "1218925"
+  },
+  {
+    "key": "scarlet_anime",
+    "title": "Scarlet",
+    "year": "2025",
+    "age": "U/A 13+",
+    "dur": "1h 55m",
+    "desc": "Scarlet (2025) — Anime, Fantasy, Adventure. Streamed in HD / 4K UHD on Sandflix.",
+    "hero": "assets/images/hero_banner_hd.jpg",
+    "poster": "assets/images/hero_banner_hd.jpg",
+    "genres": [
+      "Anime",
+      "Fantasy",
+      "Adventure"
+    ],
+    "industry": "Anime",
+    "quality": "4K UHD",
+    "tmdbId": "1406657"
+  },
+  {
+    "key": "doraemon_undersea_devil",
+    "title": "Doraemon: Nobita and the New Castle of the Undersea Devil",
+    "year": "2026",
+    "age": "U/A 13+",
+    "dur": "1h 55m",
+    "desc": "Doraemon: Nobita and the New Castle of the Undersea Devil (2026) — Anime, Family, Adventure. Streamed in HD / 4K UHD on Sandflix.",
+    "hero": "assets/images/hero_banner_hd.jpg",
+    "poster": "assets/images/hero_banner_hd.jpg",
+    "genres": [
+      "Anime",
+      "Family",
+      "Adventure"
+    ],
+    "industry": "Anime",
+    "quality": "4K UHD",
+    "tmdbId": "1542261"
+  },
+  {
+    "key": "naruto_blood_prison",
+    "title": "Naruto Shippuden: Blood Prison",
+    "year": "2011",
+    "age": "U/A 13+",
+    "dur": "1h 55m",
+    "desc": "Naruto Shippuden: Blood Prison (2011) — Anime, Action, Adventure. Streamed in HD / 4K UHD on Sandflix.",
+    "hero": "assets/images/hero_banner_hd.jpg",
+    "poster": "assets/images/hero_banner_hd.jpg",
+    "genres": [
+      "Anime",
+      "Action",
+      "Adventure"
+    ],
+    "industry": "Anime",
+    "quality": "4K UHD",
+    "tmdbId": "75624"
+  },
+  {
+    "key": "naruto_road_to_ninja",
+    "title": "Road to Ninja: Naruto the Movie",
+    "year": "2012",
+    "age": "U/A 13+",
+    "dur": "1h 55m",
+    "desc": "Road to Ninja: Naruto the Movie (2012) — Anime, Action, Fantasy. Streamed in HD / 4K UHD on Sandflix.",
+    "hero": "assets/images/hero_banner_hd.jpg",
+    "poster": "assets/images/hero_banner_hd.jpg",
+    "genres": [
+      "Anime",
+      "Action",
+      "Fantasy"
+    ],
+    "industry": "Anime",
+    "quality": "4K UHD",
+    "tmdbId": "118406"
+  },
+  {
+    "key": "mononoke_curse_of_serpent",
+    "title": "Mononoke: The Curse of the Serpent",
+    "year": "2025",
+    "age": "U/A 13+",
+    "dur": "1h 55m",
+    "desc": "Mononoke: The Curse of the Serpent (2025) — Anime, Mystery, Horror. Streamed in HD / 4K UHD on Sandflix.",
+    "hero": "assets/images/hero_banner_hd.jpg",
+    "poster": "assets/images/hero_banner_hd.jpg",
+    "genres": [
+      "Anime",
+      "Mystery",
+      "Horror"
+    ],
+    "industry": "Anime",
+    "quality": "4K UHD",
+    "tmdbId": "1322562"
+  },
+  {
+    "key": "the_ribbon_hero",
+    "title": "The Ribbon Hero",
+    "year": "2026",
+    "age": "U/A 13+",
+    "dur": "1h 55m",
+    "desc": "The Ribbon Hero (2026) — Anime, Action, Adventure. Streamed in HD / 4K UHD on Sandflix.",
+    "hero": "assets/images/hero_banner_hd.jpg",
+    "poster": "assets/images/hero_banner_hd.jpg",
+    "genres": [
+      "Anime",
+      "Action",
+      "Adventure"
+    ],
+    "industry": "Anime",
+    "quality": "4K UHD",
+    "tmdbId": "1679730"
   }
 ];
+window.sandflixCatalog = sandflixCatalog;
 
 /* =========================================================================
    SANDFLIX INDEPENDENT DUAL SEARCH ENGINES (PC & MOBILE)
