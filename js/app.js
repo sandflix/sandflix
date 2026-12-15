@@ -9135,7 +9135,8 @@ const SANDFLIX_EMBED_MOVIES = {
   'tumbbad_2': { title: 'Tumbbad 2 (2027)', tmdb: '1356563' },
   'avengers_secret_wars': { title: 'Avengers: Secret Wars (2027)', tmdb: '1003598' },
   'lotr_hunt_for_gollum': { title: 'The Lord of the Rings: The Hunt for Gollum (2027)', tmdb: '1090869' },
-  'maha_munjya': { title: 'Maha Munjya (2027)', tmdb: '1382950' }
+  'maha_munjya': { title: 'Maha Munjya (2027)', tmdb: '1382950' },
+  'narnia_magicians_nephew': { title: "Narnia: The Magician's Nephew (2027)", tmdb: '1147572' }
 };
 window.SANDFLIX_EMBED_MOVIES = SANDFLIX_EMBED_MOVIES;
 
@@ -14261,7 +14262,8 @@ const sandflixCatalog = [
       "Greta Gerwig"
     ],
     "industry": "Hollywood",
-    "quality": "4K UHD"
+    "quality": "4K UHD",
+    "tmdbId": "1147572"
   },
   {
     "key": "naagzilla",
