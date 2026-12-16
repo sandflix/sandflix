@@ -655,6 +655,8 @@
     });
     if (createPane) createPane.style.display = tab === 'create' ? 'block' : 'none';
     if (joinPane) joinPane.style.display = tab === 'join' ? 'block' : 'none';
+    const banner = document.getElementById('wpInviteBanner');
+    if (banner && tab === 'create') banner.classList.remove('show');
     if (tab === 'join') renderActiveRoomsInsideHub();
     setHubStatus('');
   }
