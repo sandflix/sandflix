@@ -868,3 +868,133 @@
     font-size: 1rem;
   }
 }
+
+
+/* ---------- 5. Password Field, Invite Banner, Kick/Lock & Unread Badge ---------- */
+.wp-pass-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.wp-pass-wrap .wp-input {
+  padding-right: 42px;
+}
+
+.wp-pass-eye {
+  position: absolute;
+  right: 8px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.65);
+  cursor: pointer;
+  font-size: 0.95rem;
+  padding: 4px 6px;
+}
+
+.wp-pass-eye:hover {
+  color: #ffffff;
+}
+
+.wp-invite-banner {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.16) 0%, rgba(229, 9, 20, 0.14) 100%);
+  border: 1px solid rgba(34, 197, 94, 0.38);
+  font-size: 0.83rem;
+  color: #e5ffe9;
+}
+
+.wp-invite-banner.show {
+  display: flex;
+}
+
+.wp-lock-pill {
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(251, 191, 36, 0.18);
+  color: #fde68a;
+  font-weight: 700;
+  display: none;
+}
+
+.wp-lock-pill.show {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.wp-peer-kick {
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(239, 68, 68, 0.6);
+  background: rgba(185, 28, 28, 0.92);
+  color: #ffffff;
+  font-size: 10px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.85;
+  transition: transform 0.14s ease, opacity 0.14s ease;
+}
+
+.wp-peer-kick:hover {
+  opacity: 1;
+  transform: scale(1.12);
+}
+
+.wp-mini-btn.is-locked {
+  background: rgba(251, 191, 36, 0.24);
+  border-color: rgba(251, 191, 36, 0.6);
+  color: #fde68a;
+}
+
+.wp-unread-badge {
+  display: none;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #e50914;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  align-items: center;
+  justify-content: center;
+  margin-left: 4px;
+}
+
+.wp-unread-badge.show {
+  display: inline-flex;
+}
+
+.wp-chat-msg.timestamp-banner {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(229, 9, 20, 0.16) 100%);
+  border: 1px solid rgba(96, 165, 250, 0.4);
+  color: #dbeafe;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.wp-input-shake {
+  animation: wpShake 0.34s ease;
+  border-color: #ef4444 !important;
+}
+
+@keyframes wpShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}

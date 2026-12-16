@@ -1,7 +1,9 @@
 /* ==========================================================================
-   SANDFLIX WATCH PARTY ENGINE (WebRTC Group Voice + Live Chat + Sync)
-   Lazy-loaded on demand — Zero impact on initial page load speed!
-   Supports up to 6 participants across PC, Laptop, Tablet & Mobile.
+   SANDFLIX WATCH PARTY ENGINE v2 (Secure WebRTC Voice + Live Chat + Sync)
+   - Direct ?party=CODE invite links (survives WhatsApp/Telegram/mobile browsers)
+   - Optional Room Password + Host Lock/Unlock + Kick + Mute All
+   - Group Voice Chat (up to 6 friends) + Speaking Glow + Volume Mixer
+   - Live Chat + Unread Badge + Floating Emojis + 3-2-1 Sync + Backup Server Cycle
    ========================================================================== */
 (function () {
   if (window.__sandflixWatchPartyLoaded) return;
@@ -11,6 +13,7 @@
   const PEER_PREFIX = 'sandflix-wp-v1-';
   const AVATARS = ['🎬', '🍿', '🔥', '😎', '🦁', '🎧', '👑', '⚡'];
   const EMOJIS = ['🔥', '😂', '😱', '❤️', '👏', '🍿'];
+  const SERVER_NAMES = { 1: 'S1', 2: 'S2', 3: 'S3', 4: 'S4' };
 
   const ICE_CONFIG = {
     iceServers: [
@@ -21,28 +24,33 @@
     ]
   };
 
-  // Runtime State
   const state = {
     active: false,
     isHost: false,
     roomCode: '',
+    roomPassword: '',       // Stored ONLY on Host! Never sent to guests.
+    roomLocked: false,      // Host can lock room to block any new joiners
+    hasPassword: false,     // Public flag so UI can show lock badge
     myPeerId: '',
     myName: localStorage.getItem('sandflix_wp_name') || '',
     myAvatar: localStorage.getItem('sandflix_wp_avatar') || '🎬',
-    selectedMovie: null, // { key, title, tmdb, year, hero }
+    selectedMovie: null,    // { key, title, tmdb, year, hero, server }
+    currentServer: 1,
     peer: null,
-    hostConn: null,           // Guest -> Host DataConnection
-    guestConns: new Map(),    // Host -> Map(peerId, DataConnection)
-    peers: new Map(),         // peerId -> { peerId, name, avatar, isHost, muted }
-    mediaCalls: new Map(),    // peerId -> MediaConnection
-    remoteAudios: new Map(),  // peerId -> HTMLAudioElement
-    speakingNodes: new Map(), // peerId -> { ctx, analyser, raf }
+    hostConn: null,
+    guestConns: new Map(),
+    peers: new Map(),
+    mediaCalls: new Map(),
+    remoteAudios: new Map(),
+    speakingNodes: new Map(),
     localStream: null,
     micEnabled: false,
     voiceVolume: 0.9,
     panelCollapsed: false,
+    unreadCount: 0,
     suppressVideoSync: false,
-    videoSyncBound: false
+    videoSyncBound: false,
+    heartbeatTimer: null
   };
 
   let peerJsPromise = null;
@@ -101,21 +109,24 @@
     if (movieKey) {
       const k = String(movieKey).trim();
       const cat = catalog.find(c => c.key === k || c.key.toLowerCase() === k.toLowerCase());
+      const emb = embeds[cat ? cat.key : k];
       if (cat) {
         return {
           key: cat.key,
           title: cat.title,
           year: cat.year || '2026',
-          tmdb: cat.tmdbId || (embeds[cat.key] && embeds[cat.key].tmdb) || '',
+          tmdb: cat.tmdbId || (emb && emb.tmdb) || '',
+          embedUrl: (emb && emb.embedUrl) || '',
           hero: cat.hero || 'assets/images/hero_banner_hd.jpg'
         };
       }
-      if (embeds[k]) {
+      if (emb) {
         return {
           key: k,
-          title: embeds[k].title,
+          title: emb.title,
           year: '2026',
-          tmdb: embeds[k].tmdb,
+          tmdb: emb.tmdb || '',
+          embedUrl: emb.embedUrl || '',
           hero: 'assets/images/hero_banner_hd.jpg'
         };
       }
@@ -125,11 +136,13 @@
     }
     const first = catalog.find(c => c.key === 'drishyam_the_conclusion') || catalog[0];
     if (first) {
+      const emb = embeds[first.key];
       return {
         key: first.key,
         title: first.title,
         year: first.year || '2026',
-        tmdb: first.tmdbId || (embeds[first.key] && embeds[first.key].tmdb) || '',
+        tmdb: first.tmdbId || (emb && emb.tmdb) || '',
+        embedUrl: (emb && emb.embedUrl) || '',
         hero: first.hero || 'assets/images/hero_banner_hd.jpg'
       };
     }
@@ -138,28 +151,71 @@
       title: 'Ramayana: Part One',
       year: '2026',
       tmdb: '',
+      embedUrl: '',
       hero: 'assets/images/hero_banner_hd.jpg'
     };
   }
 
+  // Uses ?party=CODE query param so WhatsApp, Telegram, Instagram, & mobile browsers NEVER strip it!
   function getInviteUrl() {
-    return `${window.location.origin}${window.location.pathname}#party=${state.roomCode}`;
+    const base = `${window.location.origin}${window.location.pathname}`;
+    return `${base}?party=${encodeURIComponent(state.roomCode)}`;
+  }
+
+  function syncBrowserPartyUrl(code) {
+    try {
+      const base = `${window.location.origin}${window.location.pathname}`;
+      if (code) {
+        window.history.replaceState({ type: 'watch-party', code }, '', `${base}?party=${encodeURIComponent(code)}`);
+      } else {
+        window.history.replaceState({ type: 'page', page: 'home' }, '', `${base}#home`);
+      }
+    } catch (e) {}
   }
 
   function updateGlobalLiveDots() {
     const dot1 = document.getElementById('wpHeaderLiveDot');
     const dot2 = document.getElementById('wpMobLiveDot');
     const playerBtn = document.getElementById('nbpPartyBtn');
+    const pillBadge = document.getElementById('wpPillUnreadBadge');
+
     if (dot1) dot1.style.display = state.active ? 'block' : 'none';
     if (dot2) dot2.style.display = state.active ? 'block' : 'none';
     if (playerBtn) {
       playerBtn.classList.toggle('is-live', state.active);
       const lbl = playerBtn.querySelector('.nbp-party-label');
-      if (lbl) lbl.textContent = state.active ? `Party (${state.peers.size})` : 'Party';
+      if (lbl) {
+        if (!state.active) lbl.textContent = 'Party';
+        else lbl.textContent = state.unreadCount > 0 ? `Party (${state.peers.size}) • ${state.unreadCount}` : `Party (${state.peers.size})`;
+      }
+    }
+    if (pillBadge) {
+      pillBadge.textContent = state.unreadCount > 9 ? '9+' : String(state.unreadCount);
+      pillBadge.classList.toggle('show', state.unreadCount > 0);
     }
   }
 
-  // ---------- 1. Build DOM Once (Hub Modal + Player Side Panel + Overlays) ----------
+  function updateLockUi() {
+    const lockBadge = document.getElementById('wpLockPill');
+    const lockBtn = document.getElementById('wpLockRoomBtn');
+    if (lockBadge) {
+      if (state.roomLocked) {
+        lockBadge.textContent = '🔒 Locked';
+        lockBadge.classList.add('show');
+      } else if (state.hasPassword) {
+        lockBadge.textContent = '🔑 PIN';
+        lockBadge.classList.add('show');
+      } else {
+        lockBadge.classList.remove('show');
+      }
+    }
+    if (lockBtn) {
+      lockBtn.classList.toggle('is-locked', state.roomLocked);
+      lockBtn.textContent = state.roomLocked ? '🔓 Unlock' : '🔒 Lock';
+    }
+  }
+
+  // ---------- 1. Build DOM Once ----------
   function ensurePartyDom() {
     if (!document.getElementById('wpHubModal')) {
       const hub = document.createElement('div');
@@ -181,8 +237,13 @@
             </div>
             <div>
               <h3 class="wp-hub-title">Sandflix Watch Party</h3>
-              <p class="wp-hub-sub">Watch movies together with up to 6 friends + Live Voice &amp; Chat</p>
+              <p class="wp-hub-sub">Watch together with up to 6 friends &bull; Voice, Chat &amp; Room Security</p>
             </div>
+          </div>
+
+          <div class="wp-invite-banner" id="wpInviteBanner">
+            <span>🎉</span>
+            <span id="wpInviteBannerText">You're invited to join a Watch Party room!</span>
           </div>
 
           <div class="wp-hub-tabs">
@@ -204,13 +265,21 @@
 
           <div id="wpCreatePane">
             <div class="wp-field-group">
+              <label class="wp-label" for="wpCreatePassInput">🔒 Room Password (Optional — Keeps Room Private)</label>
+              <div class="wp-pass-wrap">
+                <input type="password" id="wpCreatePassInput" class="wp-input" maxlength="24" placeholder="Leave blank for open room, or set a PIN/password" autocomplete="new-password" />
+                <button type="button" class="wp-pass-eye" id="wpCreatePassEye" title="Show/Hide Password">👁️</button>
+              </div>
+            </div>
+
+            <div class="wp-field-group">
               <label class="wp-label">Selected Movie</label>
               <div class="wp-movie-preview-card" id="wpSelectedMovieCard"></div>
               <input type="text" id="wpMovieSearchInput" class="wp-input" placeholder="Change movie — search all 155 Sandflix movies..." autocomplete="off" />
               <div class="wp-movie-picker-results" id="wpMoviePickerResults"></div>
             </div>
             <button type="button" class="wp-primary-btn" id="wpCreateRoomBtn">
-              <span>Start Watch Party &amp; Get Invite Link</span>
+              <span>Create Secure Watch Party</span>
             </button>
           </div>
 
@@ -219,8 +288,15 @@
               <label class="wp-label" for="wpJoinCodeInput">6-Digit Room Code</label>
               <input type="text" id="wpJoinCodeInput" class="wp-input wp-code-input" maxlength="8" placeholder="E.g. SF8K2M" autocomplete="off" />
             </div>
+            <div class="wp-field-group" id="wpJoinPassGroup">
+              <label class="wp-label" for="wpJoinPassInput">🔑 Room Password (If Protected)</label>
+              <div class="wp-pass-wrap">
+                <input type="password" id="wpJoinPassInput" class="wp-input" maxlength="24" placeholder="Enter room password (leave blank if none)" autocomplete="off" />
+                <button type="button" class="wp-pass-eye" id="wpJoinPassEye" title="Show/Hide Password">👁️</button>
+              </div>
+            </div>
             <button type="button" class="wp-primary-btn" id="wpJoinRoomBtn">
-              <span>Join Watch Party</span>
+              <span>Join Watch Party Now</span>
             </button>
           </div>
 
@@ -229,7 +305,6 @@
       `;
       document.body.appendChild(hub);
 
-      // Bind Hub Events
       document.getElementById('wpHubCloseBtn').onclick = closeWatchPartyHub;
       hub.querySelectorAll('.wp-hub-tab').forEach(btn => {
         btn.onclick = () => switchHubTab(btn.getAttribute('data-wp-tab'));
@@ -242,6 +317,9 @@
         };
       });
 
+      bindPassEye('wpCreatePassEye', 'wpCreatePassInput');
+      bindPassEye('wpJoinPassEye', 'wpJoinPassInput');
+
       const movieSearch = document.getElementById('wpMovieSearchInput');
       const movieResults = document.getElementById('wpMoviePickerResults');
       movieSearch.oninput = () => renderMoviePickerList(movieSearch.value, movieResults, (movie) => {
@@ -252,10 +330,12 @@
       });
 
       document.getElementById('wpCreateRoomBtn').onclick = createPartyRoom;
-      document.getElementById('wpJoinRoomBtn').onclick = joinPartyRoom;
+      document.getElementById('wpJoinRoomBtn').onclick = () => joinPartyRoom(0);
+      document.getElementById('wpJoinPassInput').onkeydown = (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); joinPartyRoom(0); }
+      };
     }
 
-    // Player Side Panel + Floating Pill
     const playerModal = document.getElementById('netflixBlackPlayerModal');
     if (playerModal && !document.getElementById('wpSidePanel')) {
       const panel = document.createElement('aside');
@@ -269,6 +349,7 @@
             <span class="wp-live-dot"></span>
             <span class="wp-room-code-text" id="wpRoomCodeDisplay">------</span>
             <span class="wp-room-count" id="wpRoomCountDisplay">1/6</span>
+            <span class="wp-lock-pill" id="wpLockPill"></span>
           </div>
           <div class="wp-head-actions">
             <button type="button" class="wp-mini-btn" id="wpHidePanelBtn" title="Hide Panel">Hide</button>
@@ -282,8 +363,8 @@
             <button type="button" class="wp-mic-btn muted" id="wpMicToggleBtn">
               <span id="wpMicBtnLabel">🎙️ Join Voice (Mic Off)</span>
             </button>
-            <button type="button" class="wp-mini-btn accent" id="wpCopyInviteBtn" title="Copy Invite Link">🔗 Copy</button>
-            <button type="button" class="wp-mini-btn" id="wpWaInviteBtn" title="Share on WhatsApp">WhatsApp</button>
+            <button type="button" class="wp-mini-btn accent" id="wpCopyInviteBtn" title="Copy Direct Join Link">🔗 Invite</button>
+            <button type="button" class="wp-mini-btn" id="wpWaInviteBtn" title="Share Invite on WhatsApp">WhatsApp</button>
           </div>
           <div class="wp-vol-wrap">
             <span>🔊 Friends Vol</span>
@@ -292,8 +373,16 @@
         </div>
 
         <div class="wp-tools-strip" id="wpHostToolsStrip">
-          <button type="button" class="wp-mini-btn accent" id="wpSyncBtn" title="3-2-1 Sync Countdown for everyone">⚡ 3-2-1 Sync</button>
-          <button type="button" class="wp-mini-btn" id="wpSwitchMovieBtn" title="Switch Movie for everyone">🎬 Switch Movie</button>
+          <button type="button" class="wp-mini-btn accent" id="wpSyncBtn" title="3-2-1 Sync Countdown for everyone">⚡ 3-2-1</button>
+          <button type="button" class="wp-mini-btn" id="wpSwitchMovieBtn" title="Switch Movie for everyone">🎬 Movie</button>
+          <button type="button" class="wp-mini-btn" id="wpLockRoomBtn" title="Lock/Unlock Room">🔒 Lock</button>
+          <button type="button" class="wp-mini-btn" id="wpMuteAllBtn" title="Mute all guests">🔇 Mute All</button>
+        </div>
+
+        <div class="wp-tools-strip" style="padding-top:4px;padding-bottom:6px;">
+          <button type="button" class="wp-mini-btn" id="wpServerCycleBtn" title="Switch Backup Video Server if player shows error">🔄 Server: S1</button>
+          <button type="button" class="wp-mini-btn" id="wpShareTimeBtn" title="Broadcast current timestamp to room">📍 Share Time</button>
+          <button type="button" class="wp-mini-btn" id="wpNativeShareBtn" title="Share Room Link">📤 Share</button>
         </div>
 
         <div class="wp-switch-box" id="wpSwitchMovieBox">
@@ -316,7 +405,6 @@
       `;
       playerModal.appendChild(panel);
 
-      // Floating collapsed pill
       const pill = document.createElement('div');
       pill.id = 'wpFloatingPill';
       pill.className = 'wp-floating-pill';
@@ -324,11 +412,10 @@
       pill.innerHTML = `
         <button type="button" class="wp-pill-btn" id="wpPillMicBtn">🎙️ Mic</button>
         <button type="button" class="wp-pill-btn" id="wpPillReactBtn">🔥</button>
-        <button type="button" class="wp-pill-btn" id="wpPillExpandBtn">💬 Party</button>
+        <button type="button" class="wp-pill-btn" id="wpPillExpandBtn">💬 Party <span class="wp-unread-badge" id="wpPillUnreadBadge">0</span></button>
       `;
       playerModal.appendChild(pill);
 
-      // Bind Panel Events
       document.getElementById('wpHidePanelBtn').onclick = () => setPanelCollapsed(true);
       document.getElementById('wpPillExpandBtn').onclick = () => setPanelCollapsed(false);
       document.getElementById('wpLeaveRoomBtn').onclick = () => leaveWatchParty(true);
@@ -337,7 +424,13 @@
       document.getElementById('wpPillReactBtn').onclick = () => sendEmojiReaction('🔥');
       document.getElementById('wpCopyInviteBtn').onclick = copyInviteLink;
       document.getElementById('wpWaInviteBtn').onclick = shareInviteWhatsApp;
+      document.getElementById('wpNativeShareBtn').onclick = shareInviteNative;
       document.getElementById('wpSyncBtn').onclick = triggerSyncCountdown;
+      document.getElementById('wpLockRoomBtn').onclick = toggleRoomLock;
+      document.getElementById('wpMuteAllBtn').onclick = hostMuteAllGuests;
+      document.getElementById('wpServerCycleBtn').onclick = cyclePartyEmbedServer;
+      document.getElementById('wpShareTimeBtn').onclick = shareCurrentTimestamp;
+
       document.getElementById('wpSwitchMovieBtn').onclick = () => {
         const box = document.getElementById('wpSwitchMovieBox');
         if (box) box.classList.toggle('open');
@@ -386,6 +479,17 @@
       cd.innerHTML = `<div class="wp-sync-num" id="wpSyncNum">3</div><div class="wp-sync-label" id="wpSyncLabel">Get Ready to Press Play Together!</div>`;
       document.body.appendChild(cd);
     }
+  }
+
+  function bindPassEye(btnId, inputId) {
+    const btn = document.getElementById(btnId);
+    const inp = document.getElementById(inputId);
+    if (!btn || !inp) return;
+    btn.onclick = () => {
+      const isPwd = inp.type === 'password';
+      inp.type = isPwd ? 'text' : 'password';
+      btn.textContent = isPwd ? '🙈' : '👁️';
+    };
   }
 
   function renderAvatarSelection() {
@@ -462,7 +566,6 @@
   function openWatchPartyHub(movieKey, prefillJoinCode) {
     ensurePartyDom();
     if (state.active) {
-      // Already in a party — open the player and expand party panel
       launchMovieInPlayer(state.selectedMovie);
       setPanelCollapsed(false);
       return;
@@ -473,11 +576,20 @@
     renderAvatarSelection();
     renderSelectedMoviePreview();
 
+    const banner = document.getElementById('wpInviteBanner');
+    const bannerTxt = document.getElementById('wpInviteBannerText');
+
     if (prefillJoinCode) {
+      const cleanCode = String(prefillJoinCode).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
       switchHubTab('join');
       const codeInp = document.getElementById('wpJoinCodeInput');
-      if (codeInp) codeInp.value = String(prefillJoinCode).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+      if (codeInp) codeInp.value = cleanCode;
+      if (banner && bannerTxt) {
+        bannerTxt.innerHTML = `Direct Invite Link detected for Room <strong>${escHtml(cleanCode)}</strong>! Enter your name &amp; tap Join.`;
+        banner.classList.add('show');
+      }
     } else {
+      if (banner) banner.classList.remove('show');
       switchHubTab('create');
     }
 
@@ -506,9 +618,21 @@
   }
 
   // ---------- 2. Launch Movie & Activate Party UI ----------
+  function inferDefaultServer(movie) {
+    if (!movie) return 1;
+    if (movie.server) return movie.server;
+    if (movie.embedUrl) {
+      if (movie.embedUrl.includes('embedmaster.link')) return 3;
+      if (movie.embedUrl.includes('codespecters.com')) return 2;
+      if (movie.embedUrl.includes('autoembed.co')) return 4;
+    }
+    return 1;
+  }
+
   function launchMovieInPlayer(movie) {
     if (!movie) return;
     state.selectedMovie = movie;
+    state.currentServer = inferDefaultServer(movie);
     window.__sandflixCurrentMovie = movie;
 
     if (movie.key === 'part1') {
@@ -516,9 +640,15 @@
         window.openNetflixBlackPlayer('part1');
       }
     } else if (movie.tmdb && typeof window.openEmbedPlayer === 'function') {
-      window.openEmbedPlayer(movie.tmdb, `${movie.title} (${movie.year || '2026'})`, 1, movie.key);
+      window.openEmbedPlayer(movie.tmdb, `${movie.title} (${movie.year || '2026'})`, state.currentServer, movie.key);
     } else if (typeof window.openNetflixBlackPlayer === 'function') {
       window.openNetflixBlackPlayer(movie.key);
+    }
+
+    const srvBtn = document.getElementById('wpServerCycleBtn');
+    if (srvBtn) {
+      srvBtn.style.display = movie.key === 'part1' ? 'none' : 'inline-flex';
+      srvBtn.textContent = `🔄 Server: ${SERVER_NAMES[state.currentServer] || 'S1'}`;
     }
 
     const modal = document.getElementById('netflixBlackPlayerModal');
@@ -533,8 +663,23 @@
     bindNativeVideoSync();
   }
 
+  function cyclePartyEmbedServer() {
+    if (!state.selectedMovie || state.selectedMovie.key === 'part1' || !state.selectedMovie.tmdb) return;
+    state.currentServer = (state.currentServer % 4) + 1;
+    if (typeof window.switchEmbedServer === 'function') {
+      window.switchEmbedServer(state.currentServer);
+    }
+    const srvBtn = document.getElementById('wpServerCycleBtn');
+    if (srvBtn) srvBtn.textContent = `🔄 Server: ${SERVER_NAMES[state.currentServer]}`;
+    appendSystemMsg(`🔄 Switched your video player to Backup Server ${SERVER_NAMES[state.currentServer]}`);
+  }
+
   function setPanelCollapsed(collapsed) {
     state.panelCollapsed = !!collapsed;
+    if (!state.panelCollapsed) {
+      state.unreadCount = 0;
+      updateGlobalLiveDots();
+    }
     const modal = document.getElementById('netflixBlackPlayerModal');
     if (modal) modal.classList.toggle('wp-panel-collapsed', state.panelCollapsed);
   }
@@ -547,17 +692,45 @@
     setPanelCollapsed(!state.panelCollapsed);
   }
 
-  // ---------- 3. PeerJS Room Create & Join ----------
+  // ---------- 3. Heartbeat Keepalive ----------
+  function startHeartbeat() {
+    stopHeartbeat();
+    state.heartbeatTimer = setInterval(() => {
+      if (!state.active) return;
+      if (state.isHost) {
+        broadcastFromHost({ type: 'ping', ts: Date.now() });
+      } else if (state.hostConn && state.hostConn.open) {
+        try { state.hostConn.send({ type: 'ping', ts: Date.now() }); } catch (e) {}
+      }
+    }, 12000);
+  }
+
+  function stopHeartbeat() {
+    if (state.heartbeatTimer) {
+      clearInterval(state.heartbeatTimer);
+      state.heartbeatTimer = null;
+    }
+  }
+
+  // ---------- 4. PeerJS Room Create & Secure Join ----------
   async function createPartyRoom() {
     const btn = document.getElementById('wpCreateRoomBtn');
     const name = readUserName();
-    setHubStatus('Connecting Watch Party server...', '');
+    const passInp = document.getElementById('wpCreatePassInput');
+    const rawPass = (passInp ? passInp.value : '').trim();
+
+    setHubStatus('Creating secure Watch Party room...', '');
     if (btn) btn.disabled = true;
 
     try {
       const PeerCtor = await loadPeerJS();
       const code = generateRoomCode();
       const hostPeerId = PEER_PREFIX + code;
+
+      if (state.peer) {
+        try { state.peer.destroy(); } catch (e) {}
+        state.peer = null;
+      }
 
       const peer = new PeerCtor(hostPeerId, { config: ICE_CONFIG, debug: 1 });
       state.peer = peer;
@@ -566,7 +739,11 @@
         state.active = true;
         state.isHost = true;
         state.roomCode = code;
+        state.roomPassword = rawPass;
+        state.hasPassword = rawPass.length > 0;
+        state.roomLocked = false;
         state.myPeerId = id;
+        state.unreadCount = 0;
         state.peers.clear();
         state.peers.set(id, { peerId: id, name, avatar: state.myAvatar, isHost: true, muted: true });
 
@@ -575,8 +752,13 @@
         closeWatchPartyHub();
         enterActivePartyUI();
         launchMovieInPlayer(state.selectedMovie);
-        appendSystemMsg(`Room ${code} created! Share invite link with up to 5 friends.`);
-        try { window.history.replaceState(null, '', '#party=' + code); } catch (e) {}
+        startHeartbeat();
+        syncBrowserPartyUrl(code);
+        appendSystemMsg(
+          state.hasPassword
+            ? `🔒 Private Room ${code} created (Password Protected)! Share invite link with friends.`
+            : `🎬 Room ${code} created! Share invite link with up to 5 friends.`
+        );
       });
 
       peer.on('connection', (conn) => handleHostIncomingConn(conn));
@@ -591,22 +773,44 @@
     }
   }
 
-  async function joinPartyRoom() {
+  async function joinPartyRoom(retryAttempt) {
+    retryAttempt = retryAttempt || 0;
     const btn = document.getElementById('wpJoinRoomBtn');
     const codeInp = document.getElementById('wpJoinCodeInput');
+    const passInp = document.getElementById('wpJoinPassInput');
     const code = (codeInp ? codeInp.value : '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+    const password = (passInp ? passInp.value : '').trim();
+
     if (code.length < 4) {
       setHubStatus('Please enter a valid 6-digit Room Code.', 'error');
       return;
     }
     const name = readUserName();
-    setHubStatus(`Joining room ${code}...`, '');
+    setHubStatus(retryAttempt > 0 ? `Retrying connection to room ${code}...` : `Connecting to room ${code}...`, '');
     if (btn) btn.disabled = true;
+
+    // If we already have an open DataConnection waiting for password retry, reuse it instantly!
+    if (state.hostConn && state.hostConn.open && !state.active) {
+      state.hostConn.send({
+        type: 'join',
+        peerId: state.myPeerId,
+        name,
+        avatar: state.myAvatar,
+        password
+      });
+      return;
+    }
 
     try {
       const PeerCtor = await loadPeerJS();
+      if (state.peer) {
+        try { state.peer.destroy(); } catch (e) {}
+        state.peer = null;
+      }
+
       const peer = new PeerCtor(undefined, { config: ICE_CONFIG, debug: 1 });
       state.peer = peer;
+      let settled = false;
 
       peer.on('open', (myId) => {
         state.myPeerId = myId;
@@ -614,44 +818,68 @@
         state.hostConn = conn;
 
         const joinTimeout = setTimeout(() => {
-          if (!state.active) {
-            if (btn) btn.disabled = false;
-            setHubStatus(`Room ${code} not found or Host is offline.`, 'error');
+          if (!settled && !state.active) {
+            settled = true;
+            if (retryAttempt < 1) {
+              joinPartyRoom(retryAttempt + 1);
+            } else {
+              if (btn) btn.disabled = false;
+              setHubStatus(`Room ${code} not reachable. Make sure the Host's Watch Party is open.`, 'error');
+            }
           }
-        }, 9000);
+        }, 8500);
 
         conn.on('open', () => {
           conn.send({
             type: 'join',
             peerId: myId,
             name,
-            avatar: state.myAvatar
+            avatar: state.myAvatar,
+            password
           });
         });
 
         conn.on('data', (msg) => {
-          if (msg && msg.type === 'welcome') clearTimeout(joinTimeout);
+          if (msg && ['welcome', 'password-required', 'rejected'].includes(msg.type)) {
+            settled = true;
+            clearTimeout(joinTimeout);
+          }
           handleGuestIncomingData(msg, code, btn);
         });
 
         conn.on('close', () => {
           if (state.active) {
-            appendSystemMsg('Host ended the Watch Party.');
+            appendSystemMsg('Disconnected from Watch Party (Host ended room or you were removed).');
             setTimeout(() => leaveWatchParty(false), 1800);
           }
         });
 
         conn.on('error', () => {
           clearTimeout(joinTimeout);
-          if (btn) btn.disabled = false;
-          setHubStatus(`Could not connect to Room ${code}.`, 'error');
+          if (!settled && retryAttempt < 1) {
+            settled = true;
+            joinPartyRoom(retryAttempt + 1);
+          } else if (!settled) {
+            settled = true;
+            if (btn) btn.disabled = false;
+            setHubStatus(`Could not connect to Room ${code}.`, 'error');
+          }
         });
       });
 
       peer.on('call', (call) => handleIncomingVoiceCall(call));
       peer.on('error', (err) => {
-        if (btn) btn.disabled = false;
-        setHubStatus('Room error: ' + (err && err.type ? err.type : 'Check room code'), 'error');
+        if (err && err.type === 'peer-unavailable') {
+          settled = true;
+          if (btn) btn.disabled = false;
+          setHubStatus(`Room ${code} does not exist or Host has closed it.`, 'error');
+          return;
+        }
+        if (!settled) {
+          settled = true;
+          if (btn) btn.disabled = false;
+          setHubStatus('Room error: ' + (err && err.type ? err.type : 'Check room code'), 'error');
+        }
       });
     } catch (err) {
       if (btn) btn.disabled = false;
@@ -662,23 +890,46 @@
   function enterActivePartyUI() {
     const codeEl = document.getElementById('wpRoomCodeDisplay');
     const toolsEl = document.getElementById('wpHostToolsStrip');
+    const shareTimeBtn = document.getElementById('wpShareTimeBtn');
     if (codeEl) codeEl.textContent = state.roomCode;
     if (toolsEl) toolsEl.style.display = state.isHost ? 'flex' : 'none';
+    if (shareTimeBtn) shareTimeBtn.style.display = state.isHost ? 'inline-flex' : 'none';
     state.panelCollapsed = false;
     renderPeersStrip();
+    updateLockUi();
     updateGlobalLiveDots();
   }
 
-  // ---------- 4. Host Data Relay & State Management ----------
+  // ---------- 5. Host Data Relay, Security & Moderation ----------
   function handleHostIncomingConn(conn) {
     conn.on('data', (msg) => {
       if (!msg || typeof msg !== 'object') return;
+      if (msg.type === 'ping') return;
+
       if (msg.type === 'join') {
-        if (state.peers.size >= MAX_PARTICIPANTS) {
-          conn.send({ type: 'rejected', reason: 'Room is full (max 6 people).' });
-          setTimeout(() => conn.close(), 300);
+        if (state.roomLocked) {
+          conn.send({ type: 'rejected', reason: '🔒 This Watch Party room is locked by the Host.' });
+          setTimeout(() => { try { conn.close(); } catch (e) {} }, 350);
           return;
         }
+        if (state.peers.size >= MAX_PARTICIPANTS) {
+          conn.send({ type: 'rejected', reason: 'Room is full (maximum 6 participants allowed).' });
+          setTimeout(() => { try { conn.close(); } catch (e) {} }, 350);
+          return;
+        }
+        // Strict Host-side Password Validation
+        if (state.roomPassword) {
+          const submitted = String(msg.password || '').trim();
+          if (!submitted) {
+            conn.send({ type: 'password-required', wrong: false });
+            return;
+          }
+          if (submitted !== state.roomPassword) {
+            conn.send({ type: 'password-required', wrong: true });
+            return;
+          }
+        }
+
         const peerInfo = {
           peerId: msg.peerId || conn.peer,
           name: String(msg.name || 'Friend').slice(0, 20),
@@ -697,7 +948,9 @@
         conn.send({
           type: 'welcome',
           roomCode: state.roomCode,
-          movie: state.selectedMovie,
+          hasPassword: state.hasPassword,
+          roomLocked: state.roomLocked,
+          movie: Object.assign({}, state.selectedMovie, { server: state.currentServer }),
           roster: Array.from(state.peers.values()),
           nativeSync
         });
@@ -713,11 +966,11 @@
         renderPeersStrip();
         appendSystemMsg(`${peerInfo.avatar} ${peerInfo.name} joined the Watch Party!`);
 
-        // If host already has mic live, call the new peer
         if (state.localStream) {
           callPeerAudio(peerInfo.peerId);
         }
       } else if (msg.type === 'chat') {
+        if (!state.peers.has(conn.peer)) return;
         const sender = state.peers.get(conn.peer);
         const packet = {
           type: 'chat',
@@ -729,6 +982,7 @@
         appendChatMsg(packet, false);
         broadcastFromHost(packet, conn.peer);
       } else if (msg.type === 'emoji') {
+        if (!state.peers.has(conn.peer)) return;
         const em = String(msg.emoji || '🔥').slice(0, 4);
         spawnFloatingEmoji(em);
         broadcastFromHost({ type: 'emoji', emoji: em }, conn.peer);
@@ -763,17 +1017,118 @@
     });
   }
 
+  function toggleRoomLock() {
+    if (!state.isHost) return;
+    state.roomLocked = !state.roomLocked;
+    updateLockUi();
+    const note = state.roomLocked ? '🔒 Host locked the room (no new guests can join).' : '🔓 Host unlocked the room.';
+    appendSystemMsg(note);
+    broadcastFromHost({ type: 'room-lock', locked: state.roomLocked });
+    broadcastFromHost({ type: 'system', text: note });
+  }
+
+  function hostKickPeer(targetPeerId) {
+    if (!state.isHost || targetPeerId === state.myPeerId) return;
+    const victim = state.peers.get(targetPeerId);
+    const conn = state.guestConns.get(targetPeerId);
+    if (conn) {
+      try { conn.send({ type: 'kicked', reason: 'You were removed from the Watch Party by the Host.' }); } catch (e) {}
+      setTimeout(() => { try { conn.close(); } catch (e) {} }, 250);
+    }
+    state.guestConns.delete(targetPeerId);
+    state.peers.delete(targetPeerId);
+    cleanupPeerAudio(targetPeerId);
+    renderPeersStrip();
+    if (victim) {
+      const note = `👢 ${victim.name} was removed by Host.`;
+      appendSystemMsg(note);
+      broadcastFromHost({ type: 'roster', roster: Array.from(state.peers.values()) });
+      broadcastFromHost({ type: 'system', text: note });
+    }
+  }
+
+  function hostMuteAllGuests() {
+    if (!state.isHost) return;
+    broadcastFromHost({ type: 'force-mute' });
+    appendSystemMsg('🔇 Host muted all guests.');
+    broadcastFromHost({ type: 'system', text: '🔇 Host muted all guests.' });
+  }
+
+  function shareCurrentTimestamp() {
+    if (!state.isHost) return;
+    const video = document.getElementById('nbpVideo');
+    let timeStr = '';
+    if (state.selectedMovie && state.selectedMovie.key === 'part1' && video && !isNaN(video.currentTime)) {
+      const sec = Math.floor(video.currentTime);
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      timeStr = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    } else {
+      timeStr = window.prompt('Enter your current movie timestamp (e.g. 00:42:15):', '00:15:00') || '';
+      timeStr = timeStr.trim();
+      if (!timeStr) return;
+    }
+    const text = `📍 Host Timestamp: ${timeStr} — Sync your player here!`;
+    appendTimestampBanner(text);
+    broadcastFromHost({ type: 'timestamp-banner', text });
+  }
+
   function handleGuestIncomingData(msg, code, joinBtn) {
     if (!msg || typeof msg !== 'object') return;
+    if (msg.type === 'ping') return;
+
+    if (msg.type === 'password-required') {
+      if (joinBtn) joinBtn.disabled = false;
+      const passInp = document.getElementById('wpJoinPassInput');
+      if (passInp) {
+        passInp.classList.remove('wp-input-shake');
+        void passInp.offsetWidth;
+        passInp.classList.add('wp-input-shake');
+        passInp.focus();
+      }
+      setHubStatus(
+        msg.wrong ? '❌ Wrong Room Password! Please try again.' : '🔒 This room is password-protected. Enter password & tap Join.',
+        'error'
+      );
+      return;
+    }
+
     if (msg.type === 'rejected') {
       if (joinBtn) joinBtn.disabled = false;
       setHubStatus(msg.reason || 'Could not join room.', 'error');
       return;
     }
+
+    if (msg.type === 'kicked') {
+      appendSystemMsg(msg.reason || 'You were removed by Host.');
+      setTimeout(() => leaveWatchParty(true), 1400);
+      return;
+    }
+
+    if (msg.type === 'force-mute') {
+      if (state.localStream && state.micEnabled) {
+        state.micEnabled = false;
+        state.localStream.getAudioTracks().forEach(t => { t.enabled = false; });
+        updateMicUi();
+        syncMyMuteState();
+      }
+      return;
+    }
+
+    if (msg.type === 'room-lock') {
+      state.roomLocked = !!msg.locked;
+      updateLockUi();
+      return;
+    }
+
     if (msg.type === 'welcome') {
       state.active = true;
       state.isHost = false;
       state.roomCode = msg.roomCode || code;
+      state.hasPassword = !!msg.hasPassword;
+      state.roomLocked = !!msg.roomLocked;
+      state.unreadCount = 0;
       state.peers.clear();
       (msg.roster || []).forEach(p => state.peers.set(p.peerId, p));
 
@@ -782,15 +1137,15 @@
       closeWatchPartyHub();
       enterActivePartyUI();
       launchMovieInPlayer(msg.movie);
+      startHeartbeat();
+      syncBrowserPartyUrl(state.roomCode);
       appendSystemMsg(`Joined Room ${state.roomCode}! Tap "Join Voice" to talk with friends.`);
       if (msg.nativeSync) applyNativeVideoSync(msg.nativeSync);
-      try { window.history.replaceState(null, '', '#party=' + state.roomCode); } catch (e) {}
     } else if (msg.type === 'roster') {
       const prevIds = new Set(state.peers.keys());
       state.peers.clear();
       (msg.roster || []).forEach(p => state.peers.set(p.peerId, p));
       renderPeersStrip();
-      // If our mic is live, call any brand new peer who joined
       if (state.localStream) {
         state.peers.forEach((p, pid) => {
           if (pid !== state.myPeerId && !prevIds.has(pid) && !state.mediaCalls.has(pid)) {
@@ -802,6 +1157,8 @@
       appendChatMsg(msg, msg.peerId === state.myPeerId);
     } else if (msg.type === 'system') {
       appendSystemMsg(msg.text);
+    } else if (msg.type === 'timestamp-banner') {
+      appendTimestampBanner(msg.text);
     } else if (msg.type === 'emoji') {
       spawnFloatingEmoji(msg.emoji);
     } else if (msg.type === 'switch-movie' && msg.movie) {
@@ -814,7 +1171,7 @@
     }
   }
 
-  // ---------- 5. WebRTC Live Voice Mesh (Up to 6 Participants) ----------
+  // ---------- 6. WebRTC Live Voice Mesh ----------
   async function toggleLocalMic() {
     if (!state.active) return;
 
@@ -831,7 +1188,6 @@
         state.localStream = stream;
         state.micEnabled = true;
         monitorSpeaking(state.myPeerId, stream);
-        // Call all peers currently in the room
         state.peers.forEach((p, pid) => {
           if (pid !== state.myPeerId) callPeerAudio(pid);
         });
@@ -887,11 +1243,8 @@
   function handleIncomingVoiceCall(call) {
     if (!state.active) return;
     try {
-      if (state.localStream) {
-        call.answer(state.localStream);
-      } else {
-        call.answer(); // Receive-only audio even if guest hasn't enabled their own mic yet!
-      }
+      if (state.localStream) call.answer(state.localStream);
+      else call.answer();
       attachMediaCallHandlers(call, call.peer);
     } catch (e) {}
   }
@@ -967,23 +1320,34 @@
     }
   }
 
-  // ---------- 6. Chat, Floating Emojis, Sync & Movie Switch ----------
+  // ---------- 7. Peers Strip, Chat, Reactions, Sync & Movie Switch ----------
   function renderPeersStrip() {
     const strip = document.getElementById('wpPeersStrip');
     const countEl = document.getElementById('wpRoomCountDisplay');
     if (countEl) countEl.textContent = `${state.peers.size}/${MAX_PARTICIPANTS}`;
     if (!strip) return;
 
-    strip.innerHTML = Array.from(state.peers.values()).map(p => `
-      <div class="wp-peer-chip" data-peer="${escHtml(p.peerId)}">
-        ${p.isHost ? '<span class="wp-peer-host-crown" title="Host">👑</span>' : ''}
-        <div class="wp-peer-avatar">
-          <span>${escHtml(p.avatar || '🎬')}</span>
-          <span class="wp-peer-mic-badge">${p.muted ? '🔇' : '🎙️'}</span>
+    strip.innerHTML = Array.from(state.peers.values()).map(p => {
+      const canKick = state.isHost && p.peerId !== state.myPeerId;
+      return `
+        <div class="wp-peer-chip" data-peer="${escHtml(p.peerId)}">
+          ${p.isHost ? '<span class="wp-peer-host-crown" title="Host">👑</span>' : ''}
+          ${canKick ? `<button type="button" class="wp-peer-kick" data-kick="${escHtml(p.peerId)}" title="Remove ${escHtml(p.name)}">&times;</button>` : ''}
+          <div class="wp-peer-avatar">
+            <span>${escHtml(p.avatar || '🎬')}</span>
+            <span class="wp-peer-mic-badge">${p.muted ? '🔇' : '🎙️'}</span>
+          </div>
+          <span class="wp-peer-name">${escHtml(p.name)}${p.peerId === state.myPeerId ? ' (You)' : ''}</span>
         </div>
-        <span class="wp-peer-name">${escHtml(p.name)}${p.peerId === state.myPeerId ? ' (You)' : ''}</span>
-      </div>
-    `).join('');
+      `;
+    }).join('');
+
+    strip.querySelectorAll('.wp-peer-kick').forEach(btn => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        hostKickPeer(btn.getAttribute('data-kick'));
+      };
+    });
     updateGlobalLiveDots();
   }
 
@@ -1011,6 +1375,11 @@
     div.innerHTML = `<span class="wp-chat-author">${escHtml(msg.avatar || '')} ${escHtml(msg.name || 'Friend')}:</span>${escHtml(msg.text)}`;
     box.appendChild(div);
     box.scrollTop = box.scrollHeight;
+
+    if (!isMe && state.panelCollapsed) {
+      state.unreadCount++;
+      updateGlobalLiveDots();
+    }
   }
 
   function appendSystemMsg(text) {
@@ -1018,6 +1387,16 @@
     if (!box) return;
     const div = document.createElement('div');
     div.className = 'wp-chat-msg system';
+    div.textContent = text;
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function appendTimestampBanner(text) {
+    const box = document.getElementById('wpChatMessages');
+    if (!box) return;
+    const div = document.createElement('div');
+    div.className = 'wp-chat-msg timestamp-banner';
     div.textContent = text;
     box.appendChild(div);
     box.scrollTop = box.scrollHeight;
@@ -1082,11 +1461,10 @@
   function hostSwitchMovie(movie) {
     if (!state.isHost || !movie) return;
     launchMovieInPlayer(movie);
-    broadcastFromHost({ type: 'switch-movie', movie });
+    broadcastFromHost({ type: 'switch-movie', movie: Object.assign({}, movie, { server: state.currentServer }) });
     appendSystemMsg(`🎬 Switched room movie to ${movie.title}`);
   }
 
-  // Exact Native Video Sync (for Ramayana: Part One <video>)
   function bindNativeVideoSync() {
     if (state.videoSyncBound) return;
     const video = document.getElementById('nbpVideo');
@@ -1122,27 +1500,33 @@
     setTimeout(() => { state.suppressVideoSync = false; }, 450);
   }
 
-  // ---------- 7. Invite Sharing & Clean Leave ----------
+  // ---------- 8. Universal Invite Sharing (Direct Link + WhatsApp + Native Share) ----------
+  function buildShareText() {
+    const url = getInviteUrl();
+    const movieName = state.selectedMovie ? state.selectedMovie.title : 'a movie';
+    const passLine = (state.isHost && state.roomPassword) ? `\n🔒 Password: ${state.roomPassword}` : '';
+    return `🍿 Join my Sandflix Watch Party!\n🎬 Watching: ${movieName}\n🔑 Room Code: ${state.roomCode}${passLine}\n👉 Direct Join Link: ${url}`;
+  }
+
   function copyInviteLink() {
     const url = getInviteUrl();
-    const msg = `Join my Sandflix Watch Party! Movie: ${state.selectedMovie ? state.selectedMovie.title : 'Sandflix'} | Room Code: ${state.roomCode} | Link: ${url}`;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url).then(() => {
-        appendSystemMsg('🔗 Invite link copied! Send it to your friends.');
+        appendSystemMsg(
+          (state.isHost && state.roomPassword)
+            ? `🔗 Direct join link copied! (Password: ${state.roomPassword})`
+            : '🔗 Direct join link copied! Anyone with this link can join right away.'
+        );
       }).catch(() => {
-        window.prompt('Copy Watch Party Invite Link:', url);
+        window.prompt('Copy Watch Party Direct Link:', url);
       });
     } else {
-      window.prompt('Copy Watch Party Invite Link:', msg);
+      window.prompt('Copy Watch Party Direct Link:', url);
     }
   }
 
   function shareInviteWhatsApp() {
-    const url = getInviteUrl();
-    const movieName = state.selectedMovie ? state.selectedMovie.title : 'a movie';
-    const text = `🍿 Join my Sandflix Watch Party!\n🎬 Watching: *${movieName}*\n🔑 Room Code: *${state.roomCode}*\n👉 Join here: ${url}`;
-    const waUrl = 'https://wa.me/?text=' + encodeURIComponent(text);
-    // Open via temporary anchor (works even with AdShield window.open blocker!)
+    const waUrl = 'https://wa.me/?text=' + encodeURIComponent(buildShareText());
     const a = document.createElement('a');
     a.href = waUrl;
     a.target = '_blank';
@@ -1152,11 +1536,29 @@
     a.remove();
   }
 
+  function shareInviteNative() {
+    const url = getInviteUrl();
+    if (navigator.share) {
+      navigator.share({
+        title: `Sandflix Watch Party — ${state.selectedMovie ? state.selectedMovie.title : 'Movies'}`,
+        text: buildShareText(),
+        url
+      }).catch(() => {});
+    } else {
+      copyInviteLink();
+    }
+  }
+
   function leaveWatchParty(alsoClosePlayer) {
+    stopHeartbeat();
     state.active = false;
     state.isHost = false;
     state.roomCode = '';
+    state.roomPassword = '';
+    state.hasPassword = false;
+    state.roomLocked = false;
     state.micEnabled = false;
+    state.unreadCount = 0;
 
     if (state.localStream) {
       state.localStream.getTracks().forEach(t => t.stop());
@@ -1179,25 +1581,21 @@
 
     const modal = document.getElementById('netflixBlackPlayerModal');
     const panel = document.getElementById('wpSidePanel');
-    if (modal) {
-      modal.classList.remove('wp-active-mode', 'wp-panel-collapsed');
-    }
+    if (modal) modal.classList.remove('wp-active-mode', 'wp-panel-collapsed');
     if (panel) panel.style.display = 'none';
     const chatBox = document.getElementById('wpChatMessages');
     if (chatBox) chatBox.innerHTML = '';
 
     updateMicUi();
+    updateLockUi();
     updateGlobalLiveDots();
+    syncBrowserPartyUrl('');
 
-    if (window.location.hash && window.location.hash.startsWith('#party=')) {
-      try { window.history.replaceState(null, '', '#home'); } catch (e) {}
-    }
     if (alsoClosePlayer && typeof window.closeNetflixBlackPlayer === 'function') {
       window.closeNetflixBlackPlayer();
     }
   }
 
-  // Export Public API
   window.openWatchPartyHub = openWatchPartyHub;
   window.closeWatchPartyHub = closeWatchPartyHub;
   window.toggleWatchPartyPanel = toggleWatchPartyPanel;
