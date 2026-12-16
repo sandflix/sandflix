@@ -20516,3 +20516,358 @@ body.has-yt-mini-bar #gallery-view {
     font-size: 0.78rem;
   }
 }
+
+
+/* ==========================================================================
+   PREMIUM FEATURE LAUNCH POPUP — "INTRODUCING SANDFLIX WATCH PARTY"
+   Netflix / Apple Keynote Grade Glassmorphism Modal (100% Responsive)
+   ========================================================================== */
+.wp-intro-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100040;
+  background: rgba(4, 4, 9, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.wp-intro-backdrop.active {
+  display: flex;
+  animation: wpIntroFade 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes wpIntroFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.wp-intro-card {
+  width: 100%;
+  max-width: 540px;
+  max-height: 92vh;
+  overflow-y: auto;
+  position: relative;
+  border-radius: 24px;
+  background:
+    radial-gradient(120% 80% at 50% -10%, rgba(229, 9, 20, 0.26) 0%, rgba(229, 9, 20, 0.04) 45%, transparent 72%),
+    linear-gradient(165deg, #161620 0%, #0b0b11 100%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    0 32px 90px rgba(0, 0, 0, 0.88),
+    0 0 0 1px rgba(229, 9, 20, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  padding: 28px 26px 24px;
+  color: #ffffff;
+  animation: wpIntroSlide 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes wpIntroSlide {
+  from { opacity: 0; transform: translateY(18px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.wp-intro-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.18s ease, transform 0.18s ease, color 0.18s ease;
+}
+
+.wp-intro-close:hover {
+  background: rgba(229, 9, 20, 0.9);
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.wp-intro-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(229, 9, 20, 0.22) 0%, rgba(251, 191, 36, 0.14) 100%);
+  border: 1px solid rgba(229, 9, 20, 0.42);
+  color: #ff999e;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.wp-intro-eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e50914;
+  box-shadow: 0 0 10px #e50914;
+}
+
+.wp-intro-headline {
+  margin: 0 0 8px;
+  font-size: 1.68rem;
+  line-height: 1.18;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(180deg, #ffffff 30%, rgba(255, 255, 255, 0.78) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.wp-intro-sub {
+  margin: 0 0 18px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Mini Interactive Cinema Stage Preview */
+.wp-intro-stage {
+  position: relative;
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(229, 9, 20, 0.08) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  overflow: hidden;
+}
+
+.wp-intro-avatars {
+  display: flex;
+  align-items: center;
+}
+
+.wp-intro-av {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #1b1b26;
+  border: 2px solid #0e0e15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  margin-left: -9px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+.wp-intro-av:first-child {
+  margin-left: 0;
+}
+
+.wp-intro-av.speaking {
+  border-color: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.28), 0 0 14px rgba(34, 197, 94, 0.65);
+  animation: wpIntroPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes wpIntroPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+
+.wp-intro-wave-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.wp-intro-wave-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wp-intro-wave-label small {
+  display: block;
+  font-weight: 500;
+  font-size: 0.71rem;
+  color: #86efac;
+}
+
+.wp-intro-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.wp-intro-eq span {
+  width: 3px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #4ade80 0%, #22c55e 100%);
+  animation: wpEqBounce 1s ease-in-out infinite;
+}
+
+.wp-intro-eq span:nth-child(1) { height: 7px; animation-delay: 0s; }
+.wp-intro-eq span:nth-child(2) { height: 15px; animation-delay: 0.18s; }
+.wp-intro-eq span:nth-child(3) { height: 11px; animation-delay: 0.34s; }
+.wp-intro-eq span:nth-child(4) { height: 17px; animation-delay: 0.12s; }
+
+@keyframes wpEqBounce {
+  0%, 100% { transform: scaleY(0.45); }
+  50% { transform: scaleY(1); }
+}
+
+.wp-intro-reactions-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+/* 2x2 Bento Feature Grid */
+.wp-intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.wp-intro-feat {
+  padding: 12px 13px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.wp-intro-feat:hover {
+  border-color: rgba(229, 9, 20, 0.35);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.wp-intro-feat-icon {
+  font-size: 1.15rem;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.wp-intro-feat h4 {
+  margin: 0 0 3px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.wp-intro-feat p {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.42;
+  color: rgba(255, 255, 255, 0.64);
+}
+
+/* Action Footer */
+.wp-intro-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wp-intro-cta-primary {
+  flex: 1.25;
+  padding: 13px 18px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #e50914 0%, #b80710 100%);
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(229, 9, 20, 0.42);
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.wp-intro-cta-primary:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.wp-intro-cta-secondary {
+  flex: 1;
+  padding: 13px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.wp-intro-cta-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+@media (max-width: 560px) {
+  .wp-intro-card {
+    padding: 22px 18px 18px;
+    border-radius: 20px;
+  }
+  .wp-intro-headline {
+    font-size: 1.38rem;
+  }
+  .wp-intro-sub {
+    font-size: 0.83rem;
+  }
+  .wp-intro-stage {
+    padding: 11px 12px;
+  }
+  .wp-intro-av {
+    width: 34px;
+    height: 34px;
+    font-size: 0.96rem;
+  }
+  .wp-intro-reactions-pill {
+    display: none;
+  }
+  .wp-intro-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .wp-intro-feat {
+    padding: 10px;
+  }
+  .wp-intro-actions {
+    flex-direction: column;
+  }
+  .wp-intro-cta-primary,
+  .wp-intro-cta-secondary {
+    width: 100%;
+    flex: none;
+  }
+}

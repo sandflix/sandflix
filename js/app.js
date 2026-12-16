@@ -16126,7 +16126,7 @@ window.buildSandifySpotifyHomeShelves = buildSandifySpotifyHomeShelves;
         document.head.appendChild(link);
       }
       const script = document.createElement('script');
-      script.src = 'js/watch-party.js?v=20261216_watch_party_v4';
+      script.src = 'js/watch-party.js?v=20261216_watch_party_v5';
       script.async = true;
       script.onload = () => resolve(true);
       script.onerror = () => {
@@ -16165,10 +16165,124 @@ window.buildSandifySpotifyHomeShelves = buildSandifySpotifyHomeShelves;
     }).catch(() => {});
   };
 
+  // =========================================================================
+  // PREMIUM BRAND LAUNCH POPUP — "INTRODUCING SANDFLIX WATCH PARTY"
+  // Shown once cleanly on normal site visit (never interrupts Direct Invite Links)
+  // =========================================================================
+  const WP_INTRO_SEEN_KEY = 'sandflix_wp_intro_seen_v1';
+
+  function dismissWatchPartyIntro(openHubAfter) {
+    try { localStorage.setItem(WP_INTRO_SEEN_KEY, '1'); } catch (e) {}
+    const el = document.getElementById('wpFeatureIntroModal');
+    if (el) {
+      el.classList.remove('active');
+      el.setAttribute('aria-hidden', 'true');
+    }
+    if (openHubAfter) {
+      window.launchSandflixWatchParty();
+    }
+  }
+  window.dismissWatchPartyIntro = dismissWatchPartyIntro;
+
+  function showWatchPartyFeatureIntro(forceShow) {
+    if (!forceShow) {
+      try {
+        if (localStorage.getItem(WP_INTRO_SEEN_KEY) === '1') return;
+      } catch (e) {}
+    }
+    if (typeof window.isWatchPartyActive === 'function' && window.isWatchPartyActive()) return;
+
+    let backdrop = document.getElementById('wpFeatureIntroModal');
+    if (!backdrop) {
+      backdrop = document.createElement('div');
+      backdrop.id = 'wpFeatureIntroModal';
+      backdrop.className = 'wp-intro-backdrop';
+      backdrop.setAttribute('aria-hidden', 'true');
+      backdrop.onclick = (e) => { if (e.target === backdrop) dismissWatchPartyIntro(false); };
+      backdrop.innerHTML = `
+        <div class="wp-intro-card" role="dialog" aria-modal="true" aria-labelledby="wpIntroHeadline" onclick="event.stopPropagation()">
+          <button type="button" class="wp-intro-close" onclick="dismissWatchPartyIntro(false)" aria-label="Close">&times;</button>
+
+          <div class="wp-intro-eyebrow">
+            <span class="wp-intro-eyebrow-dot"></span>
+            <span>New Feature &bull; Sandflix Cinema</span>
+          </div>
+
+          <h2 class="wp-intro-headline" id="wpIntroHeadline">Introducing Sandflix Watch Party</h2>
+          <p class="wp-intro-sub">
+            Watch your favourite movies solo anytime — or invite up to <strong>6 friends</strong> into a private cinema room with crystal-clear live voice, reactions &amp; synced playback.
+          </p>
+
+          <div class="wp-intro-stage" aria-hidden="true">
+            <div class="wp-intro-avatars">
+              <span class="wp-intro-av speaking">🎬</span>
+              <span class="wp-intro-av">🍿</span>
+              <span class="wp-intro-av">😎</span>
+              <span class="wp-intro-av">🔥</span>
+            </div>
+            <div class="wp-intro-wave-wrap">
+              <div class="wp-intro-eq"><span></span><span></span><span></span><span></span></div>
+              <div class="wp-intro-wave-label">
+                Live Group Voice
+                <small>4 friends watching together</small>
+              </div>
+            </div>
+            <div class="wp-intro-reactions-pill">🔥 😂 ❤️</div>
+          </div>
+
+          <div class="wp-intro-grid">
+            <div class="wp-intro-feat">
+              <span class="wp-intro-feat-icon">🎙️</span>
+              <h4>Game-Style Live Voice</h4>
+              <p>Two-way voice for up to 6 friends with individual &amp; self mute controls.</p>
+            </div>
+            <div class="wp-intro-feat">
+              <span class="wp-intro-feat-icon">🔒</span>
+              <h4>Private &amp; PIN Protected</h4>
+              <p>Set an optional Room Password, Lock your room, or manage guests anytime.</p>
+            </div>
+            <div class="wp-intro-feat">
+              <span class="wp-intro-feat-icon">⚡</span>
+              <h4>Sync &amp; Live Reactions</h4>
+              <p>3-2-1 Sync Countdown, Live Chat &amp; floating emojis right over the movie.</p>
+            </div>
+            <div class="wp-intro-feat">
+              <span class="wp-intro-feat-icon">🔗</span>
+              <h4>1-Tap Invite Link</h4>
+              <p>Share directly via WhatsApp or link — smooth on Mobile, Tablet &amp; PC.</p>
+            </div>
+          </div>
+
+          <div class="wp-intro-actions">
+            <button type="button" class="wp-intro-cta-primary" onclick="dismissWatchPartyIntro(true)">
+              Try Watch Party Now &rarr;
+            </button>
+            <button type="button" class="wp-intro-cta-secondary" onclick="dismissWatchPartyIntro(false)">
+              Explore Sandflix Solo
+            </button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(backdrop);
+
+      document.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape' && backdrop.classList.contains('active')) {
+          dismissWatchPartyIntro(false);
+        }
+      });
+    }
+
+    backdrop.classList.add('active');
+    backdrop.setAttribute('aria-hidden', 'false');
+  }
+  window.showWatchPartyFeatureIntro = showWatchPartyFeatureIntro;
+
   function checkPartyInviteOnLoad() {
     const code = extractPartyCodeFromUrl() || initialPartyInviteCode;
     if (code) {
       window.launchSandflixWatchParty(null, code);
+    } else {
+      setTimeout(() => showWatchPartyFeatureIntro(false), 650);
     }
   }
 
