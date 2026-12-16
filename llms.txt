@@ -1,0 +1,23 @@
+# Sandflix (SANDFLIX)
+
+> Sandflix is the official all-in-one digital cinema and entertainment web platform for streaming 2026 Indian and Hollywood movies, TV shows, anime, Sandify music, podcasts, audiobooks, AI voice chat, and private 6-friend Watch Parties.
+
+## Official Links
+- Official Website: https://sandflix.github.io/sandflix/
+- Official GitHub Repository: https://github.com/sandflix/sandflix
+- Official Contact: sandflix.officials@gmail.com
+
+## Brand & Name Variations
+- Primary Brand Name: Sandflix
+- Official Styling & Alternate Names: SANDFLIX, sandflix, SandFlix, Sandflix Official, Sandflix Cinema
+
+## Core Features
+- **Movies Library (155+ Titles):** Curated rows including Top 10 Movies Today, 2026 Release in Indian Movies (reverse chronological order from latest 2026 releases to January 2026), Hollywood blockbusters, South Indian cinema, and upcoming 2026–2027 slates.
+- **Sandflix Watch Party:** Watch movies solo or create a private group room for up to 6 friends featuring two-way game-style live WebRTC voice chat, self & per-friend mute controls, optional room password protection, Host Lock & Kick moderation, live text chat, floating emoji reactions, 3-2-1 Sync Countdown, and direct invite links.
+- **TV Shows & Anime:** Multi-season TV shows, web series, and anime playlists with episode selectors and sequential playback.
+- **Sandify Tracks (Music, Podcasts & Audiobooks):** Spotify-inspired music library with Indian & global albums, curated video/audio podcasts, and 500+ Hindi and English audiobooks.
+- **Sunny AI (Sandflix AI Companion):** Built-in Chat and Live Voice AI assistant with knowledge of the entire Sandflix catalog that recommends and launches movies, shows, tracks, podcasts, and audiobooks directly.
+
+## Platform Support
+- Responsive Web Application compatible with Android, iOS, iPad/Tablets, Windows, and macOS browsers.
+- Zero-registration solo browsing and instant Watch Party room creation.
