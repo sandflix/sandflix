@@ -284,7 +284,8 @@
 
       if (spinner) spinner.classList.remove('active');
       try {
-        if (window.history && window.history.pushState) {
+        var wpActive = (typeof window.isWatchPartyActive === 'function' && window.isWatchPartyActive());
+        if (!wpActive && window.history && window.history.pushState) {
           window.history.pushState({ type: 'netflix-player', targetTime: historyKey || ('embed_' + tmdbId) }, null, '#player');
         }
       } catch(e){}

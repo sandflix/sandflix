@@ -9092,8 +9092,8 @@ const SANDFLIX_EMBED_MOVIES = {
   'the_ribbon_hero': { title: 'The Ribbon Hero', tmdb: '1679730' }
 ,
   'ramayana_rise_of_a_legend': { title: 'Ramayana: Rise of a Legend (2026)', tmdb: '656908' },
-  'mookuthi_amman_2': { title: 'Mookuthi Amman 2 (2026)', tmdb: '1327835' },
-  'om_chapter_1_udhiram': { title: 'OM: Chapter 1 – Udhiram (2026)', tmdb: '1384528' },
+  'mookuthi_amman_2': { title: 'Mookuthi Amman 2 (2026)', tmdb: '1327835', embedUrl: 'https://embedmaster.link/movie/1327835' },
+  'om_chapter_1_udhiram': { title: 'OM: Chapter 1 – Udhiram (2026)', tmdb: '1384528', embedUrl: 'https://embedmaster.link/movie/1384528' },
   'mysaa': { title: 'Mysaa (2026)', tmdb: '1504630' },
   'gunmaaster_g9': { title: 'Gunmaaster G9 (2026)', tmdb: '1510775' },
   'mirzapur_the_movie': { title: 'Mirzapur: The Movie (2026)', tmdb: '1378537' },
@@ -12083,6 +12083,11 @@ window.addEventListener('popstate', function (event) {
 // Initialize base state on load if not present
 function initHistoryBaseState() {
   const hash = (window.location.hash || '').replace('#', '');
+  const hasPartyParam = /(?:^|[?&])party=[A-Za-z0-9]{4,10}/i.test(window.location.search || '') || /^party=[A-Za-z0-9]{4,10}/i.test(hash);
+  if (hasPartyParam) {
+    // Preserve Watch Party invite URL so direct room join works 100% reliably
+    return;
+  }
   if (!window.history.state) {
     if (hash === 'sandify-tracks') {
       replaceAppState({ type: 'page', page: 'gallery' }, '#gallery');
@@ -16096,9 +16101,24 @@ window.buildSandifySpotifyHomeShelves = buildSandifySpotifyHomeShelves;
 
 // =========================================================================
 // ON-DEMAND LAZY LOADER FOR SANDFLIX WATCH PARTY (Zero Home Load Impact)
+// Supports both ?party=CODE query links and #party=CODE hash links!
 // =========================================================================
 (function setupWatchPartyBootstrapper() {
   let wpLoadPromise = null;
+
+  function extractPartyCodeFromUrl() {
+    try {
+      const sp = new URLSearchParams(window.location.search || '');
+      const qCode = (sp.get('party') || '').trim();
+      if (/^[A-Za-z0-9]{4,10}$/.test(qCode)) return qCode.toUpperCase();
+    } catch (e) {}
+    const hash = window.location.hash || '';
+    const m = hash.match(/^#party=([A-Za-z0-9]{4,10})/i);
+    return (m && m[1]) ? m[1].toUpperCase() : '';
+  }
+
+  // Capture invite code immediately before any router/history code touches the URL
+  const initialPartyInviteCode = extractPartyCodeFromUrl();
 
   function loadWatchPartyAssets() {
     if (window.__sandflixWatchPartyLoaded && typeof window.openWatchPartyHub === 'function') {
@@ -16111,11 +16131,11 @@ window.buildSandifySpotifyHomeShelves = buildSandifySpotifyHomeShelves;
         const link = document.createElement('link');
         link.id = 'wpStylesheet';
         link.rel = 'stylesheet';
-        link.href = 'css/watch-party.css?v=20261216_watch_party_v1';
+        link.href = 'css/watch-party.css?v=20261216_watch_party_v2';
         document.head.appendChild(link);
       }
       const script = document.createElement('script');
-      script.src = 'js/watch-party.js?v=20261216_watch_party_v1';
+      script.src = 'js/watch-party.js?v=20261216_watch_party_v2';
       script.async = true;
       script.onload = () => resolve(true);
       script.onerror = () => {
@@ -16154,19 +16174,23 @@ window.buildSandifySpotifyHomeShelves = buildSandifySpotifyHomeShelves;
     }).catch(() => {});
   };
 
-  // Auto-open Join modal when opening an invite link like #party=SF8K2M
-  function checkPartyHashInvite() {
-    const hash = window.location.hash || '';
-    const m = hash.match(/^#party=([A-Za-z0-9]{4,10})/i);
-    if (m && m[1]) {
-      window.launchSandflixWatchParty(null, m[1].toUpperCase());
+  function checkPartyInviteOnLoad() {
+    const code = extractPartyCodeFromUrl() || initialPartyInviteCode;
+    if (code) {
+      window.launchSandflixWatchParty(null, code);
     }
   }
 
-  window.addEventListener('hashchange', checkPartyHashInvite);
+  window.addEventListener('hashchange', () => {
+    const code = extractPartyCodeFromUrl();
+    if (code && !(typeof window.isWatchPartyActive === 'function' && window.isWatchPartyActive())) {
+      window.launchSandflixWatchParty(null, code);
+    }
+  });
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', checkPartyHashInvite);
+    document.addEventListener('DOMContentLoaded', checkPartyInviteOnLoad);
   } else {
-    checkPartyHashInvite();
+    checkPartyInviteOnLoad();
   }
 })();
