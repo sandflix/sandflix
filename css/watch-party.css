@@ -1,0 +1,870 @@
+/* ==========================================================================
+   SANDFLIX WATCH PARTY — PREMIUM CINEMA GROUP WATCH UI
+   100% Responsive across PC, Laptop, Tablet & Mobile (Portrait + Landscape)
+   ========================================================================== */
+
+/* ---------- 1. Watch Party Hub Modal (Create / Join Room) ---------- */
+.wp-hub-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100050;
+  background: rgba(5, 5, 10, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.wp-hub-modal.active {
+  display: flex;
+  animation: wpFadeIn 0.2s ease-out;
+}
+
+@keyframes wpFadeIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.wp-hub-dialog {
+  width: 100%;
+  max-width: 480px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: linear-gradient(160deg, #17171f 0%, #0f0f15 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(229, 9, 20, 0.18);
+  padding: 24px;
+  color: #ffffff;
+  position: relative;
+}
+
+.wp-hub-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.wp-hub-close:hover {
+  background: rgba(229, 9, 20, 0.85);
+  transform: scale(1.06);
+}
+
+.wp-hub-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-right: 36px;
+}
+
+.wp-hub-badge-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #e50914 0%, #b20710 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+  box-shadow: 0 6px 20px rgba(229, 9, 20, 0.42);
+}
+
+.wp-hub-title {
+  margin: 0;
+  font-size: 1.28rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.wp-hub-sub {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.wp-hub-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 5px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+
+.wp-hub-tab {
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.68);
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.wp-hub-tab.active {
+  background: #e50914;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(229, 9, 20, 0.35);
+}
+
+.wp-field-group {
+  margin-bottom: 14px;
+}
+
+.wp-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.66);
+  margin-bottom: 6px;
+}
+
+.wp-input {
+  width: 100%;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 11px;
+  padding: 11px 13px;
+  color: #ffffff;
+  font-size: 0.94rem;
+  outline: none;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.wp-input:focus {
+  border-color: #e50914;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.wp-code-input {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-weight: 800;
+  font-size: 1.05rem;
+  text-align: center;
+}
+
+.wp-avatar-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.wp-avatar-opt {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 1.15rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.wp-avatar-opt.selected {
+  border-color: #e50914;
+  background: rgba(229, 9, 20, 0.25);
+  transform: scale(1.1);
+}
+
+.wp-movie-preview-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 10px;
+}
+
+.wp-movie-preview-card img {
+  width: 72px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 7px;
+  flex-shrink: 0;
+}
+
+.wp-movie-preview-title {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: #ffffff;
+  margin: 0;
+}
+
+.wp-movie-preview-meta {
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 2px 0 0;
+}
+
+.wp-movie-picker-results {
+  max-height: 150px;
+  overflow-y: auto;
+  border-radius: 10px;
+  background: rgba(12, 12, 18, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 6px;
+  display: none;
+}
+
+.wp-movie-picker-results.show {
+  display: block;
+}
+
+.wp-movie-pick-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.85rem;
+}
+
+.wp-movie-pick-item:hover {
+  background: rgba(229, 9, 20, 0.22);
+}
+
+.wp-movie-pick-item img {
+  width: 44px;
+  height: 26px;
+  object-fit: cover;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.wp-primary-btn {
+  width: 100%;
+  padding: 13px 16px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #e50914 0%, #c10710 100%);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 8px 24px rgba(229, 9, 20, 0.38);
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.wp-primary-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.wp-primary-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.wp-status-msg {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: #ffb84d;
+  text-align: center;
+  min-height: 18px;
+}
+
+.wp-status-msg.error {
+  color: #ff6b6b;
+}
+
+.wp-status-msg.ok {
+  color: #4ade80;
+}
+
+/* ---------- 2. Active Watch Party Player Layout (PC / Laptop / Tablet / Mobile) ---------- */
+#netflixBlackPlayerModal.wp-active-mode {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+}
+
+#netflixBlackPlayerModal.wp-active-mode .nbp-video-container {
+  position: relative !important;
+  flex: 1 1 auto !important;
+  width: auto !important;
+  height: 100% !important;
+  min-width: 0;
+  transition: all 0.25s ease;
+}
+
+#netflixBlackPlayerModal.wp-active-mode.wp-panel-collapsed .wp-side-panel {
+  display: none !important;
+}
+
+/* Right Sidebar Panel (PC & Laptop) */
+.wp-side-panel {
+  width: 330px;
+  min-width: 300px;
+  max-width: 360px;
+  height: 100%;
+  background: #0d0d13;
+  border-left: 1px solid rgba(255, 255, 255, 0.11);
+  display: flex;
+  flex-direction: column;
+  z-index: 40;
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.wp-panel-head {
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wp-room-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.wp-live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.8);
+  flex-shrink: 0;
+}
+
+.wp-room-code-text {
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+}
+
+.wp-room-count {
+  font-size: 0.74rem;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(229, 9, 20, 0.24);
+  color: #ff8a90;
+  font-weight: 700;
+}
+
+.wp-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wp-mini-btn {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 6px 9px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.wp-mini-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.wp-mini-btn.danger {
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+}
+
+.wp-mini-btn.danger:hover {
+  background: rgba(239, 68, 68, 0.28);
+  color: #ffffff;
+}
+
+.wp-mini-btn.accent {
+  background: rgba(229, 9, 20, 0.22);
+  border-color: rgba(229, 9, 20, 0.45);
+  color: #ffffff;
+}
+
+.wp-mini-btn.accent:hover {
+  background: #e50914;
+}
+
+/* Participants & Voice Strip */
+.wp-voice-section {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.wp-peers-strip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: none;
+}
+
+.wp-peers-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.wp-peer-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 54px;
+  position: relative;
+}
+
+.wp-peer-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  position: relative;
+  transition: box-shadow 0.12s ease, border-color 0.12s ease, transform 0.12s ease;
+}
+
+.wp-peer-chip.speaking .wp-peer-avatar {
+  border-color: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.35), 0 0 14px rgba(34, 197, 94, 0.65);
+  transform: scale(1.05);
+}
+
+.wp-peer-mic-badge {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #18181f;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wp-peer-name {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.8);
+  max-width: 56px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.wp-peer-host-crown {
+  position: absolute;
+  top: -6px;
+  right: 2px;
+  font-size: 11px;
+}
+
+/* Voice Controls Bar */
+.wp-voice-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.wp-mic-btn {
+  flex: 1 1 auto;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border-radius: 9px;
+  padding: 7px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.16s ease;
+}
+
+.wp-mic-btn.live {
+  background: rgba(34, 197, 94, 0.22);
+  border-color: rgba(34, 197, 94, 0.65);
+  color: #86efac;
+}
+
+.wp-mic-btn.muted {
+  background: rgba(239, 68, 68, 0.18);
+  border-color: rgba(239, 68, 68, 0.45);
+  color: #fca5a5;
+}
+
+.wp-vol-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  margin-top: 6px;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.wp-vol-wrap input[type="range"] {
+  flex: 1;
+  accent-color: #e50914;
+  height: 4px;
+  cursor: pointer;
+}
+
+/* Host Sync & Tools Strip */
+.wp-tools-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-wrap: wrap;
+}
+
+.wp-tools-strip .wp-mini-btn {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+/* Switch Movie Inline Box (Host) */
+.wp-switch-box {
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  display: none;
+}
+
+.wp-switch-box.open {
+  display: block;
+}
+
+/* Live Chat Messages */
+.wp-chat-messages {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 120px;
+}
+
+.wp-chat-msg {
+  font-size: 0.84rem;
+  line-height: 1.4;
+  word-break: break-word;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.wp-chat-msg.me {
+  background: rgba(229, 9, 20, 0.16);
+  border-color: rgba(229, 9, 20, 0.28);
+}
+
+.wp-chat-msg.system {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.76rem;
+  text-align: center;
+  padding: 3px 6px;
+}
+
+.wp-chat-author {
+  font-weight: 800;
+  color: #ff6b72;
+  margin-right: 6px;
+  font-size: 0.78rem;
+}
+
+.wp-chat-msg.me .wp-chat-author {
+  color: #fbbf24;
+}
+
+/* Emoji Reaction Bar */
+.wp-emoji-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 6px 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.wp-emoji-btn {
+  border: none;
+  background: transparent;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 8px;
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+
+.wp-emoji-btn:hover {
+  transform: scale(1.25);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Chat Input Bar */
+.wp-chat-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  background: #0a0a0f;
+}
+
+.wp-chat-input {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  padding: 9px 14px;
+  color: #ffffff;
+  font-size: 0.85rem;
+  outline: none;
+}
+
+.wp-chat-input:focus {
+  border-color: #e50914;
+}
+
+.wp-chat-send {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #e50914;
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ---------- 3. Floating Reactions & 3-2-1 Sync Countdown Overlay ---------- */
+.wp-float-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100060;
+  overflow: hidden;
+}
+
+.wp-float-emoji {
+  position: absolute;
+  bottom: 90px;
+  font-size: 2.2rem;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.65));
+  animation: wpFloatUp 2.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes wpFloatUp {
+  0% { opacity: 0; transform: translateY(0) scale(0.6); }
+  15% { opacity: 1; transform: translateY(-30px) scale(1.15); }
+  100% { opacity: 0; transform: translateY(-290px) scale(1.35); }
+}
+
+.wp-sync-countdown {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 100070;
+  background: rgba(10, 10, 16, 0.88);
+  border: 2px solid #e50914;
+  border-radius: 22px;
+  padding: 22px 38px;
+  text-align: center;
+  color: #ffffff;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85);
+  pointer-events: none;
+  display: none;
+}
+
+.wp-sync-countdown.show {
+  display: block;
+}
+
+.wp-sync-num {
+  font-size: 3.4rem;
+  font-weight: 900;
+  color: #e50914;
+  line-height: 1;
+}
+
+.wp-sync-label {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Floating Minimized Pill (When Panel Collapsed / Fullscreen) */
+.wp-floating-pill {
+  position: fixed;
+  bottom: 78px;
+  right: 18px;
+  z-index: 100045;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(14, 14, 22, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(229, 9, 20, 0.55);
+  color: #ffffff;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+#netflixBlackPlayerModal.wp-active-mode.wp-panel-collapsed .wp-floating-pill {
+  display: flex;
+}
+
+.wp-pill-btn {
+  border: none;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wp-pill-btn.mic-on {
+  background: rgba(34, 197, 94, 0.28);
+  color: #86efac;
+}
+
+/* ---------- 4. Tablet & Mobile Responsive Layouts ---------- */
+@media (max-width: 1023px) {
+  .wp-side-panel {
+    width: 280px;
+    min-width: 260px;
+  }
+}
+
+/* Portrait Mobile & Small Tablet: Sticky 16:9 Player on Top, Voice + Chat Below */
+@media (max-width: 768px) and (orientation: portrait) {
+  #netflixBlackPlayerModal.wp-active-mode {
+    flex-direction: column !important;
+  }
+
+  #netflixBlackPlayerModal.wp-active-mode .nbp-video-container {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    height: 34vh !important;
+    min-height: 215px;
+    max-height: 290px;
+  }
+
+  #netflixBlackPlayerModal.wp-active-mode.wp-panel-collapsed .nbp-video-container {
+    flex: 1 1 auto !important;
+    height: 100% !important;
+    max-height: none;
+  }
+
+  .wp-side-panel {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    flex: 1 1 auto !important;
+    height: auto !important;
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .wp-hub-dialog {
+    padding: 18px;
+    border-radius: 16px;
+  }
+}
+
+/* Mobile Landscape: Sleek Slide-Over Drawer */
+@media (max-height: 520px) and (orientation: landscape) {
+  .wp-side-panel {
+    width: 270px;
+    min-width: 250px;
+  }
+
+  .wp-voice-section {
+    padding: 6px 10px;
+  }
+
+  .wp-peer-avatar {
+    width: 34px;
+    height: 34px;
+    font-size: 1rem;
+  }
+}

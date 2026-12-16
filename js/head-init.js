@@ -250,6 +250,11 @@
       currentEmbedSeason = 1;
       currentEmbedEpisode = 1;
       currentEmbedTmdbId = String(tmdbId);
+      window.__sandflixCurrentMovie = {
+        key: historyKey || '',
+        title: title || '',
+        tmdb: String(tmdbId || '')
+      };
       var modal = document.getElementById('netflixBlackPlayerModal');
       var video = document.getElementById('nbpVideo');
       var embedIframe = document.getElementById('nbpEmbedIframe');
@@ -292,6 +297,11 @@
       currentEmbedSeason = parseInt(season, 10) || 1;
       currentEmbedEpisode = parseInt(episode, 10) || 1;
       currentEmbedTmdbId = String(tmdbId);
+      window.__sandflixCurrentMovie = {
+        key: '',
+        title: title || '',
+        tmdb: String(tmdbId || '')
+      };
       var modal = document.getElementById('netflixBlackPlayerModal');
       var video = document.getElementById('nbpVideo');
       var embedIframe = document.getElementById('nbpEmbedIframe');

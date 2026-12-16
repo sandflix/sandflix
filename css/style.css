@@ -20417,3 +20417,102 @@ body.has-yt-mini-bar #gallery-view {
     gap: 8px;
   }
 }
+
+
+/* ==========================================================================
+   SANDFLIX WATCH PARTY ENTRY BUTTONS (Lightweight Critical CSS)
+   Full Watch Party panel CSS is lazy-loaded on demand via css/watch-party.css
+   ========================================================================== */
+.btn-header-party {
+  position: relative;
+}
+
+.wp-mob-icon-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wp-nav-live-dot {
+  display: none;
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 2px rgba(10, 10, 14, 0.9), 0 0 8px #22c55e;
+}
+
+.wp-mob-icon-wrap .wp-nav-live-dot {
+  top: -2px;
+  right: -4px;
+}
+
+.btn-n-party {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 6px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  background: rgba(20, 20, 28, 0.72);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.16s ease;
+}
+
+.btn-n-party:hover {
+  background: rgba(229, 9, 20, 0.9);
+  border-color: #e50914;
+  transform: translateY(-1px);
+}
+
+.nbp-top-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nbp-party-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(15, 15, 22, 0.72);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.nbp-party-btn:hover,
+.nbp-party-btn.is-live {
+  background: rgba(229, 9, 20, 0.9);
+  border-color: #e50914;
+}
+
+@media (max-width: 600px) {
+  .n-modal-actions {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn-n-party {
+    padding: 9px 14px;
+    font-size: 0.86rem;
+  }
+  .nbp-party-btn {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+}
