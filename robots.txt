@@ -1,0 +1,33 @@
+# Sandflix Official Robots Policy — Full Indexing for Search Engines & AI Search
+User-agent: *
+Allow: /
+
+# Major Search Engine & AI Search Crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: https://sandflix.github.io/sandflix/sitemap.xml
