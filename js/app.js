@@ -16122,11 +16122,11 @@ window.buildSandifySpotifyHomeShelves = buildSandifySpotifyHomeShelves;
         const link = document.createElement('link');
         link.id = 'wpStylesheet';
         link.rel = 'stylesheet';
-        link.href = 'css/watch-party.css?v=20261216_watch_party_v2';
+        link.href = 'css/watch-party.css?v=20261216_watch_party_v4';
         document.head.appendChild(link);
       }
       const script = document.createElement('script');
-      script.src = 'js/watch-party.js?v=20261216_watch_party_v2';
+      script.src = 'js/watch-party.js?v=20261216_watch_party_v4';
       script.async = true;
       script.onload = () => resolve(true);
       script.onerror = () => {

@@ -1,9 +1,11 @@
 /* ==========================================================================
-   SANDFLIX WATCH PARTY ENGINE v2 (Secure WebRTC Voice + Live Chat + Sync)
-   - Direct ?party=CODE invite links (survives WhatsApp/Telegram/mobile browsers)
-   - Optional Room Password + Host Lock/Unlock + Kick + Mute All
-   - Group Voice Chat (up to 6 friends) + Speaking Glow + Volume Mixer
-   - Live Chat + Unread Badge + Floating Emojis + 3-2-1 Sync + Backup Server Cycle
+   SANDFLIX WATCH PARTY ENGINE v4 (True Two-Way Game-Style WebRTC Voice)
+   - Full bidirectional audio mesh (separate outgoing/incoming calls) so every
+     participant hears every other participant reliably (up to 6 friends)
+   - Self Mic Mute/Unmute + Master Speaker Toggle + Per-Friend Local Mute/Unmute
+   - Room Password Protection + Host Lock/Unlock + Kick + Mute All
+   - Clean Website URL: Normal visitors ALWAYS stay on individual Sandflix site;
+     rooms only appear inside Watch Party or when opening an explicit Invite Link
    ========================================================================== */
 (function () {
   if (window.__sandflixWatchPartyLoaded) return;
@@ -14,12 +16,15 @@
   const AVATARS = ['🎬', '🍿', '🔥', '😎', '🦁', '🎧', '👑', '⚡'];
   const EMOJIS = ['🔥', '😂', '😱', '❤️', '👏', '🍿'];
   const SERVER_NAMES = { 1: 'S1', 2: 'S2', 3: 'S3', 4: 'S4' };
+  const ACTIVE_ROOMS_STORAGE_KEY = 'sandflix_wp_active_rooms_v1';
 
   const ICE_CONFIG = {
     iceServers: [
       { urls: 'stun:stun.l.google.com:19302' },
       { urls: 'stun:stun1.l.google.com:19302' },
       { urls: 'stun:stun2.l.google.com:19302' },
+      { urls: 'stun:stun3.l.google.com:19302' },
+      { urls: 'stun:stun4.l.google.com:19302' },
       { urls: 'stun:stun.cloudflare.com:3478' }
     ]
   };
@@ -28,24 +33,27 @@
     active: false,
     isHost: false,
     roomCode: '',
-    roomPassword: '',       // Stored ONLY on Host! Never sent to guests.
-    roomLocked: false,      // Host can lock room to block any new joiners
-    hasPassword: false,     // Public flag so UI can show lock badge
+    roomPassword: '',
+    roomLocked: false,
+    hasPassword: false,
     myPeerId: '',
     myName: localStorage.getItem('sandflix_wp_name') || '',
     myAvatar: localStorage.getItem('sandflix_wp_avatar') || '🎬',
-    selectedMovie: null,    // { key, title, tmdb, year, hero, server }
+    selectedMovie: null,
     currentServer: 1,
     peer: null,
     hostConn: null,
     guestConns: new Map(),
     peers: new Map(),
-    mediaCalls: new Map(),
-    remoteAudios: new Map(),
+    outgoingCalls: new Map(),     // peerId -> MediaConnection I initiated
+    incomingCalls: new Map(),     // peerId -> MediaConnection they initiated
+    remoteAudios: new Map(),      // peerId -> mounted <audio> element
+    locallyMutedPeers: new Set(), // peerIds that I locally muted on my end
     speakingNodes: new Map(),
     localStream: null,
     micEnabled: false,
-    voiceVolume: 0.9,
+    speakerMuted: false,
+    voiceVolume: 0.95,
     panelCollapsed: false,
     unreadCount: 0,
     suppressVideoSync: false,
@@ -156,21 +164,88 @@
     };
   }
 
-  // Uses ?party=CODE query param so WhatsApp, Telegram, Instagram, & mobile browsers NEVER strip it!
   function getInviteUrl() {
     const base = `${window.location.origin}${window.location.pathname}`;
     return `${base}?party=${encodeURIComponent(state.roomCode)}`;
   }
 
-  function syncBrowserPartyUrl(code) {
+  // Keep browser address bar clean so normal site visits / refreshes NEVER force a room popup!
+  function cleanPartyParamFromUrl() {
     try {
-      const base = `${window.location.origin}${window.location.pathname}`;
-      if (code) {
-        window.history.replaceState({ type: 'watch-party', code }, '', `${base}?party=${encodeURIComponent(code)}`);
-      } else {
-        window.history.replaceState({ type: 'page', page: 'home' }, '', `${base}#home`);
+      const hasQuery = /(?:^|[?&])party=/i.test(window.location.search || '');
+      const hasHash = /^#party=/i.test(window.location.hash || '');
+      if (hasQuery || hasHash) {
+        const cleanUrl = `${window.location.origin}${window.location.pathname}#home`;
+        window.history.replaceState({ type: 'page', page: 'home' }, '', cleanUrl);
       }
     } catch (e) {}
+  }
+
+  // Track active rooms ONLY inside Watch Party Hub (never shown on main site!)
+  function publishActiveRoomListing() {
+    if (!state.active || !state.isHost || !state.roomCode) return;
+    try {
+      const now = Date.now();
+      const list = JSON.parse(localStorage.getItem(ACTIVE_ROOMS_STORAGE_KEY) || '[]')
+        .filter(r => r && (now - (r.updatedAt || 0)) < 45000 && r.code !== state.roomCode);
+      if (!state.roomLocked) {
+        list.unshift({
+          code: state.roomCode,
+          host: state.myName,
+          movie: state.selectedMovie ? state.selectedMovie.title : 'Movie',
+          count: state.peers.size,
+          hasPassword: state.hasPassword,
+          updatedAt: now
+        });
+      }
+      localStorage.setItem(ACTIVE_ROOMS_STORAGE_KEY, JSON.stringify(list.slice(0, 8)));
+    } catch (e) {}
+  }
+
+  function removeActiveRoomListing(code) {
+    if (!code) return;
+    try {
+      const list = JSON.parse(localStorage.getItem(ACTIVE_ROOMS_STORAGE_KEY) || '[]')
+        .filter(r => r && r.code !== code);
+      localStorage.setItem(ACTIVE_ROOMS_STORAGE_KEY, JSON.stringify(list));
+    } catch (e) {}
+  }
+
+  function renderActiveRoomsInsideHub() {
+    const box = document.getElementById('wpActiveRoomsBox');
+    const listEl = document.getElementById('wpActiveRoomsList');
+    if (!box || !listEl) return;
+    let rooms = [];
+    try {
+      const now = Date.now();
+      rooms = JSON.parse(localStorage.getItem(ACTIVE_ROOMS_STORAGE_KEY) || '[]')
+        .filter(r => r && (now - (r.updatedAt || 0)) < 45000);
+    } catch (e) {}
+
+    if (!rooms.length) {
+      box.style.display = 'none';
+      listEl.innerHTML = '';
+      return;
+    }
+    box.style.display = 'block';
+    listEl.innerHTML = rooms.map(r => `
+      <button type="button" class="wp-room-list-item" data-room-code="${escHtml(r.code)}">
+        <span>
+          <strong>${escHtml(r.code)}</strong> ${r.hasPassword ? '🔒' : ''}
+          <span style="opacity:.75;">&bull; ${escHtml(r.movie)}</span>
+        </span>
+        <span style="font-size:.75rem;color:#86efac;font-weight:700;">${r.count || 1}/${MAX_PARTICIPANTS} Join &rarr;</span>
+      </button>
+    `).join('');
+
+    listEl.querySelectorAll('.wp-room-list-item').forEach(btn => {
+      btn.onclick = () => {
+        const c = btn.getAttribute('data-room-code');
+        const inp = document.getElementById('wpJoinCodeInput');
+        if (inp) inp.value = c;
+        joinPartyRoom(0);
+      };
+    });
   }
 
   function updateGlobalLiveDots() {
@@ -217,6 +292,13 @@
 
   // ---------- 1. Build DOM Once ----------
   function ensurePartyDom() {
+    if (!document.getElementById('wpAudioPool')) {
+      const pool = document.createElement('div');
+      pool.id = 'wpAudioPool';
+      pool.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px;top:-9999px;';
+      document.body.appendChild(pool);
+    }
+
     if (!document.getElementById('wpHubModal')) {
       const hub = document.createElement('div');
       hub.id = 'wpHubModal';
@@ -237,7 +319,7 @@
             </div>
             <div>
               <h3 class="wp-hub-title">Sandflix Watch Party</h3>
-              <p class="wp-hub-sub">Watch together with up to 6 friends &bull; Voice, Chat &amp; Room Security</p>
+              <p class="wp-hub-sub">Watch together with up to 6 friends &bull; Live Voice &amp; Chat</p>
             </div>
           </div>
 
@@ -279,11 +361,15 @@
               <div class="wp-movie-picker-results" id="wpMoviePickerResults"></div>
             </div>
             <button type="button" class="wp-primary-btn" id="wpCreateRoomBtn">
-              <span>Create Secure Watch Party</span>
+              <span>Create Watch Party &amp; Turn On Voice</span>
             </button>
           </div>
 
           <div id="wpJoinPane" style="display:none;">
+            <div class="wp-active-rooms-box" id="wpActiveRoomsBox" style="display:none;">
+              <p class="wp-active-rooms-title">🟢 Active Watch Party Rooms</p>
+              <div id="wpActiveRoomsList"></div>
+            </div>
             <div class="wp-field-group">
               <label class="wp-label" for="wpJoinCodeInput">6-Digit Room Code</label>
               <input type="text" id="wpJoinCodeInput" class="wp-input wp-code-input" maxlength="8" placeholder="E.g. SF8K2M" autocomplete="off" />
@@ -296,7 +382,7 @@
               </div>
             </div>
             <button type="button" class="wp-primary-btn" id="wpJoinRoomBtn">
-              <span>Join Watch Party Now</span>
+              <span>Join Watch Party &amp; Voice</span>
             </button>
           </div>
 
@@ -342,7 +428,10 @@
       panel.id = 'wpSidePanel';
       panel.className = 'wp-side-panel';
       panel.style.display = 'none';
-      panel.onclick = (e) => e.stopPropagation();
+      panel.onclick = (e) => {
+        e.stopPropagation();
+        unlockAllRemoteAudios();
+      };
       panel.innerHTML = `
         <div class="wp-panel-head">
           <div class="wp-room-badge">
@@ -360,15 +449,21 @@
         <div class="wp-voice-section">
           <div class="wp-peers-strip" id="wpPeersStrip"></div>
           <div class="wp-voice-controls">
-            <button type="button" class="wp-mic-btn muted" id="wpMicToggleBtn">
-              <span id="wpMicBtnLabel">🎙️ Join Voice (Mic Off)</span>
+            <button type="button" class="wp-mic-btn muted" id="wpMicToggleBtn" title="Mute / Unmute your Mic">
+              <span id="wpMicBtnLabel">🎙️ Mic Off</span>
+            </button>
+            <button type="button" class="wp-spk-btn" id="wpSpeakerToggleBtn" title="Mute / Unmute all friends' voice">
+              <span id="wpSpeakerBtnLabel">🔊 Voice On</span>
             </button>
             <button type="button" class="wp-mini-btn accent" id="wpCopyInviteBtn" title="Copy Direct Join Link">🔗 Invite</button>
-            <button type="button" class="wp-mini-btn" id="wpWaInviteBtn" title="Share Invite on WhatsApp">WhatsApp</button>
+            <button type="button" class="wp-mini-btn" id="wpWaInviteBtn" title="Share Invite on WhatsApp">WA</button>
           </div>
+          <button type="button" class="wp-audio-unlock-bar" id="wpAudioUnlockBtn">
+            🔊 Tap here to hear your friends' voice
+          </button>
           <div class="wp-vol-wrap">
             <span>🔊 Friends Vol</span>
-            <input type="range" id="wpVoiceVolSlider" min="0" max="100" value="90" aria-label="Friends Voice Volume" />
+            <input type="range" id="wpVoiceVolSlider" min="0" max="100" value="95" aria-label="Friends Voice Volume" />
           </div>
         </div>
 
@@ -408,9 +503,13 @@
       const pill = document.createElement('div');
       pill.id = 'wpFloatingPill';
       pill.className = 'wp-floating-pill';
-      pill.onclick = (e) => e.stopPropagation();
+      pill.onclick = (e) => {
+        e.stopPropagation();
+        unlockAllRemoteAudios();
+      };
       pill.innerHTML = `
         <button type="button" class="wp-pill-btn" id="wpPillMicBtn">🎙️ Mic</button>
+        <button type="button" class="wp-pill-btn" id="wpPillSpkBtn">🔊</button>
         <button type="button" class="wp-pill-btn" id="wpPillReactBtn">🔥</button>
         <button type="button" class="wp-pill-btn" id="wpPillExpandBtn">💬 Party <span class="wp-unread-badge" id="wpPillUnreadBadge">0</span></button>
       `;
@@ -421,6 +520,9 @@
       document.getElementById('wpLeaveRoomBtn').onclick = () => leaveWatchParty(true);
       document.getElementById('wpMicToggleBtn').onclick = toggleLocalMic;
       document.getElementById('wpPillMicBtn').onclick = toggleLocalMic;
+      document.getElementById('wpSpeakerToggleBtn').onclick = toggleGlobalSpeaker;
+      document.getElementById('wpPillSpkBtn').onclick = toggleGlobalSpeaker;
+      document.getElementById('wpAudioUnlockBtn').onclick = unlockAllRemoteAudios;
       document.getElementById('wpPillReactBtn').onclick = () => sendEmojiReaction('🔥');
       document.getElementById('wpCopyInviteBtn').onclick = copyInviteLink;
       document.getElementById('wpWaInviteBtn').onclick = shareInviteWhatsApp;
@@ -448,7 +550,7 @@
 
       document.getElementById('wpVoiceVolSlider').oninput = (e) => {
         state.voiceVolume = Math.max(0, Math.min(1, Number(e.target.value) / 100));
-        state.remoteAudios.forEach(a => { a.volume = state.voiceVolume; });
+        applyRemoteAudioMuteAndVolume();
       };
 
       panel.querySelectorAll('.wp-emoji-btn').forEach(btn => {
@@ -553,6 +655,7 @@
     });
     if (createPane) createPane.style.display = tab === 'create' ? 'block' : 'none';
     if (joinPane) joinPane.style.display = tab === 'join' ? 'block' : 'none';
+    if (tab === 'join') renderActiveRoomsInsideHub();
     setHubStatus('');
   }
 
@@ -575,17 +678,19 @@
     if (nameInp) nameInp.value = state.myName || '';
     renderAvatarSelection();
     renderSelectedMoviePreview();
+    renderActiveRoomsInsideHub();
 
     const banner = document.getElementById('wpInviteBanner');
     const bannerTxt = document.getElementById('wpInviteBannerText');
 
     if (prefillJoinCode) {
       const cleanCode = String(prefillJoinCode).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+      cleanPartyParamFromUrl(); // Clean URL bar immediately so refresh returns to normal Sandflix Home
       switchHubTab('join');
       const codeInp = document.getElementById('wpJoinCodeInput');
       if (codeInp) codeInp.value = cleanCode;
       if (banner && bannerTxt) {
-        bannerTxt.innerHTML = `Direct Invite Link detected for Room <strong>${escHtml(cleanCode)}</strong>! Enter your name &amp; tap Join.`;
+        bannerTxt.innerHTML = `Direct Invite Link for Room <strong>${escHtml(cleanCode)}</strong>! Enter your name &amp; tap Join.`;
         banner.classList.add('show');
       }
     } else {
@@ -698,6 +803,7 @@
     state.heartbeatTimer = setInterval(() => {
       if (!state.active) return;
       if (state.isHost) {
+        publishActiveRoomListing();
         broadcastFromHost({ type: 'ping', ts: Date.now() });
       } else if (state.hostConn && state.hostConn.open) {
         try { state.hostConn.send({ type: 'ping', ts: Date.now() }); } catch (e) {}
@@ -712,15 +818,45 @@
     }
   }
 
-  // ---------- 4. PeerJS Room Create & Secure Join ----------
+  // ---------- 4. Acquire Microphone Cleanly (Inside User Gesture!) ----------
+  async function acquireLocalMicStream(startEnabled) {
+    if (state.localStream) {
+      state.micEnabled = !!startEnabled;
+      state.localStream.getAudioTracks().forEach(t => { t.enabled = state.micEnabled; });
+      return state.localStream;
+    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return null;
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: true
+        },
+        video: false
+      });
+      state.localStream = stream;
+      state.micEnabled = !!startEnabled;
+      stream.getAudioTracks().forEach(t => { t.enabled = state.micEnabled; });
+      return stream;
+    } catch (e) {
+      state.micEnabled = false;
+      return null;
+    }
+  }
+
+  // ---------- 5. PeerJS Room Create & Secure Join ----------
   async function createPartyRoom() {
     const btn = document.getElementById('wpCreateRoomBtn');
     const name = readUserName();
     const passInp = document.getElementById('wpCreatePassInput');
     const rawPass = (passInp ? passInp.value : '').trim();
 
-    setHubStatus('Creating secure Watch Party room...', '');
+    setHubStatus('Starting microphone & creating Watch Party room...', '');
     if (btn) btn.disabled = true;
+
+    // Request mic inside trusted click gesture so 2-way voice works immediately like online games!
+    await acquireLocalMicStream(true);
 
     try {
       const PeerCtor = await loadPeerJS();
@@ -745,19 +881,21 @@
         state.myPeerId = id;
         state.unreadCount = 0;
         state.peers.clear();
-        state.peers.set(id, { peerId: id, name, avatar: state.myAvatar, isHost: true, muted: true });
+        state.peers.set(id, { peerId: id, name, avatar: state.myAvatar, isHost: true, muted: !state.micEnabled });
 
+        if (state.localStream) monitorSpeaking(id, state.localStream);
         if (btn) btn.disabled = false;
         setHubStatus('');
         closeWatchPartyHub();
         enterActivePartyUI();
         launchMovieInPlayer(state.selectedMovie);
         startHeartbeat();
-        syncBrowserPartyUrl(code);
+        publishActiveRoomListing();
+        cleanPartyParamFromUrl();
         appendSystemMsg(
           state.hasPassword
-            ? `🔒 Private Room ${code} created (Password Protected)! Share invite link with friends.`
-            : `🎬 Room ${code} created! Share invite link with up to 5 friends.`
+            ? `🔒 Private Room ${code} created (Password Protected)! Voice is ${state.micEnabled ? 'LIVE 🎙️' : 'OFF'}. Share invite link with friends.`
+            : `🎬 Room ${code} created! Voice is ${state.micEnabled ? 'LIVE 🎙️' : 'OFF'}. Share invite link with up to 5 friends.`
         );
       });
 
@@ -786,17 +924,22 @@
       return;
     }
     const name = readUserName();
-    setHubStatus(retryAttempt > 0 ? `Retrying connection to room ${code}...` : `Connecting to room ${code}...`, '');
+    setHubStatus(retryAttempt > 0 ? `Retrying connection to room ${code}...` : `Enabling voice & joining room ${code}...`, '');
     if (btn) btn.disabled = true;
 
-    // If we already have an open DataConnection waiting for password retry, reuse it instantly!
+    // Request mic inside trusted click gesture so two-way voice starts immediately!
+    if (retryAttempt === 0) {
+      await acquireLocalMicStream(true);
+    }
+
     if (state.hostConn && state.hostConn.open && !state.active) {
       state.hostConn.send({
         type: 'join',
         peerId: state.myPeerId,
         name,
         avatar: state.myAvatar,
-        password
+        password,
+        muted: !state.micEnabled
       });
       return;
     }
@@ -835,7 +978,8 @@
             peerId: myId,
             name,
             avatar: state.myAvatar,
-            password
+            password,
+            muted: !state.micEnabled
           });
         });
 
@@ -895,12 +1039,14 @@
     if (toolsEl) toolsEl.style.display = state.isHost ? 'flex' : 'none';
     if (shareTimeBtn) shareTimeBtn.style.display = state.isHost ? 'inline-flex' : 'none';
     state.panelCollapsed = false;
+    updateMicUi();
+    updateSpeakerUi();
     renderPeersStrip();
     updateLockUi();
     updateGlobalLiveDots();
   }
 
-  // ---------- 5. Host Data Relay, Security & Moderation ----------
+  // ---------- 6. Host Data Relay, Security & Voice Signaling ----------
   function handleHostIncomingConn(conn) {
     conn.on('data', (msg) => {
       if (!msg || typeof msg !== 'object') return;
@@ -917,7 +1063,6 @@
           setTimeout(() => { try { conn.close(); } catch (e) {} }, 350);
           return;
         }
-        // Strict Host-side Password Validation
         if (state.roomPassword) {
           const submitted = String(msg.password || '').trim();
           if (!submitted) {
@@ -935,7 +1080,7 @@
           name: String(msg.name || 'Friend').slice(0, 20),
           avatar: msg.avatar || '🍿',
           isHost: false,
-          muted: true
+          muted: msg.muted !== undefined ? !!msg.muted : true
         };
         state.guestConns.set(peerInfo.peerId, conn);
         state.peers.set(peerInfo.peerId, peerInfo);
@@ -963,12 +1108,18 @@
           type: 'system',
           text: `${peerInfo.avatar} ${peerInfo.name} joined the Watch Party!`
         });
+        publishActiveRoomListing();
         renderPeersStrip();
         appendSystemMsg(`${peerInfo.avatar} ${peerInfo.name} joined the Watch Party!`);
 
+        // Call new guest from Host with Host's voice stream
         if (state.localStream) {
-          callPeerAudio(peerInfo.peerId);
+          setTimeout(() => ensureOutgoingVoiceCall(peerInfo.peerId), 300);
         }
+      } else if (msg.type === 'voice-ready') {
+        // Relay voice-ready so all existing peers call this peer AND we call them
+        if (state.localStream) ensureOutgoingVoiceCall(conn.peer);
+        broadcastFromHost({ type: 'voice-ready', peerId: conn.peer }, conn.peer);
       } else if (msg.type === 'chat') {
         if (!state.peers.has(conn.peer)) return;
         const sender = state.peers.get(conn.peer);
@@ -1001,6 +1152,7 @@
       state.guestConns.delete(conn.peer);
       state.peers.delete(conn.peer);
       cleanupPeerAudio(conn.peer);
+      publishActiveRoomListing();
       if (left) {
         renderPeersStrip();
         appendSystemMsg(`${left.name} left the party.`);
@@ -1021,6 +1173,7 @@
     if (!state.isHost) return;
     state.roomLocked = !state.roomLocked;
     updateLockUi();
+    publishActiveRoomListing();
     const note = state.roomLocked ? '🔒 Host locked the room (no new guests can join).' : '🔓 Host unlocked the room.';
     appendSystemMsg(note);
     broadcastFromHost({ type: 'room-lock', locked: state.roomLocked });
@@ -1038,6 +1191,7 @@
     state.guestConns.delete(targetPeerId);
     state.peers.delete(targetPeerId);
     cleanupPeerAudio(targetPeerId);
+    publishActiveRoomListing();
     renderPeersStrip();
     if (victim) {
       const note = `👢 ${victim.name} was removed by Host.`;
@@ -1132,26 +1286,33 @@
       state.peers.clear();
       (msg.roster || []).forEach(p => state.peers.set(p.peerId, p));
 
+      if (state.localStream) monitorSpeaking(state.myPeerId, state.localStream);
       if (joinBtn) joinBtn.disabled = false;
       setHubStatus('');
       closeWatchPartyHub();
       enterActivePartyUI();
       launchMovieInPlayer(msg.movie);
       startHeartbeat();
-      syncBrowserPartyUrl(state.roomCode);
-      appendSystemMsg(`Joined Room ${state.roomCode}! Tap "Join Voice" to talk with friends.`);
+      cleanPartyParamFromUrl();
+      appendSystemMsg(`Joined Room ${state.roomCode}! Voice is ${state.micEnabled ? 'LIVE 🎙️' : 'OFF (tap Mic to speak)'}.`);
       if (msg.nativeSync) applyNativeVideoSync(msg.nativeSync);
+
+      // Immediately establish outgoing voice calls to EVERY peer in the room!
+      if (state.localStream) {
+        callAllPeersWithVoice();
+        notifyVoiceReady();
+      }
     } else if (msg.type === 'roster') {
-      const prevIds = new Set(state.peers.keys());
       state.peers.clear();
       (msg.roster || []).forEach(p => state.peers.set(p.peerId, p));
       renderPeersStrip();
+      // Ensure we call any newly joined peer if we have mic stream
       if (state.localStream) {
-        state.peers.forEach((p, pid) => {
-          if (pid !== state.myPeerId && !prevIds.has(pid) && !state.mediaCalls.has(pid)) {
-            callPeerAudio(pid);
-          }
-        });
+        callAllPeersWithVoice();
+      }
+    } else if (msg.type === 'voice-ready' && msg.peerId) {
+      if (state.localStream && msg.peerId !== state.myPeerId) {
+        ensureOutgoingVoiceCall(msg.peerId);
       }
     } else if (msg.type === 'chat') {
       appendChatMsg(msg, msg.peerId === state.myPeerId);
@@ -1171,38 +1332,154 @@
     }
   }
 
-  // ---------- 6. WebRTC Live Voice Mesh ----------
+  // ---------- 7. True Two-Way WebRTC Voice Mesh + Game-Style Mute Controls ----------
+  function notifyVoiceReady() {
+    if (state.isHost) {
+      broadcastFromHost({ type: 'voice-ready', peerId: state.myPeerId });
+    } else if (state.hostConn && state.hostConn.open) {
+      try { state.hostConn.send({ type: 'voice-ready', peerId: state.myPeerId }); } catch (e) {}
+    }
+  }
+
+  function callAllPeersWithVoice() {
+    if (!state.peer || !state.localStream) return;
+    state.peers.forEach((p, pid) => {
+      if (pid !== state.myPeerId) {
+        ensureOutgoingVoiceCall(pid);
+      }
+    });
+  }
+
+  function ensureOutgoingVoiceCall(targetPeerId) {
+    if (!state.peer || !state.localStream || !targetPeerId || targetPeerId === state.myPeerId) return;
+    const existing = state.outgoingCalls.get(targetPeerId);
+    if (existing && existing.open) return;
+
+    try {
+      const call = state.peer.call(targetPeerId, state.localStream);
+      if (!call) return;
+      state.outgoingCalls.set(targetPeerId, call);
+      call.on('stream', (remoteStream) => attachRemoteAudioStream(targetPeerId, remoteStream));
+      call.on('close', () => {
+        if (state.outgoingCalls.get(targetPeerId) === call) state.outgoingCalls.delete(targetPeerId);
+      });
+      call.on('error', () => {
+        if (state.outgoingCalls.get(targetPeerId) === call) state.outgoingCalls.delete(targetPeerId);
+      });
+    } catch (e) {}
+  }
+
+  function handleIncomingVoiceCall(call) {
+    if (!state.active || !call) return;
+    const remotePeerId = call.peer;
+    try {
+      // Answer WITH our localStream if we have one (true 2-way!), otherwise receive-only
+      if (state.localStream) call.answer(state.localStream);
+      else call.answer();
+
+      state.incomingCalls.set(remotePeerId, call);
+      call.on('stream', (remoteStream) => attachRemoteAudioStream(remotePeerId, remoteStream));
+      call.on('close', () => {
+        if (state.incomingCalls.get(remotePeerId) === call) state.incomingCalls.delete(remotePeerId);
+      });
+      call.on('error', () => {
+        if (state.incomingCalls.get(remotePeerId) === call) state.incomingCalls.delete(remotePeerId);
+      });
+    } catch (e) {}
+  }
+
+  function attachRemoteAudioStream(remotePeerId, remoteStream) {
+    if (!remoteStream || remotePeerId === state.myPeerId) return;
+    const pool = document.getElementById('wpAudioPool') || document.body;
+    let audio = state.remoteAudios.get(remotePeerId);
+    if (!audio) {
+      audio = document.createElement('audio');
+      audio.autoplay = true;
+      audio.playsInline = true;
+      audio.setAttribute('playsinline', '');
+      audio.setAttribute('data-peer-audio', remotePeerId);
+      pool.appendChild(audio);
+      state.remoteAudios.set(remotePeerId, audio);
+    }
+    if (audio.srcObject !== remoteStream) {
+      audio.srcObject = remoteStream;
+    }
+    applyRemoteAudioMuteAndVolume();
+    const p = audio.play();
+    if (p && p.catch) {
+      p.catch(() => {
+        const unlockBtn = document.getElementById('wpAudioUnlockBtn');
+        if (unlockBtn) unlockBtn.classList.add('show');
+      });
+    }
+    monitorSpeaking(remotePeerId, remoteStream);
+  }
+
+  function unlockAllRemoteAudios() {
+    let anyBlocked = false;
+    state.remoteAudios.forEach((audio) => {
+      if (audio.paused && audio.srcObject) {
+        const p = audio.play();
+        if (p && p.catch) {
+          p.catch(() => { anyBlocked = true; });
+        }
+      }
+    });
+    const unlockBtn = document.getElementById('wpAudioUnlockBtn');
+    if (unlockBtn && !anyBlocked) unlockBtn.classList.remove('show');
+  }
+
+  function applyRemoteAudioMuteAndVolume() {
+    state.remoteAudios.forEach((audio, pid) => {
+      const isMutedForMe = state.speakerMuted || state.locallyMutedPeers.has(pid);
+      audio.muted = isMutedForMe;
+      audio.volume = state.voiceVolume;
+    });
+  }
+
   async function toggleLocalMic() {
     if (!state.active) return;
+    unlockAllRemoteAudios();
 
     if (!state.localStream) {
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({
-          audio: {
-            echoCancellation: true,
-            noiseSuppression: true,
-            autoGainControl: true
-          },
-          video: false
-        });
-        state.localStream = stream;
-        state.micEnabled = true;
-        monitorSpeaking(state.myPeerId, stream);
-        state.peers.forEach((p, pid) => {
-          if (pid !== state.myPeerId) callPeerAudio(pid);
-        });
-        appendSystemMsg('🎙️ Voice connected! You can now talk with your friends.');
-      } catch (err) {
+      const stream = await acquireLocalMicStream(true);
+      if (!stream) {
         appendSystemMsg('Microphone permission denied. Please allow mic access in browser settings.');
         return;
       }
+      monitorSpeaking(state.myPeerId, stream);
+      callAllPeersWithVoice();
+      notifyVoiceReady();
+      appendSystemMsg('🎙️ Mic is LIVE! Your friends can hear you now.');
     } else {
       state.micEnabled = !state.micEnabled;
       state.localStream.getAudioTracks().forEach(t => { t.enabled = state.micEnabled; });
+      if (state.micEnabled) {
+        callAllPeersWithVoice();
+        notifyVoiceReady();
+      }
     }
 
     updateMicUi();
     syncMyMuteState();
+  }
+
+  function toggleGlobalSpeaker() {
+    state.speakerMuted = !state.speakerMuted;
+    applyRemoteAudioMuteAndVolume();
+    updateSpeakerUi();
+    if (!state.speakerMuted) unlockAllRemoteAudios();
+  }
+
+  function toggleLocalMuteForPeer(targetPeerId) {
+    if (!targetPeerId || targetPeerId === state.myPeerId) return;
+    if (state.locallyMutedPeers.has(targetPeerId)) {
+      state.locallyMutedPeers.delete(targetPeerId);
+    } else {
+      state.locallyMutedPeers.add(targetPeerId);
+    }
+    applyRemoteAudioMuteAndVolume();
+    renderPeersStrip();
   }
 
   function updateMicUi() {
@@ -1212,11 +1489,24 @@
     if (btn && lbl) {
       btn.classList.toggle('live', state.micEnabled);
       btn.classList.toggle('muted', !state.micEnabled);
-      lbl.textContent = state.micEnabled ? '🎙️ Mic Live (Tap to Mute)' : '🔇 Muted (Tap to Talk)';
+      lbl.textContent = state.micEnabled ? '🎙️ Mic On' : '🔇 Mic Off';
     }
     if (pillBtn) {
       pillBtn.classList.toggle('mic-on', state.micEnabled);
-      pillBtn.textContent = state.micEnabled ? '🎙️ Live' : '🔇 Muted';
+      pillBtn.textContent = state.micEnabled ? '🎙️ On' : '🔇 Off';
+    }
+  }
+
+  function updateSpeakerUi() {
+    const btn = document.getElementById('wpSpeakerToggleBtn');
+    const lbl = document.getElementById('wpSpeakerBtnLabel');
+    const pillBtn = document.getElementById('wpPillSpkBtn');
+    if (btn && lbl) {
+      btn.classList.toggle('muted', state.speakerMuted);
+      lbl.textContent = state.speakerMuted ? '🔇 Voice Off' : '🔊 Voice On';
+    }
+    if (pillBtn) {
+      pillBtn.textContent = state.speakerMuted ? '🔇' : '🔊';
     }
   }
 
@@ -1231,44 +1521,6 @@
     }
   }
 
-  function callPeerAudio(targetPeerId) {
-    if (!state.peer || !state.localStream || targetPeerId === state.myPeerId) return;
-    if (state.mediaCalls.has(targetPeerId)) return;
-    try {
-      const call = state.peer.call(targetPeerId, state.localStream);
-      attachMediaCallHandlers(call, targetPeerId);
-    } catch (e) {}
-  }
-
-  function handleIncomingVoiceCall(call) {
-    if (!state.active) return;
-    try {
-      if (state.localStream) call.answer(state.localStream);
-      else call.answer();
-      attachMediaCallHandlers(call, call.peer);
-    } catch (e) {}
-  }
-
-  function attachMediaCallHandlers(call, remotePeerId) {
-    state.mediaCalls.set(remotePeerId, call);
-    call.on('stream', (remoteStream) => {
-      let audio = state.remoteAudios.get(remotePeerId);
-      if (!audio) {
-        audio = new Audio();
-        audio.autoplay = true;
-        audio.playsInline = true;
-        state.remoteAudios.set(remotePeerId, audio);
-      }
-      audio.srcObject = remoteStream;
-      audio.volume = state.voiceVolume;
-      const p = audio.play();
-      if (p && p.catch) p.catch(() => {});
-      monitorSpeaking(remotePeerId, remoteStream);
-    });
-    call.on('close', () => cleanupPeerAudio(remotePeerId));
-    call.on('error', () => cleanupPeerAudio(remotePeerId));
-  }
-
   function monitorSpeaking(peerId, stream) {
     try {
       const existing = state.speakingNodes.get(peerId);
@@ -1279,6 +1531,7 @@
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return;
       const ctx = new AudioCtx();
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
       const src = ctx.createMediaStreamSource(stream);
       const analyser = ctx.createAnalyser();
       analyser.fftSize = 256;
@@ -1292,7 +1545,7 @@
         let sum = 0;
         for (let i = 0; i < data.length; i++) sum += data[i];
         const avg = sum / data.length;
-        const isSpeaking = avg > 16 && !(peerId === state.myPeerId && !state.micEnabled);
+        const isSpeaking = avg > 14 && !(peerId === state.myPeerId && !state.micEnabled);
         const chip = document.querySelector(`.wp-peer-chip[data-peer="${CSS.escape(peerId)}"]`);
         if (chip) chip.classList.toggle('speaking', isSpeaking);
         node.raf = requestAnimationFrame(tick);
@@ -1302,16 +1555,22 @@
   }
 
   function cleanupPeerAudio(peerId) {
-    const call = state.mediaCalls.get(peerId);
-    if (call) {
-      try { call.close(); } catch (e) {}
-      state.mediaCalls.delete(peerId);
+    const outCall = state.outgoingCalls.get(peerId);
+    if (outCall) {
+      try { outCall.close(); } catch (e) {}
+      state.outgoingCalls.delete(peerId);
+    }
+    const inCall = state.incomingCalls.get(peerId);
+    if (inCall) {
+      try { inCall.close(); } catch (e) {}
+      state.incomingCalls.delete(peerId);
     }
     const audio = state.remoteAudios.get(peerId);
     if (audio) {
-      try { audio.pause(); audio.srcObject = null; } catch (e) {}
+      try { audio.pause(); audio.srcObject = null; audio.remove(); } catch (e) {}
       state.remoteAudios.delete(peerId);
     }
+    state.locallyMutedPeers.delete(peerId);
     const sp = state.speakingNodes.get(peerId);
     if (sp) {
       cancelAnimationFrame(sp.raf);
@@ -1320,7 +1579,7 @@
     }
   }
 
-  // ---------- 7. Peers Strip, Chat, Reactions, Sync & Movie Switch ----------
+  // ---------- 8. Peers Strip (With Per-Friend Local Mute + Host Kick), Chat & Sync ----------
   function renderPeersStrip() {
     const strip = document.getElementById('wpPeersStrip');
     const countEl = document.getElementById('wpRoomCountDisplay');
@@ -1328,16 +1587,19 @@
     if (!strip) return;
 
     strip.innerHTML = Array.from(state.peers.values()).map(p => {
-      const canKick = state.isHost && p.peerId !== state.myPeerId;
+      const isMe = p.peerId === state.myPeerId;
+      const canKick = state.isHost && !isMe;
+      const isLocalMuted = !isMe && state.locallyMutedPeers.has(p.peerId);
       return `
-        <div class="wp-peer-chip" data-peer="${escHtml(p.peerId)}">
-          ${p.isHost ? '<span class="wp-peer-host-crown" title="Host">👑</span>' : ''}
+        <div class="wp-peer-chip${isLocalMuted ? ' local-muted' : ''}" data-peer="${escHtml(p.peerId)}">
+          ${p.isHost && isMe ? '<span class="wp-peer-host-crown" title="Host">👑</span>' : ''}
           ${canKick ? `<button type="button" class="wp-peer-kick" data-kick="${escHtml(p.peerId)}" title="Remove ${escHtml(p.name)}">&times;</button>` : ''}
+          ${!isMe ? `<button type="button" class="wp-peer-vol-btn${isLocalMuted ? ' is-local-muted' : ''}" data-local-mute="${escHtml(p.peerId)}" title="${isLocalMuted ? 'Unmute ' + escHtml(p.name) + ' for me' : 'Mute ' + escHtml(p.name) + ' for me'}">${isLocalMuted ? '🔇' : '🔊'}</button>` : ''}
           <div class="wp-peer-avatar">
             <span>${escHtml(p.avatar || '🎬')}</span>
             <span class="wp-peer-mic-badge">${p.muted ? '🔇' : '🎙️'}</span>
           </div>
-          <span class="wp-peer-name">${escHtml(p.name)}${p.peerId === state.myPeerId ? ' (You)' : ''}</span>
+          <span class="wp-peer-name">${p.isHost && !isMe ? '👑 ' : ''}${escHtml(p.name)}${isMe ? ' (You)' : ''}</span>
         </div>
       `;
     }).join('');
@@ -1346,6 +1608,12 @@
       btn.onclick = (e) => {
         e.stopPropagation();
         hostKickPeer(btn.getAttribute('data-kick'));
+      };
+    });
+    strip.querySelectorAll('.wp-peer-vol-btn').forEach(btn => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        toggleLocalMuteForPeer(btn.getAttribute('data-local-mute'));
       };
     });
     updateGlobalLiveDots();
@@ -1461,6 +1729,7 @@
   function hostSwitchMovie(movie) {
     if (!state.isHost || !movie) return;
     launchMovieInPlayer(movie);
+    publishActiveRoomListing();
     broadcastFromHost({ type: 'switch-movie', movie: Object.assign({}, movie, { server: state.currentServer }) });
     appendSystemMsg(`🎬 Switched room movie to ${movie.title}`);
   }
@@ -1500,7 +1769,7 @@
     setTimeout(() => { state.suppressVideoSync = false; }, 450);
   }
 
-  // ---------- 8. Universal Invite Sharing (Direct Link + WhatsApp + Native Share) ----------
+  // ---------- 9. Universal Invite Sharing ----------
   function buildShareText() {
     const url = getInviteUrl();
     const movieName = state.selectedMovie ? state.selectedMovie.title : 'a movie';
@@ -1515,7 +1784,7 @@
         appendSystemMsg(
           (state.isHost && state.roomPassword)
             ? `🔗 Direct join link copied! (Password: ${state.roomPassword})`
-            : '🔗 Direct join link copied! Anyone with this link can join right away.'
+            : '🔗 Direct join link copied! Send it to your friends to join directly.'
         );
       }).catch(() => {
         window.prompt('Copy Watch Party Direct Link:', url);
@@ -1550,7 +1819,10 @@
   }
 
   function leaveWatchParty(alsoClosePlayer) {
+    const oldCode = state.roomCode;
     stopHeartbeat();
+    if (state.isHost && oldCode) removeActiveRoomListing(oldCode);
+
     state.active = false;
     state.isHost = false;
     state.roomCode = '';
@@ -1558,14 +1830,21 @@
     state.hasPassword = false;
     state.roomLocked = false;
     state.micEnabled = false;
+    state.speakerMuted = false;
     state.unreadCount = 0;
 
     if (state.localStream) {
       state.localStream.getTracks().forEach(t => t.stop());
       state.localStream = null;
     }
-    Array.from(state.mediaCalls.keys()).forEach(cleanupPeerAudio);
-    cleanupPeerAudio(state.myPeerId);
+    const allPeerIds = new Set([
+      ...state.outgoingCalls.keys(),
+      ...state.incomingCalls.keys(),
+      ...state.remoteAudios.keys(),
+      state.myPeerId
+    ]);
+    allPeerIds.forEach(cleanupPeerAudio);
+    state.locallyMutedPeers.clear();
 
     state.guestConns.forEach(c => { try { c.close(); } catch (e) {} });
     state.guestConns.clear();
@@ -1581,20 +1860,27 @@
 
     const modal = document.getElementById('netflixBlackPlayerModal');
     const panel = document.getElementById('wpSidePanel');
+    const unlockBtn = document.getElementById('wpAudioUnlockBtn');
     if (modal) modal.classList.remove('wp-active-mode', 'wp-panel-collapsed');
     if (panel) panel.style.display = 'none';
+    if (unlockBtn) unlockBtn.classList.remove('show');
     const chatBox = document.getElementById('wpChatMessages');
     if (chatBox) chatBox.innerHTML = '';
 
     updateMicUi();
+    updateSpeakerUi();
     updateLockUi();
     updateGlobalLiveDots();
-    syncBrowserPartyUrl('');
+    cleanPartyParamFromUrl();
 
     if (alsoClosePlayer && typeof window.closeNetflixBlackPlayer === 'function') {
       window.closeNetflixBlackPlayer();
     }
   }
+
+  window.addEventListener('beforeunload', () => {
+    if (state.isHost && state.roomCode) removeActiveRoomListing(state.roomCode);
+  });
 
   window.openWatchPartyHub = openWatchPartyHub;
   window.closeWatchPartyHub = closeWatchPartyHub;
