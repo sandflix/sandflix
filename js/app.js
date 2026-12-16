@@ -9225,6 +9225,7 @@ function openNetflixBlackPlayer(targetTime, fromHistory) {
     nbpIsTrailerMode = false;
     const titleDisplay = document.getElementById('nbpCenterTitle');
     if (titleDisplay) titleDisplay.textContent = 'Ramayana: Part One';
+    window.__sandflixCurrentMovie = { key: 'part1', title: 'Ramayana: Part One', tmdb: '' };
     const startSec = (typeof targetTime === 'number') ? targetTime : 0;
     loadAndPlayContinuous(startSec);
     startSubtitleEngine();
@@ -9295,6 +9296,11 @@ function openNetflixBlackPlayer(targetTime, fromHistory) {
   }
 
   if (titleDisplay) titleDisplay.textContent = movieTitle;
+  window.__sandflixCurrentMovie = {
+    key: cleanKey,
+    title: movieTitle,
+    tmdb: (movieInfo && (movieInfo.tmdb || movieInfo.tmdbId)) ? String(movieInfo.tmdb || movieInfo.tmdbId) : ''
+  };
 
   if (embedIframe) {
     embedIframe.style.display = 'block';
@@ -9599,6 +9605,9 @@ function openCleanYouTubeAnimePlayer(entry, title, historyKey, startEpIdx) {
 window.openCleanYouTubeAnimePlayer = openCleanYouTubeAnimePlayer;
 
 function closeNetflixBlackPlayer(fromHistory) {
+  if (typeof window.isWatchPartyActive === 'function' && window.isWatchPartyActive() && typeof window.leaveWatchParty === 'function') {
+    window.leaveWatchParty(false);
+  }
   const modal = document.getElementById('netflixBlackPlayerModal');
   const video = document.getElementById('nbpVideo');
   const embedIframe = document.getElementById('nbpEmbedIframe');
@@ -9649,6 +9658,7 @@ function closeNetflixBlackPlayer(fromHistory) {
     nbpIsTrailerMode = false;
     const titleDisplay = document.getElementById('nbpCenterTitle');
     if (titleDisplay) titleDisplay.textContent = 'Ramayana: Part One';
+    window.__sandflixCurrentMovie = { key: 'part1', title: 'Ramayana: Part One', tmdb: '' };
   }
 
   if (document.fullscreenElement) {
@@ -10855,6 +10865,7 @@ function playCurrentModalMovie() {
   openNetflixBlackPlayer(targetKey);
 }
 window.playCurrentModalMovie = playCurrentModalMovie;
+window.getCurrentModalMovieKey = () => currentModalMovieKey || 'part1';
 
 function openMovieDetailsModal(movieKey, fromHistory) {
   const modal = document.getElementById('netflixMoreInfoModal');
@@ -16080,5 +16091,82 @@ window.buildSandifySpotifyHomeShelves = buildSandifySpotifyHomeShelves;
     document.addEventListener('DOMContentLoaded', bindSandifyPrefetch);
   } else {
     bindSandifyPrefetch();
+  }
+})();
+
+// =========================================================================
+// ON-DEMAND LAZY LOADER FOR SANDFLIX WATCH PARTY (Zero Home Load Impact)
+// =========================================================================
+(function setupWatchPartyBootstrapper() {
+  let wpLoadPromise = null;
+
+  function loadWatchPartyAssets() {
+    if (window.__sandflixWatchPartyLoaded && typeof window.openWatchPartyHub === 'function') {
+      return Promise.resolve(true);
+    }
+    if (wpLoadPromise) return wpLoadPromise;
+
+    wpLoadPromise = new Promise((resolve, reject) => {
+      if (!document.getElementById('wpStylesheet')) {
+        const link = document.createElement('link');
+        link.id = 'wpStylesheet';
+        link.rel = 'stylesheet';
+        link.href = 'css/watch-party.css?v=20261216_watch_party_v1';
+        document.head.appendChild(link);
+      }
+      const script = document.createElement('script');
+      script.src = 'js/watch-party.js?v=20261216_watch_party_v1';
+      script.async = true;
+      script.onload = () => resolve(true);
+      script.onerror = () => {
+        wpLoadPromise = null;
+        reject(new Error('Failed to load Watch Party module'));
+      };
+      document.head.appendChild(script);
+    });
+    return wpLoadPromise;
+  }
+
+  window.launchSandflixWatchParty = function (movieKey, prefillJoinCode) {
+    loadWatchPartyAssets().then(() => {
+      if (typeof window.openWatchPartyHub === 'function') {
+        window.openWatchPartyHub(movieKey || null, prefillJoinCode || null);
+      }
+    }).catch(() => {
+      alert('Unable to load Watch Party right now. Please refresh and try again.');
+    });
+  };
+
+  window.startCurrentModalWatchParty = function () {
+    const key = typeof window.getCurrentModalMovieKey === 'function' ? window.getCurrentModalMovieKey() : 'part1';
+    if (typeof closeMovieDetailsModal === 'function') closeMovieDetailsModal(true);
+    window.launchSandflixWatchParty(key);
+  };
+
+  window.handlePlayerPartyBtn = function () {
+    loadWatchPartyAssets().then(() => {
+      if (typeof window.isWatchPartyActive === 'function' && window.isWatchPartyActive()) {
+        if (typeof window.toggleWatchPartyPanel === 'function') window.toggleWatchPartyPanel();
+      } else if (typeof window.openWatchPartyHub === 'function') {
+        const curKey = window.__sandflixCurrentMovie ? window.__sandflixCurrentMovie.key : null;
+        window.openWatchPartyHub(curKey);
+      }
+    }).catch(() => {});
+  };
+
+  // Auto-open Join modal when opening an invite link like #party=SF8K2M
+  function checkPartyHashInvite() {
+    const hash = window.location.hash || '';
+    const m = hash.match(/^#party=([A-Za-z0-9]{4,10})/i);
+    if (m && m[1]) {
+      window.launchSandflixWatchParty(null, m[1].toUpperCase());
+    }
+  }
+
+  window.addEventListener('hashchange', checkPartyHashInvite);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', checkPartyHashInvite);
+  } else {
+    checkPartyHashInvite();
   }
 })();

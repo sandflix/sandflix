@@ -27,7 +27,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/android-chrome-192x192.png?v=3">
   <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/android-chrome-512x512.png?v=3">
 
-  <link rel="stylesheet" href="css/style.css?v=20261211_home_search_podback_v4">
+  <link rel="stylesheet" href="css/style.css?v=20261216_watch_party_v1">
 
   <!-- Exact Netflix Desktop Pill Search Capsule Styling (1:1 Replica of Netflix Desktop Reference) -->
 
@@ -44,7 +44,7 @@
   <!-- =========================================================================
        SANDFLIX ENTERPRISE AD-SHIELD & LINK NEUTRALIZER (Advanced Ad Blocking)
        ========================================================================= -->
-  <script defer src="js/head-init.js?v=20261210_shows_autonext_v1"></script>
+  <script defer src="js/head-init.js?v=20261216_watch_party_v1"></script>
 
 </head>
 
@@ -107,6 +107,16 @@
             <rect x="15" y="15" width="1.6" height="1.6" rx="0.3" fill="currentColor" stroke="none"></rect>
             <line x1="3" y1="12" x2="21" y2="12" stroke="#e50914" stroke-width="1.6"></line>
           </svg>
+        </button>
+
+        <button class="btn-header-tool btn-header-party btn-header-icon-only" onclick="launchSandflixWatchParty()" title="Watch Party — Watch Movies Together with Friends (Voice &amp; Chat)" aria-label="Watch Party">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span class="wp-nav-live-dot" id="wpHeaderLiveDot" aria-hidden="true"></span>
         </button>
 
         <button class="btn-header-tool btn-header-ai-talk btn-sandflix-talk-ai btn-sandflix-ai-mascot" onclick="switchPage('ai-talk')" title="Talk to Sunny AI (Sandflix Chat &amp; Live Voice)" aria-label="Talk to AI">
@@ -2893,6 +2903,15 @@
               <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
               <span>Play</span>
             </button>
+            <button class="btn-n-party" onclick="startCurrentModalWatchParty()" title="Watch Together with Friends (Voice &amp; Chat)">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+              <span>Watch Party</span>
+            </button>
             <button class="btn-n-circle" onclick="toggleMyList(this)" title="Add to My List">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
             </button>
@@ -3134,6 +3153,18 @@
         <circle cx="17.75" cy="15.75" r="2.75" fill="currentColor" stroke="none"></circle>
       </svg>
       <span>Tracks</span>
+    </button>
+    <button class="mobile-nav-item mobile-nav-party" onclick="launchSandflixWatchParty()" aria-label="Watch Party">
+      <span class="wp-mob-icon-wrap">
+        <svg class="mob-nav-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </svg>
+        <span class="wp-nav-live-dot" id="wpMobLiveDot" aria-hidden="true"></span>
+      </span>
+      <span>Party</span>
     </button>
   </nav>
 
@@ -3527,6 +3558,15 @@
       <div class="nbp-embed-server-bar" id="nbpEmbedServerBar" style="display:none !important; visibility:hidden !important; pointer-events:none !important;" aria-hidden="true"></div>
 
       <div class="nbp-top-right">
+        <button class="nbp-party-btn" id="nbpPartyBtn" title="Watch Party — Voice &amp; Chat with Friends" onclick="event.stopPropagation(); handlePlayerPartyBtn();">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span class="nbp-party-label">Party</span>
+        </button>
         <button class="nbp-flag-btn" title="Report a problem" onclick="alert('Thank you for your feedback! Stream quality is verified.')">
           <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
@@ -3746,7 +3786,7 @@
   <script defer src="js/header-tools.js?v=20261215_turbo_perf_v3"></script>
   <script defer src="js/anime-rows-data.js?v=20261209_anime_episodes_v1"></script>
   <script defer src="js/anime-playlists-data.js?v=20261209_anime_episodes_v2"></script>
-  <script defer src="js/app.js?v=20261215_turbo_perf_v3"></script>
+  <script defer src="js/app.js?v=20261216_watch_party_v1"></script>
 </body>
 
 </html>
