@@ -9092,8 +9092,8 @@ const SANDFLIX_EMBED_MOVIES = {
   'the_ribbon_hero': { title: 'The Ribbon Hero', tmdb: '1679730' }
 ,
   'ramayana_rise_of_a_legend': { title: 'Ramayana: Rise of a Legend (2026)', tmdb: '656908' },
-  'mookuthi_amman_2': { title: 'Mookuthi Amman 2 (2026)', tmdb: '1327835', embedUrl: 'https://embedmaster.link/movie/1327835' },
-  'om_chapter_1_udhiram': { title: 'OM: Chapter 1 – Udhiram (2026)', tmdb: '1384528', embedUrl: 'https://embedmaster.link/movie/1384528' },
+  'mookuthi_amman_2': { title: 'Mookuthi Amman 2 (2026)', tmdb: '1327835' },
+  'om_chapter_1_udhiram': { title: 'OM: Chapter 1 – Udhiram (2026)', tmdb: '1384528' },
   'mysaa': { title: 'Mysaa (2026)', tmdb: '1504630' },
   'gunmaaster_g9': { title: 'Gunmaaster G9 (2026)', tmdb: '1510775' },
   'mirzapur_the_movie': { title: 'Mirzapur: The Movie (2026)', tmdb: '1378537' },
@@ -12592,15 +12592,6 @@ const sandflixCatalog = [
     "year": "2025",
     "age": "U/A 13+",
     "dur": "2h 36m",
-    "desc": "The third part of the Jolly LLB trilogy brings back Jagdish Tyagi and Jagdishwar Mishra for the biggest courtroom showdown as penurious widow Janki Devi Solanki seeks justice against an arrogant industrialist in a sharp satire on the judiciary and social disparity. Starring Akshay Kumar, Arshad Warsi, Saurabh Shukla, Gajraj Rao, Amrita Rao, Huma Qureshi. Directed by Subhash Kapoor. Streamed in 1080P HEVC via Peachify.",
-    "hero": "assets/images/jolly_llb_3_landscape.jpg",
-    "poster": "assets/images/jolly_llb_3_poster.jpg",
-    "genres": [
-      "Action"
-    ],
-    "industry": "Indian Cinema",
-    "quality": "4K UHD",
-    "tmdbId": "1015981"
   },
   {
     "key": "saiyaara",
