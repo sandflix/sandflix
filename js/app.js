@@ -894,13 +894,17 @@ document.addEventListener('DOMContentLoaded', () => {
   // Initialize Dedicated Movie Trailer Player
   initTrailerPlayer();
 
-  // URL Hash & Query Routing on page load
+  // URL Hash & Query Routing on page load (SafeLine-sanitized)
   const hash = window.location.hash.replace('#', '');
   const searchParams = (() => { try { return new URLSearchParams(window.location.search || ''); } catch (_) { return null; } })();
-  const qPage = searchParams ? searchParams.get('page') : null;
-  const qQuery = searchParams ? searchParams.get('q') : null;
-  const qPlay = searchParams ? searchParams.get('play') : null;
-  const qOpen = searchParams ? searchParams.get('open') : null;
+  const cleanStr = (v, maxLen) => (window.SandflixSecurity && typeof window.SandflixSecurity.sanitizeText === 'function')
+    ? window.SandflixSecurity.sanitizeText(v, maxLen)
+    : String(v || '').replace(/[<>]/g, '').trim().slice(0, maxLen || 120);
+  const qPage = searchParams ? cleanStr(searchParams.get('page'), 24).toLowerCase() : null;
+  const qQuery = searchParams ? cleanStr(searchParams.get('q'), 100) : null;
+  const rawPlay = searchParams ? cleanStr(searchParams.get('play'), 80) : null;
+  const qPlay = rawPlay ? rawPlay.replace(/[^a-z0-9_-]/gi, '') : null;
+  const qOpen = searchParams ? cleanStr(searchParams.get('open'), 32).toLowerCase() : null;
   const targetRoute = (hash && ['home', 'movies', 'shows', 'anime', 'trailer', 'watch', 'gallery', 'search'].includes(hash))
     ? hash
     : (qPage && ['home', 'movies', 'shows', 'anime', 'trailer', 'watch', 'gallery', 'search'].includes(qPage) ? qPage : null);
