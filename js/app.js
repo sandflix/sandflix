@@ -8601,7 +8601,7 @@ if (window.SANDFLIX_PUNJABI_ALBUMS || window.SANDFLIX_GLOBAL_TOP100_ALBUMS) {
 let lastSandifyTabBeforeSubpage = 'music';
 
 function openSandifySubpage(albumKey, fromHistory) {
-  if (!window.__sandifyDataReady && typeof window.ensureSandifyDataLoaded === 'function' && albumKey && !SANDIFY_ALBUMS[albumKey]) {
+  if (!window.__sandifyDataReady && typeof window.ensureSandifyDataLoaded === 'function') {
     window.ensureSandifyDataLoaded().then(() => openSandifySubpage(albumKey, fromHistory));
     return;
   }
@@ -8640,6 +8640,34 @@ function openSandifySubpage(albumKey, fromHistory) {
   }
   if (playBtnEl && album.startTrack) {
     playBtnEl.setAttribute('onclick', `playOSTTrack(${album.startTrack})`);
+  }
+
+  // Ensure tracks for external albums exist in DOM (self-healing if any script didn't mount rows yet)
+  const listEl = document.getElementById('spotifyTracksList');
+  if (listEl && document.querySelectorAll(`.spotify-row[data-album="${albumKey}"]`).length === 0 && typeof OST_TRACKS !== 'undefined') {
+    const albumTracks = OST_TRACKS.filter(t => (t.album || 'divine-symphony') === albumKey);
+    if (albumTracks.length > 0) {
+      const escRow = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      const fallbackHtml = albumTracks.map((t, idx) => `
+        <div class="spotify-row" id="sRow${t.id}" data-album="${escRow(albumKey)}" data-track-id="${t.id}" data-cat="all" style="display:grid;" onclick="playOSTTrack(${t.id})">
+          <div class="s-col-num">
+            <span class="s-track-idx">${idx + 1}</span>
+            <button class="s-row-play-btn" title="Play">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+            </button>
+            <div class="s-row-equalizer"><span></span><span></span><span></span><span></span></div>
+          </div>
+          <div class="s-col-info">
+            <img src="${escRow(t.cover || t.banner || album.cover || 'assets/images/sandflix_logo.png')}" alt="${escRow(t.title)}" class="s-track-thumb" loading="lazy" decoding="async">
+            <div class="s-track-text">
+              <h4 class="s-track-name">${escRow(t.title)}</h4>
+              <p class="s-track-artist">${escRow(t.artist || album.artist1 || 'Sandify')} &bull; <span class="s-lossless-tag">${escRow(t.duration || '320kbps')}</span></p>
+            </div>
+          </div>
+        </div>
+      `).join('\n');
+      listEl.insertAdjacentHTML('beforeend', fallbackHtml);
+    }
   }
 
   // Filter tracklist rows to display only tracks belonging to this album
@@ -12592,6 +12620,15 @@ const sandflixCatalog = [
     "year": "2025",
     "age": "U/A 13+",
     "dur": "2h 36m",
+    "desc": "The third part of the Jolly LLB trilogy brings back Jagdish Tyagi and Jagdishwar Mishra for the biggest courtroom showdown as penurious widow Janki Devi Solanki seeks justice against an arrogant industrialist in a sharp satire on the judiciary and social disparity. Starring Akshay Kumar, Arshad Warsi, Saurabh Shukla, Gajraj Rao, Amrita Rao, Huma Qureshi. Directed by Subhash Kapoor. Streamed in 1080P HEVC via Peachify.",
+    "hero": "assets/images/jolly_llb_3_landscape.jpg",
+    "poster": "assets/images/jolly_llb_3_poster.jpg",
+    "genres": [
+      "Action"
+    ],
+    "industry": "Indian Cinema",
+    "quality": "4K UHD",
+    "tmdbId": "1015981"
   },
   {
     "key": "saiyaara",
@@ -14946,17 +14983,105 @@ window.sandflixCatalog = sandflixCatalog;
    Mobile: Dedicated Mobile Search Page with Sticky Hero Bar & Instant 2-Col Grid
    ========================================================================= */
 
-// --- Shared Search Card HTML Builder ---
+// --- Unified Search Catalog Builder (Movies + Shows + Anime) ---
+function getUnifiedSearchCatalog() {
+  const list = [];
+  const seen = new Set();
+
+  // 1. All Movies (155+ titles from sandflixCatalog)
+  if (Array.isArray(sandflixCatalog)) {
+    sandflixCatalog.forEach((m) => {
+      if (!m || !m.key || seen.has('m:' + m.key)) return;
+      seen.add('m:' + m.key);
+      const isAnime = (m.industry === 'Anime') || (Array.isArray(m.genres) && m.genres.some(g => /anime/i.test(g)));
+      list.push(Object.assign({ kind: isAnime ? 'anime' : 'movie' }, m));
+    });
+  }
+
+  // 2. All TV Shows & Web Series (from window.SANDFLIX_SHOWS_DB)
+  const showsDb = window.SANDFLIX_SHOWS_DB || {};
+  Object.keys(showsDb).forEach((sKey) => {
+    const s = showsDb[sKey];
+    if (!s || !s.key || seen.has('s:' + s.key)) return;
+    seen.add('s:' + s.key);
+    const genresArr = String(s.genres || 'TV Show • Drama').split('•').map(g => g.trim()).filter(Boolean);
+    list.push({
+      key: s.key,
+      tmdbId: String(s.tmdb || ''),
+      season: s.season || 1,
+      embedType: s.embedType || 'tv',
+      kind: 'show',
+      title: s.shortTitle || s.title,
+      year: String(s.year || '2026'),
+      age: s.age || 'U/A 13+',
+      dur: s.seasonLabel || 'TV Series',
+      desc: s.desc || (s.title + ' — Stream full seasons on Sandflix Shows.'),
+      hero: s.landscape || s.poster || 'assets/images/drishyam_landscape.jpg',
+      poster: s.poster || s.landscape || 'assets/images/drishyam_poster.jpg',
+      genres: genresArr.length ? genresArr : ['TV Show'],
+      industry: 'TV Shows',
+      quality: '4K UHD'
+    });
+  });
+
+  // 3. All Anime Titles (from window.SANDFLIX_ANIME_SEARCH_ITEMS)
+  const animeItems = Array.isArray(window.SANDFLIX_ANIME_SEARCH_ITEMS) ? window.SANDFLIX_ANIME_SEARCH_ITEMS : [];
+  animeItems.forEach((a) => {
+    if (!a || !a.key || seen.has('m:' + a.key) || seen.has('a:' + a.key)) return;
+    seen.add('a:' + a.key);
+    list.push(Object.assign({ kind: 'anime' }, a));
+  });
+
+  return list;
+}
+window.getUnifiedSearchCatalog = getUnifiedSearchCatalog;
+
+// --- Shared Search Card HTML Builder (Movies, Shows & Anime) ---
+function escSearchAttr(str) {
+  return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+}
+function escSearchHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
 function buildSearchCardHtml(item) {
+  const safeTitle = escSearchHtml(item.title || 'Title');
+  const jsKey = escSearchAttr(item.key || '');
+  const jsTitle = escSearchAttr((item.title || '') + (item.year ? ` (${item.year})` : ''));
+  const genresText = Array.isArray(item.genres) ? item.genres.join(' • ') : String(item.genres || 'Cinema');
+  const isShow = item.kind === 'show';
+
+  let playAction = `openNetflixBlackPlayer('${jsKey}')`;
+  let infoAction = `openMovieDetailsModal('${jsKey}')`;
+  if (isShow) {
+    if (item.embedType === 'movie' && item.tmdbId) {
+      playAction = `openEmbedPlayer('${escSearchAttr(item.tmdbId)}', '${jsTitle}', 1, '${jsKey}')`;
+    } else if (item.tmdbId && typeof window.openShowEpisodePlayer === 'function') {
+      playAction = `openShowEpisodePlayer('${escSearchAttr(item.tmdbId)}', ${parseInt(item.season, 10) || 1}, 1, '${jsTitle} — S${parseInt(item.season, 10) || 1} E1')`;
+    } else {
+      playAction = `openShowDetailsModal('${jsKey}')`;
+    }
+    infoAction = `openShowDetailsModal('${jsKey}')`;
+  } else if (item.key !== 'part1' && item.tmdbId) {
+    const srv = (typeof SANDFLIX_EMBED_MOVIES !== 'undefined' && SANDFLIX_EMBED_MOVIES[item.key] && SANDFLIX_EMBED_MOVIES[item.key].embedUrl) ? 1 : 1;
+    playAction = `openEmbedPlayer('${escSearchAttr(item.tmdbId)}', '${jsTitle}', ${srv}, '${jsKey}')`;
+  }
+
+  const tagLabel = isShow ? 'SHOW' : (item.kind === 'anime' ? 'ANIME' : (item.quality || '4K UHD'));
+
   return `
-    <article class="n-card compact search-card official-master-card" onclick="openNetflixBlackPlayer('${item.key}')" title="Play ${item.title} (${item.year})">
+    <article class="n-card compact search-card official-master-card" onclick="${playAction}" title="Play ${safeTitle} (${escSearchHtml(item.year || '2026')})">
       <div class="n-card-thumb">
-        <img src="${item.hero}" data-poster="${item.poster}" alt="${item.title}" loading="lazy" />
-        <span class="n-card-quality-tag">${item.quality}</span>
+        <img src="${escSearchHtml(item.hero || '')}" data-poster="${escSearchHtml(item.poster || item.hero || '')}" alt="${safeTitle}" loading="lazy" decoding="async" />
+        <span class="n-card-quality-tag">${escSearchHtml(tagLabel)}</span>
 
         <div class="n-card-overlay">
           <div class="n-card-actions">
-            <button class="n-btn-circle play" onclick="event.stopPropagation(); openNetflixBlackPlayer('${item.key}');" title="Play Movie">
+            <button class="n-btn-circle play" onclick="event.stopPropagation(); ${playAction};" title="Play">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
             </button>
             <button class="n-btn-circle" onclick="event.stopPropagation(); toggleMyList(this);" title="My List">
@@ -14965,13 +15090,13 @@ function buildSearchCardHtml(item) {
             <button class="n-btn-circle" onclick="event.stopPropagation(); alert('Added to Liked list!');" title="Like">
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
             </button>
-            <button class="n-btn-circle chevron" onclick="event.stopPropagation(); openMovieDetailsModal('${item.key}');" title="More Info">
+            <button class="n-btn-circle chevron" onclick="event.stopPropagation(); ${infoAction};" title="More Info">
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </button>
           </div>
           <div class="n-card-info">
-            <h4 class="n-movie-name">${item.title}</h4>
-            <p class="n-card-genres">${item.genres.join(' • ')} &bull; ${item.year}</p>
+            <h4 class="n-movie-name">${safeTitle}</h4>
+            <p class="n-card-genres">${escSearchHtml(genresText)} &bull; ${escSearchHtml(item.year || '2026')}</p>
           </div>
         </div>
       </div>
@@ -14985,36 +15110,44 @@ let desktopSearchPill = 'all';
 let prevPageBeforeDesktopSearch = 'home';
 
 function filterMoviesList(catalog, query, category) {
-  let list = catalog;
+  let list = Array.isArray(catalog) ? catalog : [];
+  const hasGenre = (m, rx) => Array.isArray(m.genres) && m.genres.some(g => rx.test(String(g || '')));
+  const txt = (m) => `${m.title || ''} ${m.desc || ''} ${m.industry || ''} ${m.quality || ''}`.toLowerCase();
+
   if (category === 'trending') {
     list = list.filter(m => [
-      'part1', 'coolie', 'dhurandhar', 'jailer_2', 'the_odyssey', 
+      'part1', 'coolie', 'dhurandhar', 'jailer_2', 'the_odyssey',
       'michael', 'mario_galaxy', 'minions_monsters', 'mortal_kombat_2',
       'kartavya', 'gandhari', 'toaster',
-      'disclosure_day', 'pushpa2', 'chhaava'
+      'disclosure_day', 'pushpa2', 'chhaava', 'drishyam_the_conclusion', 'ranabaali', 'from_s4', 'kapil_show_s5'
     ].includes(m.key));
+  } else if (category === 'shows') {
+    list = list.filter(m => m.kind === 'show');
+  } else if (category === 'anime') {
+    list = list.filter(m => m.kind === 'anime' || m.industry === 'Anime' || hasGenre(m, /anime/i));
   } else if (category === 'action') {
-    list = list.filter(m => m.genres.includes('Action') || m.desc.toLowerCase().includes('action') || m.desc.toLowerCase().includes('mass'));
+    list = list.filter(m => hasGenre(m, /action/i) || /action|mass/.test(txt(m)));
   } else if (category === 'hollywood') {
-    list = list.filter(m => m.industry === 'Hollywood' || m.desc.toLowerCase().includes('hollywood') || m.desc.toLowerCase().includes('universal') || m.desc.toLowerCase().includes('warner'));
+    list = list.filter(m => (m.industry || '').toLowerCase().includes('hollywood') || /hollywood|universal|warner/.test(txt(m)));
   } else if (category === 'south') {
-    list = list.filter(m => m.industry === 'South Indian' || m.desc.toLowerCase().includes('south indian') || m.desc.toLowerCase().includes('tamil') || m.desc.toLowerCase().includes('telugu'));
+    list = list.filter(m => (m.industry || '').toLowerCase().includes('south') || /south indian|tamil|telugu/.test(txt(m)));
   } else if (category === '4k') {
-    list = list.filter(m => m.quality === '4K UHD' || m.desc.toLowerCase().includes('4k'));
+    list = list.filter(m => m.quality === '4K UHD' || txt(m).includes('4k'));
   } else if (category === 'animation') {
-    list = list.filter(m => m.genres.includes('Animation') || m.desc.toLowerCase().includes('animation') || m.desc.toLowerCase().includes('pixar') || m.desc.toLowerCase().includes('nintendo'));
+    list = list.filter(m => hasGenre(m, /animation|anime/i) || /animation|pixar|nintendo|anime/.test(txt(m)));
   } else if (category === 'comedy') {
-    list = list.filter(m => m.genres.includes('Comedy') || m.desc.toLowerCase().includes('comedy'));
+    list = list.filter(m => hasGenre(m, /comed/i) || txt(m).includes('comedy'));
   }
 
   if (query) {
-    const q = query.toLowerCase();
+    const q = String(query).toLowerCase();
     list = list.filter(m => {
-      return m.title.toLowerCase().includes(q) ||
-             m.desc.toLowerCase().includes(q) ||
-             m.genres.some(g => g.toLowerCase().includes(q)) ||
-             m.year.includes(q) ||
-             m.industry.toLowerCase().includes(q);
+      return String(m.title || '').toLowerCase().includes(q) ||
+             String(m.desc || '').toLowerCase().includes(q) ||
+             (Array.isArray(m.genres) && m.genres.some(g => String(g || '').toLowerCase().includes(q))) ||
+             String(m.year || '').includes(q) ||
+             String(m.industry || '').toLowerCase().includes(q) ||
+             String(m.kind || '').toLowerCase().includes(q);
     });
   }
   return list;
@@ -15071,7 +15204,7 @@ function quickDesktopSearchTag(tagName) {
 }
 
 function applyDesktopSearchFilter() {
-  const results = filterMoviesList(sandflixCatalog, desktopSearchQuery, desktopSearchPill);
+  const results = filterMoviesList(getUnifiedSearchCatalog(), desktopSearchQuery, desktopSearchPill);
   renderDesktopSearchResults(results, desktopSearchQuery);
 }
 
@@ -15177,7 +15310,7 @@ function filterMobileSearchCategory(cat, btnEl) {
 }
 
 function applyMobileSearchFilter() {
-  const results = filterMoviesList(sandflixCatalog, mobileSearchQuery, mobileSearchCategory);
+  const results = filterMoviesList(getUnifiedSearchCatalog(), mobileSearchQuery, mobileSearchCategory);
   renderMobileSearchResults(results, mobileSearchQuery);
 }
 
@@ -15224,11 +15357,16 @@ function renderMobileSearchResults(results, query) {
 
 // --- MASTER INITIALIZATION ---
 function initDualSearchEngines() {
-  // Defer rendering 310 search cards until user actually opens Search view (instant Home Page load!)
   const curPage = typeof getCurrentActivePage === 'function' ? getCurrentActivePage() : 'home';
   if (curPage === 'search') {
     applyDesktopSearchFilter();
     applyMobileSearchFilter();
+  } else {
+    // Render search grid smoothly after initial paint so Search is ALWAYS ready and never blank!
+    setTimeout(() => {
+      applyDesktopSearchFilter();
+      applyMobileSearchFilter();
+    }, 120);
   }
 
   // Desktop click outside listener to collapse search bar if empty (keeps open if on search page)
@@ -16015,7 +16153,7 @@ window.buildSandifySpotifyHomeShelves = buildSandifySpotifyHomeShelves;
 // =========================================================================
 (function setupSandifyLazyLoader() {
   const SANDIFY_BUNDLE_SCRIPTS = [
-    'js/tracks-data.js?v=20261201_v221_top10_50_cards_loop',
+    'js/tracks-data.js?v=20261220_search_music_seo_v1',
     'js/podcasts-categories-data.js?v=20261201_v221_top10_50_cards_loop',
     'js/punjabi-albums-data.js?v=20261209_punjabi_female_v4',
     'js/music-categories-data.js?v=20261209_music_cats_v1',
@@ -16045,8 +16183,8 @@ window.buildSandifySpotifyHomeShelves = buildSandifySpotifyHomeShelves;
 
   function hydrateSandifyAfterLoad() {
     window.__sandifyDataReady = true;
-    try { if (typeof window.registerAllSandifyExternalAlbums === 'function') window.registerAllSandifyExternalAlbums(); } catch (e) {}
     try { if (typeof window.renderSandifyTracks === 'function') window.renderSandifyTracks(); } catch (e) {}
+    try { if (typeof window.registerAllSandifyExternalAlbums === 'function') window.registerAllSandifyExternalAlbums(); } catch (e) {}
     try { if (typeof window.renderAudiobooksList === 'function') window.renderAudiobooksList('all'); } catch (e) {}
     try { if (typeof window.renderPodcastsList === 'function') window.renderPodcastsList('all'); } catch (e) {}
     try { if (typeof window.initSandifySpotifyHome === 'function') window.initSandifySpotifyHome(); } catch (e) {}
@@ -16063,10 +16201,14 @@ window.buildSandifySpotifyHomeShelves = buildSandifySpotifyHomeShelves;
       shelvesEl.innerHTML = '<div style="padding:32px 16px;text-align:center;color:rgba(255,255,255,0.75);font-size:0.95rem;">Loading Sandify Music, Podcasts &amp; Audiobooks...</div>';
     }
 
-    sandifyLoadPromise = Promise.all(SANDIFY_BUNDLE_SCRIPTS.map(loadScriptAsync)).then(() => {
-      hydrateSandifyAfterLoad();
-      return true;
-    });
+    // Load tracks-data.js first so #spotifyTracksList base rows exist before album scripts append theirs
+    const [baseTracksScript, ...restScripts] = SANDIFY_BUNDLE_SCRIPTS;
+    sandifyLoadPromise = loadScriptAsync(baseTracksScript)
+      .then(() => Promise.all(restScripts.map(loadScriptAsync)))
+      .then(() => {
+        hydrateSandifyAfterLoad();
+        return true;
+      });
     return sandifyLoadPromise;
   }
 

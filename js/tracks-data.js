@@ -312,8 +312,8 @@
 
   function renderSandifyTracks() {
     const listEl = document.getElementById('spotifyTracksList');
-    if (listEl) {
-      listEl.innerHTML = SANDFLIX_TRACKS_HTML.join('\n');
+    if (listEl && !document.getElementById('sRow1')) {
+      listEl.insertAdjacentHTML('afterbegin', SANDFLIX_TRACKS_HTML.join('\n'));
     }
   }
 

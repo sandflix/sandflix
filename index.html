@@ -37,8 +37,12 @@
   <meta property="og:description"
     content="Stream 155+ movies including 2026 Indian releases, TV shows, anime, music, podcasts &amp; audiobooks, or host a private 6-friend Watch Party with live voice chat on Sandflix.">
   <meta property="og:url" content="https://sandflix.github.io/sandflix/">
-  <meta property="og:image" content="https://sandflix.github.io/sandflix/assets/images/hero_banner_hd.jpg">
-  <meta property="og:image:alt" content="Sandflix Official Cinema &amp; Watch Party Platform">
+  <meta property="og:image" content="https://sandflix.github.io/sandflix/assets/images/sandflix_seo_banner_16x9.jpg">
+  <meta property="og:image:secure_url" content="https://sandflix.github.io/sandflix/assets/images/sandflix_seo_banner_16x9.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="Sandflix Official Movies, Shows, Anime &amp; Watch Party Banner">
   <meta property="og:locale" content="en_IN">
   <meta property="og:locale:alternate" content="hi_IN">
 
@@ -47,7 +51,7 @@
   <meta name="twitter:title" content="Sandflix — Official Movies, Shows, Anime &amp; Watch Party">
   <meta name="twitter:description"
     content="Official Sandflix platform for 2026 Indian &amp; Hollywood movies, TV shows, anime, Sandify music, audiobooks, podcasts, and 6-friend Watch Party with live voice chat.">
-  <meta name="twitter:image" content="https://sandflix.github.io/sandflix/assets/images/hero_banner_hd.jpg">
+  <meta name="twitter:image" content="https://sandflix.github.io/sandflix/assets/images/sandflix_seo_banner_16x9.jpg">
 
   <!-- Structured Data (Schema.org JSON-LD for Google Knowledge Graph, Sitelinks & AI Search) -->
   <script type="application/ld+json">
@@ -62,11 +66,16 @@
         "url": "https://sandflix.github.io/sandflix/",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://sandflix.github.io/sandflix/assets/icons/android-chrome-512x512.png",
+          "url": "https://sandflix.github.io/sandflix/assets/images/sandflix_brand_mark.png",
           "width": 512,
           "height": 512
         },
-        "image": "https://sandflix.github.io/sandflix/assets/images/hero_banner_hd.jpg",
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://sandflix.github.io/sandflix/assets/images/sandflix_seo_banner_16x9.jpg",
+          "width": 1280,
+          "height": 720
+        },
         "email": "sandflix.officials@gmail.com",
         "sameAs": [
           "https://github.com/sandflix",
@@ -157,16 +166,16 @@
   }
   </script>
 
-  <!-- Browser Tab Favicon (Official Metallic Insignia - Full Bleed HD) -->
-  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg?v=3">
-  <link rel="icon" type="image/x-icon" href="favicon.ico?v=3">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png?v=3">
-  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16x16.png?v=3">
-  <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/favicon-48x48.png?v=3">
-  <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon-64x64.png?v=3">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png?v=3">
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/android-chrome-192x192.png?v=3">
-  <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/android-chrome-512x512.png?v=3">
+  <!-- Browser Tab Favicon (Official Transparent Sandflix Logo - Full Bleed HD) -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg?v=4">
+  <link rel="icon" type="image/x-icon" href="favicon.ico?v=4">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png?v=4">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16x16.png?v=4">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/favicon-48x48.png?v=4">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon-64x64.png?v=4">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png?v=4">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/android-chrome-192x192.png?v=4">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/android-chrome-512x512.png?v=4">
 
   <link rel="stylesheet" href="css/style.css?v=20261216_watch_party_v5">
 
@@ -682,6 +691,8 @@
           <div class="search-pills-row" id="desktopSearchFilterPills">
             <button class="n-search-pill active" onclick="filterDesktopSearchByPill('all', this)">All Titles</button>
             <button class="n-search-pill" onclick="filterDesktopSearchByPill('trending', this)">🔥 Trending</button>
+            <button class="n-search-pill" onclick="filterDesktopSearchByPill('shows', this)">📺 Shows</button>
+            <button class="n-search-pill" onclick="filterDesktopSearchByPill('anime', this)">⛩️ Anime</button>
             <button class="n-search-pill" onclick="filterDesktopSearchByPill('action', this)">⚔️ Action &amp; Mass</button>
             <button class="n-search-pill" onclick="filterDesktopSearchByPill('hollywood', this)">🎬 Hollywood</button>
             <button class="n-search-pill" onclick="filterDesktopSearchByPill('south', this)">⚡ South Indian</button>
@@ -740,7 +751,7 @@
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
-            <input type="text" id="mobileSearchInput" class="search-hero-input" placeholder="Search movies, actors, genres, directors." autocomplete="off" oninput="handleMobileSearchInput(this.value)" />
+            <input type="text" id="mobileSearchInput" class="search-hero-input" placeholder="Search movies, shows, anime, actors, genres..." autocomplete="off" oninput="handleMobileSearchInput(this.value)" />
             <button class="search-hero-clear" id="mobileSearchClear" onclick="clearMobileSearch()" title="Clear Search" style="display: none;">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
             </button>
@@ -752,6 +763,8 @@
           <div class="search-filter-pills" id="mobileSearchFilterPills">
             <button class="s-pill active" onclick="filterMobileSearchCategory('all', this)">All Titles</button>
             <button class="s-pill" onclick="filterMobileSearchCategory('trending', this)">🔥 Trending</button>
+            <button class="s-pill" onclick="filterMobileSearchCategory('shows', this)">📺 Shows</button>
+            <button class="s-pill" onclick="filterMobileSearchCategory('anime', this)">⛩️ Anime</button>
             <button class="s-pill" onclick="filterMobileSearchCategory('action', this)">⚔️ Action &amp; Mass</button>
             <button class="s-pill" onclick="filterMobileSearchCategory('hollywood', this)">🎬 Hollywood</button>
             <button class="s-pill" onclick="filterMobileSearchCategory('south', this)">⚡ South Indian</button>
@@ -3925,9 +3938,9 @@
   <script defer src="js/movies-rows-data.js?v=20261216_watch_party_v3"></script>
   <script defer src="js/shows-rows-data.js?v=20261210_shows_top10_fix_v3"></script>
   <script defer src="js/header-tools.js?v=20261215_turbo_perf_v3"></script>
-  <script defer src="js/anime-rows-data.js?v=20261209_anime_episodes_v1"></script>
+  <script defer src="js/anime-rows-data.js?v=20261220_search_music_seo_v1"></script>
   <script defer src="js/anime-playlists-data.js?v=20261209_anime_episodes_v2"></script>
-  <script defer src="js/app.js?v=20261216_watch_party_v5"></script>
+  <script defer src="js/app.js?v=20261220_search_music_seo_v1"></script>
 </body>
 
 </html>
