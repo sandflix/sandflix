@@ -112,8 +112,10 @@
   }
 
   window.SANDFLIX_EXTRA_DETAILS = window.SANDFLIX_EXTRA_DETAILS || {};
+  window.SANDFLIX_ANIME_SEARCH_ITEMS = window.SANDFLIX_ANIME_SEARCH_ITEMS || [];
 
   function renderAnimeRows() {
+    const searchList = [];
     Object.keys(ANIME_ROWS).forEach(function (trackId) {
       const items = ANIME_ROWS[trackId];
       items.forEach(function (item) {
@@ -131,6 +133,21 @@
         if (window.SANDFLIX_EMBED_MOVIES && !window.SANDFLIX_EMBED_MOVIES[item.key]) {
           window.SANDFLIX_EMBED_MOVIES[item.key] = { title: item.title, tmdb: item.tmdb };
         }
+        searchList.push({
+          key: item.key,
+          tmdbId: item.tmdb,
+          title: item.title,
+          year: '2026',
+          age: 'U/A 13+',
+          dur: 'Anime Feature',
+          desc: item.title + ' — ' + item.genres + '. Stream in HD / 4K UHD on SANDFLIX Anime.',
+          hero: item.img,
+          poster: item.img,
+          genres: item.genres.split('•').map(function (g) { return g.trim(); }).filter(Boolean),
+          industry: 'Anime',
+          quality: '4K UHD',
+          kind: 'anime'
+        });
       });
 
       const track = document.getElementById(trackId);
@@ -138,6 +155,7 @@
         track.innerHTML = items.map(buildAnimeCard).join('\n');
       }
     });
+    window.SANDFLIX_ANIME_SEARCH_ITEMS = searchList;
   }
 
   window.renderAnimeRows = renderAnimeRows;
