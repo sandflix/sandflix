@@ -1,13 +1,27 @@
+import { applySecurityHeaders, enforceOrigin, checkRateLimit, inspectWafInput } from './_waf.js';
+
 // Vercel Serverless Function for Sandflix AI Talk STT (Groq Whisper large-v3-turbo)
 // Set GROQ_API_KEY in Vercel Environment Variables (free at console.groq.com)
 
 export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  applySecurityHeaders(req, res, { methods: 'POST, OPTIONS' });
 
-  if (req.method === 'OPTIONS') return res.status(200).end();
+  if (req.method === 'OPTIONS') {
+    if (!enforceOrigin(req, res)) return;
+    return res.status(200).end();
+  }
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+  if (!enforceOrigin(req, res)) return;
+  if (!checkRateLimit(req, res, 'stt', 20, 60000)) return;
+
+  const wafCheck = inspectWafInput({ mimeType: req.body && req.body.mimeType }, 256);
+  if (!wafCheck.ok) {
+    return res.status(wafCheck.status).json({ error: wafCheck.reason });
+  }
+  const rawB64 = req.body && req.body.audioBase64 ? String(req.body.audioBase64) : '';
+  if (rawB64.length > 5_500_000) {
+    return res.status(413).json({ error: 'Audio payload too large' });
+  }
 
   const groqKey = process.env.GROQ_API_KEY;
   if (!groqKey) {

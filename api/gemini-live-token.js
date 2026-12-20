@@ -1,11 +1,21 @@
+import { applySecurityHeaders, enforceOrigin, checkRateLimit, inspectWafInput } from './_waf.js';
+
 // Vercel Serverless Function for Sandflix Gemini Live API Ephemeral Token
 export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  applySecurityHeaders(req, res, { methods: 'POST, OPTIONS' });
 
-  if (req.method === 'OPTIONS') return res.status(200).end();
+  if (req.method === 'OPTIONS') {
+    if (!enforceOrigin(req, res)) return;
+    return res.status(200).end();
+  }
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+  if (!enforceOrigin(req, res)) return;
+  if (!checkRateLimit(req, res, 'gemini-live-token', 12, 60000)) return;
+
+  const wafCheck = inspectWafInput(req.body, 2048);
+  if (!wafCheck.ok) {
+    return res.status(wafCheck.status).json({ error: wafCheck.reason });
+  }
 
   const geminiKey = (process.env.GEMINI_API_KEY || '').trim();
   if (!geminiKey) {

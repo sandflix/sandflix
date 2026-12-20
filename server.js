@@ -154,11 +154,114 @@ const MIME_TYPES = {
   '.m4a': 'audio/mp4',
   '.mp3': 'audio/mpeg',
   '.wav': 'audio/wav',
-  '.ogg': 'audio/ogg'
+  '.ogg': 'audio/ogg',
+  '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon',
+  '.webp': 'image/webp',
+  '.xml': 'application/xml; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8'
 };
 
+// ========================================================
+// SafeLine-Style WAF & OWASP ZAP Security Layer (Node)
+// ========================================================
+const LOCAL_RATE_BUCKETS = new Map();
+const BLOCKED_PATH_PREFIXES = [
+  '/.git', '/.env', '/.agents', '/.agent', '/.gemini', '/.gsd', '/.vercelignore',
+  '/api/', '/scripts/', '/scratch/', '/node_modules/', '/server.js',
+  '/package.json', '/package-lock.json', '/demand.json', '/demand.md', '/skills-lock.json'
+];
+const LOCAL_WAF_PATTERNS = [
+  /<\s*script\b/i,
+  /<\s*iframe\b/i,
+  /javascript\s*:/i,
+  /vbscript\s*:/i,
+  /data\s*:\s*text\/html/i,
+  /\bon(?:error|load|click|mouseover|focus|submit)\s*=/i,
+  /(?:\bunion\b\s+(?:\ball\b\s+)?\bselect\b|\bdrop\b\s+\btable\b|\bwaitfor\b\s+\bdelay\b|\bsleep\s*\()/i,
+  /(?:^|[\\/\s"'?&=])\.\.[/\\]|%2e%2e(?:%2f|%5c)|%00|\0/i,
+  /(?:__proto__|constructor\.prototype)/i
+];
+
+function applyNodeSecurityHeaders(res, isApi) {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', isApi ? 'DENY' : 'SAMEORIGIN');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), camera=(self), microphone=(self)');
+  if (!isApi) {
+    res.setHeader('Content-Security-Policy', "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self';");
+  }
+}
+
+function isLocalWafClean(str) {
+  if (!str) return true;
+  for (const re of LOCAL_WAF_PATTERNS) {
+    if (re.test(str)) return false;
+  }
+  return true;
+}
+
+function checkNodeRateLimit(req, res, bucket = 'api', maxReqs = 60) {
+  const ip = (req.socket && req.socket.remoteAddress) || '127.0.0.1';
+  const key = bucket + ':' + ip;
+  const now = Date.now();
+  let b = LOCAL_RATE_BUCKETS.get(key);
+  if (!b || now > b.resetAt) b = { count: 0, resetAt: now + 60000 };
+  b.count += 1;
+  LOCAL_RATE_BUCKETS.set(key, b);
+  if (b.count > maxReqs) {
+    res.writeHead(429, { 'Content-Type': 'application/json', 'Retry-After': '30' });
+    res.end(JSON.stringify({ error: 'Too many requests' }));
+    return false;
+  }
+  return true;
+}
+
+function readJsonBodySafe(req, res, maxBytes, cb) {
+  let bodyStr = '';
+  let aborted = false;
+  req.on('data', chunk => {
+    if (aborted) return;
+    bodyStr += chunk;
+    if (Buffer.byteLength(bodyStr, 'utf8') > maxBytes) {
+      aborted = true;
+      res.writeHead(413, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'Payload too large' }));
+      req.destroy();
+    }
+  });
+  req.on('end', () => {
+    if (aborted) return;
+    if (!isLocalWafClean(bodyStr)) {
+      res.writeHead(403, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'Blocked by Sandflix WAF' }));
+      return;
+    }
+    cb(bodyStr);
+  });
+}
+
 const server = http.createServer((req, res) => {
-  let reqPath = decodeURIComponent(req.url.split('?')[0]);
+  let reqPath = '/';
+  try {
+    reqPath = decodeURIComponent((req.url || '/').split('?')[0]);
+  } catch (e) {
+    res.writeHead(400, { 'Content-Type': 'text/plain' });
+    return res.end('Bad Request');
+  }
+  if (!isLocalWafClean(req.url || '')) {
+    res.writeHead(403, { 'Content-Type': 'text/plain' });
+    return res.end('Blocked by Sandflix WAF');
+  }
+  const isApiReq = reqPath.startsWith('/api/');
+  applyNodeSecurityHeaders(res, isApiReq);
+
+  const lowerPath = reqPath.toLowerCase();
+  if (!isApiReq && BLOCKED_PATH_PREFIXES.some(p => lowerPath === p || lowerPath.startsWith(p))) {
+    res.writeHead(403, { 'Content-Type': 'text/plain' });
+    return res.end('Access Denied');
+  }
 
   // REST API: Sandflix AI Talk (OpenRouter + NVIDIA Nemotron 3 Ultra Free)
   if (reqPath === '/api/ai-talk') {
@@ -180,9 +283,8 @@ const server = http.createServer((req, res) => {
       res.writeHead(503, { 'Content-Type': 'application/json' });
       return res.end(JSON.stringify({ error: 'AI API key missing in .env' }));
     }
-    let bodyStr = '';
-    req.on('data', chunk => { bodyStr += chunk; });
-    req.on('end', async () => {
+    if (!checkNodeRateLimit(req, res, 'ai-talk', 25)) return;
+    readJsonBodySafe(req, res, 40000, async (bodyStr) => {
       try {
         const parsed = JSON.parse(bodyStr || '{}');
         const message = parsed.message;
@@ -312,9 +414,8 @@ const server = http.createServer((req, res) => {
       res.writeHead(405, { 'Content-Type': 'application/json' });
       return res.end(JSON.stringify({ error: 'Method not allowed' }));
     }
-    let bodyStr = '';
-    req.on('data', chunk => { bodyStr += chunk; });
-    req.on('end', () => {
+    if (!checkNodeRateLimit(req, res, 'tts', 35)) return;
+    readJsonBodySafe(req, res, 8192, (bodyStr) => {
       try {
         const parsed = JSON.parse(bodyStr || '{}');
         const text = String(parsed.text || '').replace(/[*_#`~<>]/g, '').trim();
@@ -514,9 +615,10 @@ const server = http.createServer((req, res) => {
     }
     const groqKey = process.env.GROQ_API_KEY;
     if (!groqKey) {
-      res.writeHead(503, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+      res.writeHead(503, { 'Content-Type': 'application/json' });
       return res.end(JSON.stringify({ error: 'GROQ_API_KEY missing in .env' }));
     }
+    if (!checkNodeRateLimit(req, res, 'stt', 20)) return;
     let bodyStr = '';
     req.on('data', chunk => {
       if (bodyStr.length < 8 * 1024 * 1024) bodyStr += chunk;
@@ -570,9 +672,8 @@ const server = http.createServer((req, res) => {
       res.writeHead(405, { 'Content-Type': 'application/json' });
       return res.end(JSON.stringify({ error: 'Method not allowed' }));
     }
-    let bodyStr = '';
-    req.on('data', chunk => { bodyStr += chunk; });
-    req.on('end', () => {
+    if (!checkNodeRateLimit(req, res, 'demand', 20)) return;
+    readJsonBodySafe(req, res, 4096, (bodyStr) => {
       try {
         const parsed = JSON.parse(bodyStr || '{}');
         const query = String(parsed.query || '').replace(/[|\r\n]+/g, ' ').trim().slice(0, 180);
@@ -732,7 +833,8 @@ const server = http.createServer((req, res) => {
   if (reqPath === '/api/youtube-podcasts') {
     const queryStr = req.url.split('?')[1] || '';
     const params = new URLSearchParams(queryStr);
-    const channelId = (params.get('channelId') || 'UCzwCEE_PchiBULMnAJqhGVg').replace(/[^a-zA-Z0-9_-]/g, '');
+    const rawChan = (params.get('channelId') || 'UCzwCEE_PchiBULMnAJqhGVg').trim();
+    const channelId = /^UC[a-zA-Z0-9_-]{20,26}$/.test(rawChan) ? rawChan : 'UCzwCEE_PchiBULMnAJqhGVg';
     const rssUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`;
     https.get(rssUrl, (ytRes) => {
       let xml = '';
@@ -778,10 +880,14 @@ const server = http.createServer((req, res) => {
 
   // REST API: Peachify TMDB Movie Stream Endpoint
   if (reqPath.startsWith('/api/stream/movie/')) {
-    const tmdbId = reqPath.replace('/api/stream/movie/', '').trim();
+    const rawId = reqPath.replace('/api/stream/movie/', '').trim();
+    const tmdbId = /^\d{1,12}$/.test(rawId) ? rawId : '';
+    if (!tmdbId) {
+      res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+      return res.end(JSON.stringify({ success: false, error: 'Invalid TMDB ID' }));
+    }
     res.writeHead(200, {
-      'Content-Type': 'application/json; charset=utf-8',
-      'Access-Control-Allow-Origin': '*'
+      'Content-Type': 'application/json; charset=utf-8'
     });
     return res.end(JSON.stringify({
       success: true,
@@ -795,12 +901,11 @@ const server = http.createServer((req, res) => {
   // REST API: Peachify TMDB TV/Series Stream Endpoint
   if (reqPath.startsWith('/api/stream/tv/')) {
     const parts = reqPath.replace('/api/stream/tv/', '').split('/');
-    const tmdbId = parts[0] || '243555';
-    const season = parts[1] || '1';
-    const episode = parts[2] || '1';
+    const tmdbId = /^\d{1,12}$/.test(parts[0] || '') ? parts[0] : '243555';
+    const season = /^\d{1,4}$/.test(parts[1] || '') ? parts[1] : '1';
+    const episode = /^\d{1,4}$/.test(parts[2] || '') ? parts[2] : '1';
     res.writeHead(200, {
-      'Content-Type': 'application/json; charset=utf-8',
-      'Access-Control-Allow-Origin': '*'
+      'Content-Type': 'application/json; charset=utf-8'
     });
     return res.end(JSON.stringify({
       success: true,
@@ -815,10 +920,10 @@ const server = http.createServer((req, res) => {
 
   if (reqPath === '/' || reqPath === '') reqPath = '/index.html';
 
-  const filePath = path.join(ROOT_DIR, reqPath);
+  const filePath = path.resolve(ROOT_DIR, '.' + reqPath);
 
-  // Security: prevent directory traversal
-  if (!filePath.startsWith(ROOT_DIR)) {
+  // Security: prevent directory traversal & sibling prefix bypass
+  if (filePath !== ROOT_DIR && !filePath.startsWith(ROOT_DIR + path.sep)) {
     res.writeHead(403, { 'Content-Type': 'text/plain' });
     return res.end('Access Denied');
   }

@@ -3,17 +3,25 @@
 //   OPENROUTER_API_KEY = <your-openrouter-api-key>
 // Never commit API keys to GitHub!
 
+import { applySecurityHeaders, enforceOrigin, checkRateLimit, inspectWafInput } from './_waf.js';
+
 export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  applySecurityHeaders(req, res, { methods: 'POST, OPTIONS' });
 
   if (req.method === 'OPTIONS') {
+    if (!enforceOrigin(req, res)) return;
     return res.status(200).end();
   }
 
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
+  }
+  if (!enforceOrigin(req, res)) return;
+  if (!checkRateLimit(req, res, 'ai-talk', 25, 60000)) return;
+
+  const wafCheck = inspectWafInput(req.body, 36000);
+  if (!wafCheck.ok) {
+    return res.status(wafCheck.status).json({ error: wafCheck.reason });
   }
 
   const geminiKey = (process.env.GEMINI_API_KEY || '').trim();

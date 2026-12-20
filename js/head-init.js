@@ -1,5 +1,60 @@
 // Sandflix Head Init: AdShield, Zero-Cache Page Switcher & Movie Metadata Dictionary
     (function initSandflixAdShield() {
+      // 0A. MobSF & OWASP: Enforce HTTPS on production origins (prevent cleartext MITM downgrade)
+      try {
+        var hName = String(window.location.hostname || '').toLowerCase();
+        if (window.location.protocol === 'http:' && hName !== 'localhost' && hName !== '127.0.0.1' && !hName.endsWith('.local')) {
+          window.location.replace('https://' + window.location.host + window.location.pathname + window.location.search + window.location.hash);
+          return;
+        }
+      } catch (_httpsErr) {}
+
+      // 0B. OWASP ZAP Clickjacking Defense: Break out if framed by an untrusted third-party origin
+      try {
+        if (window.top !== window.self) {
+          var refHost = '';
+          if (document.referrer) {
+            refHost = new URL(document.referrer).hostname.toLowerCase();
+          }
+          var trustedFrame = refHost === 'sandflix.github.io' || refHost === 'sandflix-delta.vercel.app' || refHost === 'localhost' || refHost === '127.0.0.1' || /^sandflix[a-z0-9-]*\.vercel\.app$/i.test(refHost);
+          if (!trustedFrame) {
+            try { window.top.location = window.self.location.href; } catch (_topErr) {}
+          }
+        }
+      } catch (_frameErr) {}
+
+      // 0C. SafeLine Client Shield: Sanitize untrusted URL parameters/hash against XSS & prototype pollution
+      function sanitizeSafeText(val, maxLen) {
+        if (val == null) return '';
+        return String(val)
+          .replace(/[\u0000-\u001F\u007F]/g, '')
+          .replace(/<\s*\/?\s*(?:script|iframe|object|embed|svg|img|style|link|meta)[^>]*>/gi, '')
+          .replace(/(?:javascript|vbscript|data\s*:\s*text\/html)\s*:/gi, '')
+          .replace(/\bon[a-z]{2,16}\s*=/gi, '')
+          .trim()
+          .slice(0, maxLen || 160);
+      }
+
+      function isSafeHttpUrl(raw) {
+        try {
+          var u = new URL(String(raw || ''), window.location.origin);
+          return u.protocol === 'https:' || (u.protocol === 'http:' && (u.hostname === 'localhost' || u.hostname === '127.0.0.1'));
+        } catch (_uErr) {
+          return false;
+        }
+      }
+
+      try {
+        if (/(?:__proto__|constructor|prototype|<\s*script|javascript\s*:|onerror\s*=|onload\s*=)/i.test(window.location.search + window.location.hash)) {
+          window.history.replaceState(null, '', window.location.pathname);
+        }
+      } catch (_urlErr) {}
+
+      window.SandflixSecurity = {
+        sanitizeText: sanitizeSafeText,
+        isSafeHttpUrl: isSafeHttpUrl
+      };
+
       // 1. Intercept and completely block window.open popup ads
       var _nativeOpen = window.open;
       window.open = function(url, target, features) {
@@ -41,6 +96,13 @@
           for (var i = 0; i < links.length; i++) {
             var el = links[i];
             var href = el.getAttribute('href') || el.getAttribute('data-url') || el.getAttribute('data-href') || '';
+            var targetAttr = (el.getAttribute('target') || '').toLowerCase();
+            if (targetAttr === '_blank') {
+              var rel = (el.getAttribute('rel') || '').toLowerCase();
+              if (rel.indexOf('noopener') === -1 || rel.indexOf('noreferrer') === -1) {
+                el.setAttribute('rel', 'noopener noreferrer');
+              }
+            }
             if (!href || href === '#' || href.indexOf('javascript:') === 0) continue;
 
             if (isBlockedAdUrl(href)) {
