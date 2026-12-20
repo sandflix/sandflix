@@ -877,7 +877,14 @@
       });
 
       var hash = (window.location.hash || '').replace('#', '');
-      if (hash && ['home', 'movies', 'trailer', 'watch', 'gallery'].indexOf(hash) !== -1) {
+      if (hash && ['home', 'movies', 'shows', 'anime', 'trailer', 'watch', 'gallery', 'search'].indexOf(hash) !== -1) {
         switchPage(hash);
+      } else if (window.location.search) {
+        try {
+          var qPage = new URLSearchParams(window.location.search).get('page');
+          if (qPage && ['home', 'movies', 'shows', 'anime', 'trailer', 'watch', 'gallery', 'search'].indexOf(qPage) !== -1) {
+            switchPage(qPage);
+          }
+        } catch (_qErr) {}
       }
     });

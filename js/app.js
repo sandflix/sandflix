@@ -894,10 +894,40 @@ document.addEventListener('DOMContentLoaded', () => {
   // Initialize Dedicated Movie Trailer Player
   initTrailerPlayer();
 
-  // URL Hash Routing on page load
+  // URL Hash & Query Routing on page load
   const hash = window.location.hash.replace('#', '');
-  if (hash && ['home', 'movies', 'trailer', 'watch', 'gallery', 'search'].includes(hash)) {
-    switchPage(hash);
+  const searchParams = (() => { try { return new URLSearchParams(window.location.search || ''); } catch (_) { return null; } })();
+  const qPage = searchParams ? searchParams.get('page') : null;
+  const qQuery = searchParams ? searchParams.get('q') : null;
+  const qPlay = searchParams ? searchParams.get('play') : null;
+  const qOpen = searchParams ? searchParams.get('open') : null;
+  const targetRoute = (hash && ['home', 'movies', 'shows', 'anime', 'trailer', 'watch', 'gallery', 'search'].includes(hash))
+    ? hash
+    : (qPage && ['home', 'movies', 'shows', 'anime', 'trailer', 'watch', 'gallery', 'search'].includes(qPage) ? qPage : null);
+
+  if (targetRoute) {
+    switchPage(targetRoute);
+  }
+  if (qQuery) {
+    switchPage('search');
+    setTimeout(() => {
+      if (typeof handleDesktopSearchInput === 'function') handleDesktopSearchInput(qQuery);
+      if (typeof handleMobileSearchInput === 'function') handleMobileSearchInput(qQuery);
+      const dInp = document.getElementById('nSearchInput');
+      const mInp = document.getElementById('mobileSearchInput');
+      if (dInp) dInp.value = qQuery;
+      if (mInp) mInp.value = qQuery;
+    }, 260);
+  } else if (qPlay) {
+    setTimeout(() => {
+      if (typeof openMovieDetailsModal === 'function') openMovieDetailsModal(qPlay);
+      else if (typeof playSandflixCatalogItem === 'function') playSandflixCatalogItem(qPlay);
+    }, 320);
+  } else if (qOpen === 'watchparty') {
+    setTimeout(() => {
+      if (typeof launchSandflixWatchParty === 'function') launchSandflixWatchParty();
+      else if (typeof openWatchPartyHub === 'function') openWatchPartyHub();
+    }, 320);
   }
 });
 
