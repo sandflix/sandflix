@@ -7,10 +7,6 @@
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://sandflix.github.io/sandflix/assets/images/sandflix_seo_banner_16x9.jpg</image:loc>
-      <image:title>Sandflix - Watch Movies, TV Shows, Anime &amp; Watch Party</image:title>
-    </image:image>
-    <image:image>
       <image:loc>https://sandflix.github.io/sandflix/assets/images/sandflix_brand_mark.png</image:loc>
       <image:title>Sandflix Official Logo</image:title>
     </image:image>
