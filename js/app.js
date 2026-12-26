@@ -269,12 +269,6 @@ window.selectAct = function (actKey) {
   }
 };
 
-// Global Quick Stream Trigger
-function startCinemaStream() {
-  openNetflixBlackPlayer('act1');
-}
-window.startCinemaStream = startCinemaStream;
-
 // Section Switch Helper
 function scrollToChapters() {
   switchPage('home');
@@ -8793,11 +8787,6 @@ window.closeSandifySubpage = closeSandifySubpage;
    SANDFLIX MOVIES CATALOG LOGIC & PLAY INTEGRATION
    ========================================================================== */
 
-function playMovieInCinema(actKey) {
-  actKey = actKey || 'act1';
-  openNetflixBlackPlayer(actKey);
-}
-window.playMovieInCinema = playMovieInCinema;
 if (typeof filterMoviesCatalog !== 'undefined') {
   window.filterMoviesCatalog = filterMoviesCatalog;
 }
